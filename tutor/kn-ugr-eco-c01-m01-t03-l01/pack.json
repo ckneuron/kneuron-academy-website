@@ -1,0 +1,1291 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-28T21:53:27",
+ "code": "KN-UGR-ECO-C01-M01-T03-L01",
+ "title": "Consumer and Producer Surplus",
+ "video_title": "Consumer and Producer Surplus Explained: Willingness to Pay and Market Efficiency | Economics",
+ "summary": "Lena would have paid $5 for her mangoes and paid $3. Kofi would have sold for $1 and received $3. Both gained. This lesson explains willingness to pay, consumer and producer surplus as areas on a supply and demand graph, what happens when the price falls, and why a competitive equilibrium makes total surplus as large as possible, with the limits of that result. Builds on Lessons 1 and 2; no calculus needed.",
+ "course": "Principles of Economics I",
+ "module": "Markets, demand and supply",
+ "division": "Business",
+ "level": {
+  "code": "UGR",
+  "label": "University",
+  "audience": "complete beginners, first-year university, business learners."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain willingness to pay, and read it from a demand curve."
+  },
+  {
+   "id": "O2",
+   "text": "Calculate consumer surplus for individual buyers and as an area on a demand diagram."
+  },
+  {
+   "id": "O3",
+   "text": "Calculate producer surplus for individual sellers and as an area on a supply diagram."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why a competitive equilibrium maximises total surplus, and state the limits of that result."
+  }
+ ],
+ "prerequisites": "Lessons 1-2 of this course (demand, supply, equilibrium; revenue as an area); the area of a rectangle and a triangle.",
+ "next_lesson": "KN-UGR-ECO-C01-M01-T04-L01 Price ceilings and floors in depth (deadweight loss).",
+ "misconceptions": [
+  "\"surplus\" here is not the excess-supply surplus of Lesson 1",
+  "producer surplus is not the same as profit",
+  "efficient does not mean fair",
+  "a trade at a \"high\" price can still benefit the buyer"
+ ],
+ "references": "OpenStax, Principles of Economics 3e (2023), ch. 3 \"Demand and Supply\", section on price ceilings and floors (consumer, producer and social surplus; deadweight loss); Mankiw, Principles of Economics, ch. 7 \"Consumers, Producers, and the Efficiency of Markets\". Cited only; no text or figures are reproduced (OpenStax licence CC BY-NC-SA). ILLUSTRATIVE market (stated in narration), the same as Lessons 1 and 2: Qd = 1100 - 200P, Qs = -100 + 200P, equilibrium $3, 500 kg. Demand height (willingness to pay of the marginal buyer) = (1100 - Q)/200, $5.50 at Q = 0. Supply height (lowest acceptable price of the marginal seller) = (Q + 100)/200, $0.50 at Q = 0. CS = 1/2 x 500 x (5.50 - 3) = 625; PS = 1/2 x 500 x (3 - 0.50) = 625; total 1,250 ($ per day).\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 5.705
+  },
+  {
+   "name": "hook",
+   "title": "Both sides gain",
+   "start": 5.705,
+   "end": 39.483
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 39.483,
+   "end": 63.393
+  },
+  {
+   "name": "wtp",
+   "title": "Willingness to pay",
+   "start": 63.393,
+   "end": 109.327
+  },
+  {
+   "name": "cs_steps",
+   "title": "Consumer surplus",
+   "start": 109.327,
+   "end": 151.293
+  },
+  {
+   "name": "cs_area",
+   "title": "Consumer surplus as an area",
+   "start": 151.293,
+   "end": 207.499
+  },
+  {
+   "name": "pricefall",
+   "title": "When the price falls",
+   "start": 207.499,
+   "end": 251.395
+  },
+  {
+   "name": "seller",
+   "title": "Producer surplus",
+   "start": 251.395,
+   "end": 300.375
+  },
+  {
+   "name": "ps_area",
+   "title": "Producer surplus as an area",
+   "start": 300.375,
+   "end": 343.427
+  },
+  {
+   "name": "total",
+   "title": "Total surplus",
+   "start": 343.427,
+   "end": 382.532
+  },
+  {
+   "name": "efficiency",
+   "title": "Why equilibrium is efficient",
+   "start": 382.532,
+   "end": 440.212
+  },
+  {
+   "name": "cautions",
+   "title": "Three cautions",
+   "start": 440.212,
+   "end": 488.554
+  },
+  {
+   "name": "realworld",
+   "title": "Surplus in real life",
+   "start": 488.554,
+   "end": 520.889
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 520.889,
+   "end": 558.367
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 558.367,
+   "end": 652.344
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 652.344,
+   "end": 673.13
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.0,
+   "scene": "intro",
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "t0": 6.05,
+   "t1": 13.55,
+   "scene": "hook",
+   "text": "Lena loves mangoes. Today she would happily have paid up to five dollars for a kilogram. At Kofi's stall, it costs three dollars."
+  },
+  {
+   "t0": 14.05,
+   "t1": 21.09,
+   "scene": "hook",
+   "text": "So Lena walks away with a kilogram of mangoes, and a feeling that she got a good deal. In a sense, she's two dollars better off."
+  },
+  {
+   "t0": 21.59,
+   "t1": 29.27,
+   "scene": "hook",
+   "text": "Kofi is happy too. He would have sold that kilogram for as little as one dollar. He received three, so he's also two dollars better off."
+  },
+  {
+   "t0": 29.77,
+   "t1": 38.38,
+   "scene": "hook",
+   "text": "Both sides gained from the same trade. Nobody lost. Economists measure these gains, and they call them consumer surplus and producer surplus."
+  },
+  {
+   "t0": 39.83,
+   "t1": 41.66,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 42.16,
+   "t1": 45.51,
+   "scene": "objectives",
+   "text": "explain willingness to pay, and read it from a demand curve;"
+  },
+  {
+   "t0": 46.01,
+   "t1": 49.14,
+   "scene": "objectives",
+   "text": "calculate consumer surplus as an area on the graph;"
+  },
+  {
+   "t0": 49.64,
+   "t1": 52.13,
+   "scene": "objectives",
+   "text": "calculate producer surplus in the same way;"
+  },
+  {
+   "t0": 52.63,
+   "t1": 62.29,
+   "scene": "objectives",
+   "text": "and show why total surplus is largest at the market equilibrium. You'll need demand and supply from lesson one, and the area of a triangle, which we'll revise."
+  },
+  {
+   "t0": 63.74,
+   "t1": 71.18,
+   "scene": "wtp",
+   "text": "Let's start with one key idea: willingness to pay. It's the highest price a buyer would pay for something, rather than go without it."
+  },
+  {
+   "t0": 71.68,
+   "t1": 83.82,
+   "scene": "wtp",
+   "text": "Imagine five buyers who each want one kilogram of mangoes. Lena would pay up to five dollars. Ama, four dollars fifty. Ben, four dollars. Chen, three dollars fifty. And Dara, three dollars."
+  },
+  {
+   "t0": 84.32,
+   "t1": 94.08,
+   "scene": "wtp",
+   "text": "Line them up from the highest willingness to pay to the lowest, and draw each one as a bar. Look at the shape. It's a staircase that steps downwards, just like a demand curve."
+  },
+  {
+   "t0": 94.58,
+   "t1": 108.23,
+   "scene": "wtp",
+   "text": "That's not a coincidence. A demand curve is exactly this: all the buyers in a market, lined up by how much they're willing to pay. The height of the curve at any quantity tells you the willingness to pay of the buyer at that point in the line."
+  },
+  {
+   "t0": 109.68,
+   "t1": 115.1,
+   "scene": "cs_steps",
+   "text": "Now set the price at three dollars. Everyone whose willingness to pay is at least three dollars buys."
+  },
+  {
+   "t0": 115.6,
+   "t1": 129.93,
+   "scene": "cs_steps",
+   "text": "Each buyer's gain is the difference between what they were willing to pay, and what they actually paid. Lena gains two dollars. Ama, one dollar fifty. Ben, one dollar. Chen, fifty cents. And Dara gains nothing: she was only just willing to buy."
+  },
+  {
+   "t0": 130.43,
+   "t1": 140.47,
+   "scene": "cs_steps",
+   "text": "Add them up: five dollars in total. That's the consumer surplus in this small market. Consumer surplus is the total benefit buyers receive, minus what they pay."
+  },
+  {
+   "t0": 140.97,
+   "t1": 150.19,
+   "scene": "cs_steps",
+   "text": "On the picture, each buyer's gain is the part of their bar above the price line. So consumer surplus is the area below the demand curve, and above the price."
+  },
+  {
+   "t0": 151.64,
+   "t1": 161.25,
+   "scene": "cs_area",
+   "text": "Now let's return to our full mango market from lesson one, with thousands of buyers. With so many buyers, the staircase becomes a smooth line: our demand curve."
+  },
+  {
+   "t0": 161.75,
+   "t1": 174.54,
+   "scene": "cs_area",
+   "text": "The equilibrium price is three dollars, and buyers purchase five hundred kilograms a day. Consumer surplus is the area below the demand curve and above the price, up to five hundred kilograms. It's a triangle."
+  },
+  {
+   "t0": 175.04,
+   "t1": 179.94,
+   "scene": "cs_area",
+   "text": "Quick reminder: the area of a triangle is one half, times the base, times the height."
+  },
+  {
+   "t0": 180.44,
+   "t1": 195.22,
+   "scene": "cs_area",
+   "text": "The base is five hundred kilograms. For the height, notice that the demand curve meets the price axis at five dollars fifty. That's where the quantity demanded falls to zero. So the height is five dollars fifty, minus three dollars: two dollars fifty."
+  },
+  {
+   "t0": 195.72,
+   "t1": 206.4,
+   "scene": "cs_area",
+   "text": "One half, times five hundred, times two dollars fifty, gives six hundred and twenty five dollars a day. That's the total gain to mango buyers from being able to buy at three dollars."
+  },
+  {
+   "t0": 207.85,
+   "t1": 216.61,
+   "scene": "pricefall",
+   "text": "What happens to consumer surplus if the price falls? Suppose the price of mangoes drops to two dollars. Buyers now purchase seven hundred kilograms."
+  },
+  {
+   "t0": 217.11,
+   "t1": 227.28,
+   "scene": "pricefall",
+   "text": "The new triangle has a base of seven hundred, and a height of three dollars fifty. One half, times seven hundred, times three fifty, is twelve hundred and twenty five dollars."
+  },
+  {
+   "t0": 227.78,
+   "t1": 242.94,
+   "scene": "pricefall",
+   "text": "So consumer surplus rises by six hundred dollars. It comes from two places. The five hundred kilograms that were already bought now cost one dollar less: that's five hundred dollars. And new buyers join, adding a small triangle worth one hundred dollars."
+  },
+  {
+   "t0": 243.44,
+   "t1": 250.29,
+   "scene": "pricefall",
+   "text": "That's why a lower price makes buyers better off: existing buyers pay less, and new buyers get to enjoy the good at all."
+  },
+  {
+   "t0": 251.75,
+   "t1": 262.73,
+   "scene": "seller",
+   "text": "Now the sellers' side. Each seller has a lowest price they would accept for a kilogram. Below it, selling isn't worth it, usually because of the cost of growing, transporting, or the time it takes."
+  },
+  {
+   "t0": 263.23,
+   "t1": 271.63,
+   "scene": "seller",
+   "text": "Five sellers: Kofi would accept one dollar. Mei, one dollar fifty. Raj, two dollars. Sofia, two dollars fifty. And Tom, three dollars."
+  },
+  {
+   "t0": 272.13,
+   "t1": 289.56,
+   "scene": "seller",
+   "text": "At a price of three dollars, each seller gains the difference between the price, and their lowest acceptable price. Two dollars, one fifty, one dollar, fifty cents, and zero. Again, five dollars in total. This is producer surplus: what sellers receive, minus the lowest amount they would have accepted."
+  },
+  {
+   "t0": 290.06,
+   "t1": 299.27,
+   "scene": "seller",
+   "text": "Just as the demand curve lines up buyers by willingness to pay, the supply curve lines up sellers by the lowest price they'd accept, from the lowest to the highest."
+  },
+  {
+   "t0": 300.73,
+   "t1": 307.73,
+   "scene": "ps_area",
+   "text": "Back to the full market. Producer surplus is the area above the supply curve, and below the price, up to the quantity sold."
+  },
+  {
+   "t0": 308.23,
+   "t1": 318.53,
+   "scene": "ps_area",
+   "text": "Our supply curve meets the price axis at fifty cents. So this triangle has a base of five hundred kilograms, and a height of three dollars minus fifty cents: two dollars fifty."
+  },
+  {
+   "t0": 319.03,
+   "t1": 326.4,
+   "scene": "ps_area",
+   "text": "One half, times five hundred, times two fifty: six hundred and twenty five dollars a day, the total gain to mango sellers."
+  },
+  {
+   "t0": 326.9,
+   "t1": 342.33,
+   "scene": "ps_area",
+   "text": "A word of caution. Producer surplus is not quite the same as profit. It's measured against the extra cost of supplying each kilogram, and it ignores costs a seller has to pay anyway, like the rent of the stall. We'll be more precise about costs in later lessons."
+  },
+  {
+   "t0": 343.78,
+   "t1": 356.19,
+   "scene": "total",
+   "text": "Put both triangles together. Consumer surplus, six hundred and twenty five dollars, plus producer surplus, six hundred and twenty five dollars, gives a total surplus of twelve hundred and fifty dollars a day."
+  },
+  {
+   "t0": 356.69,
+   "t1": 366.83,
+   "scene": "total",
+   "text": "Total surplus, also called social surplus, measures the total gain from trade in this market: the value buyers place on the mangoes, minus the cost of providing them."
+  },
+  {
+   "t0": 367.33,
+   "t1": 381.43,
+   "scene": "total",
+   "text": "Here's another way to see it. For each kilogram, the height of the demand curve shows its value to a buyer, and the height of the supply curve shows its cost to a seller. The gap between them is the gain created by that kilogram changing hands."
+  },
+  {
+   "t0": 382.88,
+   "t1": 388.42,
+   "scene": "efficiency",
+   "text": "Now a remarkable result. Suppose only four hundred kilograms were traded, not five hundred."
+  },
+  {
+   "t0": 388.92,
+   "t1": 398.69,
+   "scene": "efficiency",
+   "text": "Look at the four hundredth kilogram. A buyer values it at three dollars fifty, but it costs a seller only two fifty. That's a trade worth making, and it isn't happening."
+  },
+  {
+   "t0": 399.19,
+   "t1": 412.33,
+   "scene": "efficiency",
+   "text": "All the missing kilograms between four hundred and five hundred form a small triangle of lost surplus: one half, times one hundred, times one dollar, which is fifty dollars a day. Total surplus falls to twelve hundred dollars."
+  },
+  {
+   "t0": 412.83,
+   "t1": 427.94,
+   "scene": "efficiency",
+   "text": "What about six hundred kilograms? Now the extra kilograms cost more to supply than buyers value them. The six hundredth kilogram costs three fifty, but is worth only two fifty. Producing it destroys value. Again, fifty dollars a day is lost."
+  },
+  {
+   "t0": 428.44,
+   "t1": 439.11,
+   "scene": "efficiency",
+   "text": "So the equilibrium quantity is exactly where total surplus is largest. Economists call this outcome efficient: no other quantity creates more total gain from trade."
+  },
+  {
+   "t0": 440.56,
+   "t1": 443.06,
+   "scene": "cautions",
+   "text": "Three cautions, to avoid common mistakes."
+  },
+  {
+   "t0": 443.56,
+   "t1": 455.29,
+   "scene": "cautions",
+   "text": "First, the word surplus. In lesson one, a surplus meant unsold goods: excess supply. Here, consumer and producer surplus mean gains from trade. Same word, completely different idea."
+  },
+  {
+   "t0": 455.79,
+   "t1": 469.69,
+   "scene": "cautions",
+   "text": "Second, efficient doesn't mean fair. Total surplus says how big the gains are, not how they're shared, or whether some people can't afford to take part at all. Those are important questions, but they need other tools, and value judgements."
+  },
+  {
+   "t0": 470.19,
+   "t1": 487.45,
+   "scene": "cautions",
+   "text": "Third, this result assumes a competitive market, where buyers and sellers bear the full costs and benefits of their choices. When others are affected, such as by pollution, or when a few firms control the market, the market quantity may not be efficient. Later lessons look at these cases."
+  },
+  {
+   "t0": 488.9,
+   "t1": 499.99,
+   "scene": "realworld",
+   "text": "Where are these ideas used? Firms try to capture consumer surplus. Early bird prices, student discounts, and auctions all try to charge people closer to their own willingness to pay."
+  },
+  {
+   "t0": 500.49,
+   "t1": 511.69,
+   "scene": "realworld",
+   "text": "Governments use surplus to weigh up policies. A new bridge, for example, creates consumer surplus for travellers who save time. Economists estimate those gains, and compare them with the costs."
+  },
+  {
+   "t0": 512.2,
+   "t1": 519.79,
+   "scene": "realworld",
+   "text": "And in the next lesson, we'll use surplus to measure exactly what is lost when a government holds a price above, or below, the equilibrium."
+  },
+  {
+   "t0": 521.24,
+   "t1": 522.3,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 522.8,
+   "t1": 528.47,
+   "scene": "summary",
+   "text": "Willingness to pay is the highest price a buyer would pay. The demand curve lines buyers up by it."
+  },
+  {
+   "t0": 528.97,
+   "t1": 535.15,
+   "scene": "summary",
+   "text": "Consumer surplus is willingness to pay minus the price paid: the area below demand and above the price."
+  },
+  {
+   "t0": 535.65,
+   "t1": 542.77,
+   "scene": "summary",
+   "text": "Producer surplus is the price received minus the lowest acceptable price: the area above supply and below the price."
+  },
+  {
+   "t0": 543.27,
+   "t1": 550.05,
+   "scene": "summary",
+   "text": "In our mango market, both are six hundred and twenty five dollars a day, for a total surplus of twelve hundred and fifty."
+  },
+  {
+   "t0": 550.55,
+   "t1": 557.27,
+   "scene": "summary",
+   "text": "A competitive equilibrium makes total surplus as large as possible. Efficient, but not necessarily fair."
+  },
+  {
+   "t0": 558.72,
+   "t1": 562.3,
+   "scene": "practice",
+   "text": "Now check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 562.8,
+   "t1": 570.67,
+   "scene": "practice",
+   "text": "Question one. Lena would pay up to eighty dollars for a concert ticket. She buys one for fifty dollars. What is her consumer surplus?"
+  },
+  {
+   "t0": 577.17,
+   "t1": 579.42,
+   "scene": "practice",
+   "text": "Eighty minus fifty: thirty dollars."
+  },
+  {
+   "t0": 579.92,
+   "t1": 587.84,
+   "scene": "practice",
+   "text": "Question two. In our mango market, the price is four dollars, and buyers purchase three hundred kilograms. What is the consumer surplus?"
+  },
+  {
+   "t0": 597.34,
+   "t1": 606.54,
+   "scene": "practice",
+   "text": "The height is five fifty minus four, which is one dollar fifty. One half, times three hundred, times one fifty: two hundred and twenty five dollars a day."
+  },
+  {
+   "t0": 607.04,
+   "t1": 616.26,
+   "scene": "practice",
+   "text": "Question three. A farmer would accept as little as one dollar twenty for a kilogram, and sells it for three dollars. What is her producer surplus on that kilogram?"
+  },
+  {
+   "t0": 622.76,
+   "t1": 626.23,
+   "scene": "practice",
+   "text": "Three dollars minus one dollar twenty: one dollar eighty."
+  },
+  {
+   "t0": 626.73,
+   "t1": 636.63,
+   "scene": "practice",
+   "text": "Question four. True or false: if the mango market traded six hundred kilograms instead of five hundred, total surplus would rise, because more mangoes change hands."
+  },
+  {
+   "t0": 644.13,
+   "t1": 651.24,
+   "scene": "practice",
+   "text": "False. The extra kilograms cost more to supply than buyers value them, so total surplus falls by fifty dollars a day."
+  },
+  {
+   "t0": 652.69,
+   "t1": 660.07,
+   "scene": "outro",
+   "text": "Great work. You can now measure the gains from trade for buyers and sellers, and explain why a competitive equilibrium is efficient."
+  },
+  {
+   "t0": 660.57,
+   "t1": 666.45,
+   "scene": "outro",
+   "text": "Next in Principles of Economics: price ceilings and floors, and what we lose when prices can't adjust."
+  },
+  {
+   "t0": 666.95,
+   "t1": 670.23,
+   "scene": "outro",
+   "text": "This is K-Neuron Academy. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Both sides gain (0:05)",
+   "t0": 5.705,
+   "text": "Lena loves mangoes. Today she would happily have paid up to five dollars for a kilogram. At Kofi's stall, it costs three dollars. So Lena walks away with a kilogram of mangoes, and a feeling that she got a good deal. In a sense, she's two dollars better off. Kofi is happy too. He would have sold that kilogram for as little as one dollar. He received three, so he's also two dollars better off. Both sides gained from the same trade. Nobody lost. Economists measure these gains, and they call them consumer surplus and producer surplus."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:39)",
+   "t0": 39.483,
+   "text": "In this lesson, you will learn to: explain willingness to pay, and read it from a demand curve; calculate consumer surplus as an area on the graph; calculate producer surplus in the same way; and show why total surplus is largest at the market equilibrium. You'll need demand and supply from lesson one, and the area of a triangle, which we'll revise."
+  },
+  {
+   "id": "video:wtp",
+   "kind": "video",
+   "title": "Video, Willingness to pay (1:03)",
+   "t0": 63.393,
+   "text": "Let's start with one key idea: willingness to pay. It's the highest price a buyer would pay for something, rather than go without it. Imagine five buyers who each want one kilogram of mangoes. Lena would pay up to five dollars. Ama, four dollars fifty. Ben, four dollars. Chen, three dollars fifty. And Dara, three dollars. Line them up from the highest willingness to pay to the lowest, and draw each one as a bar. Look at the shape. It's a staircase that steps downwards, just like a demand curve. That's not a coincidence. A demand curve is exactly this: all the buyers in a market, lined up by how much they're willing to pay. The height of the curve at any quantity tells you the willingness to pay of the buyer at that point in the line."
+  },
+  {
+   "id": "video:cs_steps",
+   "kind": "video",
+   "title": "Video, Consumer surplus (1:49)",
+   "t0": 109.327,
+   "text": "Now set the price at three dollars. Everyone whose willingness to pay is at least three dollars buys. Each buyer's gain is the difference between what they were willing to pay, and what they actually paid. Lena gains two dollars. Ama, one dollar fifty. Ben, one dollar. Chen, fifty cents. And Dara gains nothing: she was only just willing to buy. Add them up: five dollars in total. That's the consumer surplus in this small market. Consumer surplus is the total benefit buyers receive, minus what they pay. On the picture, each buyer's gain is the part of their bar above the price line. So consumer surplus is the area below the demand curve, and above the price."
+  },
+  {
+   "id": "video:cs_area",
+   "kind": "video",
+   "title": "Video, Consumer surplus as an area (2:31)",
+   "t0": 151.293,
+   "text": "Now let's return to our full mango market from lesson one, with thousands of buyers. With so many buyers, the staircase becomes a smooth line: our demand curve. The equilibrium price is three dollars, and buyers purchase five hundred kilograms a day. Consumer surplus is the area below the demand curve and above the price, up to five hundred kilograms. It's a triangle. Quick reminder: the area of a triangle is one half, times the base, times the height. The base is five hundred kilograms. For the height, notice that the demand curve meets the price axis at five dollars fifty. That's where the quantity demanded falls to zero. So the height is five dollars fifty, minus three dollars: two dollars fifty. One half, times five hundred, times two dollars fifty, gives six hundred and twenty five dollars a day. That's the total gain to mango buyers from being able to buy at three dollars."
+  },
+  {
+   "id": "video:pricefall",
+   "kind": "video",
+   "title": "Video, When the price falls (3:27)",
+   "t0": 207.499,
+   "text": "What happens to consumer surplus if the price falls? Suppose the price of mangoes drops to two dollars. Buyers now purchase seven hundred kilograms. The new triangle has a base of seven hundred, and a height of three dollars fifty. One half, times seven hundred, times three fifty, is twelve hundred and twenty five dollars. So consumer surplus rises by six hundred dollars. It comes from two places. The five hundred kilograms that were already bought now cost one dollar less: that's five hundred dollars. And new buyers join, adding a small triangle worth one hundred dollars. That's why a lower price makes buyers better off: existing buyers pay less, and new buyers get to enjoy the good at all."
+  },
+  {
+   "id": "video:seller",
+   "kind": "video",
+   "title": "Video, Producer surplus (4:11)",
+   "t0": 251.395,
+   "text": "Now the sellers' side. Each seller has a lowest price they would accept for a kilogram. Below it, selling isn't worth it, usually because of the cost of growing, transporting, or the time it takes. Five sellers: Kofi would accept one dollar. Mei, one dollar fifty. Raj, two dollars. Sofia, two dollars fifty. And Tom, three dollars. At a price of three dollars, each seller gains the difference between the price, and their lowest acceptable price. Two dollars, one fifty, one dollar, fifty cents, and zero. Again, five dollars in total. This is producer surplus: what sellers receive, minus the lowest amount they would have accepted. Just as the demand curve lines up buyers by willingness to pay, the supply curve lines up sellers by the lowest price they'd accept, from the lowest to the highest."
+  },
+  {
+   "id": "video:ps_area",
+   "kind": "video",
+   "title": "Video, Producer surplus as an area (5:00)",
+   "t0": 300.375,
+   "text": "Back to the full market. Producer surplus is the area above the supply curve, and below the price, up to the quantity sold. Our supply curve meets the price axis at fifty cents. So this triangle has a base of five hundred kilograms, and a height of three dollars minus fifty cents: two dollars fifty. One half, times five hundred, times two fifty: six hundred and twenty five dollars a day, the total gain to mango sellers. A word of caution. Producer surplus is not quite the same as profit. It's measured against the extra cost of supplying each kilogram, and it ignores costs a seller has to pay anyway, like the rent of the stall. We'll be more precise about costs in later lessons."
+  },
+  {
+   "id": "video:total",
+   "kind": "video",
+   "title": "Video, Total surplus (5:43)",
+   "t0": 343.427,
+   "text": "Put both triangles together. Consumer surplus, six hundred and twenty five dollars, plus producer surplus, six hundred and twenty five dollars, gives a total surplus of twelve hundred and fifty dollars a day. Total surplus, also called social surplus, measures the total gain from trade in this market: the value buyers place on the mangoes, minus the cost of providing them. Here's another way to see it. For each kilogram, the height of the demand curve shows its value to a buyer, and the height of the supply curve shows its cost to a seller. The gap between them is the gain created by that kilogram changing hands."
+  },
+  {
+   "id": "video:efficiency",
+   "kind": "video",
+   "title": "Video, Why equilibrium is efficient (6:22)",
+   "t0": 382.532,
+   "text": "Now a remarkable result. Suppose only four hundred kilograms were traded, not five hundred. Look at the four hundredth kilogram. A buyer values it at three dollars fifty, but it costs a seller only two fifty. That's a trade worth making, and it isn't happening. All the missing kilograms between four hundred and five hundred form a small triangle of lost surplus: one half, times one hundred, times one dollar, which is fifty dollars a day. Total surplus falls to twelve hundred dollars. What about six hundred kilograms? Now the extra kilograms cost more to supply than buyers value them. The six hundredth kilogram costs three fifty, but is worth only two fifty. Producing it destroys value. Again, fifty dollars a day is lost. So the equilibrium quantity is exactly where total surplus is largest. Economists call this outcome efficient: no other quantity creates more total gain from trade."
+  },
+  {
+   "id": "video:cautions",
+   "kind": "video",
+   "title": "Video, Three cautions (7:20)",
+   "t0": 440.212,
+   "text": "Three cautions, to avoid common mistakes. First, the word surplus. In lesson one, a surplus meant unsold goods: excess supply. Here, consumer and producer surplus mean gains from trade. Same word, completely different idea. Second, efficient doesn't mean fair. Total surplus says how big the gains are, not how they're shared, or whether some people can't afford to take part at all. Those are important questions, but they need other tools, and value judgements. Third, this result assumes a competitive market, where buyers and sellers bear the full costs and benefits of their choices. When others are affected, such as by pollution, or when a few firms control the market, the market quantity may not be efficient. Later lessons look at these cases."
+  },
+  {
+   "id": "video:realworld",
+   "kind": "video",
+   "title": "Video, Surplus in real life (8:08)",
+   "t0": 488.554,
+   "text": "Where are these ideas used? Firms try to capture consumer surplus. Early bird prices, student discounts, and auctions all try to charge people closer to their own willingness to pay. Governments use surplus to weigh up policies. A new bridge, for example, creates consumer surplus for travellers who save time. Economists estimate those gains, and compare them with the costs. And in the next lesson, we'll use surplus to measure exactly what is lost when a government holds a price above, or below, the equilibrium."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (8:40)",
+   "t0": 520.889,
+   "text": "Let's recap. Willingness to pay is the highest price a buyer would pay. The demand curve lines buyers up by it. Consumer surplus is willingness to pay minus the price paid: the area below demand and above the price. Producer surplus is the price received minus the lowest acceptable price: the area above supply and below the price. In our mango market, both are six hundred and twenty five dollars a day, for a total surplus of twelve hundred and fifty. A competitive equilibrium makes total surplus as large as possible. Efficient, but not necessarily fair."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (9:18)",
+   "t0": 558.367,
+   "text": "Now check your understanding. Pause whenever you need more time. Question one. Lena would pay up to eighty dollars for a concert ticket. She buys one for fifty dollars. What is her consumer surplus? Eighty minus fifty: thirty dollars. Question two. In our mango market, the price is four dollars, and buyers purchase three hundred kilograms. What is the consumer surplus? The height is five fifty minus four, which is one dollar fifty. One half, times three hundred, times one fifty: two hundred and twenty five dollars a day. Question three. A farmer would accept as little as one dollar twenty for a kilogram, and sells it for three dollars. What is her producer surplus on that kilogram? Three dollars minus one dollar twenty: one dollar eighty. Question four. True or false: if the mango market traded six hundred kilograms instead of five hundred, total surplus would rise, because more mangoes change hands. False. The extra kilograms cost more to supply than buyers value them, so total surplus falls by fifty dollars a day."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:52)",
+   "t0": 652.344,
+   "text": "Great work. You can now measure the gains from trade for buyers and sellers, and explain why a competitive equilibrium is efficient. Next in Principles of Economics: price ceilings and floors, and what we lose when prices can't adjust. This is K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Gains from trade",
+   "text": "When a trade is voluntary, both sides normally expect to gain from it, otherwise one of them would walk away. A buyer gains when the good is worth more to her than she pays; a seller gains when he receives more than the lowest price he would have accepted. Consumer surplus and producer surplus measure these gains in money. Together they show how much value a market creates, which is why they are the basic tools economists use to judge whether a market, a tax or a price control makes people better or worse off."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Willingness to pay and the demand curve",
+   "text": "Willingness to pay is the highest price a buyer would pay for a unit of a good rather than go without it. It reflects how much the buyer values that unit, given their income and the alternatives available. If we line up all potential buyers from the highest willingness to pay to the lowest, and draw each as a bar, we get a downward staircase. With very many buyers, each buying a small amount, the staircase becomes a smooth line: the demand curve. So a demand curve can be read in two ways. Horizontally: at a given price, how much is demanded. Vertically: at a given quantity, the willingness to pay of the marginal buyer (the last buyer who just finds it worth buying). For the mango market, the height of the demand curve is (1100 - Q) / 200 dollars."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Consumer surplus",
+   "text": "Consumer surplus for one buyer = willingness to pay - price actually paid. For a market, consumer surplus is the sum over all buyers: the area below the demand curve and above the price, up to the quantity bought. Five-buyer example at a price of $3: willingness to pay $5, $4.50, $4, $3.50 and $3 gives gains of $2, $1.50, $1, $0.50 and $0, so consumer surplus is $5. Mango market: the demand curve meets the price axis at $5.50 (where the quantity demanded is zero). At the equilibrium price of $3 the quantity is 500 kg, so consumer surplus is the triangle 1/2 x 500 x ($5.50 - $3) = $625 per day. When the price falls, consumer surplus rises for two reasons: buyers who were already buying pay less, and new buyers enter. If the mango price fell to $2, consumer surplus would rise to $1,225: a gain of $500 for existing buyers plus $100 for new buyers."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Producer surplus",
+   "text": "Each seller has a lowest acceptable price for each unit, below which supplying it is not worthwhile. For a competitive seller this reflects the extra (marginal) cost of producing and delivering that unit, including the value of the seller's time. Producer surplus for one unit = price received - lowest acceptable price. For a market, producer surplus is the area above the supply curve and below the price, up to the quantity sold. Five-seller example at $3: lowest acceptable prices $1, $1.50, $2, $2.50 and $3 give producer surplus $5. Mango market: the supply curve meets the price axis at $0.50, so producer surplus at $3 is 1/2 x 500 x ($3 - $0.50) = $625 per day. Producer surplus is not the same as profit. It is measured against the extra cost of each unit and ignores fixed costs that must be paid whatever the output, such as the rent of a stall. Profit subtracts all costs."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Total surplus and efficiency",
+   "text": "Total (social) surplus = consumer surplus + producer surplus = value to buyers - cost to sellers. In the mango market it is $625 + $625 = $1,250 per day: the area between the demand and supply curves up to the equilibrium quantity. For each unit, the height of the demand curve shows its value to a buyer and the height of the supply curve shows its cost to a seller. The vertical gap is the surplus that unit creates when it is traded. If fewer units are traded than the equilibrium (say 400 kg), some units worth more than they cost are not traded: total surplus falls by $50 to $1,200. If more are traded (say 600 kg), some units cost more than they are worth: again $50 is lost. The equilibrium quantity maximises total surplus, so economists call the competitive outcome efficient. Note that the price itself does not change total surplus at a given quantity: a higher price moves surplus from buyers to sellers, but the total stays the same. What matters for efficiency is how much is traded and by whom."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Limits of the efficiency result",
+   "text": "Efficiency is about the size of the gains, not their distribution. An efficient outcome can still be judged unfair, and people with low incomes may be priced out entirely. Judging fairness needs value judgements that the surplus measures do not supply. The result assumes competitive markets in which buyers and sellers bear all the costs and benefits of their choices. With external effects (such as pollution), market power, or poor information, the market quantity can be inefficient. Later lessons study these market failures. Two meanings of 'surplus': in Lesson 1 a surplus was unsold output (excess supply). Consumer and producer surplus are gains from trade. Always check which meaning is intended."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: surplus with general straight lines",
+   "text": "Write demand as P = A - bQ (A is where demand meets the price axis) and supply as P = C + dQ (C is where supply meets the price axis), with A > C. At the equilibrium quantity Q*, CS = 1/2 x Q* x (A - P*) and PS = 1/2 x Q* x (P* - C). Total surplus = 1/2 x Q* x (A - C). For the mango market A = 5.50, b = 1/200, C = 0.50, d = 1/200, so Q* = (A - C)/(b + d) = 5/(1/100) = 500 and total surplus = 1/2 x 500 x 5 = 1,250, as in the video. If either curve is steeper (buyers or sellers less responsive), the triangles change shape. Elasticity (Lesson 2) therefore affects how a market's gains are split between buyers and sellers."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why the price does not change total surplus at a given quantity",
+   "text": "Suppose 500 kg are traded but at $3.50 instead of $3. Each kilogram costs buyers 50 cents more and earns sellers 50 cents more. Consumer surplus falls by 500 x 0.50 = $250 and producer surplus rises by the same $250. Total surplus is unchanged. A price is a transfer between buyers and sellers. Efficiency depends on which units are traded: a unit should be traded if and only if its value to a buyer exceeds its cost to a seller."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Common mistakes to avoid",
+   "text": "Confusing consumer surplus (a gain from trade) with a market surplus (unsold goods). Using the whole area under the demand curve as consumer surplus: you must subtract what buyers actually pay (the rectangle below the price). Taking the triangle's height from the origin instead of from the price line. Treating producer surplus as profit (it ignores fixed costs). Concluding that 'efficient' means 'fair' or 'best for everyone'."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Applying the idea: ticket pricing (qualitative)",
+   "text": "Concert organisers often set prices below what many fans would pay. Fans who get tickets enjoy large consumer surplus; when tickets are resold at higher prices, part of that surplus is captured by resellers instead. Variable pricing, auctions and early-bird schemes try to charge each buyer closer to their willingness to pay. They move surplus from buyers to sellers and can also change who gets the tickets. Whether that is desirable involves both efficiency and fairness questions."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: consumer surplus from a schedule",
+   "text": "Problem: Five buyers have willingness to pay $5, $4.50, $4, $3.50 and $3 for one kilogram each. The price is $3.50. Who buys, and what is consumer surplus? Solution: Buyers whose willingness to pay is at least $3.50 buy: Lena, Ama, Ben and Chen (Chen is just willing). Gains: 5 - 3.50 = 1.50; 4.50 - 3.50 = 1; 4 - 3.50 = 0.50; 3.50 - 3.50 = 0. Consumer surplus = 1.50 + 1 + 0.50 + 0 = $3. Compared with $5 at $3, the higher price lowers it and Dara no longer buys."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: surplus areas in the mango market",
+   "text": "Problem: Using Qd = 1100 - 200P and Qs = -100 + 200P, find consumer, producer and total surplus at equilibrium. Solution: Equilibrium: 1100 - 200P = -100 + 200P gives P = $3 and Q = 500 kg. Demand meets the price axis where Qd = 0: P = 1100/200 = $5.50. Supply meets it where Qs = 0: P = 100/200 = $0.50. CS = 1/2 x 500 x (5.50 - 3) = $625. PS = 1/2 x 500 x (3 - 0.50) = $625. Total surplus = $1,250 per day."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: how a price fall changes consumer surplus",
+   "text": "Problem: The mango price falls from $3 to $2 (along the demand curve). Find the new consumer surplus and split the change into its two parts. Solution: At $2, Qd = 700 kg; CS = 1/2 x 700 x (5.50 - 2) = $1,225. Change = $1,225 - $625 = $600. Existing buyers: 500 kg each $1 cheaper = $500 (a rectangle). New buyers: triangle 1/2 x 200 x 1 = $100. Check: 500 + 100 = 600."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: the cost of trading the wrong quantity",
+   "text": "Problem: Suppose only 400 kg of mangoes are traded. Find the lost surplus and the remaining total surplus. Solution: At 400 kg: willingness to pay = (1100 - 400)/200 = $3.50; lowest acceptable price = (400 + 100)/200 = $2.50. The units from 400 to 500 kg would each create surplus; together they form a triangle 1/2 x 100 x (3.50 - 2.50) = $50. Total surplus = $1,250 - $50 = $1,200 per day."
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "\"surplus\" here is not the excess-supply surplus of Lesson 1"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "producer surplus is not the same as profit"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "efficient does not mean fair"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a trade at a \"high\" price can still benefit the buyer"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Define willingness to pay.",
+   "answer": "The highest price a buyer would pay for a unit of a good rather than go without it.",
+   "steps": [
+    "It reflects how much the buyer values that unit."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "On a demand curve, the height at a given quantity shows: (a) the total amount spent (b) the willingness to pay of the marginal buyer (c) the seller's cost (d) consumer surplus",
+   "answer": "(b)",
+   "steps": [
+    "Reading the demand curve vertically gives the marginal buyer's willingness to pay."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the mango demand curve (price height = (1100 - Q)/200), what is the willingness to pay of the buyer of the 300th kilogram?",
+   "answer": "$4",
+   "steps": [
+    "(1100 - 300)/200 = 4.00."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "conceptual",
+   "question": "Explain why a demand curve made from many buyers looks like a smooth line, while one made from five buyers looks like a staircase.",
+   "answer": "Each buyer is a step; with very many small buyers the steps become tiny and merge into a line.",
+   "steps": [
+    "Lining up buyers by willingness to pay gives one step per buyer."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At what price does the mango demand curve meet the price axis, and what does that price mean?",
+   "answer": "$5.50: the price at which no one would buy (quantity demanded falls to zero).",
+   "steps": [
+    "Set Qd = 0: 1100 - 200P = 0, P = 5.50."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Two friends both buy a coffee for $3. One would have paid $6, the other $3.10. Did they gain equally from the purchase? Explain.",
+   "answer": "No: consumer surplus is $3 for the first and $0.10 for the second.",
+   "steps": [
+    "The same price gives different gains because willingness to pay differs."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Lena would pay up to $80 for a concert ticket and pays $50. What is her consumer surplus?",
+   "answer": "$30",
+   "steps": [
+    "80 - 50 = 30."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the five buyers in the lesson (willingness to pay $5, $4.50, $4, $3.50, $3), find consumer surplus at a price of $4.",
+   "answer": "$1.50",
+   "steps": [
+    "Gains: 1, 0.50, 0 (Ben is just willing); Chen and Dara do not buy.",
+    "Total = 1.5."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the mango market, the price is $4. Find consumer surplus.",
+   "answer": "$225",
+   "steps": [
+    "Qd(4) = 300.",
+    "CS = 1/2 x 300 x (5.50 - 4) = 225."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: consumer surplus is the whole area under the demand curve up to the quantity bought.",
+   "answer": "False",
+   "steps": [
+    "That area is total value to buyers; consumer surplus subtracts what they pay (price x quantity)."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "The mango price falls from $3 to $2. By how much does consumer surplus rise, and how much of the rise goes to buyers who were already buying?",
+   "answer": "Rise $600; existing buyers $500",
+   "steps": [
+    "New CS 1,225, old 625.",
+    "Existing buyers: 500 kg x $1 = 500; new buyers: 100."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain in words why a fall in price raises consumer surplus in two distinct ways.",
+   "answer": "Existing buyers pay less for what they already bought, and new buyers whose willingness to pay lies between the old and new price now buy.",
+   "steps": [
+    "Rectangle (existing buyers) plus triangle (new buyers)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "A farmer would accept as little as $1.20 per kg and sells for $3. What is her producer surplus per kilogram?",
+   "answer": "$1.80",
+   "steps": [
+    "3.00 - 1.20 = 1.80."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Where is producer surplus on a supply and demand diagram?",
+   "answer": "The area above the supply curve and below the price, up to the quantity sold.",
+   "steps": [
+    "Compare consumer surplus: below demand, above the price."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the five sellers (lowest acceptable prices $1, $1.50, $2, $2.50, $3), find producer surplus at a price of $2.50.",
+   "answer": "$3",
+   "steps": [
+    "Gains: 1.50, 1, 0.50, 0; Tom does not sell.",
+    "Total = 3."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the mango market, find producer surplus at the equilibrium price of $3.",
+   "answer": "$625",
+   "steps": [
+    "Supply meets the price axis at $0.50.",
+    "PS = 1/2 x 500 x 2.50 = 625."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "A stall owner says: 'My producer surplus is $625 a day, so I make $625 profit.' Explain the error.",
+   "answer": "Producer surplus ignores fixed costs such as rent, so profit is lower than producer surplus (it may even be negative).",
+   "steps": [
+    "Producer surplus is measured against the extra cost of each unit only."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If the mango price were $3.50 with 500 kg still traded, how would producer and consumer surplus change compared with $3?",
+   "answer": "PS rises by $250; CS falls by $250; total unchanged.",
+   "steps": [
+    "Each of 500 kg moves $0.50 from buyers to sellers: 500 x 0.50 = 250."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Define total surplus.",
+   "answer": "Consumer surplus plus producer surplus: the value of the goods to buyers minus the cost to sellers.",
+   "steps": [
+    "Also called social surplus."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find total surplus in the mango market at equilibrium.",
+   "answer": "$1,250",
+   "steps": [
+    "625 + 625 = 1,250 per day."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: if the mango market traded 600 kg instead of 500 kg, total surplus would rise because more mangoes change hands.",
+   "answer": "False",
+   "steps": [
+    "Units beyond 500 kg cost more than they are worth; $50 per day is lost."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Only 300 kg of mangoes are traded. Calculate the lost surplus and the remaining total surplus.",
+   "answer": "lost $200; total $1,050",
+   "steps": [
+    "At 300 kg: value $4, cost $2.",
+    "Lost triangle = 1/2 x 200 x 2 = 200.",
+    "Total = 1250 - 200 = 1050."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain why the market equilibrium is called 'efficient', and give one reason why an efficient outcome may still be criticised.",
+   "answer": "It maximises total surplus: every unit worth more than it costs is traded, and no unit costing more than it is worth is traded. It may still be criticised as unfair (distribution, people priced out).",
+   "steps": [
+    "Efficiency concerns the size of the gains, not how they are shared."
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "critical thinking",
+   "question": "A factory's production pollutes a river, harming people downstream. Explain why the market quantity may no longer maximise total surplus.",
+   "answer": "The supply curve reflects only the sellers' costs, not the harm to others, so some units whose full cost exceeds their value are produced.",
+   "steps": [
+    "Market quantity is too high relative to the efficient quantity.",
+    "This is an externality, studied in later lessons."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, with a labelled diagram, explain the statement: 'The price in a competitive market is a transfer; the quantity determines efficiency.'",
+   "answer": "Marking points: diagram with CS and PS; a higher price at the same quantity shifts area from CS to PS without changing the total; changing the quantity away from equilibrium creates a lost-surplus triangle; therefore efficiency depends on quantity; clear and accurate wording.",
+   "steps": [
+    "1 mark each: diagram; transfer explained; total unchanged at given quantity; lost triangle for wrong quantity; conclusion; clarity (max 6)."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves per day: Qd = 1200 - 200P and Qs = -200 + 200P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 3.5, Q* = 500, CS = 625",
+   "steps": [
+    "P* = (1200 - (-200))/(200 + 200) = 3.5; Q* = 500.",
+    "Demand meets the price axis at 1200/200 = 6.",
+    "CS = 1/2 x 500 x (6 - 3.5) = 625."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 625, total = 1250",
+   "steps": [
+    "Supply meets the price axis at 200/200 = 1.",
+    "PS = 1/2 x 500 x (3.5 - 1) = 625.",
+    "Total = 625 + 625 = 1250."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 400 units were traded in that market, how much total surplus would be lost?",
+   "answer": "50",
+   "steps": [
+    "Value at 400: 4; cost at 400: 3.",
+    "Lost = 1/2 x 100 x 1 = 50."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for cinema seats per night: Qd = 900 - 60P and Qs = -60 + 60P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 8, Q* = 420, CS = 1470",
+   "steps": [
+    "P* = (900 - (-60))/(60 + 60) = 8; Q* = 420.",
+    "Demand meets the price axis at 900/60 = 15.",
+    "CS = 1/2 x 420 x (15 - 8) = 1470."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 1470, total = 2940",
+   "steps": [
+    "Supply meets the price axis at 60/60 = 1.",
+    "PS = 1/2 x 420 x (8 - 1) = 1470.",
+    "Total = 1470 + 1470 = 2940."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 336 units were traded in that market, how much total surplus would be lost?",
+   "answer": "117.6",
+   "steps": [
+    "Value at 336: 9.4; cost at 336: 6.6.",
+    "Lost = 1/2 x 84 x 2.8 = 117.6."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bus rides per day: Qd = 6000 - 1000P and Qs = -1000 + 1000P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 3.5, Q* = 2500, CS = 3125",
+   "steps": [
+    "P* = (6000 - (-1000))/(1000 + 1000) = 3.5; Q* = 2500.",
+    "Demand meets the price axis at 6000/1000 = 6.",
+    "CS = 1/2 x 2500 x (6 - 3.5) = 3125."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 3125, total = 6250",
+   "steps": [
+    "Supply meets the price axis at 1000/1000 = 1.",
+    "PS = 1/2 x 2500 x (3.5 - 1) = 3125.",
+    "Total = 3125 + 3125 = 6250."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 2000 units were traded in that market, how much total surplus would be lost?",
+   "answer": "250",
+   "steps": [
+    "Value at 2000: 4; cost at 2000: 3.",
+    "Lost = 1/2 x 500 x 1 = 250."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves per day: Qd = 1200 - 200P and Qs = -200 + 200P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 3.5, Q* = 500, CS = 625",
+   "steps": [
+    "P* = (1200 - (-200))/(200 + 200) = 3.5; Q* = 500.",
+    "Demand meets the price axis at 1200/200 = 6.",
+    "CS = 1/2 x 500 x (6 - 3.5) = 625."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 625, total = 1250",
+   "steps": [
+    "Supply meets the price axis at 200/200 = 1.",
+    "PS = 1/2 x 500 x (3.5 - 1) = 625.",
+    "Total = 625 + 625 = 1250."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 400 units were traded in that market, how much total surplus would be lost?",
+   "answer": "50",
+   "steps": [
+    "Value at 400: 4; cost at 400: 3.",
+    "Lost = 1/2 x 100 x 1 = 50."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for cinema seats per night: Qd = 900 - 60P and Qs = -60 + 60P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 8, Q* = 420, CS = 1470",
+   "steps": [
+    "P* = (900 - (-60))/(60 + 60) = 8; Q* = 420.",
+    "Demand meets the price axis at 900/60 = 15.",
+    "CS = 1/2 x 420 x (15 - 8) = 1470."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 1470, total = 2940",
+   "steps": [
+    "Supply meets the price axis at 60/60 = 1.",
+    "PS = 1/2 x 420 x (8 - 1) = 1470.",
+    "Total = 1470 + 1470 = 2940."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 336 units were traded in that market, how much total surplus would be lost?",
+   "answer": "117.6",
+   "steps": [
+    "Value at 336: 9.4; cost at 336: 6.6.",
+    "Lost = 1/2 x 84 x 2.8 = 117.6."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bus rides per day: Qd = 6000 - 1000P and Qs = -1000 + 1000P. Find the equilibrium and the consumer surplus.",
+   "answer": "P* = 3.5, Q* = 2500, CS = 3125",
+   "steps": [
+    "P* = (6000 - (-1000))/(1000 + 1000) = 3.5; Q* = 2500.",
+    "Demand meets the price axis at 6000/1000 = 6.",
+    "CS = 1/2 x 2500 x (6 - 3.5) = 3125."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, find producer surplus and total surplus at equilibrium.",
+   "answer": "PS = 3125, total = 6250",
+   "steps": [
+    "Supply meets the price axis at 1000/1000 = 1.",
+    "PS = 1/2 x 2500 x (3.5 - 1) = 3125.",
+    "Total = 3125 + 3125 = 6250."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "If only 2000 units were traded in that market, how much total surplus would be lost?",
+   "answer": "250",
+   "steps": [
+    "Value at 2000: 4; cost at 2000: 3.",
+    "Lost = 1/2 x 500 x 1 = 250."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Welcome to Consumer and Producer Surplus! I'm your AI tutor for this lesson. Ask me anything as you go: I can explain an idea from first principles, walk through a worked example or test your understanding with practice questions. Let's get started.",
+  "audio": "welcome.mp3"
+ }
+}
