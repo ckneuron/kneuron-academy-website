@@ -1,0 +1,14 @@
+# K-Neuron Live Tutor: Cloudflare Pages configuration (Workers Free plan; no paid usage).
+# Secrets (preview access codes, any future provider keys) are set as encrypted secrets in the Cloudflare dashboard, never here.
+name = "kneuron-academy"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+KN_TUTOR_PUBLIC = "off"   # "on" only after the owner authorises public (non-preview) tutoring
+KN_ALLOW_PAID = "no"      # "yes" only after the owner approves paid AI usage
+# SHA-256 fingerprints of the closed-preview access codes (the codes themselves are kept off GitHub, in K-Neuron\secrets).
+TUTOR_ACCESS_SHA256 = "6c008d0e7d9ed2e579ac5c1406ed80bdc79957b51a38365ba6a6a1514f995ce6"

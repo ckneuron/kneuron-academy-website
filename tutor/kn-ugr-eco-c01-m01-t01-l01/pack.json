@@ -1,0 +1,1469 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-28T21:18:28",
+ "code": "KN-UGR-ECO-C01-M01-T01-L01",
+ "title": "Understanding Supply and Demand",
+ "video_title": "Supply and Demand Explained: Equilibrium, Shortages and Surpluses | Economics",
+ "summary": "Why are holiday flights so expensive, and why can a $60 concert ticket resell for $600? Using one simple mango market, this lesson builds demand and supply from tables to graphs, finds the equilibrium price, explains shortages and surpluses, separates a movement along the curve from a shift, and predicts price changes step by step. No previous economics needed.",
+ "course": "Principles of Economics I",
+ "module": "Markets, demand and supply",
+ "division": "Business",
+ "level": {
+  "code": "UGR",
+  "label": "University",
+  "audience": "complete beginners, first-year university, business learners."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what a market is, and who the buyers and sellers are."
+  },
+  {
+   "id": "O2",
+   "text": "Describe demand and supply using tables and graphs."
+  },
+  {
+   "id": "O3",
+   "text": "Find the equilibrium price, and explain shortages and surpluses."
+  },
+  {
+   "id": "O4",
+   "text": "Predict how prices and quantities change when demand or supply shifts."
+  }
+ ],
+ "prerequisites": "Reading a simple table; reading a line graph (both explained in the notes).",
+ "next_lesson": "KN-UGR-ECO-C01-M01-T02-L01 Price elasticity: how strongly buyers and sellers respond.",
+ "misconceptions": [
+  "\"a higher price reduces demand\" (it reduces quantity demanded: a movement along the curve)",
+  "equilibrium means the 'right' or 'fair' price",
+  "markets jump to equilibrium instantly",
+  "price changes are only about greed"
+ ],
+ "references": "OpenStax, Principles of Economics 3e, ch. 3 \"Demand and Supply\" (3.1 definitions of demand, supply, equilibrium, shortage/excess demand, surplus/excess supply; 3.2 shifts; 3.3 four-step process; ceteris paribus). Cited only; no OpenStax text or figures are reproduced (their licence is CC BY-NC-SA).\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 5.705
+  },
+  {
+   "name": "hook",
+   "title": "Who sets prices?",
+   "start": 5.705,
+   "end": 39.103
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 39.103,
+   "end": 60.723
+  },
+  {
+   "name": "market",
+   "title": "Markets",
+   "start": 60.723,
+   "end": 96.603
+  },
+  {
+   "name": "demand",
+   "title": "Demand",
+   "start": 96.603,
+   "end": 160.322
+  },
+  {
+   "name": "supply",
+   "title": "Supply",
+   "start": 160.322,
+   "end": 204.009
+  },
+  {
+   "name": "equilibrium",
+   "title": "Equilibrium",
+   "start": 204.009,
+   "end": 240.364
+  },
+  {
+   "name": "shortage",
+   "title": "Shortage",
+   "start": 240.364,
+   "end": 278.858
+  },
+  {
+   "name": "surplus",
+   "title": "Surplus",
+   "start": 278.858,
+   "end": 319.197
+  },
+  {
+   "name": "movement",
+   "title": "Movement vs. shift",
+   "start": 319.197,
+   "end": 356.349
+  },
+  {
+   "name": "shifts",
+   "title": "What shifts the curves?",
+   "start": 356.349,
+   "end": 391.11
+  },
+  {
+   "name": "example1",
+   "title": "Example 1: demand rises",
+   "start": 391.11,
+   "end": 432.646
+  },
+  {
+   "name": "example2",
+   "title": "Example 2: supply falls",
+   "start": 432.646,
+   "end": 479.249
+  },
+  {
+   "name": "realworld",
+   "title": "Back to the puzzles",
+   "start": 479.249,
+   "end": 527.207
+  },
+  {
+   "name": "controls",
+   "title": "Price ceilings and floors",
+   "start": 527.207,
+   "end": 579.335
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 579.335,
+   "end": 612.88
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 612.88,
+   "end": 703.925
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 703.925,
+   "end": 723.689
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.0,
+   "scene": "intro",
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "t0": 6.05,
+   "t1": 15.43,
+   "scene": "hook",
+   "text": "Why do flights cost more during holidays? Why are strawberries cheap in summer, and expensive in winter? Why can a concert ticket sell for ten times its printed price?"
+  },
+  {
+   "t0": 15.93,
+   "t1": 25.32,
+   "scene": "hook",
+   "text": "Nobody sits in an office deciding all these prices. They emerge from millions of people making their own choices: buying, selling, waiting, or walking away."
+  },
+  {
+   "t0": 25.82,
+   "t1": 38.0,
+   "scene": "hook",
+   "text": "Economists explain this with one of the most powerful ideas in all of economics: supply and demand. Once you understand it, you'll see it working everywhere, from your local market to the global price of oil."
+  },
+  {
+   "t0": 39.45,
+   "t1": 41.28,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 41.78,
+   "t1": 44.96,
+   "scene": "objectives",
+   "text": "explain what a market is, and who the buyers and sellers are;"
+  },
+  {
+   "t0": 45.46,
+   "t1": 48.87,
+   "scene": "objectives",
+   "text": "describe demand and supply, using tables and graphs;"
+  },
+  {
+   "t0": 49.37,
+   "t1": 53.23,
+   "scene": "objectives",
+   "text": "find the equilibrium price, and explain shortages and surpluses;"
+  },
+  {
+   "t0": 53.73,
+   "t1": 59.62,
+   "scene": "objectives",
+   "text": "and predict how prices change when demand or supply shifts. No previous economics is needed."
+  },
+  {
+   "t0": 61.07,
+   "t1": 72.44,
+   "scene": "market",
+   "text": "Let's start with the basic idea. A market is any place or system where buyers and sellers meet to exchange something. It might be a street market, a website, or a phone call between two companies."
+  },
+  {
+   "t0": 72.94,
+   "t1": 81.99,
+   "scene": "market",
+   "text": "The buyers are called consumers. They want to get things they value. The sellers are called producers, or suppliers. They want to earn money from what they make or provide."
+  },
+  {
+   "t0": 82.49,
+   "t1": 95.5,
+   "scene": "market",
+   "text": "Throughout this lesson, we'll follow one simple market: fresh mangoes sold in a city's markets. The numbers we'll use are made up for teaching, but the patterns are exactly the ones economists observe in real markets."
+  },
+  {
+   "t0": 96.95,
+   "t1": 106.43,
+   "scene": "demand",
+   "text": "First, demand: the buyer's side. Ask a simple question. At each possible price, how many kilograms of mangoes would people in the city want to buy each day?"
+  },
+  {
+   "t0": 106.93,
+   "t1": 120.09,
+   "scene": "demand",
+   "text": "At five dollars a kilogram, only a hundred kilograms. Mangoes feel like a luxury. At four dollars, three hundred. At three dollars, five hundred. At two dollars, seven hundred. And at one dollar, nine hundred kilograms a day."
+  },
+  {
+   "t0": 120.59,
+   "t1": 127.25,
+   "scene": "demand",
+   "text": "This table is called a demand schedule. The amount buyers want at one particular price is called the quantity demanded."
+  },
+  {
+   "t0": 127.75,
+   "t1": 140.51,
+   "scene": "demand",
+   "text": "Now let's draw it. By tradition, economists put price on the vertical axis, going up, and quantity along the horizontal axis. Each row of the table becomes a point. Join the points, and we get the demand curve."
+  },
+  {
+   "t0": 141.01,
+   "t1": 147.56,
+   "scene": "demand",
+   "text": "It slopes downwards. As the price falls, people buy more. This pattern is so common it's called the law of demand."
+  },
+  {
+   "t0": 148.06,
+   "t1": 159.22,
+   "scene": "demand",
+   "text": "Why does it happen? When mangoes are cheaper, people who already buy them buy more, and new buyers join in. And when mangoes are expensive, people switch to substitutes, like bananas or oranges."
+  },
+  {
+   "t0": 160.67,
+   "t1": 167.59,
+   "scene": "supply",
+   "text": "Now the seller's side: supply. At each price, how many kilograms would farmers and traders be willing to sell each day?"
+  },
+  {
+   "t0": 168.09,
+   "t1": 179.92,
+   "scene": "supply",
+   "text": "At one dollar, it's hardly worth the transport cost: only a hundred kilograms. At two dollars, three hundred. At three dollars, five hundred. At four dollars, seven hundred. At five dollars, nine hundred."
+  },
+  {
+   "t0": 180.42,
+   "t1": 190.08,
+   "scene": "supply",
+   "text": "Plot these points, and we get the supply curve. This one slopes upwards. This is the law of supply: a higher price usually leads to a larger quantity supplied."
+  },
+  {
+   "t0": 190.58,
+   "t1": 202.91,
+   "scene": "supply",
+   "text": "Why? A higher price makes selling more profitable. Existing sellers work harder to bring more mangoes to market, and new sellers are attracted in. At low prices, some sellers decide it simply isn't worth it."
+  },
+  {
+   "t0": 204.36,
+   "t1": 207.66,
+   "scene": "equilibrium",
+   "text": "Now the key moment. Put both curves on the same graph."
+  },
+  {
+   "t0": 208.16,
+   "t1": 217.44,
+   "scene": "equilibrium",
+   "text": "They cross at one point: three dollars a kilogram, and five hundred kilograms. At this price, the amount buyers want is exactly the amount sellers want to sell."
+  },
+  {
+   "t0": 217.94,
+   "t1": 227.44,
+   "scene": "equilibrium",
+   "text": "This point is called the equilibrium. Equilibrium means balance. Three dollars is the equilibrium price, and five hundred kilograms is the equilibrium quantity."
+  },
+  {
+   "t0": 227.94,
+   "t1": 239.26,
+   "scene": "equilibrium",
+   "text": "One misconception: equilibrium doesn't mean the fair price or the best price. It simply means the price at which the plans of buyers and sellers match, so there's no pressure for the price to change."
+  },
+  {
+   "t0": 240.71,
+   "t1": 245.61,
+   "scene": "shortage",
+   "text": "But what if the price isn't at equilibrium? Suppose sellers charge only two dollars."
+  },
+  {
+   "t0": 246.11,
+   "t1": 257.58,
+   "scene": "shortage",
+   "text": "At two dollars, buyers want seven hundred kilograms, but sellers only offer three hundred. Four hundred kilograms of demand goes unmet. Economists call this a shortage, or excess demand."
+  },
+  {
+   "t0": 258.08,
+   "t1": 268.13,
+   "scene": "shortage",
+   "text": "What happens in real life? Mangoes sell out by mid morning. Queues form. Some buyers offer to pay more, and sellers realise they could charge more. So the price rises."
+  },
+  {
+   "t0": 268.63,
+   "t1": 277.76,
+   "scene": "shortage",
+   "text": "As it rises, two things happen together: buyers want a little less, and sellers offer a little more. The gap closes, until the price reaches three dollars again."
+  },
+  {
+   "t0": 279.21,
+   "t1": 282.41,
+   "scene": "surplus",
+   "text": "Now the opposite. Suppose sellers charge four dollars."
+  },
+  {
+   "t0": 282.91,
+   "t1": 292.91,
+   "scene": "surplus",
+   "text": "At four dollars, sellers bring seven hundred kilograms, but buyers only want three hundred. Four hundred kilograms are left unsold. This is a surplus, or excess supply."
+  },
+  {
+   "t0": 293.41,
+   "t1": 303.94,
+   "scene": "surplus",
+   "text": "Mangoes don't keep for long. To avoid waste, sellers cut their prices. As the price falls, buyers buy more and sellers offer less, until the market settles back at three dollars."
+  },
+  {
+   "t0": 304.44,
+   "t1": 318.1,
+   "scene": "surplus",
+   "text": "So in a competitive market, shortages push prices up, and surpluses push prices down, towards equilibrium. In real markets, this takes time, and other forces can get in the way, but the direction of the pressure is reliable."
+  },
+  {
+   "t0": 319.55,
+   "t1": 326.78,
+   "scene": "movement",
+   "text": "Before we go further, here's the most common confusion in this whole topic. It's about two phrases that sound almost the same."
+  },
+  {
+   "t0": 327.28,
+   "t1": 337.13,
+   "scene": "movement",
+   "text": "When the price of mangoes itself changes, we move along the existing demand curve to a different point. Economists say the quantity demanded has changed, not demand."
+  },
+  {
+   "t0": 337.63,
+   "t1": 349.0,
+   "scene": "movement",
+   "text": "Demand changes only when something other than the price of mangoes changes people's willingness to buy. Then the whole curve shifts. People want more, or fewer, mangoes at every single price."
+  },
+  {
+   "t0": 349.5,
+   "t1": 355.25,
+   "scene": "movement",
+   "text": "So never say, the price rose, so demand fell. Say, the price rose, so the quantity demanded fell."
+  },
+  {
+   "t0": 356.7,
+   "t1": 370.82,
+   "scene": "shifts",
+   "text": "What can shift demand? Changes in buyers' incomes. Changes in tastes, for example a news story about health benefits. The prices of related goods, like substitutes. The number of buyers. And expectations about future prices."
+  },
+  {
+   "t0": 371.32,
+   "t1": 380.0,
+   "scene": "shifts",
+   "text": "What can shift supply? Changes in production costs, like fuel or wages. New technology. The weather, especially for crops. And the number of sellers."
+  },
+  {
+   "t0": 380.5,
+   "t1": 390.01,
+   "scene": "shifts",
+   "text": "When economists study one change at a time, they assume everything else stays the same. There's even a Latin phrase for it, ceteris paribus: other things being equal."
+  },
+  {
+   "t0": 391.46,
+   "t1": 397.81,
+   "scene": "example1",
+   "text": "Let's predict, step by step. Example one: a popular health programme says mangoes are excellent for you."
+  },
+  {
+   "t0": 398.31,
+   "t1": 409.88,
+   "scene": "example1",
+   "text": "Step one: does this affect demand or supply? It changes buyers' tastes, so demand. Step two: which direction? People want more mangoes at every price, so the demand curve shifts to the right."
+  },
+  {
+   "t0": 410.38,
+   "t1": 421.26,
+   "scene": "example1",
+   "text": "Step three: find the new equilibrium. At the old price of three dollars, buyers now want seven hundred kilograms, but sellers still offer five hundred. A shortage, so the price rises."
+  },
+  {
+   "t0": 421.76,
+   "t1": 431.55,
+   "scene": "example1",
+   "text": "Step four: compare. The new equilibrium is three dollars fifty, and six hundred kilograms. Higher price, and higher quantity. An increase in demand raises both."
+  },
+  {
+   "t0": 433.0,
+   "t1": 437.89,
+   "scene": "example2",
+   "text": "Example two: a storm damages mango farms, so less fruit reaches the market."
+  },
+  {
+   "t0": 438.39,
+   "t1": 445.05,
+   "scene": "example2",
+   "text": "This affects the sellers, so it's supply. Sellers can offer less at every price, so the supply curve shifts to the left."
+  },
+  {
+   "t0": 445.55,
+   "t1": 454.73,
+   "scene": "example2",
+   "text": "At the old price of three dollars, sellers now offer only three hundred kilograms, while buyers still want five hundred. A shortage again, so the price rises."
+  },
+  {
+   "t0": 455.23,
+   "t1": 467.07,
+   "scene": "example2",
+   "text": "The new equilibrium is three dollars fifty again, but now with only four hundred kilograms. Higher price, but lower quantity. A decrease in supply raises the price, and reduces the amount sold."
+  },
+  {
+   "t0": 467.57,
+   "t1": 478.15,
+   "scene": "example2",
+   "text": "Notice: both events raised the price to three fifty, but for completely different reasons, with opposite effects on the quantity. That's why economists always ask which curve moved."
+  },
+  {
+   "t0": 479.6,
+   "t1": 496.04,
+   "scene": "realworld",
+   "text": "Now you can explain our opening puzzles. Holiday flights are expensive because demand rises sharply while the number of seats is limited. Winter strawberries cost more because supply from local farms falls, so they must be grown in heated greenhouses or shipped long distances."
+  },
+  {
+   "t0": 496.54,
+   "t1": 509.4,
+   "scene": "realworld",
+   "text": "And resale concert tickets? The printed price was set below equilibrium. Huge demand, fixed supply: a shortage. The resale market is where the price rises towards the level buyers are actually willing to pay."
+  },
+  {
+   "t0": 509.9,
+   "t1": 526.11,
+   "scene": "realworld",
+   "text": "Of course, real markets are more complicated. Governments set some prices, a few large firms can have market power, and people don't always have full information. Later lessons in this course explore those cases. But supply and demand is always the starting point."
+  },
+  {
+   "t0": 527.56,
+   "t1": 537.09,
+   "scene": "controls",
+   "text": "One more real world case shows why shortages and surpluses matter. Sometimes a government sets a legal limit on a price, so the market can't adjust freely."
+  },
+  {
+   "t0": 537.59,
+   "t1": 553.8,
+   "scene": "controls",
+   "text": "A price ceiling is a legal maximum price. Suppose a law says mangoes may not be sold for more than two dollars. The price can't rise to clear the shortage, so the shortage of four hundred kilograms stays. Queues, empty stalls, and often illegal trading at higher prices."
+  },
+  {
+   "t0": 554.3,
+   "t1": 564.22,
+   "scene": "controls",
+   "text": "A price floor is a legal minimum price. If the law says mangoes must sell for at least four dollars, the surplus of four hundred kilograms stays, and fruit goes unsold."
+  },
+  {
+   "t0": 564.72,
+   "t1": 578.24,
+   "scene": "controls",
+   "text": "Governments use ceilings and floors for real reasons, such as affordable rents or fair incomes for farmers. Supply and demand doesn't tell us whether they're good or bad policies, but it does warn us about the side effects to plan for."
+  },
+  {
+   "t0": 579.68,
+   "t1": 580.75,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 581.25,
+   "t1": 585.36,
+   "scene": "summary",
+   "text": "A market brings buyers, the consumers, and sellers, the producers, together."
+  },
+  {
+   "t0": 585.86,
+   "t1": 594.02,
+   "scene": "summary",
+   "text": "The law of demand: as price rises, quantity demanded falls. The law of supply: as price rises, quantity supplied rises."
+  },
+  {
+   "t0": 594.52,
+   "t1": 599.09,
+   "scene": "summary",
+   "text": "Equilibrium is where the curves cross, and the plans of buyers and sellers match."
+  },
+  {
+   "t0": 599.59,
+   "t1": 606.38,
+   "scene": "summary",
+   "text": "Below equilibrium there's a shortage, and the price tends to rise. Above it, a surplus, and the price tends to fall."
+  },
+  {
+   "t0": 606.88,
+   "t1": 611.78,
+   "scene": "summary",
+   "text": "A change in price moves along a curve. A change in anything else shifts the curve."
+  },
+  {
+   "t0": 613.23,
+   "t1": 616.81,
+   "scene": "practice",
+   "text": "Now check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 617.31,
+   "t1": 622.41,
+   "scene": "practice",
+   "text": "Question one. Using our mango market, at a price of one dollar, how big is the shortage?"
+  },
+  {
+   "t0": 629.91,
+   "t1": 635.99,
+   "scene": "practice",
+   "text": "Buyers want nine hundred kilograms, sellers offer one hundred. That's a shortage of eight hundred kilograms."
+  },
+  {
+   "t0": 636.49,
+   "t1": 641.79,
+   "scene": "practice",
+   "text": "Question two. True or false: when the price of coffee rises, the demand for coffee falls."
+  },
+  {
+   "t0": 648.29,
+   "t1": 657.83,
+   "scene": "practice",
+   "text": "False, as stated. The quantity demanded falls: a movement along the demand curve. Demand itself shifts only when something other than the price changes."
+  },
+  {
+   "t0": 658.33,
+   "t1": 666.58,
+   "scene": "practice",
+   "text": "Question three. A new machine makes it much cheaper to produce bicycles. What happens to supply, the equilibrium price, and the quantity sold?"
+  },
+  {
+   "t0": 675.08,
+   "t1": 682.07,
+   "scene": "practice",
+   "text": "Supply increases, so the supply curve shifts right. The equilibrium price falls, and the quantity sold rises."
+  },
+  {
+   "t0": 682.57,
+   "t1": 690.74,
+   "scene": "practice",
+   "text": "Question four. Incomes rise, and people buy more restaurant meals at every price. Which curve shifts, and what happens to price and quantity?"
+  },
+  {
+   "t0": 698.24,
+   "t1": 702.83,
+   "scene": "practice",
+   "text": "Demand shifts to the right. Both the equilibrium price and the quantity rise."
+  },
+  {
+   "t0": 704.27,
+   "t1": 709.61,
+   "scene": "outro",
+   "text": "Excellent work. You can now explain how prices are set in a market, and predict how they'll change."
+  },
+  {
+   "t0": 710.11,
+   "t1": 717.01,
+   "scene": "outro",
+   "text": "Next in Principles of Economics: price elasticity, or how strongly buyers and sellers respond to price changes."
+  },
+  {
+   "t0": 717.51,
+   "t1": 720.79,
+   "scene": "outro",
+   "text": "This is K-Neuron Academy. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Who sets prices? (0:05)",
+   "t0": 5.705,
+   "text": "Why do flights cost more during holidays? Why are strawberries cheap in summer, and expensive in winter? Why can a concert ticket sell for ten times its printed price? Nobody sits in an office deciding all these prices. They emerge from millions of people making their own choices: buying, selling, waiting, or walking away. Economists explain this with one of the most powerful ideas in all of economics: supply and demand. Once you understand it, you'll see it working everywhere, from your local market to the global price of oil."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:39)",
+   "t0": 39.103,
+   "text": "In this lesson, you will learn to: explain what a market is, and who the buyers and sellers are; describe demand and supply, using tables and graphs; find the equilibrium price, and explain shortages and surpluses; and predict how prices change when demand or supply shifts. No previous economics is needed."
+  },
+  {
+   "id": "video:market",
+   "kind": "video",
+   "title": "Video, Markets (1:00)",
+   "t0": 60.723,
+   "text": "Let's start with the basic idea. A market is any place or system where buyers and sellers meet to exchange something. It might be a street market, a website, or a phone call between two companies. The buyers are called consumers. They want to get things they value. The sellers are called producers, or suppliers. They want to earn money from what they make or provide. Throughout this lesson, we'll follow one simple market: fresh mangoes sold in a city's markets. The numbers we'll use are made up for teaching, but the patterns are exactly the ones economists observe in real markets."
+  },
+  {
+   "id": "video:demand",
+   "kind": "video",
+   "title": "Video, Demand (1:36)",
+   "t0": 96.603,
+   "text": "First, demand: the buyer's side. Ask a simple question. At each possible price, how many kilograms of mangoes would people in the city want to buy each day? At five dollars a kilogram, only a hundred kilograms. Mangoes feel like a luxury. At four dollars, three hundred. At three dollars, five hundred. At two dollars, seven hundred. And at one dollar, nine hundred kilograms a day. This table is called a demand schedule. The amount buyers want at one particular price is called the quantity demanded. Now let's draw it. By tradition, economists put price on the vertical axis, going up, and quantity along the horizontal axis. Each row of the table becomes a point. Join the points, and we get the demand curve. It slopes downwards. As the price falls, people buy more. This pattern is so common it's called the law of demand. Why does it happen? When mangoes are cheaper, people who already buy them buy more, and new buyers join in. And when mangoes are expensive, people switch to substitutes, like bananas or oranges."
+  },
+  {
+   "id": "video:supply",
+   "kind": "video",
+   "title": "Video, Supply (2:40)",
+   "t0": 160.322,
+   "text": "Now the seller's side: supply. At each price, how many kilograms would farmers and traders be willing to sell each day? At one dollar, it's hardly worth the transport cost: only a hundred kilograms. At two dollars, three hundred. At three dollars, five hundred. At four dollars, seven hundred. At five dollars, nine hundred. Plot these points, and we get the supply curve. This one slopes upwards. This is the law of supply: a higher price usually leads to a larger quantity supplied. Why? A higher price makes selling more profitable. Existing sellers work harder to bring more mangoes to market, and new sellers are attracted in. At low prices, some sellers decide it simply isn't worth it."
+  },
+  {
+   "id": "video:equilibrium",
+   "kind": "video",
+   "title": "Video, Equilibrium (3:24)",
+   "t0": 204.009,
+   "text": "Now the key moment. Put both curves on the same graph. They cross at one point: three dollars a kilogram, and five hundred kilograms. At this price, the amount buyers want is exactly the amount sellers want to sell. This point is called the equilibrium. Equilibrium means balance. Three dollars is the equilibrium price, and five hundred kilograms is the equilibrium quantity. One misconception: equilibrium doesn't mean the fair price or the best price. It simply means the price at which the plans of buyers and sellers match, so there's no pressure for the price to change."
+  },
+  {
+   "id": "video:shortage",
+   "kind": "video",
+   "title": "Video, Shortage (4:00)",
+   "t0": 240.364,
+   "text": "But what if the price isn't at equilibrium? Suppose sellers charge only two dollars. At two dollars, buyers want seven hundred kilograms, but sellers only offer three hundred. Four hundred kilograms of demand goes unmet. Economists call this a shortage, or excess demand. What happens in real life? Mangoes sell out by mid morning. Queues form. Some buyers offer to pay more, and sellers realise they could charge more. So the price rises. As it rises, two things happen together: buyers want a little less, and sellers offer a little more. The gap closes, until the price reaches three dollars again."
+  },
+  {
+   "id": "video:surplus",
+   "kind": "video",
+   "title": "Video, Surplus (4:38)",
+   "t0": 278.858,
+   "text": "Now the opposite. Suppose sellers charge four dollars. At four dollars, sellers bring seven hundred kilograms, but buyers only want three hundred. Four hundred kilograms are left unsold. This is a surplus, or excess supply. Mangoes don't keep for long. To avoid waste, sellers cut their prices. As the price falls, buyers buy more and sellers offer less, until the market settles back at three dollars. So in a competitive market, shortages push prices up, and surpluses push prices down, towards equilibrium. In real markets, this takes time, and other forces can get in the way, but the direction of the pressure is reliable."
+  },
+  {
+   "id": "video:movement",
+   "kind": "video",
+   "title": "Video, Movement vs. shift (5:19)",
+   "t0": 319.197,
+   "text": "Before we go further, here's the most common confusion in this whole topic. It's about two phrases that sound almost the same. When the price of mangoes itself changes, we move along the existing demand curve to a different point. Economists say the quantity demanded has changed, not demand. Demand changes only when something other than the price of mangoes changes people's willingness to buy. Then the whole curve shifts. People want more, or fewer, mangoes at every single price. So never say, the price rose, so demand fell. Say, the price rose, so the quantity demanded fell."
+  },
+  {
+   "id": "video:shifts",
+   "kind": "video",
+   "title": "Video, What shifts the curves? (5:56)",
+   "t0": 356.349,
+   "text": "What can shift demand? Changes in buyers' incomes. Changes in tastes, for example a news story about health benefits. The prices of related goods, like substitutes. The number of buyers. And expectations about future prices. What can shift supply? Changes in production costs, like fuel or wages. New technology. The weather, especially for crops. And the number of sellers. When economists study one change at a time, they assume everything else stays the same. There's even a Latin phrase for it, ceteris paribus: other things being equal."
+  },
+  {
+   "id": "video:example1",
+   "kind": "video",
+   "title": "Video, Example 1: demand rises (6:31)",
+   "t0": 391.11,
+   "text": "Let's predict, step by step. Example one: a popular health programme says mangoes are excellent for you. Step one: does this affect demand or supply? It changes buyers' tastes, so demand. Step two: which direction? People want more mangoes at every price, so the demand curve shifts to the right. Step three: find the new equilibrium. At the old price of three dollars, buyers now want seven hundred kilograms, but sellers still offer five hundred. A shortage, so the price rises. Step four: compare. The new equilibrium is three dollars fifty, and six hundred kilograms. Higher price, and higher quantity. An increase in demand raises both."
+  },
+  {
+   "id": "video:example2",
+   "kind": "video",
+   "title": "Video, Example 2: supply falls (7:12)",
+   "t0": 432.646,
+   "text": "Example two: a storm damages mango farms, so less fruit reaches the market. This affects the sellers, so it's supply. Sellers can offer less at every price, so the supply curve shifts to the left. At the old price of three dollars, sellers now offer only three hundred kilograms, while buyers still want five hundred. A shortage again, so the price rises. The new equilibrium is three dollars fifty again, but now with only four hundred kilograms. Higher price, but lower quantity. A decrease in supply raises the price, and reduces the amount sold. Notice: both events raised the price to three fifty, but for completely different reasons, with opposite effects on the quantity. That's why economists always ask which curve moved."
+  },
+  {
+   "id": "video:realworld",
+   "kind": "video",
+   "title": "Video, Back to the puzzles (7:59)",
+   "t0": 479.249,
+   "text": "Now you can explain our opening puzzles. Holiday flights are expensive because demand rises sharply while the number of seats is limited. Winter strawberries cost more because supply from local farms falls, so they must be grown in heated greenhouses or shipped long distances. And resale concert tickets? The printed price was set below equilibrium. Huge demand, fixed supply: a shortage. The resale market is where the price rises towards the level buyers are actually willing to pay. Of course, real markets are more complicated. Governments set some prices, a few large firms can have market power, and people don't always have full information. Later lessons in this course explore those cases. But supply and demand is always the starting point."
+  },
+  {
+   "id": "video:controls",
+   "kind": "video",
+   "title": "Video, Price ceilings and floors (8:47)",
+   "t0": 527.207,
+   "text": "One more real world case shows why shortages and surpluses matter. Sometimes a government sets a legal limit on a price, so the market can't adjust freely. A price ceiling is a legal maximum price. Suppose a law says mangoes may not be sold for more than two dollars. The price can't rise to clear the shortage, so the shortage of four hundred kilograms stays. Queues, empty stalls, and often illegal trading at higher prices. A price floor is a legal minimum price. If the law says mangoes must sell for at least four dollars, the surplus of four hundred kilograms stays, and fruit goes unsold. Governments use ceilings and floors for real reasons, such as affordable rents or fair incomes for farmers. Supply and demand doesn't tell us whether they're good or bad policies, but it does warn us about the side effects to plan for."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (9:39)",
+   "t0": 579.335,
+   "text": "Let's recap. A market brings buyers, the consumers, and sellers, the producers, together. The law of demand: as price rises, quantity demanded falls. The law of supply: as price rises, quantity supplied rises. Equilibrium is where the curves cross, and the plans of buyers and sellers match. Below equilibrium there's a shortage, and the price tends to rise. Above it, a surplus, and the price tends to fall. A change in price moves along a curve. A change in anything else shifts the curve."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (10:12)",
+   "t0": 612.88,
+   "text": "Now check your understanding. Pause whenever you need more time. Question one. Using our mango market, at a price of one dollar, how big is the shortage? Buyers want nine hundred kilograms, sellers offer one hundred. That's a shortage of eight hundred kilograms. Question two. True or false: when the price of coffee rises, the demand for coffee falls. False, as stated. The quantity demanded falls: a movement along the demand curve. Demand itself shifts only when something other than the price changes. Question three. A new machine makes it much cheaper to produce bicycles. What happens to supply, the equilibrium price, and the quantity sold? Supply increases, so the supply curve shifts right. The equilibrium price falls, and the quantity sold rises. Question four. Incomes rise, and people buy more restaurant meals at every price. Which curve shifts, and what happens to price and quantity? Demand shifts to the right. Both the equilibrium price and the quantity rise."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:43)",
+   "t0": 703.925,
+   "text": "Excellent work. You can now explain how prices are set in a market, and predict how they'll change. Next in Principles of Economics: price elasticity, or how strongly buyers and sellers respond to price changes. This is K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Markets, buyers and sellers",
+   "text": "A market is any place or system where buyers and sellers meet to exchange something: a street market, a website or a phone call between two firms. Buyers are called consumers: they want goods and services they value. Sellers are called producers or suppliers: they want to earn money from what they provide. Nobody sets most market prices centrally. Prices emerge from many people's decisions to buy, sell, wait or walk away. Supply and demand is the model economists use to explain how."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Demand",
+   "text": "Demand describes the buyers' side: at each possible price, how much buyers want to buy in a given period. The amount at one particular price is the quantity demanded. A demand schedule lists these amounts; a demand curve plots them, with price on the vertical axis and quantity on the horizontal axis (an economics convention). The law of demand: other things being equal, when the price rises the quantity demanded falls. Two reasons: people buy less when something costs more, and they switch to substitutes."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Supply",
+   "text": "Supply describes the sellers' side: at each possible price, how much sellers are willing to offer. The amount at one particular price is the quantity supplied. The law of supply: other things being equal, a higher price leads to a larger quantity supplied, because selling becomes more profitable and new sellers are attracted in."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Equilibrium, shortages and surpluses",
+   "text": "Equilibrium is the price at which the quantity demanded equals the quantity supplied. On a graph it is where the two curves cross. Below the equilibrium price there is a shortage (excess demand): buyers want more than sellers offer, and the price tends to rise. Above the equilibrium price there is a surplus (excess supply): sellers offer more than buyers want, and the price tends to fall. Equilibrium is not a 'fair' or 'best' price. It is the price at which buyers' and sellers' plans match, so there is no pressure for the price to change."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Movements along a curve versus shifts",
+   "text": "A change in the good's own price moves along the existing curve: the quantity demanded (or supplied) changes, not demand (or supply). Demand shifts when something else changes buyers' willingness to buy at every price: incomes, tastes, prices of related goods, the number of buyers, expectations. Supply shifts when something else changes sellers' willingness to sell at every price: costs of production, technology, weather (for crops), the number of sellers. Economists change one thing at a time and hold the rest constant: ceteris paribus, 'other things being equal'."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Price controls",
+   "text": "A price ceiling is a legal maximum price. Set below equilibrium, it keeps a shortage in place. A price floor is a legal minimum price. Set above equilibrium, it keeps a surplus in place. The model does not say whether a control is good policy; it shows the side effects a government has to plan for."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: the algebra of any straight-line market",
+   "text": "Write demand as Qd = a - bP and supply as Qs = c + dP, where a, b, c and d are positive numbers fixed by the market (c may be negative: no seller offers anything at very low prices). At equilibrium Qd = Qs, so a - bP = c + dP. Collecting terms gives the general results P* = (a - c) / (b + d) and Q* = a - bP*. For the mango market a = 1100, b = 200, c = -100, d = 200, so P* = 1200 / 400 = 3 and Q* = 500, as in the video. The formula shows two things at a glance: anything that raises a (more demand) raises the price, and anything that raises c (more supply) lowers it. The size of the change depends on b + d, how strongly buyers and sellers respond to price, which is the idea of elasticity in the next lesson."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why the demand curve slopes down: two effects",
+   "text": "Substitution effect: when mangoes become dearer compared with bananas or oranges, some buyers switch to the relatively cheaper fruit. Income effect: a higher price means a buyer's money buys less overall, so they tend to buy less of most things, mangoes included. Both effects normally push in the same direction, which is why the law of demand holds for almost all everyday goods."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Common mistakes to avoid",
+   "text": "Saying 'demand fell' when only the price rose: that is a fall in quantity demanded, a movement along the curve. Shifting the wrong curve: a change in production costs or technology moves supply, not demand; a change in incomes or tastes moves demand, not supply. Reading a graph with the axes swapped: price is on the vertical axis by convention. Treating the equilibrium as fair or ideal: it is only the price at which plans match."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Applying the model: rental housing (qualitative)",
+   "text": "In a growing city, more people want to rent (demand shifts right) while the number of flats changes slowly (supply responds little in the short run). The model predicts rising rents with only a small rise in the number of flats rented. Over several years new building can shift supply right, which tends to moderate rents. Real housing markets also involve regulation, location and financing, so the model is a starting point, not the whole answer."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: finding equilibrium from equations",
+   "text": "Problem: In the lesson's mango market, Qd = 1100 - 200P and Qs = -100 + 200P (P in dollars per kg, Q in kg per day). Find the equilibrium. Solution: At equilibrium Qd = Qs, so 1100 - 200P = -100 + 200P. Add 200P to both sides and add 100: 1200 = 400P. P = 1200 / 400 = $3.00 per kg. Substitute back: Qd = 1100 - 200 x 3 = 500 kg per day (check: Qs = -100 + 600 = 500). Equilibrium: $3.00 per kg and 500 kg per day."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a shortage below equilibrium",
+   "text": "Problem: The price is held at $2 per kg. Is there a shortage or a surplus, and how large is it? Solution: Quantity demanded at $2: Qd = 1100 - 400 = 700 kg. Quantity supplied at $2: Qs = -100 + 400 = 300 kg. Demand exceeds supply, so there is a shortage of 400 kg per day. Without a legal limit, the price tends to rise towards $3.00."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: a shift in demand",
+   "text": "Problem: A health programme makes mangoes more popular: buyers want 200 kg more at every price, so Qd' = 1300 - 200P. Find the new equilibrium. Solution: This changes buyers' tastes, so demand shifts to the right (supply is unchanged). Set 1300 - 200P = -100 + 200P, so 1400 = 400P. P = $3.50 per kg and Q = 600 kg per day. Both price and quantity rise (from $3.00 and 500 kg)."
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "\"a higher price reduces demand\" (it reduces quantity demanded: a movement along the curve)"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "equilibrium means the 'right' or 'fair' price"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "markets jump to equilibrium instantly"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "price changes are only about greed"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is the difference between demand and quantity demanded?",
+   "text": "Demand is the whole relationship between price and how much buyers want: the entire demand curve or schedule. Quantity demanded is one amount at one particular price: one point on that curve. When the good's own price changes, quantity demanded changes and we move along the curve. Demand itself changes only when something else changes, such as income, tastes or the price of a related good, and then the whole curve shifts. In the lesson's mango market, a fall in price from $3 to $2 raises quantity demanded from 500 to 700 kg a day, but demand is unchanged."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why does the demand curve slope downward?",
+   "text": "As the price of a good rises, people buy less of it, other things being equal. Some switch to substitutes, some can afford less with the same income, and the extra satisfaction from one more unit falls as you buy more. So higher prices go with lower quantities demanded: the curve slopes down from left to right."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why does the supply curve slope upward?",
+   "text": "A higher price makes selling more profitable, so existing sellers offer more and new sellers may join, other things being equal. Producing more also often costs more per extra unit, so sellers need a higher price to supply more. Higher prices go with higher quantities supplied: the curve slopes up."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is equilibrium?",
+   "text": "Equilibrium is the price at which the quantity buyers want equals the quantity sellers offer, so there is no shortage and no surplus and no pressure for the price to change. In the lesson's mango market, Qd = 1100 - 200P and Qs = -100 + 200P are equal when P = $3, where both are 500 kg a day. Equilibrium is not a 'fair' or 'right' price; it is simply where the two sides match."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What happens when the price is below equilibrium?",
+   "text": "Below equilibrium, buyers want more than sellers offer: a shortage. At $2 in the mango market, quantity demanded is 700 kg and quantity supplied is 300 kg, a shortage of 400 kg. Buyers compete for the limited mangoes and sellers find they can charge more, so the price tends to rise back toward $3."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What happens when the price is above equilibrium?",
+   "text": "Above equilibrium, sellers offer more than buyers want: a surplus. At $4 in the mango market, quantity supplied is 700 kg and quantity demanded is 300 kg, a surplus of 400 kg. Unsold stock builds up, so sellers cut prices and the price tends to fall back toward $3."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What shifts the demand curve?",
+   "text": "Anything that changes how much buyers want at every price, other than the good's own price: income, tastes and fashions, the prices of substitutes and complements, expectations about future prices, and the number of buyers. An increase in demand shifts the curve to the right. In the lesson, demand rising to Qd = 1300 - 200P moves the equilibrium to $3.50 and 600 kg."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What shifts the supply curve?",
+   "text": "Anything that changes how much sellers offer at every price, other than the good's own price: costs of inputs, technology, weather and natural conditions, taxes and subsidies, expectations and the number of sellers. A decrease in supply shifts the curve to the left. In the lesson, supply falling to Qs = -300 + 200P moves the equilibrium to $3.50 and 400 kg."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Is a movement along a curve the same as a shift?",
+   "text": "No. A movement along a curve happens when the good's own price changes. A shift of the whole curve happens when something else changes. The common mistake is saying 'a higher price reduces demand': a higher price reduces quantity demanded, which is a movement along the same demand curve."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What are price ceilings and price floors?",
+   "text": "A price ceiling is a legal maximum price; if it is set below equilibrium, it causes a lasting shortage (in the mango market a $2 ceiling leaves a shortage of 400 kg a day). A price floor is a legal minimum price; if it is set above equilibrium, it causes a lasting surplus (a $4 floor leaves a surplus of 400 kg a day). A ceiling above equilibrium, or a floor below it, has no effect."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "In your own words, what is a market? Give two examples that are not physical places.",
+   "answer": "Any place or system where buyers and sellers meet to exchange something.",
+   "steps": [
+    "Examples: an online shop, a phone or video call between two firms, a ticket resale app."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a market for bicycles, who are the producers? (a) people buying bicycles (b) firms making and selling bicycles (c) the government (d) banks",
+   "answer": "(b)",
+   "steps": [
+    "Producers (suppliers) are the sellers; consumers are the buyers."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "conceptual",
+   "question": "Why do economists say that most prices are not 'set' by anyone?",
+   "answer": "Prices emerge from the combined decisions of many buyers and sellers.",
+   "steps": [
+    "If buyers want more than sellers offer, competition among buyers pushes the price up; the reverse pushes it down."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Using Qd = 1100 - 200P, find the quantity demanded at $4 per kg.",
+   "answer": "300 kg",
+   "steps": [
+    "Qd = 1100 - 200 x 4 = 300."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Using Qs = -100 + 200P, find the quantity supplied at $5 per kg.",
+   "answer": "900 kg",
+   "steps": [
+    "Qs = -100 + 200 x 5 = 900."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "applied",
+   "question": "Complete a demand schedule for P = $1, $2, $3, $4 and $5 using Qd = 1100 - 200P, and describe the shape of the demand curve.",
+   "answer": "$1: 900 kg, $2: 700 kg, $3: 500 kg, $4: 300 kg, $5: 100 kg; the curve slopes downwards.",
+   "steps": [
+    "Each $1 rise in price lowers the quantity demanded by 200 kg: the law of demand."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "multiple choice",
+   "question": "Which axis shows price on a standard supply and demand graph? (a) horizontal (b) vertical (c) either (d) neither",
+   "answer": "(b)",
+   "steps": [
+    "By convention economists plot price vertically and quantity horizontally."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Give two different reasons why the quantity demanded of a good falls when its price rises.",
+   "answer": "People can afford or choose to buy less of it, and they switch to substitutes.",
+   "steps": [
+    "Example: when mangoes become expensive, some buyers switch to bananas."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Find the equilibrium price and quantity for Qd = 1100 - 200P and Qs = -100 + 200P.",
+   "answer": "$3.00; 500 kg",
+   "steps": [
+    "Set 1100 - 200P = -100 + 200P.",
+    "1200 = 400P, so P = 3.",
+    "Q = 1100 - 600 = 500."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At a price of $1 per kg, is there a shortage or a surplus, and how large?",
+   "answer": "Shortage of 800 kg",
+   "steps": [
+    "Qd(1) = 900; Qs(1) = 100; difference 800."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At a price of $4.50 per kg, is there a shortage or a surplus, and how large?",
+   "answer": "Surplus of 600 kg",
+   "steps": [
+    "Qd(4.5) = 200; Qs(4.5) = 800; supply exceeds demand by 600."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: equilibrium is the fairest possible price.",
+   "answer": "False",
+   "steps": [
+    "Equilibrium only means buyers' and sellers' plans match; fairness is a separate question."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Concert tickets have a printed price far below what many fans will pay, and they sell out in minutes. Use supply and demand to explain the resale market.",
+   "answer": "The printed price is below equilibrium, causing a shortage; resale prices rise towards what buyers will pay.",
+   "steps": [
+    "Supply is fixed (seats); demand at the printed price exceeds it.",
+    "Unmet demand lets resellers charge more."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "applied",
+   "question": "A city sets a legal maximum price of $2 per kg for mangoes. Using the lesson's equations, how big is the shortage, and name two likely side effects.",
+   "answer": "Shortage of 400 kg; e.g. queues and illegal trading above the ceiling.",
+   "steps": [
+    "The ceiling is below equilibrium ($3), so the shortage cannot be removed by a price rise."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which of these shifts the demand curve for coffee? (a) the price of coffee rises (b) a study says coffee is healthy (c) a new coffee machine lowers costs (d) coffee farmers have a good harvest",
+   "answer": "(b)",
+   "steps": [
+    "(a) is a movement along the curve; (c) and (d) shift supply."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: 'The price of coffee rose, so the demand for coffee fell.'",
+   "answer": "False as stated",
+   "steps": [
+    "The quantity demanded fell: a movement along the demand curve. Demand itself shifts only when something other than price changes."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Supply falls by 200 kg at every price (Qs' = -300 + 200P). Find the new equilibrium.",
+   "answer": "$3.50; 400 kg",
+   "steps": [
+    "Set 1100 - 200P = -300 + 200P, so 1400 = 400P.",
+    "P = 3.50; Q = 400."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "applied",
+   "question": "A new machine makes bicycles much cheaper to produce. What happens to supply, the equilibrium price and the quantity sold?",
+   "answer": "Supply shifts right; the equilibrium price falls; the quantity sold rises.",
+   "steps": [
+    "Lower costs make sellers willing to offer more at every price."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Incomes rise and, at the same time, a storm damages farms. Can you say for certain what happens to the price of mangoes? To the quantity?",
+   "answer": "The price rises for certain; the change in quantity is uncertain.",
+   "steps": [
+    "Higher incomes shift demand right (price up, quantity up).",
+    "The storm shifts supply left (price up, quantity down).",
+    "Both raise the price; the quantity effects pull in opposite directions."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "critical thinking",
+   "question": "Both a demand increase and a supply decrease raised the mango price to $3.50 in the lesson. How could an observer who sees only the new price and quantity tell which one happened?",
+   "answer": "Look at the quantity: it rose to 600 kg with the demand increase and fell to 400 kg with the supply decrease.",
+   "steps": [
+    "Demand shift: $3.50, 600 kg.",
+    "Supply shift: $3.50, 400 kg."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a short paragraph (about 120 words) explaining, with a diagram, why winter strawberries cost more than summer strawberries in a country with cold winters.",
+   "answer": "Marking points: supply from local farms falls in winter (shift left); remaining supply needs heated greenhouses or long transport (higher costs); demand roughly unchanged; new equilibrium has a higher price and lower quantity; diagram correctly labelled.",
+   "steps": [
+    "Award 1 mark each for: supply shift identified; reason (costs or availability); correct diagram; higher price; lower quantity; clear wording (max 6)."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for coffee (cups per day): Qd = 900 - 100P and Qs = -100 + 100P. Find the equilibrium price and quantity.",
+   "answer": "P* = 5, Q* = 400",
+   "steps": [
+    "Set 900 - 100P = -100 + 100P, so 1000 = 200P.",
+    "P* = 1000/200 = 5; Q* = 900 - 100 x 5 = 400."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 4. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 200",
+   "steps": [
+    "Qd = 900 - 100 x 4 = 500; Qs = -100 + 100 x 4 = 300.",
+    "Difference 200: a shortage."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the coffee (cups per day) market rises by 100 at every price (Qd' = 1000 - 100P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 5.5, Q = 450: both rise",
+   "steps": [
+    "Set 1000 - 100P = -100 + 100P, so P = (1000 - (-100)) / 200 = 5.5.",
+    "Q = 1000 - 100 x 5.5 = 450; both are higher than 5 and 400."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bicycles (per week): Qd = 220 - 10P and Qs = -20 + 6P. Find the equilibrium price and quantity.",
+   "answer": "P* = 15, Q* = 70",
+   "steps": [
+    "Set 220 - 10P = -20 + 6P, so 240 = 16P.",
+    "P* = 240/16 = 15; Q* = 220 - 10 x 15 = 70."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 12. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 48",
+   "steps": [
+    "Qd = 220 - 10 x 12 = 100; Qs = -20 + 6 x 12 = 52.",
+    "Difference 48: a shortage."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the bicycles (per week) market rises by 8 at every price (Qd' = 228 - 10P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 15.5, Q = 73: both rise",
+   "steps": [
+    "Set 228 - 10P = -20 + 6P, so P = (228 - (-20)) / 16 = 15.5.",
+    "Q = 228 - 10 x 15.5 = 73; both are higher than 15 and 70."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves (per day): Qd = 1200 - 300P and Qs = 200 + 200P. Find the equilibrium price and quantity.",
+   "answer": "P* = 2, Q* = 600",
+   "steps": [
+    "Set 1200 - 300P = 200 + 200P, so 1000 = 500P.",
+    "P* = 1000/500 = 2; Q* = 1200 - 300 x 2 = 600."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 1.5. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 250",
+   "steps": [
+    "Qd = 1200 - 300 x 1.5 = 750; Qs = 200 + 200 x 1.5 = 500.",
+    "Difference 250: a shortage."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the bread loaves (per day) market rises by 250 at every price (Qd' = 1450 - 300P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 2.5, Q = 700: both rise",
+   "steps": [
+    "Set 1450 - 300P = 200 + 200P, so P = (1450 - 200) / 500 = 2.5.",
+    "Q = 1450 - 300 x 2.5 = 700; both are higher than 2 and 600."
+   ]
+  },
+  {
+   "id": "G04a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for concert seats (per night): Qd = 5000 - 50P and Qs = -1000 + 100P. Find the equilibrium price and quantity.",
+   "answer": "P* = 40, Q* = 3000",
+   "steps": [
+    "Set 5000 - 50P = -1000 + 100P, so 6000 = 150P.",
+    "P* = 6000/150 = 40; Q* = 5000 - 50 x 40 = 3000."
+   ]
+  },
+  {
+   "id": "G04b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 30. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 1500",
+   "steps": [
+    "Qd = 5000 - 50 x 30 = 3500; Qs = -1000 + 100 x 30 = 2000.",
+    "Difference 1500: a shortage."
+   ]
+  },
+  {
+   "id": "G04c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the concert seats (per night) market rises by 75 at every price (Qd' = 5075 - 50P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 40.5, Q = 3050: both rise",
+   "steps": [
+    "Set 5075 - 50P = -1000 + 100P, so P = (5075 - (-1000)) / 150 = 40.5.",
+    "Q = 5075 - 50 x 40.5 = 3050; both are higher than 40 and 3000."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for coffee (cups per day): Qd = 900 - 100P and Qs = -100 + 100P. Find the equilibrium price and quantity.",
+   "answer": "P* = 5, Q* = 400",
+   "steps": [
+    "Set 900 - 100P = -100 + 100P, so 1000 = 200P.",
+    "P* = 1000/200 = 5; Q* = 900 - 100 x 5 = 400."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 4. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 200",
+   "steps": [
+    "Qd = 900 - 100 x 4 = 500; Qs = -100 + 100 x 4 = 300.",
+    "Difference 200: a shortage."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the coffee (cups per day) market rises by 100 at every price (Qd' = 1000 - 100P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 5.5, Q = 450: both rise",
+   "steps": [
+    "Set 1000 - 100P = -100 + 100P, so P = (1000 - (-100)) / 200 = 5.5.",
+    "Q = 1000 - 100 x 5.5 = 450; both are higher than 5 and 400."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bicycles (per week): Qd = 220 - 10P and Qs = -20 + 6P. Find the equilibrium price and quantity.",
+   "answer": "P* = 15, Q* = 70",
+   "steps": [
+    "Set 220 - 10P = -20 + 6P, so 240 = 16P.",
+    "P* = 240/16 = 15; Q* = 220 - 10 x 15 = 70."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 12. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 48",
+   "steps": [
+    "Qd = 220 - 10 x 12 = 100; Qs = -20 + 6 x 12 = 52.",
+    "Difference 48: a shortage."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the bicycles (per week) market rises by 8 at every price (Qd' = 228 - 10P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 15.5, Q = 73: both rise",
+   "steps": [
+    "Set 228 - 10P = -20 + 6P, so P = (228 - (-20)) / 16 = 15.5.",
+    "Q = 228 - 10 x 15.5 = 73; both are higher than 15 and 70."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves (per day): Qd = 1200 - 300P and Qs = 200 + 200P. Find the equilibrium price and quantity.",
+   "answer": "P* = 2, Q* = 600",
+   "steps": [
+    "Set 1200 - 300P = 200 + 200P, so 1000 = 500P.",
+    "P* = 1000/500 = 2; Q* = 1200 - 300 x 2 = 600."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 1.5. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 250",
+   "steps": [
+    "Qd = 1200 - 300 x 1.5 = 750; Qs = 200 + 200 x 1.5 = 500.",
+    "Difference 250: a shortage."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the bread loaves (per day) market rises by 250 at every price (Qd' = 1450 - 300P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 2.5, Q = 700: both rise",
+   "steps": [
+    "Set 1450 - 300P = 200 + 200P, so P = (1450 - 200) / 500 = 2.5.",
+    "Q = 1450 - 300 x 2.5 = 700; both are higher than 2 and 600."
+   ]
+  },
+  {
+   "id": "G04a",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for concert seats (per night): Qd = 5000 - 50P and Qs = -1000 + 100P. Find the equilibrium price and quantity.",
+   "answer": "P* = 40, Q* = 3000",
+   "steps": [
+    "Set 5000 - 50P = -1000 + 100P, so 6000 = 150P.",
+    "P* = 6000/150 = 40; Q* = 5000 - 50 x 40 = 3000."
+   ]
+  },
+  {
+   "id": "G04b",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the same market, the price is held at 30. Is there a shortage or a surplus, and how large?",
+   "answer": "shortage of 1500",
+   "steps": [
+    "Qd = 5000 - 50 x 30 = 3500; Qs = -1000 + 100 x 30 = 2000.",
+    "Difference 1500: a shortage."
+   ]
+  },
+  {
+   "id": "G04c",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand in the concert seats (per night) market rises by 75 at every price (Qd' = 5075 - 50P). Find the new equilibrium and say which way price and quantity moved.",
+   "answer": "P = 40.5, Q = 3050: both rise",
+   "steps": [
+    "Set 5075 - 50P = -1000 + 100P, so P = (5075 - (-1000)) / 150 = 40.5.",
+    "Q = 5075 - 50 x 40.5 = 3050; both are higher than 40 and 3000."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between demand and quantity demanded?",
+   "a": "Demand is the whole relationship between price and how much buyers want: the entire demand curve or schedule. Quantity demanded is one amount at one particular price: one point on that curve. When the good's own price changes, quantity demanded changes and we move along the curve. Demand itself changes only when something else changes, such as income, tastes or the price of a related good, and then the whole curve shifts. In the lesson's mango market, a fall in price from $3 to $2 raises quantity demanded from 500 to 700 kg a day, but demand is unchanged."
+  },
+  {
+   "q": "Why does the demand curve slope downward?",
+   "a": "As the price of a good rises, people buy less of it, other things being equal. Some switch to substitutes, some can afford less with the same income, and the extra satisfaction from one more unit falls as you buy more. So higher prices go with lower quantities demanded: the curve slopes down from left to right."
+  },
+  {
+   "q": "Why does the supply curve slope upward?",
+   "a": "A higher price makes selling more profitable, so existing sellers offer more and new sellers may join, other things being equal. Producing more also often costs more per extra unit, so sellers need a higher price to supply more. Higher prices go with higher quantities supplied: the curve slopes up."
+  },
+  {
+   "q": "What is equilibrium?",
+   "a": "Equilibrium is the price at which the quantity buyers want equals the quantity sellers offer, so there is no shortage and no surplus and no pressure for the price to change. In the lesson's mango market, Qd = 1100 - 200P and Qs = -100 + 200P are equal when P = $3, where both are 500 kg a day. Equilibrium is not a 'fair' or 'right' price; it is simply where the two sides match."
+  },
+  {
+   "q": "What happens when the price is below equilibrium?",
+   "a": "Below equilibrium, buyers want more than sellers offer: a shortage. At $2 in the mango market, quantity demanded is 700 kg and quantity supplied is 300 kg, a shortage of 400 kg. Buyers compete for the limited mangoes and sellers find they can charge more, so the price tends to rise back toward $3."
+  },
+  {
+   "q": "What happens when the price is above equilibrium?",
+   "a": "Above equilibrium, sellers offer more than buyers want: a surplus. At $4 in the mango market, quantity supplied is 700 kg and quantity demanded is 300 kg, a surplus of 400 kg. Unsold stock builds up, so sellers cut prices and the price tends to fall back toward $3."
+  },
+  {
+   "q": "What shifts the demand curve?",
+   "a": "Anything that changes how much buyers want at every price, other than the good's own price: income, tastes and fashions, the prices of substitutes and complements, expectations about future prices, and the number of buyers. An increase in demand shifts the curve to the right. In the lesson, demand rising to Qd = 1300 - 200P moves the equilibrium to $3.50 and 600 kg."
+  },
+  {
+   "q": "What shifts the supply curve?",
+   "a": "Anything that changes how much sellers offer at every price, other than the good's own price: costs of inputs, technology, weather and natural conditions, taxes and subsidies, expectations and the number of sellers. A decrease in supply shifts the curve to the left. In the lesson, supply falling to Qs = -300 + 200P moves the equilibrium to $3.50 and 400 kg."
+  },
+  {
+   "q": "Is a movement along a curve the same as a shift?",
+   "a": "No. A movement along a curve happens when the good's own price changes. A shift of the whole curve happens when something else changes. The common mistake is saying 'a higher price reduces demand': a higher price reduces quantity demanded, which is a movement along the same demand curve."
+  },
+  {
+   "q": "What are price ceilings and price floors?",
+   "a": "A price ceiling is a legal maximum price; if it is set below equilibrium, it causes a lasting shortage (in the mango market a $2 ceiling leaves a shortage of 400 kg a day). A price floor is a legal minimum price; if it is set above equilibrium, it causes a lasting surplus (a $4 floor leaves a surplus of 400 kg a day). A ceiling above equilibrium, or a floor below it, has no effect."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome to Understanding Supply and Demand! I'm your AI tutor for this lesson. Ask me anything as you go: I can explain an idea from first principles, walk through a worked example or test your understanding with practice questions. Let's get started.",
+  "audio": "welcome.mp3"
+ }
+}

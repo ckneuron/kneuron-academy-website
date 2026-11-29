@@ -1,0 +1,34 @@
+/* K-Neuron Live Tutor panel. Institution colours come from the site theme variables. */
+.classroom{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px,1fr);gap:22px;align-items:start;margin:8px 0 34px}
+.classroom .video{margin:0}
+@media (max-width:1000px){.classroom{grid-template-columns:1fr}}
+.tutor{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#dbe6f5;border-radius:var(--r);border:1px solid rgba(0,252,254,.22);box-shadow:var(--sh);display:flex;flex-direction:column;max-height:640px;min-height:420px;overflow:hidden}
+.thead{padding:16px 18px 10px;border-bottom:1px solid rgba(0,252,254,.14)}
+.ttitle{display:flex;align-items:center;gap:10px;font:700 1.08rem/1 Poppins,system-ui,sans-serif;letter-spacing:.14em;color:#fff}
+.tdot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(0,252,254,.18);animation:tpulse 2.4s infinite}
+@keyframes tpulse{50%{box-shadow:0 0 0 7px rgba(0,252,254,.05)}}
+@media (prefers-reduced-motion:reduce){.tdot{animation:none}}
+.tai{margin-left:auto;font:600 .68rem/1 Poppins;letter-spacing:.08em;color:var(--navy);background:var(--cyan);border-radius:99px;padding:5px 8px}
+.tsub{margin:.45em 0 0;color:#a9bcd8;font-size:.95rem}
+.tmodes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px}
+.tmodes button{font:600 .9rem Poppins,system-ui;letter-spacing:.06em;text-transform:uppercase;color:#e7f6ff;background:rgba(255,255,255,.06);border:1px solid rgba(0,252,254,.3);border-radius:10px;padding:10px 6px;cursor:pointer}
+.tmodes button:hover{background:rgba(0,252,254,.12)}.tmodes button[aria-pressed=true]{background:var(--cyan);color:var(--navy)}
+.tmodes button:disabled{opacity:.45;cursor:not-allowed}
+.tlog{flex:1;overflow-y:auto;padding:6px 18px 12px;scroll-behavior:smooth}
+.msg{margin:10px 0;padding:11px 14px;border-radius:14px;font-size:.96rem;line-height:1.55;max-width:96%}
+.msg p{margin:0 0 .5em}.msg p:last-child{margin:0}
+.msg.tutor{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#e9f1fb}
+.msg.you{background:rgba(0,252,254,.14);color:#fff;margin-left:auto}
+.tjump{background:none;border:0;padding:0;color:var(--cyan);font:inherit;text-decoration:underline;cursor:pointer}
+.tresume{margin-top:8px;background:var(--cyan);color:var(--navy);border:0;border-radius:8px;padding:6px 12px;font:600 .85rem Poppins;cursor:pointer}
+.tstatus{min-height:1.3em;padding:0 18px;color:#8fb3d1;font-size:.85rem}
+.ask{display:flex;gap:8px;padding:10px 18px 14px;border-top:1px solid rgba(0,252,254,.14)}
+.ask textarea{flex:1;resize:none;min-height:46px;max-height:120px;border-radius:12px;border:1px solid #2b4677;background:#081633;color:#fff;padding:11px 12px;font:inherit}
+.ask button{background:var(--cyan);color:var(--navy);border:0;border-radius:12px;padding:0 16px;font:700 .92rem Poppins;cursor:pointer}
+.ask button:disabled{opacity:.5}
+.taccess{display:flex;gap:8px;align-items:end;padding:8px 18px;flex-wrap:wrap}.taccess label{flex:1;font-size:.85rem;color:#a9bcd8}
+.taccess input{display:block;width:100%;margin-top:4px;border-radius:8px;border:1px solid #2b4677;background:#081633;color:#fff;padding:8px}
+.taccess button{background:var(--cyan);color:var(--navy);border:0;border-radius:8px;padding:9px 14px;font:600 .85rem Poppins}
+.tset{padding:0 18px 12px;font-size:.82rem;color:#8fb3d1}.tset summary{cursor:pointer}.tset label{display:inline-flex;gap:6px;align-items:center;margin:6px 14px 0 0}
+.tset select{background:#081633;color:#fff;border:1px solid #2b4677;border-radius:6px}
+.tnote{padding:0 18px 12px;font-size:.78rem;color:#7f98b8}
