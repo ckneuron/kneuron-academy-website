@@ -1,0 +1,1475 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-29T02:41:16",
+ "code": "KN-GEN-AIN-C01-M01-T05-L01",
+ "title": "Using AI Responsibly: Bias, Privacy and Checking Answers",
+ "video_title": "Using AI Responsibly: Bias, Privacy and How to Check AI Answers | AI for Beginners",
+ "summary": "An AI built to sort job applications taught itself to mark down the word \"women's\". This beginner's lesson explains how bias gets into AI (unfair history in the data, people missing from the data, and proxies), shows a simple group-by-group check with the four-fifths rule of thumb, gives a traffic light for what is safe to share with a chatbot and how to remove personal details, and walks through a four-step method for checking AI answers. Ends with five myths and practice questions.",
+ "course": "AI Foundations for Everyone",
+ "module": "What AI is",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how bias gets into AI systems (unfair history in the data, people missing from the data, proxies) and check for it by comparing results, such as selection rates and error rates, group by group."
+  },
+  {
+   "id": "O2",
+   "text": "Decide what is safe to share with an AI tool, explain what can happen to what you type (sent to the provider, possibly stored, reviewed or used for training), and remove personal details before sharing."
+  },
+  {
+   "id": "O3",
+   "text": "Check an AI answer with a four-step method: pull out the claims, check each one in a reliable source, check the numbers, and check that sources exist and say what is claimed."
+  },
+  {
+   "id": "O4",
+   "text": "Match how much you rely on AI to the stakes, explain why people stay responsible for what they do with AI and should be open about using it, and correct common myths."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T02-L01 How Machines Learn (accuracy can hide what matters), KN-GEN-AIN-C01-M01-T03-L01 Neural Networks Without the Maths (a network learns the patterns in its data) and KN-GEN-AIN-C01-M01-T04-L01 How Chatbots Generate Text (likely text, hallucinations).",
+ "next_lesson": "KN-GEN-AIN-C01-M01-T06-L01 Module 1 review and assessment (to be mapped). Sources (consulted, not reproduced): Dastin, J. (2018) Reuters report on Amazon's scrapped recruiting tool (trained on ten years of CVs; marked down CVs containing the word \"women's\"); Buolamwini, J. and Gebru, T. (2018) \"Gender Shades\", Proceedings of Machine Learning Research 81 (error rates of commercial gender classifiers: up to 34.7% for darker-skinned women, at most 0.8% for lighter-skinned men); US Uniform Guidelines on Employee Selection Procedures (1978), 29 CFR 1607.4(D) (the four-fifths rule of thumb); Mata v. Avianca, Inc. (S.D.N.Y. 2023) (lawyers sanctioned for filing a brief citing cases invented by a chatbot); NIST AI Risk Management Framework 1.0 (2023) and OECD AI Principles (2019, updated 2024) (fairness, privacy, transparency, accountability); UK ICO guidance on AI and data protection; Russell & Norvig, AIMA 4th ed. (2020), ch. 27 (ethics of AI). ILLUSTRATIVE (said in narration and badged): the hiring data for groups A and B, the CV card, the client note used for anonymising, the chatbot answer about the Eiffel Tower and its made-up reference. Real facts used in that answer (opened 1889; about 330 metres; built 1887-1889) are standard encyclopaedia facts. Every number shown or spoken is computed in scenes.py and checked in facts.py. SIMPLIFIED (badged): two groups only; one fairness measure (selection rates) out of several.",
+ "misconceptions": [
+  "computers are neutral so AI can't be biased",
+  "deleting the group column removes bias",
+  "what you type into a chatbot is private like a diary",
+  "asking \"are you sure?\" makes it check itself",
+  "if AI wrote it, I'm not responsible"
+ ],
+ "references": "All references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.825
+  },
+  {
+   "name": "hook",
+   "title": "A true story",
+   "start": 6.825,
+   "end": 46.763
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 46.763,
+   "end": 70.089
+  },
+  {
+   "name": "recap",
+   "title": "Reminder from lessons 3 and 4",
+   "start": 70.089,
+   "end": 92.855
+  },
+  {
+   "name": "history",
+   "title": "How bias gets in",
+   "start": 92.855,
+   "end": 162.36
+  },
+  {
+   "name": "fairness",
+   "title": "Checking for bias",
+   "start": 162.36,
+   "end": 218.158
+  },
+  {
+   "name": "proxies",
+   "title": "Proxies",
+   "start": 218.158,
+   "end": 250.545
+  },
+  {
+   "name": "missing",
+   "title": "Who is missing?",
+   "start": 250.545,
+   "end": 295.567
+  },
+  {
+   "name": "fixes",
+   "title": "What helps",
+   "start": 295.567,
+   "end": 322.805
+  },
+  {
+   "name": "privacy",
+   "title": "Where your words go",
+   "start": 322.805,
+   "end": 363.92
+  },
+  {
+   "name": "lights",
+   "title": "What to share",
+   "start": 363.92,
+   "end": 398.783
+  },
+  {
+   "name": "anonymise",
+   "title": "Remove personal details",
+   "start": 398.783,
+   "end": 430.725
+  },
+  {
+   "name": "check",
+   "title": "Checking answers",
+   "start": 430.725,
+   "end": 478.289
+  },
+  {
+   "name": "example",
+   "title": "A worked check",
+   "start": 478.289,
+   "end": 536.226
+  },
+  {
+   "name": "stakes",
+   "title": "Stakes and responsibility",
+   "start": 536.226,
+   "end": 595.697
+  },
+  {
+   "name": "mistakes",
+   "title": "Common myths",
+   "start": 595.697,
+   "end": 640.742
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 640.742,
+   "end": 670.747
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 670.747,
+   "end": 777.042
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 777.042,
+   "end": 801.542
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.12,
+   "scene": "intro",
+   "text": "This is K-Neuron. Today: using AI responsibly."
+  },
+  {
+   "t0": 7.17,
+   "t1": 12.65,
+   "scene": "hook",
+   "text": "Here's a true story. A big company built an AI to sort job applications."
+  },
+  {
+   "t0": 13.15,
+   "t1": 18.5,
+   "scene": "hook",
+   "text": "It learned from ten years of past applications, and who had been hired."
+  },
+  {
+   "t0": 19.0,
+   "t1": 25.61,
+   "scene": "hook",
+   "text": "Then the engineers noticed something. It was marking down applications that contained the word: women's."
+  },
+  {
+   "t0": 26.11,
+   "t1": 29.63,
+   "scene": "hook",
+   "text": "As in: captain of the women's chess club."
+  },
+  {
+   "t0": 30.93,
+   "t1": 36.55,
+   "scene": "hook",
+   "text": "Nobody programmed that. The AI learned it from the data. The company scrapped the tool."
+  },
+  {
+   "t0": 37.05,
+   "t1": 45.66,
+   "scene": "hook",
+   "text": "So today: how AI can be unfair, how to protect your privacy, and how to check what AI tells you."
+  },
+  {
+   "t0": 47.11,
+   "t1": 49.95,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 50.45,
+   "t1": 55.96,
+   "scene": "objectives",
+   "text": "explain how bias gets into AI, and how to check for it;"
+  },
+  {
+   "t0": 56.46,
+   "t1": 60.19,
+   "scene": "objectives",
+   "text": "decide what's safe to share with an AI tool;"
+  },
+  {
+   "t0": 60.69,
+   "t1": 63.73,
+   "scene": "objectives",
+   "text": "check an AI answer, step by step;"
+  },
+  {
+   "t0": 64.23,
+   "t1": 68.99,
+   "scene": "objectives",
+   "text": "and decide how much to rely on AI, and who's responsible."
+  },
+  {
+   "t0": 70.44,
+   "t1": 77.79,
+   "scene": "recap",
+   "text": "Two reminders. In lesson three, you saw that a neural network learns whatever patterns are in its training data."
+  },
+  {
+   "t0": 78.29,
+   "t1": 86.87,
+   "scene": "recap",
+   "text": "In lesson four, you saw that a chatbot predicts likely text. And likely-sounding is not the same as true."
+  },
+  {
+   "t0": 87.37,
+   "t1": 91.75,
+   "scene": "recap",
+   "text": "Today's lesson grows from those two ideas. Let's start with bias."
+  },
+  {
+   "t0": 93.2,
+   "t1": 98.9,
+   "scene": "history",
+   "text": "Bias means an AI system treats some groups of people unfairly, again and again."
+  },
+  {
+   "t0": 99.4,
+   "t1": 107.66,
+   "scene": "history",
+   "text": "Let's see how that can happen with an example. The numbers are made up, but the pattern is real."
+  },
+  {
+   "t0": 108.16,
+   "t1": 115.1,
+   "scene": "history",
+   "text": "A company has records of a hundred past applicants. Eighty are from group A. Twenty are from group B."
+  },
+  {
+   "t0": 115.6,
+   "t1": 121.43,
+   "scene": "history",
+   "text": "A group could be women and men, older and younger people, or people from different neighbourhoods."
+  },
+  {
+   "t0": 121.93,
+   "t1": 130.38,
+   "scene": "history",
+   "text": "In both groups, half the applicants were qualified for the job. Forty in group A, and ten in group B."
+  },
+  {
+   "t0": 130.88,
+   "t1": 138.68,
+   "scene": "history",
+   "text": "But in the past, the company hired forty people from group A, and only four from group B."
+  },
+  {
+   "t0": 139.18,
+   "t1": 143.62,
+   "scene": "history",
+   "text": "So six qualified people from group B were turned away."
+  },
+  {
+   "t0": 144.12,
+   "t1": 153.59,
+   "scene": "history",
+   "text": "Now train an AI on these decisions. Its job is to copy them. It learns that group B usually gets a no."
+  },
+  {
+   "t0": 154.09,
+   "t1": 161.26,
+   "scene": "history",
+   "text": "The unfairness of the past becomes a rule for the future, now applied automatically, to thousands of people."
+  },
+  {
+   "t0": 162.71,
+   "t1": 167.62,
+   "scene": "fairness",
+   "text": "How could you spot this? Compare the results for each group."
+  },
+  {
+   "t0": 168.12,
+   "t1": 174.53,
+   "scene": "fairness",
+   "text": "Group A: forty hired out of eighty. That's a selection rate of point five. Half."
+  },
+  {
+   "t0": 175.03,
+   "t1": 180.26,
+   "scene": "fairness",
+   "text": "Group B: four out of twenty. That's point two. One in five."
+  },
+  {
+   "t0": 180.76,
+   "t1": 188.2,
+   "scene": "fairness",
+   "text": "Divide the smaller rate by the bigger one. Point two divided by point five is point four."
+  },
+  {
+   "t0": 188.7,
+   "t1": 196.55,
+   "scene": "fairness",
+   "text": "Hiring guidance in the United States uses a rule of thumb: if that ratio is below point eight, look into it."
+  },
+  {
+   "t0": 197.05,
+   "t1": 201.48,
+   "scene": "fairness",
+   "text": "Point four is far below point eight. A warning sign."
+  },
+  {
+   "t0": 201.98,
+   "t1": 208.18,
+   "scene": "fairness",
+   "text": "Notice what this check does. It doesn't look at overall accuracy. It looks at each group, separately."
+  },
+  {
+   "t0": 208.68,
+   "t1": 217.06,
+   "scene": "fairness",
+   "text": "Remember lesson two: a spam filter can be ninety percent accurate and still catch no spam. Averages can hide a lot."
+  },
+  {
+   "t0": 218.51,
+   "t1": 223.8,
+   "scene": "proxies",
+   "text": "You might think: easy, just delete the group column from the data."
+  },
+  {
+   "t0": 224.3,
+   "t1": 232.11,
+   "scene": "proxies",
+   "text": "But the AI can still find clues. A club name. A school. A postcode. A gap in someone's work history."
+  },
+  {
+   "t0": 232.61,
+   "t1": 242.15,
+   "scene": "proxies",
+   "text": "A clue that stands in for the group is called a proxy. The word women's, in the true story, was a proxy."
+  },
+  {
+   "t0": 242.65,
+   "t1": 249.44,
+   "scene": "proxies",
+   "text": "So hiding the group isn't enough. You have to test the results, group by group."
+  },
+  {
+   "t0": 250.9,
+   "t1": 255.91,
+   "scene": "missing",
+   "text": "Bias has a second source: people who are missing from the data."
+  },
+  {
+   "t0": 256.41,
+   "t1": 263.56,
+   "scene": "missing",
+   "text": "In twenty eighteen, researchers tested three commercial systems that guessed a person's gender from a photo."
+  },
+  {
+   "t0": 264.06,
+   "t1": 269.46,
+   "scene": "missing",
+   "text": "For lighter-skinned men, the error rate was less than one percent."
+  },
+  {
+   "t0": 269.96,
+   "t1": 277.98,
+   "scene": "missing",
+   "text": "For darker-skinned women, it was up to almost thirty five percent. More than one wrong guess in three."
+  },
+  {
+   "t0": 278.48,
+   "t1": 285.29,
+   "scene": "missing",
+   "text": "A likely reason: the photos used to build such systems contained far fewer darker-skinned women."
+  },
+  {
+   "t0": 285.79,
+   "t1": 294.47,
+   "scene": "missing",
+   "text": "An AI is usually best at the people it saw most often while it learned. So ask: who might be missing?"
+  },
+  {
+   "t0": 295.92,
+   "t1": 300.73,
+   "scene": "fixes",
+   "text": "What helps? There's no single fix, but there are good habits."
+  },
+  {
+   "t0": 301.23,
+   "t1": 306.14,
+   "scene": "fixes",
+   "text": "Collect data that includes everyone the system will be used on."
+  },
+  {
+   "t0": 306.64,
+   "t1": 312.39,
+   "scene": "fixes",
+   "text": "Test the results for each group, before and after the system goes live."
+  },
+  {
+   "t0": 312.89,
+   "t1": 321.7,
+   "scene": "fixes",
+   "text": "Keep a person in charge of important decisions. And give people a way to question a decision made about them."
+  },
+  {
+   "t0": 323.15,
+   "t1": 327.83,
+   "scene": "privacy",
+   "text": "Now, privacy. What actually happens to what you type into a chatbot?"
+  },
+  {
+   "t0": 329.13,
+   "t1": 335.98,
+   "scene": "privacy",
+   "text": "Your message is sent over the internet to the company's computers. That's where the model runs."
+  },
+  {
+   "t0": 336.48,
+   "t1": 346.77,
+   "scene": "privacy",
+   "text": "Depending on the service and your settings, your chats may be stored, reviewed by staff for safety, or used to train future models."
+  },
+  {
+   "t0": 347.27,
+   "t1": 354.59,
+   "scene": "privacy",
+   "text": "Many services let you switch off training on your chats, or delete your history. It's worth finding those settings."
+  },
+  {
+   "t0": 355.09,
+   "t1": 362.82,
+   "scene": "privacy",
+   "text": "A good test: would you be happy for a stranger to read this? If not, don't paste it."
+  },
+  {
+   "t0": 364.27,
+   "t1": 365.98,
+   "scene": "lights",
+   "text": "Here's a simple traffic light."
+  },
+  {
+   "t0": 366.48,
+   "t1": 373.31,
+   "scene": "lights",
+   "text": "Green: fine to share. General questions, public information, and your own writing that isn't private."
+  },
+  {
+   "t0": 373.81,
+   "t1": 381.21,
+   "scene": "lights",
+   "text": "Amber: think first. Work or school documents. Check the rules where you are, and remove personal details."
+  },
+  {
+   "t0": 381.71,
+   "t1": 389.72,
+   "scene": "lights",
+   "text": "Red: don't share. Passwords, bank and card numbers, ID numbers, and private information about other people, like their health."
+  },
+  {
+   "t0": 390.22,
+   "t1": 397.68,
+   "scene": "lights",
+   "text": "Other people can't agree to what you share about them. So be extra careful with their details."
+  },
+  {
+   "t0": 399.13,
+   "t1": 405.48,
+   "scene": "anonymise",
+   "text": "What if you need help with something that contains personal details? Take them out first."
+  },
+  {
+   "t0": 405.98,
+   "t1": 413.58,
+   "scene": "anonymise",
+   "text": "Here's a made-up note. It has a name, an age, a home address, and a health condition."
+  },
+  {
+   "t0": 414.08,
+   "t1": 421.95,
+   "scene": "anonymise",
+   "text": "Replace each one with something general. A client. In her forties. Lives locally. Has a long-term condition."
+  },
+  {
+   "t0": 422.45,
+   "t1": 429.62,
+   "scene": "anonymise",
+   "text": "Four personal details removed. The chatbot can still help you with the wording, and nobody can be identified."
+  },
+  {
+   "t0": 431.07,
+   "t1": 435.7,
+   "scene": "check",
+   "text": "Now the third skill: checking AI answers. Here's a four-step method."
+  },
+  {
+   "t0": 436.2,
+   "t1": 442.39,
+   "scene": "check",
+   "text": "Step one: pull out the claims. Each fact in the answer is a separate claim."
+  },
+  {
+   "t0": 442.89,
+   "t1": 450.21,
+   "scene": "check",
+   "text": "Step two: check each claim somewhere else. A textbook, an official website, or a trusted encyclopaedia."
+  },
+  {
+   "t0": 450.71,
+   "t1": 456.39,
+   "scene": "check",
+   "text": "Step three: check the numbers. Do they add up? Are the units right?"
+  },
+  {
+   "t0": 456.89,
+   "t1": 463.77,
+   "scene": "check",
+   "text": "Step four: check the sources. Does the reference really exist? And does it actually say that?"
+  },
+  {
+   "t0": 464.27,
+   "t1": 470.63,
+   "scene": "check",
+   "text": "One thing that doesn't count: asking the chatbot, are you sure? It just predicts a likely reply."
+  },
+  {
+   "t0": 471.13,
+   "t1": 477.19,
+   "scene": "check",
+   "text": "It may apologise and change a correct answer. Or it may confidently repeat a wrong one."
+  },
+  {
+   "t0": 478.64,
+   "t1": 486.09,
+   "scene": "example",
+   "text": "Let's try it. Someone asks a chatbot about the Eiffel Tower. Here's the answer. It's made up for this lesson."
+  },
+  {
+   "t0": 486.59,
+   "t1": 499.49,
+   "scene": "example",
+   "text": "Step one. There are four claims. It opened in eighteen eighty nine. It's about three hundred and thirty metres tall. It took ten years to build. And a reference."
+  },
+  {
+   "t0": 499.99,
+   "t1": 509.27,
+   "scene": "example",
+   "text": "Step two. An encyclopaedia confirms the first two. Opened in eighteen eighty nine, for a world's fair. About three hundred and thirty metres tall."
+  },
+  {
+   "t0": 509.77,
+   "t1": 518.52,
+   "scene": "example",
+   "text": "Step three. Building started in eighteen eighty seven. Eighteen eighty nine minus eighteen eighty seven is two. About two years, not ten."
+  },
+  {
+   "t0": 519.02,
+   "t1": 527.66,
+   "scene": "example",
+   "text": "Step four. Search for the reference. It doesn't exist. I invented it, to show how real a fake can look."
+  },
+  {
+   "t0": 528.16,
+   "t1": 535.13,
+   "scene": "example",
+   "text": "Result: two claims check out, one is wrong, and one source is invented. Fluent, confident, and half wrong."
+  },
+  {
+   "t0": 536.58,
+   "t1": 543.78,
+   "scene": "stakes",
+   "text": "How much checking is enough? It depends on the stakes: what happens if the answer is wrong."
+  },
+  {
+   "t0": 544.28,
+   "t1": 549.91,
+   "scene": "stakes",
+   "text": "Low stakes: ideas for a party, or a funny poem. Use it freely."
+  },
+  {
+   "t0": 550.41,
+   "t1": 558.01,
+   "scene": "stakes",
+   "text": "Medium stakes: homework, or an email to your boss. Check the facts, and make the words your own."
+  },
+  {
+   "t0": 558.51,
+   "t1": 566.71,
+   "scene": "stakes",
+   "text": "High stakes: health, money, the law, or safety. Use AI as a starting point at most. Then ask a qualified person."
+  },
+  {
+   "t0": 567.21,
+   "t1": 577.67,
+   "scene": "stakes",
+   "text": "In twenty twenty three, lawyers in New York filed court papers that cited cases a chatbot had invented. The judge fined them."
+  },
+  {
+   "t0": 578.17,
+   "t1": 586.18,
+   "scene": "stakes",
+   "text": "The court didn't blame the chatbot. It held the lawyers responsible. People stay responsible for what they do with AI."
+  },
+  {
+   "t0": 586.68,
+   "t1": 594.6,
+   "scene": "stakes",
+   "text": "And be honest about using it. Follow the rules of your school or workplace, and say when AI helped."
+  },
+  {
+   "t0": 596.05,
+   "t1": 598.61,
+   "scene": "mistakes",
+   "text": "Let's clear up five common myths."
+  },
+  {
+   "t0": 599.11,
+   "t1": 608.22,
+   "scene": "mistakes",
+   "text": "One. Computers are neutral, so AI can't be biased. No. It learns from data made by people, unfair patterns included."
+  },
+  {
+   "t0": 608.72,
+   "t1": 615.98,
+   "scene": "mistakes",
+   "text": "Two. Deleting the group column removes the bias. No. Proxies can carry it. Test the results by group."
+  },
+  {
+   "t0": 616.48,
+   "t1": 624.54,
+   "scene": "mistakes",
+   "text": "Three. What I type is private, like a diary. Not necessarily. It goes to a company's computers. Check the settings."
+  },
+  {
+   "t0": 625.04,
+   "t1": 632.14,
+   "scene": "mistakes",
+   "text": "Four. If I ask, are you sure, it checks itself. No. It predicts a reply. Check with other sources."
+  },
+  {
+   "t0": 632.64,
+   "t1": 639.64,
+   "scene": "mistakes",
+   "text": "Five. If AI wrote it, it's not my responsibility. No. You chose to use it. You're responsible."
+  },
+  {
+   "t0": 641.09,
+   "t1": 641.99,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 642.49,
+   "t1": 649.95,
+   "scene": "summary",
+   "text": "AI can be biased: from unfair history in its data, from people missing from its data, and through proxies."
+  },
+  {
+   "t0": 650.45,
+   "t1": 656.09,
+   "scene": "summary",
+   "text": "To check for bias, compare the results for each group, not just the overall accuracy."
+  },
+  {
+   "t0": 656.59,
+   "t1": 662.32,
+   "scene": "summary",
+   "text": "Protect privacy: use the traffic light, and remove personal details before you share."
+  },
+  {
+   "t0": 662.82,
+   "t1": 669.65,
+   "scene": "summary",
+   "text": "Check answers: claims, other sources, numbers, references. Match your checking to the stakes. You're responsible."
+  },
+  {
+   "t0": 671.1,
+   "t1": 675.4,
+   "scene": "practice",
+   "text": "Time to check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 675.9,
+   "t1": 686.64,
+   "scene": "practice",
+   "text": "Question one. A tool selects forty out of a hundred people from one group, and thirty out of a hundred from another. Is that a warning sign?"
+  },
+  {
+   "t0": 694.14,
+   "t1": 706.39,
+   "scene": "practice",
+   "text": "The rates are point four and point three. Point three divided by point four is point seven five. That's below point eight, so yes, look into it."
+  },
+  {
+   "t0": 706.89,
+   "t1": 719.53,
+   "scene": "practice",
+   "text": "Question two. Which of these is safe to paste into a chatbot? Your card number. A question about how plants make food. Or a friend's medical results."
+  },
+  {
+   "t0": 727.03,
+   "t1": 733.27,
+   "scene": "practice",
+   "text": "The question about plants. The card number and your friend's medical results are red: don't share them."
+  },
+  {
+   "t0": 733.77,
+   "t1": 740.2,
+   "scene": "practice",
+   "text": "Question three. A chatbot gives you a statistic and a reference. What should you check?"
+  },
+  {
+   "t0": 747.7,
+   "t1": 753.9,
+   "scene": "practice",
+   "text": "Find the reference yourself. Check that it exists, and that it really gives that number."
+  },
+  {
+   "t0": 754.4,
+   "t1": 762.27,
+   "scene": "practice",
+   "text": "Question four. A company says its CV screening tool is ninety percent accurate. Why isn't that enough to call it fair?"
+  },
+  {
+   "t0": 769.77,
+   "t1": 775.94,
+   "scene": "practice",
+   "text": "Because an average can hide differences between groups. Compare the results for each group separately."
+  },
+  {
+   "t0": 777.39,
+   "t1": 782.91,
+   "scene": "outro",
+   "text": "Well done. You can now use AI with your eyes open: fair, private, and checked."
+  },
+  {
+   "t0": 783.41,
+   "t1": 789.54,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: a review of module one, with a practice test."
+  },
+  {
+   "t0": 790.04,
+   "t1": 795.41,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 795.91,
+   "t1": 798.64,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "This is K-Neuron. Today: using AI responsibly."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A true story (0:06)",
+   "t0": 6.825,
+   "text": "Here's a true story. A big company built an AI to sort job applications. It learned from ten years of past applications, and who had been hired. Then the engineers noticed something. It was marking down applications that contained the word: women's. As in: captain of the women's chess club. Nobody programmed that. The AI learned it from the data. The company scrapped the tool. So today: how AI can be unfair, how to protect your privacy, and how to check what AI tells you."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:46)",
+   "t0": 46.763,
+   "text": "In this lesson, you will learn to: explain how bias gets into AI, and how to check for it; decide what's safe to share with an AI tool; check an AI answer, step by step; and decide how much to rely on AI, and who's responsible."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Reminder from lessons 3 and 4 (1:10)",
+   "t0": 70.089,
+   "text": "Two reminders. In lesson three, you saw that a neural network learns whatever patterns are in its training data. In lesson four, you saw that a chatbot predicts likely text. And likely-sounding is not the same as true. Today's lesson grows from those two ideas. Let's start with bias."
+  },
+  {
+   "id": "video:history",
+   "kind": "video",
+   "title": "Video, How bias gets in (1:32)",
+   "t0": 92.855,
+   "text": "Bias means an AI system treats some groups of people unfairly, again and again. Let's see how that can happen with an example. The numbers are made up, but the pattern is real. A company has records of a hundred past applicants. Eighty are from group A. Twenty are from group B. A group could be women and men, older and younger people, or people from different neighbourhoods. In both groups, half the applicants were qualified for the job. Forty in group A, and ten in group B. But in the past, the company hired forty people from group A, and only four from group B. So six qualified people from group B were turned away. Now train an AI on these decisions. Its job is to copy them. It learns that group B usually gets a no. The unfairness of the past becomes a rule for the future, now applied automatically, to thousands of people."
+  },
+  {
+   "id": "video:fairness",
+   "kind": "video",
+   "title": "Video, Checking for bias (2:42)",
+   "t0": 162.36,
+   "text": "How could you spot this? Compare the results for each group. Group A: forty hired out of eighty. That's a selection rate of point five. Half. Group B: four out of twenty. That's point two. One in five. Divide the smaller rate by the bigger one. Point two divided by point five is point four. Hiring guidance in the United States uses a rule of thumb: if that ratio is below point eight, look into it. Point four is far below point eight. A warning sign. Notice what this check does. It doesn't look at overall accuracy. It looks at each group, separately. Remember lesson two: a spam filter can be ninety percent accurate and still catch no spam. Averages can hide a lot."
+  },
+  {
+   "id": "video:proxies",
+   "kind": "video",
+   "title": "Video, Proxies (3:38)",
+   "t0": 218.158,
+   "text": "You might think: easy, just delete the group column from the data. But the AI can still find clues. A club name. A school. A postcode. A gap in someone's work history. A clue that stands in for the group is called a proxy. The word women's, in the true story, was a proxy. So hiding the group isn't enough. You have to test the results, group by group."
+  },
+  {
+   "id": "video:missing",
+   "kind": "video",
+   "title": "Video, Who is missing? (4:10)",
+   "t0": 250.545,
+   "text": "Bias has a second source: people who are missing from the data. In twenty eighteen, researchers tested three commercial systems that guessed a person's gender from a photo. For lighter-skinned men, the error rate was less than one percent. For darker-skinned women, it was up to almost thirty five percent. More than one wrong guess in three. A likely reason: the photos used to build such systems contained far fewer darker-skinned women. An AI is usually best at the people it saw most often while it learned. So ask: who might be missing?"
+  },
+  {
+   "id": "video:fixes",
+   "kind": "video",
+   "title": "Video, What helps (4:55)",
+   "t0": 295.567,
+   "text": "What helps? There's no single fix, but there are good habits. Collect data that includes everyone the system will be used on. Test the results for each group, before and after the system goes live. Keep a person in charge of important decisions. And give people a way to question a decision made about them."
+  },
+  {
+   "id": "video:privacy",
+   "kind": "video",
+   "title": "Video, Where your words go (5:22)",
+   "t0": 322.805,
+   "text": "Now, privacy. What actually happens to what you type into a chatbot? Your message is sent over the internet to the company's computers. That's where the model runs. Depending on the service and your settings, your chats may be stored, reviewed by staff for safety, or used to train future models. Many services let you switch off training on your chats, or delete your history. It's worth finding those settings. A good test: would you be happy for a stranger to read this? If not, don't paste it."
+  },
+  {
+   "id": "video:lights",
+   "kind": "video",
+   "title": "Video, What to share (6:03)",
+   "t0": 363.92,
+   "text": "Here's a simple traffic light. Green: fine to share. General questions, public information, and your own writing that isn't private. Amber: think first. Work or school documents. Check the rules where you are, and remove personal details. Red: don't share. Passwords, bank and card numbers, ID numbers, and private information about other people, like their health. Other people can't agree to what you share about them. So be extra careful with their details."
+  },
+  {
+   "id": "video:anonymise",
+   "kind": "video",
+   "title": "Video, Remove personal details (6:38)",
+   "t0": 398.783,
+   "text": "What if you need help with something that contains personal details? Take them out first. Here's a made-up note. It has a name, an age, a home address, and a health condition. Replace each one with something general. A client. In her forties. Lives locally. Has a long-term condition. Four personal details removed. The chatbot can still help you with the wording, and nobody can be identified."
+  },
+  {
+   "id": "video:check",
+   "kind": "video",
+   "title": "Video, Checking answers (7:10)",
+   "t0": 430.725,
+   "text": "Now the third skill: checking AI answers. Here's a four-step method. Step one: pull out the claims. Each fact in the answer is a separate claim. Step two: check each claim somewhere else. A textbook, an official website, or a trusted encyclopaedia. Step three: check the numbers. Do they add up? Are the units right? Step four: check the sources. Does the reference really exist? And does it actually say that? One thing that doesn't count: asking the chatbot, are you sure? It just predicts a likely reply. It may apologise and change a correct answer. Or it may confidently repeat a wrong one."
+  },
+  {
+   "id": "video:example",
+   "kind": "video",
+   "title": "Video, A worked check (7:58)",
+   "t0": 478.289,
+   "text": "Let's try it. Someone asks a chatbot about the Eiffel Tower. Here's the answer. It's made up for this lesson. Step one. There are four claims. It opened in eighteen eighty nine. It's about three hundred and thirty metres tall. It took ten years to build. And a reference. Step two. An encyclopaedia confirms the first two. Opened in eighteen eighty nine, for a world's fair. About three hundred and thirty metres tall. Step three. Building started in eighteen eighty seven. Eighteen eighty nine minus eighteen eighty seven is two. About two years, not ten. Step four. Search for the reference. It doesn't exist. I invented it, to show how real a fake can look. Result: two claims check out, one is wrong, and one source is invented. Fluent, confident, and half wrong."
+  },
+  {
+   "id": "video:stakes",
+   "kind": "video",
+   "title": "Video, Stakes and responsibility (8:56)",
+   "t0": 536.226,
+   "text": "How much checking is enough? It depends on the stakes: what happens if the answer is wrong. Low stakes: ideas for a party, or a funny poem. Use it freely. Medium stakes: homework, or an email to your boss. Check the facts, and make the words your own. High stakes: health, money, the law, or safety. Use AI as a starting point at most. Then ask a qualified person. In twenty twenty three, lawyers in New York filed court papers that cited cases a chatbot had invented. The judge fined them. The court didn't blame the chatbot. It held the lawyers responsible. People stay responsible for what they do with AI. And be honest about using it. Follow the rules of your school or workplace, and say when AI helped."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Common myths (9:55)",
+   "t0": 595.697,
+   "text": "Let's clear up five common myths. One. Computers are neutral, so AI can't be biased. No. It learns from data made by people, unfair patterns included. Two. Deleting the group column removes the bias. No. Proxies can carry it. Test the results by group. Three. What I type is private, like a diary. Not necessarily. It goes to a company's computers. Check the settings. Four. If I ask, are you sure, it checks itself. No. It predicts a reply. Check with other sources. Five. If AI wrote it, it's not my responsibility. No. You chose to use it. You're responsible."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:40)",
+   "t0": 640.742,
+   "text": "Let's recap. AI can be biased: from unfair history in its data, from people missing from its data, and through proxies. To check for bias, compare the results for each group, not just the overall accuracy. Protect privacy: use the traffic light, and remove personal details before you share. Check answers: claims, other sources, numbers, references. Match your checking to the stakes. You're responsible."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (11:10)",
+   "t0": 670.747,
+   "text": "Time to check your understanding. Pause whenever you need more time. Question one. A tool selects forty out of a hundred people from one group, and thirty out of a hundred from another. Is that a warning sign? The rates are point four and point three. Point three divided by point four is point seven five. That's below point eight, so yes, look into it. Question two. Which of these is safe to paste into a chatbot? Your card number. A question about how plants make food. Or a friend's medical results. The question about plants. The card number and your friend's medical results are red: don't share them. Question three. A chatbot gives you a statistic and a reference. What should you check? Find the reference yourself. Check that it exists, and that it really gives that number. Question four. A company says its CV screening tool is ninety percent accurate. Why isn't that enough to call it fair? Because an average can hide differences between groups. Compare the results for each group separately."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:57)",
+   "t0": 777.042,
+   "text": "Well done. You can now use AI with your eyes open: fair, private, and checked. Next in AI Foundations for Everyone: a review of module one, with a practice test. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. What 'bias' means in AI",
+   "text": "In everyday speech, bias can mean any leaning or preference. In AI, it means a system that treats some groups of people unfairly, again and again: a pattern of worse outcomes, not one unlucky mistake. A group might be defined by sex or gender, age, ethnicity, disability, religion, where people live, or any other trait. A true story: Reuters reported in 2018 that Amazon had built an AI to rank job applications. It learned from about 10 years of CVs submitted to the company, most of them from men, and it learned to mark down CVs containing the word \"women's\", as in \"women's chess club captain\". Nobody programmed that rule. The company scrapped the tool."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Source 1: unfair history in the data",
+   "text": "An AI trained to copy past decisions copies their unfairness too. In the lesson's illustrative record, 80 applicants were from group A and 20 from group B; half of each group was qualified (40 and 10). The company hired 40 from group A and only 4 from group B, so 6 qualified people from group B were turned away. Trained on these decisions, the AI learns that group B usually gets a no. The unfairness of the past becomes an automatic rule for the future, applied quickly and consistently to thousands of people, which can make it harder to notice than one unfair manager."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Checking for bias: selection rates and the four-fifths rule",
+   "text": "A selection rate is the number selected divided by the number who applied, for one group. Group A: 40 / 80 = 0.5. Group B: 4 / 20 = 0.2. Divide the smaller rate by the bigger one: 0.2 / 0.5 = 0.4. US hiring guidance (the Uniform Guidelines on Employee Selection Procedures, 1978) treats a ratio below four-fifths (0.8) as a sign of possible adverse impact. It is a rule of thumb that tells you to look closer, not a proof of discrimination, and small groups can give noisy ratios. The key habit: never judge a system by one overall number. Lesson 2's lazy spam filter was 90% accurate and caught none of the 20 spam emails. Always look group by group."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Proxies",
+   "text": "Deleting the column that records a person's group does not remove bias, because other information can stand in for it. Such a clue is called a proxy: a club, a school, a postcode, a first name, a gap in work history, even the words people use. In the Amazon story the word \"women's\" was a proxy. The AI never needed a gender column. So the only reliable way to know whether a system treats groups differently is to measure its results for each group, which means the group information has to be available, carefully protected, for testing."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Source 2: people missing from the data",
+   "text": "In 2018, Joy Buolamwini and Timnit Gebru tested 3 commercial systems that guessed gender from a photo (the Gender Shades study). The worst error rate for lighter-skinned men was 0.8%; for darker-skinned women it reached 34.7%, more than one wrong guess in three. A likely reason is that the photo collections used to build and test such systems contained far fewer darker-skinned women. An AI is usually best at the people it saw most often while it learned. Ask of any system: who might be missing from its data, and has it been tested on them? What helps: data that includes everyone the system will be used on; testing results for each group before and after launch; a person in charge of important decisions; and a way for people to question a decision made about them."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Privacy: where your words go",
+   "text": "When you type into a chatbot, your message is sent over the internet to the provider's computers, where the model runs. Depending on the service and your settings, conversations may be stored, some may be reviewed by staff (for example for safety), and they may be used to train future models. Many services let you turn off training on your chats or delete your history; read the privacy settings of the tools you use. A good test: would you be happy for a stranger to read this? If not, don't paste it. The traffic light. GREEN (fine to share): general questions, public information, your own writing that isn't private. AMBER (think first): work or school documents; check your organisation's rules and remove personal details. RED (don't share): passwords, bank and card numbers, ID numbers, and private information about other people, such as their health. Other people cannot agree to what you share about them, so be extra careful with their details."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Removing personal details",
+   "text": "Before asking for help with text that mentions people, replace every detail that could identify someone with something general. In the lesson's made-up note: Mrs Ada Bellweather -> A client; 43 -> in her forties; 14 Larch Road -> lives locally; type 2 diabetes -> a long-term condition. 4 personal details removed; the chatbot can still help with the wording. Remove details before you paste, not after: once text is sent, you cannot take it back. And remember that combinations of ordinary details can identify a person even without a name (see E3)."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Checking AI answers: four steps",
+   "text": "Step 1: pull out the claims; each fact in an answer is a separate claim. Step 2: check each claim somewhere else: a textbook, an official website, a trusted encyclopaedia. Step 3: check the numbers: do they add up, are the units right, is the size sensible? Step 4: check the sources: does the reference exist, and does it actually say that? Worked in the lesson: a made-up chatbot answer about the Eiffel Tower made 4 claims. Opened in 1889 and about 330 metres tall checked out; building started in 1887, so it took about 1889 - 1887 = 2 years, not 10; and the reference did not exist. Result: 2 correct, 1 wrong, 1 invented. Asking the chatbot 'are you sure?' is not a check: it predicts a likely reply, and may apologise for a correct answer or repeat a wrong one. A check needs a source outside the chatbot."
+  },
+  {
+   "id": "notes:8",
+   "kind": "notes",
+   "title": "Lecture notes, 9. Stakes and responsibility",
+   "text": "How much checking is enough depends on the stakes: what happens if the answer is wrong. LOW (ideas for a party, a funny poem): use it freely. MEDIUM (homework, a work email): check the facts and make the words your own. HIGH (health, money, the law, safety): use AI as a starting point at most, then ask a qualified person. In 2023, in Mata v. Avianca, lawyers in New York filed court papers citing cases a chatbot had invented; the judge fined them. The court held the lawyers responsible. People stay responsible for what they do with AI. Be open about using AI: follow the rules of your school or workplace, and say when AI helped. Honesty about tools is part of honest work."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, E1. A second fairness check, and why fairness measures can disagree",
+   "text": "The selection rate compares everyone who applied. Another check compares only the qualified people: what share of them was selected? Group A: 40 / 40 = 1. Group B: 4 / 10 = 0.4. This measure (sometimes called equal opportunity) shows the same problem from a different angle: qualified people in group B were selected far less often. There are many fairness measures, and researchers have shown that, when groups differ in their base rates, several common measures cannot all be satisfied at once (Kleinberg, Mullainathan and Raghavan, 2016; Chouldechova, 2017). Choosing which measure matters is a human, ethical decision about the situation, not a purely technical one."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, E2. A good average can hide a bad group",
+   "text": "An illustrative face-unlock test: group X, 1,000 people, 10 errors; group Y, 100 people, 12 errors. Overall error rate: 22 / 1,100 = 2%, which sounds excellent. But group X's error rate is 1% and group Y's is 12%: 12 times as high. The big group dominates the average. Report results group by group."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, E3. Personal data and re-identification",
+   "text": "Data protection laws such as the EU and UK GDPR define personal data as any information relating to an identified or identifiable person, and treat some kinds, including health data, as special categories needing extra protection. Removing names is not always enough. Latanya Sweeney (2000) estimated that about 87% of the US population could be uniquely identified from just three ordinary facts: ZIP code, gender and date of birth. That is why the lesson generalises details (in her forties, lives locally) instead of only deleting the name. Pseudonymising replaces names with codes but keeps the link somewhere, so the data is still personal data. Anonymising removes or generalises details so that nobody can reasonably be identified."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, E4. Lateral reading: how professional fact-checkers check",
+   "text": "Researchers who watched professional fact-checkers found that they leave a page quickly and open new tabs to see what other, independent sources say about the claim and about the source itself (Wineburg and McGrew, 2019). Students and even academics tended to stay on the page and judge it by how it looked. Apply the same habit to AI answers: don't judge the answer by how fluent it sounds; read sideways, in sources that are independent of the chatbot."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, E5. Quick number checks",
+   "text": "Percentages: a 15% tip on a bill of 40 is 0.15 x 40 = 6, so a claim of 8 is wrong. Units: 5 km is 5 / 1.609344 = about 3.1 miles, so a claim of 50 miles is out by a factor of about 16. Dates: subtract to find a duration, as with 1889 - 1887 = 2. Size sense: ask whether the number is plausible. Is it bigger than the whole population? Does a percentage add up to more than 100? Does a per-person figure multiplied by the population give something absurd?"
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, E6. Common mistakes",
+   "text": "Judging a system by its overall accuracy only. Assuming that removing a sensitive column removes bias. Treating chats as private by default. Pasting other people's details. Asking the chatbot to confirm itself instead of checking elsewhere. Trusting a reference without opening it. Using AI for a high-stakes decision without a qualified person. Hiding the fact that AI helped when the rules require you to say so."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, E7. Real-world applications",
+   "text": "Organisations audit hiring, lending and insurance tools by comparing outcomes and errors across groups. Schools and universities publish rules on when and how students may use AI. Companies set policies on which data staff may paste into AI tools. Newsrooms and libraries teach lateral reading and source checking. Frameworks such as the NIST AI Risk Management Framework (2023) and the OECD AI Principles list fairness, privacy, transparency and accountability as features of trustworthy AI."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a selection-rate check",
+   "text": "Problem: A screening tool selected 60 of 150 applicants from group X and 18 of 75 from group Y. Is there a warning sign? Solution: Selection rates: X = 60 / 150 = 0.4; Y = 18 / 75 = 0.24. Ratio (smaller / bigger) = 0.24 / 0.4 = 0.6. 0.6 is below 0.8, so by the four-fifths rule of thumb this is a warning sign: look into why, for example whether proxies or past decisions in the training data explain the gap."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: an average that hides a group",
+   "text": "Problem: A face-unlock system was tested on 1,000 people from group X (10 errors) and 100 from group Y (12 errors). The maker advertises '98% accurate'. Is that a fair summary? Solution: Overall error = (10 + 12) / (1,000 + 100) = 22 / 1,100 = 2%, so overall accuracy is 98%. By group: X = 1%, Y = 12%. Group Y's error rate is 12 times group X's. No: the headline is dominated by the large group. A fair summary reports each group's error rate and asks whether group Y was under-represented in the training data."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: removing personal details",
+   "text": "Problem: Rewrite this request so it can be pasted safely: 'Write a birthday message for my pupil Tomas Reyes, born 3 May 2015, of 7 Hill Lane, who has just come back after his asthma attack.' Solution: Identify the personal details: a full name, a date of birth, a home address, a health condition (4 details), all about a child who cannot agree to them being shared. Generalise: 'Write a warm birthday message for a pupil turning eleven who has just come back to school after being unwell.' Check: the message can still be written; nobody can be identified; the health detail is reduced to what the task needs. (The birthday age is the only number kept; 2026 - 2015 = 11.)"
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: checking numbers in an answer",
+   "text": "Problem: A chatbot says: 'A 15% tip on a 40 pound bill is 8 pounds, and a 5 km run is about 50 miles.' Check both claims. Solution: Tip: 0.15 x 40 = 6 pounds, not 8. The claim is wrong. Distance: 1 mile = 1.609344 km, so 5 km = 5 / 1.609344 = about 3.1 miles, not 50. The claim is out by a factor of about 16. Both errors are fluent and confident. Step 3 of the method (check the numbers) catches them in seconds."
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "computers are neutral so AI can't be biased"
+  },
+  {
+   "id": "misc:40",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "deleting the group column removes bias"
+  },
+  {
+   "id": "misc:41",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "what you type into a chatbot is private like a diary"
+  },
+  {
+   "id": "misc:42",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "asking \"are you sure?\" makes it check itself"
+  },
+  {
+   "id": "misc:43",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "if AI wrote it, I'm not responsible"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does bias mean when people talk about AI?",
+   "text": "Bias means an AI system treats some groups of people unfairly, again and again. It is not about one unlucky mistake; it is a pattern. In the lesson's true story, a company's AI for sorting job applications learned from ten years of past hiring and started marking down applications that contained the word women's. Nobody programmed that rule. The AI picked it up from the data, because the past decisions it was copying already favoured men. The company scrapped the tool. A group can be women and men, older and younger people, people of different ethnic backgrounds, or people from different neighbourhoods."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How can an AI become unfair if nobody tells it to be?",
+   "text": "It learns whatever patterns are in its training data, including unfair ones. In the lesson's made-up example, a company had 80 applicants from group A and 20 from group B. Half of each group was qualified: 40 and 10. But the company hired 40 from group A and only 4 from group B, so six qualified people from group B were turned away. An AI trained to copy those decisions learns that group B usually gets a no. The unfairness of the past becomes an automatic rule for the future, applied to thousands of people."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is a selection rate, and how do I use it to check for bias?",
+   "text": "A selection rate is the number of people selected divided by the number who applied, for one group. In the lesson, group A had 40 hired out of 80 applicants, a rate of 0.5, and group B had 4 out of 20, a rate of 0.2. Then divide the smaller rate by the bigger one: 0.2 divided by 0.5 is 0.4. Hiring guidance in the United States uses a rule of thumb called the four-fifths rule: if this ratio is below 0.8, look into it. A ratio of 0.4 is far below 0.8, so it is a warning sign. Another example: rates of 0.4 and 0.3 give 0.3 divided by 0.4, which is 0.75, also below 0.8. The ratio does not prove unfairness on its own, but it tells you to investigate."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "If a tool is 90% accurate, isn't it fair?",
+   "text": "Not necessarily. Overall accuracy is an average over everyone, and an average can hide big differences between groups. Remember lesson two: a lazy spam filter was 90% accurate and still caught none of the 20 spam emails. In the same way, a tool can be right for most people in a large group and often wrong for a smaller group. That is why the lesson's check compares results for each group separately, such as the selection rate or the error rate for each group, instead of trusting one number for everyone."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why doesn't deleting the gender or group column fix the problem?",
+   "text": "Because other information can act as a clue for the group. Such a clue is called a proxy. A club name, a school, a postcode or a gap in someone's work history can all hint at a person's group. In the true story, the word women's, as in women's chess club, was a proxy. The AI never needed a gender column to find the pattern. So hiding the group is not enough. You have to test the results group by group, before the system is used and while it is in use."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What was the Gender Shades study?",
+   "text": "In 2018, researchers Joy Buolamwini and Timnit Gebru tested three commercial systems that guessed a person's gender from a photo. For lighter-skinned men, the worst error rate was 0.8%, less than one percent. For darker-skinned women, the error rate reached 34.7% for one system, more than one wrong guess in three. A likely reason is that the photos used to build such systems contained far fewer darker-skinned women. The lesson: an AI is usually best at the people it saw most often while it learned, so always ask who might be missing from the data."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What happens to what I type into a chatbot?",
+   "text": "Your message is sent over the internet to the company's computers, because that is where the model runs. Depending on the service and your settings, your chats may be stored, some may be reviewed by staff for safety, and they may be used to train future models. Many services let you switch off training on your chats or delete your history, so it is worth finding those settings. A simple test from the lesson: would you be happy for a stranger to read this? If not, do not paste it."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What is safe to share with a chatbot, and what isn't?",
+   "text": "Use the lesson's traffic light. Green, fine to share: general questions, public information, and your own writing that is not private. Amber, think first: work or school documents; check the rules where you are and remove personal details. Red, do not share: passwords, bank and card numbers, ID numbers, and private information about other people, such as their health. Be extra careful with other people's details, because they cannot agree to what you share about them."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How do I remove personal details before asking for help?",
+   "text": "Replace each detail that could identify someone with something general. In the lesson's made-up note, the name became a client, the age 43 became in her forties, the home address became lives locally, and type 2 diabetes became a long-term condition. That is four personal details removed. The chatbot can still help you with the wording of the reminder, but nobody can be identified from what you pasted. Do this before you paste, not after: once text is sent, you cannot take it back."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How do I check an answer from a chatbot?",
+   "text": "Use the lesson's four steps. One: pull out the claims; each fact is a separate claim. Two: check each claim somewhere else, such as a textbook, an official website or a trusted encyclopaedia. Three: check the numbers; do they add up, and are the units right? Four: check the sources; does the reference exist, and does it say that? In the Eiffel Tower example, opened in 1889 and about 330 metres tall checked out. Building started in 1887, so it took about two years, not ten. And the reference was invented."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Why can't I just ask the chatbot whether it is sure?",
+   "text": "Because asking 'are you sure?' is not a check. The chatbot answers that question the same way it answers everything else: by predicting a likely reply. Sometimes it apologises and changes an answer that was correct. Sometimes it confidently repeats an answer that was wrong. Neither tells you what is true. A real check uses a source outside the chatbot, such as a textbook, an official website or the original reference."
+  },
+  {
+   "id": "faq:11",
+   "kind": "faq",
+   "title": "If an AI tool makes a mistake, who is responsible?",
+   "text": "The person who chose to use it and acted on it. In 2023, lawyers in New York filed court papers that cited cases a chatbot had invented, and the judge fined them. The court held the lawyers responsible, not the chatbot. So match your checking to the stakes: use AI freely for low-stakes things like party ideas, check facts and make the words your own for homework or a work email, and for health, money, the law or safety use it as a starting point at most and ask a qualified person. And be honest: follow your school's or workplace's rules and say when AI helped."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In AI, 'bias' means: (a) a system that is slow (b) a system that treats some groups of people unfairly, again and again (c) a system that makes one random mistake",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if you delete the gender column from the data, an AI hiring tool cannot treat men and women differently.",
+   "answer": "False: proxies such as clubs, schools or words like \"women's\" can carry the same information. Test the results by group.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A tool selected 45 of 90 applicants from group P and 12 of 40 from group Q. Find both selection rates and their ratio. Is it below 0.8?",
+   "answer": "P = 0.5, Q = 0.3; ratio = 0.3 / 0.5 = 0.6; yes, a warning sign.",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Two groups were selected at 30 of 60 and 27 of 60, and in a second case at 120 of 300 and 20 of 100. Which case gives a warning sign by the four-fifths rule?",
+   "answer": "Case 1: 0.5 and 0.45, ratio 0.9 (no warning). Case 2: 0.4 and 0.2, ratio 0.5 (warning).",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Name and explain the three ways bias can get into an AI system that this lesson describes, with one example of each.",
+   "answer": "Unfair history in the data (copying past hiring decisions that favoured one group); people missing from the data (few darker-skinned women in face photos, so more errors for them); proxies (a club name or postcode standing in for a deleted group column).",
+   "steps": [
+    "Each source named (1 each, 3); each example (1 each, 3). Total 6."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A face-unlock app works for 99% of attempts by group X but fails 12% of the time for group Y. Give a likely reason and two things the company should do.",
+   "answer": "Likely reason: group Y was under-represented in the training and test photos. Actions: collect data that includes group Y; test and report error rates for each group before and after release; offer a fallback such as a passcode.",
+   "steps": [
+    "Reason (2); two actions (2 each). Total 6."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A town council wants an AI to decide which families get priority for social housing, trained on twenty years of past decisions. Write about 150 words of advice.",
+   "answer": "Model answer: past decisions may contain unfair patterns that the AI would copy and automate; some groups may be missing or under-represented; deleting sensitive columns won't stop proxies such as postcode; test outcomes and errors group by group (for example selection-rate ratios against the four-fifths rule of thumb) before and after launch; keep a person responsible for decisions; let families question decisions; publish how it works.",
+   "steps": [
+    "Risk of copying history (2); missing groups or proxies (2); group-by-group testing (2); human oversight and appeal (2); clarity (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is RED (don't share) on the traffic light? (a) a question about the water cycle (b) your bank card number (c) a poem you wrote for fun",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: whatever you type into a chatbot stays on your own device, like a diary.",
+   "answer": "False: it is sent to the provider's computers and, depending on the service and settings, may be stored, reviewed or used for training.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Sort into green, amber or red: (1) your email password (2) a public news article you want summarised (3) your company's draft budget (4) your neighbour's medical diagnosis (5) a question about how vaccines are tested.",
+   "answer": "Green: 2, 5. Amber: 3 (check your workplace's rules; remove sensitive details). Red: 1, 4.",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "practical",
+   "question": "How many personal details are in: 'Help me reply to Mr Jon Okoro, 61, of 22 Bay Street, about his diabetes check-up'? Rewrite it safely.",
+   "answer": "Four: name, age, address, health condition. Safe version: 'Help me reply to a client in his sixties about a routine health check-up.'",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why should you be extra careful with other people's details, even when you are happy to share your own?",
+   "answer": "They cannot agree to what you share about them; their information may be stored or used by the provider; health and similar details are especially sensitive; sharing could harm them and may break rules at school or work.",
+   "steps": [
+    "No consent (2); what happens to shared data (1); sensitivity or harm (1). Total 4."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A study estimated that about 87% of people in the US could be identified from ZIP code, gender and date of birth. What does this teach about removing personal details?",
+   "answer": "Deleting the name is not enough: combinations of ordinary details can identify a person. Generalise or remove details (for example 'in her forties', 'lives locally') so nobody can reasonably be identified.",
+   "steps": [
+    "Combination point (2); generalising (2). Total 4."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Your manager asks you to use a free chatbot to summarise a confidential client contract. What do you do, step by step?",
+   "answer": "Check your workplace's AI policy and whether an approved tool exists; do not paste confidential or personal details into an unapproved service; if allowed, remove client names, figures and identifying details first; check the provider's settings (training off, history); check the summary against the contract; ask your manager or data protection lead if unsure.",
+   "steps": [
+    "Policy first (2); no confidential data in unapproved tools (2); remove details (2); settings (1); check the output (1); ask when unsure (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Put the four checking steps in order: check the sources; check the numbers; pull out the claims; check each claim elsewhere.",
+   "answer": "Pull out the claims -> check each claim elsewhere -> check the numbers -> check the sources.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: asking the chatbot 'are you sure?' is a good way to check an answer.",
+   "answer": "False: it predicts a likely reply and may change a correct answer or repeat a wrong one. Check with sources outside the chatbot.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A chatbot says a 15% tip on a bill of 40 is 8. Check it.",
+   "answer": "0.15 x 40 = 6: the claim is wrong.",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A chatbot says a skyscraper finished in 1931, building started in 1929, and that it took ten years. A second says an opera house opened in 1973, building started in 1959, and that it took fourteen years. Check both durations.",
+   "answer": "1931 - 1929 = 2 years, so 'ten years' is wrong; 1973 - 1959 = 14 years, which is consistent.",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A chatbot gives you a statistic and the reference 'Smith, J. (2021), Journal of Everyday Science'. What exactly should you do before using it?",
+   "answer": "Search for the reference in a library catalogue or search engine; check that it exists (author, title, journal, year); open it and check that it really gives that statistic in that context; if you can't find it, don't use it; find a reliable source for the statistic yourself.",
+   "steps": [
+    "Exists (2); says that (2); don't use if not found (1); find own source (1). Total 6."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is lateral reading, and why does it suit checking AI answers?",
+   "answer": "Leaving the page and opening other, independent sources to see what they say about a claim and its source, instead of judging the page by how it looks. AI answers always look fluent, so their appearance tells you nothing; independent sources do.",
+   "steps": [
+    "Definition (2); why it fits AI (2). Total 4."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Check this made-up answer using the four steps and report your result: 'The Eiffel Tower opened in 1889. It is about 330 metres tall. It took 10 years to build. Source: Marlowe, T. (2016). The Tower That Grew. Paris Iron Review, 8(1), 12-29.'",
+   "answer": "Claims: 4. Opened 1889: confirmed by an encyclopaedia. About 330 m: confirmed. Building started in 1887: 1889 - 1887 = 2 years, so '10 years' is wrong. Reference: cannot be found; invented. Result: 2 correct, 1 wrong, 1 invented; do not rely on the answer without checking.",
+   "steps": [
+    "Claims listed (2); sources used (2); number check (2); reference check (2); conclusion (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which use is HIGH stakes? (a) ideas for a party (b) a funny poem (c) deciding how much of a medicine to take",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if a chatbot wrote part of your report, the chatbot is responsible for any mistakes in it.",
+   "answer": "False: the person who used it and handed in the work is responsible.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "scenario",
+   "question": "A friend asks a chatbot whether a mole on their arm is dangerous and it says 'probably not'. What should they do?",
+   "answer": "Treat it as general information at most; health is high stakes; see a doctor or other qualified health professional, who can examine the mole.",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "What happened in Mata v. Avianca (2023), and what does it teach?",
+   "answer": "Lawyers filed court papers citing cases a chatbot had invented; the judge fined them. People, not the tool, are held responsible; references from AI must be checked, especially when the stakes are high.",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Your school allows AI for brainstorming but asks you to say when you used it. You used a chatbot to suggest three ideas for your essay. What should you do?",
+   "answer": "Use the ideas only as a starting point, write the essay yourself, check any facts, and state in the way the school asks that a chatbot helped with brainstorming.",
+   "steps": [
+    "Own work (2); check facts (1); disclose as required (2). Total 5."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "myth correction",
+   "question": "Correct each myth in one sentence: (1) Computers are neutral, so AI can't be biased. (2) If AI wrote it, I'm not responsible.",
+   "answer": "(1) AI learns from data made by people, so it can learn unfair patterns. (2) You chose to use it and act on it, so you are responsible.",
+   "steps": [
+    "1 mark each. Total 2."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write five personal rules (about 120 words) for using AI responsibly, covering bias, privacy, checking and responsibility.",
+   "answer": "Model answer: I don't paste passwords, card or ID numbers, or other people's private details, and I remove personal details first; I check important claims, numbers and references in independent sources; I match my checking to the stakes and ask a qualified person for health, money, law or safety; I watch for unfair results and question tools that decide about people; I say when AI helped and take responsibility for what I hand in.",
+   "steps": [
+    "Privacy (2); checking (2); stakes (2); bias awareness (2); responsibility and honesty (2). Total 10."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does bias mean when people talk about AI?",
+   "a": "Bias means an AI system treats some groups of people unfairly, again and again. It is not about one unlucky mistake; it is a pattern. In the lesson's true story, a company's AI for sorting job applications learned from ten years of past hiring and started marking down applications that contained the word women's. Nobody programmed that rule. The AI picked it up from the data, because the past decisions it was copying already favoured men. The company scrapped the tool. A group can be women and men, older and younger people, people of different ethnic backgrounds, or people from different neighbourhoods."
+  },
+  {
+   "q": "How can an AI become unfair if nobody tells it to be?",
+   "a": "It learns whatever patterns are in its training data, including unfair ones. In the lesson's made-up example, a company had 80 applicants from group A and 20 from group B. Half of each group was qualified: 40 and 10. But the company hired 40 from group A and only 4 from group B, so six qualified people from group B were turned away. An AI trained to copy those decisions learns that group B usually gets a no. The unfairness of the past becomes an automatic rule for the future, applied to thousands of people."
+  },
+  {
+   "q": "What is a selection rate, and how do I use it to check for bias?",
+   "a": "A selection rate is the number of people selected divided by the number who applied, for one group. In the lesson, group A had 40 hired out of 80 applicants, a rate of 0.5, and group B had 4 out of 20, a rate of 0.2. Then divide the smaller rate by the bigger one: 0.2 divided by 0.5 is 0.4. Hiring guidance in the United States uses a rule of thumb called the four-fifths rule: if this ratio is below 0.8, look into it. A ratio of 0.4 is far below 0.8, so it is a warning sign. Another example: rates of 0.4 and 0.3 give 0.3 divided by 0.4, which is 0.75, also below 0.8. The ratio does not prove unfairness on its own, but it tells you to investigate."
+  },
+  {
+   "q": "If a tool is 90% accurate, isn't it fair?",
+   "a": "Not necessarily. Overall accuracy is an average over everyone, and an average can hide big differences between groups. Remember lesson two: a lazy spam filter was 90% accurate and still caught none of the 20 spam emails. In the same way, a tool can be right for most people in a large group and often wrong for a smaller group. That is why the lesson's check compares results for each group separately, such as the selection rate or the error rate for each group, instead of trusting one number for everyone."
+  },
+  {
+   "q": "Why doesn't deleting the gender or group column fix the problem?",
+   "a": "Because other information can act as a clue for the group. Such a clue is called a proxy. A club name, a school, a postcode or a gap in someone's work history can all hint at a person's group. In the true story, the word women's, as in women's chess club, was a proxy. The AI never needed a gender column to find the pattern. So hiding the group is not enough. You have to test the results group by group, before the system is used and while it is in use."
+  },
+  {
+   "q": "What was the Gender Shades study?",
+   "a": "In 2018, researchers Joy Buolamwini and Timnit Gebru tested three commercial systems that guessed a person's gender from a photo. For lighter-skinned men, the worst error rate was 0.8%, less than one percent. For darker-skinned women, the error rate reached 34.7% for one system, more than one wrong guess in three. A likely reason is that the photos used to build such systems contained far fewer darker-skinned women. The lesson: an AI is usually best at the people it saw most often while it learned, so always ask who might be missing from the data."
+  },
+  {
+   "q": "What happens to what I type into a chatbot?",
+   "a": "Your message is sent over the internet to the company's computers, because that is where the model runs. Depending on the service and your settings, your chats may be stored, some may be reviewed by staff for safety, and they may be used to train future models. Many services let you switch off training on your chats or delete your history, so it is worth finding those settings. A simple test from the lesson: would you be happy for a stranger to read this? If not, do not paste it."
+  },
+  {
+   "q": "What is safe to share with a chatbot, and what isn't?",
+   "a": "Use the lesson's traffic light. Green, fine to share: general questions, public information, and your own writing that is not private. Amber, think first: work or school documents; check the rules where you are and remove personal details. Red, do not share: passwords, bank and card numbers, ID numbers, and private information about other people, such as their health. Be extra careful with other people's details, because they cannot agree to what you share about them."
+  },
+  {
+   "q": "How do I remove personal details before asking for help?",
+   "a": "Replace each detail that could identify someone with something general. In the lesson's made-up note, the name became a client, the age 43 became in her forties, the home address became lives locally, and type 2 diabetes became a long-term condition. That is four personal details removed. The chatbot can still help you with the wording of the reminder, but nobody can be identified from what you pasted. Do this before you paste, not after: once text is sent, you cannot take it back."
+  },
+  {
+   "q": "How do I check an answer from a chatbot?",
+   "a": "Use the lesson's four steps. One: pull out the claims; each fact is a separate claim. Two: check each claim somewhere else, such as a textbook, an official website or a trusted encyclopaedia. Three: check the numbers; do they add up, and are the units right? Four: check the sources; does the reference exist, and does it say that? In the Eiffel Tower example, opened in 1889 and about 330 metres tall checked out. Building started in 1887, so it took about two years, not ten. And the reference was invented."
+  },
+  {
+   "q": "Why can't I just ask the chatbot whether it is sure?",
+   "a": "Because asking 'are you sure?' is not a check. The chatbot answers that question the same way it answers everything else: by predicting a likely reply. Sometimes it apologises and changes an answer that was correct. Sometimes it confidently repeats an answer that was wrong. Neither tells you what is true. A real check uses a source outside the chatbot, such as a textbook, an official website or the original reference."
+  },
+  {
+   "q": "If an AI tool makes a mistake, who is responsible?",
+   "a": "The person who chose to use it and acted on it. In 2023, lawyers in New York filed court papers that cited cases a chatbot had invented, and the judge fined them. The court held the lawyers responsible, not the chatbot. So match your checking to the stakes: use AI freely for low-stakes things like party ideas, check facts and make the words your own for homework or a work email, and for health, money, the law or safety use it as a starting point at most and ask a qualified person. And be honest: follow your school's or workplace's rules and say when AI helped."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Using AI Responsibly: Bias, Privacy and Checking Answers! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
