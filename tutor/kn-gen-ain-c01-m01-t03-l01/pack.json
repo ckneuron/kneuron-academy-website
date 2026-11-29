@@ -1,0 +1,1426 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-29T00:41:13",
+ "code": "KN-GEN-AIN-C01-M01-T03-L01",
+ "title": "Neural Networks Without the Maths",
+ "video_title": "Neural Networks Without the Maths: Neurons, Layers and How They Learn | AI for Beginners",
+ "summary": "Inside every face-unlock and chatbot is a neural network, and every piece of it does primary-school arithmetic: multiply, add, compare. This beginner's lesson builds one artificial neuron (weights, bias, activation) for a spam filter, shows what one neuron can't do and why hidden layers fix it, counts the 79,510 numbers in a small handwritten-digit network, trains a neuron live with gradient descent, and explains back-propagation without equations. Ends with strengths, limits, five myths and practice questions.",
+ "course": "AI Foundations for Everyone",
+ "module": "What AI is",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; multiplying and adding whole numbers only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what one artificial neuron does: multiply each input by its weight, add the results and the bias, and pass the total through an activation; interpret the sign and size of weights and the bias."
+  },
+  {
+   "id": "O2",
+   "text": "Describe how neurons are arranged in input, hidden and output layers, count the weights and biases of a fully connected network, and explain why hidden layers let a network learn patterns one neuron cannot."
+  },
+  {
+   "id": "O3",
+   "text": "Explain in plain words how a network learns its weights: a forward pass, the loss, back-propagation to find each weight's nudge, and small gradient-descent steps repeated over many examples and epochs."
+  },
+  {
+   "id": "O4",
+   "text": "Recognise what neural networks do well and where they fail (data and computing needs, explainability, confident errors, learned bias), and correct common myths about them."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T01-L01 Understanding Artificial Intelligence from Scratch (layers and weights named) and KN-GEN-AIN-C01-M01-T02-L01 How Machines Learn (the loss, gradient descent, the learning rate, overfitting).",
+ "next_lesson": "KN-GEN-AIN-C01-M01-T04-L01 How chatbots generate text. Sources (consulted, not reproduced): Russell & Norvig, Artificial Intelligence: A Modern Approach, 4th ed. (Pearson, 2020), ch. 21 \"Deep Learning\" (units, weights and biases, activation functions, layers, feedforward networks, back-propagation); Goodfellow, Bengio & Courville, Deep Learning (MIT Press, 2016), ch. 6 (deep feedforward networks, hidden units, 6.5 back-propagation); Rumelhart, Hinton & Williams (1986), Nature 323, 533-536 (back-propagation); LeCun et al. (1998), Proc. IEEE 86(11) 2278-2324 (handwritten digits, 28 x 28 pixel images); Google Machine Learning Crash Course, \"Neural networks\" unit. ILLUSTRATIVE (said in narration and badged): the spam-neuron weights, the twelve training emails, the digit scores and the plant example are invented for teaching. Every number shown or spoken is computed in scenes.py and checked in facts.py. SIMPLIFIED (badged): the step 'switch'; the tidy edges -> strokes -> digits picture of what layers detect; the soup analogy for back-propagation.",
+ "misconceptions": [
+  "a neural network is a digital brain",
+  "programmers write the weights",
+  "every neuron has a clear human meaning",
+  "bigger networks are always better",
+  "a confident answer is a correct one"
+ ],
+ "references": "All references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.467
+  },
+  {
+   "name": "hook",
+   "title": "Multiply, add, compare",
+   "start": 7.467,
+   "end": 37.104
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 37.104,
+   "end": 54.168
+  },
+  {
+   "name": "recap",
+   "title": "Reminder from lessons 1 and 2",
+   "start": 54.168,
+   "end": 75.008
+  },
+  {
+   "name": "neuron",
+   "title": "One artificial neuron",
+   "start": 75.008,
+   "end": 145.335
+  },
+  {
+   "name": "weights",
+   "title": "What weights and bias mean",
+   "start": 145.335,
+   "end": 183.016
+  },
+  {
+   "name": "activation",
+   "title": "The activation",
+   "start": 183.016,
+   "end": 232.355
+  },
+  {
+   "name": "limit",
+   "title": "What one neuron can't do",
+   "start": 232.355,
+   "end": 292.901
+  },
+  {
+   "name": "layers",
+   "title": "Layers",
+   "start": 292.901,
+   "end": 323.316
+  },
+  {
+   "name": "digits",
+   "title": "Reading handwritten digits",
+   "start": 323.316,
+   "end": 399.295
+  },
+  {
+   "name": "training",
+   "title": "Learning the weights",
+   "start": 399.295,
+   "end": 454.664
+  },
+  {
+   "name": "backprop",
+   "title": "Back-propagation",
+   "start": 454.664,
+   "end": 509.531
+  },
+  {
+   "name": "strengths",
+   "title": "Strengths and limits",
+   "start": 509.531,
+   "end": 558.651
+  },
+  {
+   "name": "mistakes",
+   "title": "Common myths",
+   "start": 558.651,
+   "end": 599.044
+  },
+  {
+   "name": "together",
+   "title": "Putting it together",
+   "start": 599.044,
+   "end": 656.449
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 656.449,
+   "end": 691.826
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 691.826,
+   "end": 794.492
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 794.492,
+   "end": 817.255
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.77,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: neural networks, without the maths."
+  },
+  {
+   "t0": 7.82,
+   "t1": 14.58,
+   "scene": "hook",
+   "text": "Your phone recognises your face in a fraction of a second. A chatbot writes a whole paragraph for you."
+  },
+  {
+   "t0": 15.08,
+   "t1": 17.34,
+   "scene": "hook",
+   "text": "Inside both, there's a neural network."
+  },
+  {
+   "t0": 17.84,
+   "t1": 24.0,
+   "scene": "hook",
+   "text": "It sounds mysterious. But zoom in, and every part of it does something you learned at primary school."
+  },
+  {
+   "t0": 24.5,
+   "t1": 26.38,
+   "scene": "hook",
+   "text": "Multiply. Add. Compare."
+  },
+  {
+   "t0": 27.68,
+   "t1": 36.0,
+   "scene": "hook",
+   "text": "By the end of this lesson, you'll be able to work out what a piece of a neural network does, with just a pencil."
+  },
+  {
+   "t0": 37.45,
+   "t1": 39.26,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 39.76,
+   "t1": 42.22,
+   "scene": "objectives",
+   "text": "explain what one artificial neuron does;"
+  },
+  {
+   "t0": 42.72,
+   "t1": 46.6,
+   "scene": "objectives",
+   "text": "describe how neurons are stacked into layers, and why that matters;"
+  },
+  {
+   "t0": 47.1,
+   "t1": 49.51,
+   "scene": "objectives",
+   "text": "explain how a network learns its own weights;"
+  },
+  {
+   "t0": 50.01,
+   "t1": 53.07,
+   "scene": "objectives",
+   "text": "and say what neural networks do well, and where they fail."
+  },
+  {
+   "t0": 54.52,
+   "t1": 64.9,
+   "scene": "recap",
+   "text": "First, two reminders. In lesson one, we met the words layers and weights. In lesson two, we saw the loss: one number that says how wrong a model is."
+  },
+  {
+   "t0": 65.4,
+   "t1": 73.91,
+   "scene": "recap",
+   "text": "And we saw gradient descent: lowering the loss with small steps downhill. Keep those two ideas in mind. We'll need them later."
+  },
+  {
+   "t0": 75.36,
+   "t1": 80.91,
+   "scene": "neuron",
+   "text": "Let's build one artificial neuron. Its job: look at an email, and say whether it's spam."
+  },
+  {
+   "t0": 81.41,
+   "t1": 93.86,
+   "scene": "neuron",
+   "text": "It receives three inputs. Does the email contain the word winner? One for yes, zero for no. Is the sender unknown? Again, one or zero. And how many links does it have?"
+  },
+  {
+   "t0": 94.36,
+   "t1": 102.26,
+   "scene": "neuron",
+   "text": "Each input has a weight. Think of a weight as a volume knob. It says how much that input matters."
+  },
+  {
+   "t0": 102.76,
+   "t1": 108.47,
+   "scene": "neuron",
+   "text": "Here, winner has a weight of three. Unknown sender, two. And each link, a half."
+  },
+  {
+   "t0": 108.97,
+   "t1": 114.53,
+   "scene": "neuron",
+   "text": "Now an email arrives. It says winner, the sender is unknown, and it has four links."
+  },
+  {
+   "t0": 115.03,
+   "t1": 122.95,
+   "scene": "neuron",
+   "text": "Multiply each input by its weight. One times three is three. One times two is two. Four times a half is two."
+  },
+  {
+   "t0": 123.45,
+   "t1": 131.31,
+   "scene": "neuron",
+   "text": "Add them up: seven. Then the neuron adds one more number, called the bias. Here it's minus four. So the total is three."
+  },
+  {
+   "t0": 131.81,
+   "t1": 144.24,
+   "scene": "neuron",
+   "text": "The total is above zero, so the neuron fires: spam. And that's it. Multiply, add, compare. These weights are illustrative, but real neurons work exactly like this."
+  },
+  {
+   "t0": 145.69,
+   "t1": 147.86,
+   "scene": "weights",
+   "text": "What do the weights and the bias really mean?"
+  },
+  {
+   "t0": 148.36,
+   "t1": 157.12,
+   "scene": "weights",
+   "text": "A positive weight pushes the answer towards yes. A bigger weight pushes harder. A weight of zero means the input is ignored."
+  },
+  {
+   "t0": 157.62,
+   "t1": 166.73,
+   "scene": "weights",
+   "text": "A negative weight pushes towards no. Suppose we add a fourth input: is the sender in your contacts? Give it a weight of minus six."
+  },
+  {
+   "t0": 167.23,
+   "t1": 173.4,
+   "scene": "weights",
+   "text": "If that same email came from a contact, the total drops from three to minus three. Not spam."
+  },
+  {
+   "t0": 173.9,
+   "t1": 181.92,
+   "scene": "weights",
+   "text": "And the bias sets how easily the neuron fires. At minus four, it needs quite a lot of evidence before it says yes."
+  },
+  {
+   "t0": 183.37,
+   "t1": 187.92,
+   "scene": "activation",
+   "text": "That last step, turning the total into an answer, is called the activation."
+  },
+  {
+   "t0": 188.42,
+   "t1": 193.54,
+   "scene": "activation",
+   "text": "The simplest activation is a switch. Above zero: on. Otherwise: off."
+  },
+  {
+   "t0": 194.04,
+   "t1": 204.09,
+   "scene": "activation",
+   "text": "But a switch can't say how sure it is. So many networks use a dimmer instead. A smooth curve turns any total into a score between zero and one."
+  },
+  {
+   "t0": 204.59,
+   "t1": 208.88,
+   "scene": "activation",
+   "text": "Our total of three becomes about point nine five. Very likely spam."
+  },
+  {
+   "t0": 209.38,
+   "t1": 220.43,
+   "scene": "activation",
+   "text": "A second email has no winner, an unknown sender and one link. Its total is minus one and a half. On the dimmer, that's about point one eight. Probably fine."
+  },
+  {
+   "t0": 220.93,
+   "t1": 231.25,
+   "scene": "activation",
+   "text": "Modern networks often use an even simpler activation: keep a positive total, and turn a negative one into zero. The idea is the same."
+  },
+  {
+   "t0": 232.71,
+   "t1": 238.36,
+   "scene": "limit",
+   "text": "So, one neuron can make a decision. But it has a limit. Let's see it."
+  },
+  {
+   "t0": 238.86,
+   "t1": 248.21,
+   "scene": "limit",
+   "text": "Imagine a neuron that reads the temperature, and should say whether a room feels comfortable. Say, between eighteen and twenty six degrees."
+  },
+  {
+   "t0": 248.71,
+   "t1": 257.14,
+   "scene": "limit",
+   "text": "One neuron can only say: above a line, or below it. Above eighteen? It also says yes to a sweltering thirty five."
+  },
+  {
+   "t0": 257.64,
+   "t1": 262.32,
+   "scene": "limit",
+   "text": "There's no single cut that keeps the middle and rejects both ends."
+  },
+  {
+   "t0": 262.82,
+   "t1": 269.99,
+   "scene": "limit",
+   "text": "The fix is teamwork. One neuron checks: warmer than eighteen? A second checks: cooler than twenty six?"
+  },
+  {
+   "t0": 270.49,
+   "t1": 274.9,
+   "scene": "limit",
+   "text": "Then a third neuron combines them. It fires only when both say yes."
+  },
+  {
+   "t0": 275.4,
+   "t1": 284.3,
+   "scene": "limit",
+   "text": "Try ten degrees: only the second says yes. No. Twenty two: both say yes. Comfortable. Thirty: only the first. No."
+  },
+  {
+   "t0": 284.8,
+   "t1": 291.8,
+   "scene": "limit",
+   "text": "The first two neurons are hidden in the middle. And together, the three can do what no single neuron can."
+  },
+  {
+   "t0": 293.25,
+   "t1": 296.44,
+   "scene": "layers",
+   "text": "That's a neural network: neurons arranged in layers."
+  },
+  {
+   "t0": 296.94,
+   "t1": 304.71,
+   "scene": "layers",
+   "text": "The input layer takes in the data. The output layer gives the answer. And the layers in between are called hidden layers."
+  },
+  {
+   "t0": 305.21,
+   "t1": 315.84,
+   "scene": "layers",
+   "text": "Every neuron in one layer passes its result to the neurons in the next. Information flows forward, from input to output. That's called a forward pass."
+  },
+  {
+   "t0": 316.34,
+   "t1": 322.22,
+   "scene": "layers",
+   "text": "A network with many hidden layers is called deep. That's where the name deep learning comes from."
+  },
+  {
+   "t0": 323.67,
+   "t1": 329.94,
+   "scene": "digits",
+   "text": "Let's look at a real kind of task: reading handwritten digits, like the numbers on an envelope."
+  },
+  {
+   "t0": 330.44,
+   "t1": 338.83,
+   "scene": "digits",
+   "text": "Each image is a grid of twenty eight by twenty eight pixels. That's seven hundred and eighty four inputs, one for each pixel's brightness."
+  },
+  {
+   "t0": 339.33,
+   "t1": 346.87,
+   "scene": "digits",
+   "text": "Say there's one hidden layer of one hundred neurons, and ten outputs, one for each digit from zero to nine."
+  },
+  {
+   "t0": 347.37,
+   "t1": 359.11,
+   "scene": "digits",
+   "text": "Every input connects to every hidden neuron, and every hidden neuron to every output. Count the weights, add the biases, and you get seventy nine thousand, five hundred and ten numbers."
+  },
+  {
+   "t0": 359.61,
+   "t1": 368.23,
+   "scene": "digits",
+   "text": "Now feed in this handwritten seven. The seven output gets the highest score: point eight three. The network's answer is seven."
+  },
+  {
+   "t0": 368.73,
+   "t1": 376.44,
+   "scene": "digits",
+   "text": "Notice the one output gets point zero nine. A seven and a one can look alike. These scores are illustrative."
+  },
+  {
+   "t0": 376.94,
+   "t1": 388.01,
+   "scene": "digits",
+   "text": "What do the hidden neurons detect? It's often said that early layers respond to simple things, like edges, and later layers to bigger shapes, like loops and strokes."
+  },
+  {
+   "t0": 388.51,
+   "t1": 398.19,
+   "scene": "digits",
+   "text": "That's a useful picture, but a simplified one. Nobody tells a network what to look for. It finds its own features, and they're often not so neat."
+  },
+  {
+   "t0": 399.64,
+   "t1": 404.48,
+   "scene": "training",
+   "text": "Which brings us to the big question. Almost eighty thousand weights. Who chooses them?"
+  },
+  {
+   "t0": 405.77,
+   "t1": 410.99,
+   "scene": "training",
+   "text": "Nobody does. The network learns them, using the same loop you saw in lesson two."
+  },
+  {
+   "t0": 411.49,
+   "t1": 419.56,
+   "scene": "training",
+   "text": "Let's train our spam neuron for real, on twelve labelled emails. At the start, every weight and the bias are zero."
+  },
+  {
+   "t0": 420.06,
+   "t1": 428.31,
+   "scene": "training",
+   "text": "So it says point five, fifty fifty, for every email. Its loss, the average distance from the right answer, is point five."
+  },
+  {
+   "t0": 428.81,
+   "t1": 436.67,
+   "scene": "training",
+   "text": "Each round, it makes its predictions, measures the loss, and nudges every weight a little downhill. That's gradient descent."
+  },
+  {
+   "t0": 437.17,
+   "t1": 444.89,
+   "scene": "training",
+   "text": "Watch the loss fall. After three hundred rounds, it's about point one, and the neuron gets all twelve emails right."
+  },
+  {
+   "t0": 445.39,
+   "t1": 453.56,
+   "scene": "training",
+   "text": "And look at the weights it found by itself. Winner and unknown sender ended up with the biggest weights. Nobody typed them in."
+  },
+  {
+   "t0": 455.01,
+   "t1": 464.67,
+   "scene": "backprop",
+   "text": "With one neuron, it's easy to see which way to nudge each weight. But in a deep network, who's to blame for a wrong answer?"
+  },
+  {
+   "t0": 465.17,
+   "t1": 473.38,
+   "scene": "backprop",
+   "text": "The answer is a method called back-propagation. It starts at the output, with the error, and works backwards, layer by layer."
+  },
+  {
+   "t0": 473.88,
+   "t1": 481.86,
+   "scene": "backprop",
+   "text": "For every single weight, it works out which way to nudge it, and how much, to make the loss a little smaller."
+  },
+  {
+   "t0": 482.36,
+   "t1": 490.48,
+   "scene": "backprop",
+   "text": "Picture a cook tasting a soup that's too salty, and working back through the recipe to find which ingredients did the most damage."
+  },
+  {
+   "t0": 490.98,
+   "t1": 498.58,
+   "scene": "backprop",
+   "text": "The limit of that picture: back-propagation doesn't guess. It calculates the exact nudge, for millions of weights at once."
+  },
+  {
+   "t0": 499.08,
+   "t1": 508.43,
+   "scene": "backprop",
+   "text": "Then gradient descent takes a small step. Repeat with thousands of examples, for many epochs, and the network slowly gets good at its job."
+  },
+  {
+   "t0": 509.88,
+   "t1": 517.98,
+   "scene": "strengths",
+   "text": "So what are neural networks good at? Finding patterns in huge amounts of messy data: images, sound, and text."
+  },
+  {
+   "t0": 518.48,
+   "t1": 524.17,
+   "scene": "strengths",
+   "text": "They recognise faces, turn speech into text, translate languages, and power chatbots."
+  },
+  {
+   "t0": 524.67,
+   "t1": 530.76,
+   "scene": "strengths",
+   "text": "But they have real limits. They usually need a lot of examples, and a lot of computing power."
+  },
+  {
+   "t0": 531.26,
+   "t1": 540.1,
+   "scene": "strengths",
+   "text": "It's hard to explain why a network gave a particular answer. Its knowledge is spread across thousands, or billions, of numbers."
+  },
+  {
+   "t0": 540.6,
+   "t1": 548.84,
+   "scene": "strengths",
+   "text": "And it can be confidently wrong. A network trained only on daytime photos may fail at night, and still give a high score."
+  },
+  {
+   "t0": 549.34,
+   "t1": 557.55,
+   "scene": "strengths",
+   "text": "Finally, a network learns whatever is in its data, including unfair patterns. We'll come back to that in lesson five."
+  },
+  {
+   "t0": 559.0,
+   "t1": 560.83,
+   "scene": "mistakes",
+   "text": "Let's clear up five common myths."
+  },
+  {
+   "t0": 561.33,
+   "t1": 570.91,
+   "scene": "mistakes",
+   "text": "One. A neural network is a digital brain. No. It was loosely inspired by the brain, but each neuron is just a little arithmetic."
+  },
+  {
+   "t0": 571.41,
+   "t1": 576.01,
+   "scene": "mistakes",
+   "text": "Two. Programmers write the weights. No. The weights are learned from examples."
+  },
+  {
+   "t0": 576.51,
+   "t1": 582.75,
+   "scene": "mistakes",
+   "text": "Three. Every neuron has a clear meaning. Not usually. Learned features are often hard to describe."
+  },
+  {
+   "t0": 583.25,
+   "t1": 590.43,
+   "scene": "mistakes",
+   "text": "Four. Bigger is always better. No. A bigger network needs more data and power, and can still overfit."
+  },
+  {
+   "t0": 590.93,
+   "t1": 597.94,
+   "scene": "mistakes",
+   "text": "Five. A confident answer is a correct one. No. A high score is not a guarantee. Always check."
+  },
+  {
+   "t0": 599.39,
+   "t1": 605.1,
+   "scene": "together",
+   "text": "Let's put it together, with a neuron that decides whether to water a plant today."
+  },
+  {
+   "t0": 605.6,
+   "t1": 615.28,
+   "scene": "together",
+   "text": "Its inputs: how dry the soil is, on a scale from zero to ten. Is it sunny, one or zero? And did it rain yesterday, one or zero?"
+  },
+  {
+   "t0": 615.78,
+   "t1": 620.76,
+   "scene": "together",
+   "text": "The weights are one, two, and minus three. The bias is minus six."
+  },
+  {
+   "t0": 621.26,
+   "t1": 626.95,
+   "scene": "together",
+   "text": "Monday: the soil dryness is five, it's sunny, no rain yesterday. What does the neuron say?"
+  },
+  {
+   "t0": 628.95,
+   "t1": 637.71,
+   "scene": "together",
+   "text": "Five times one is five. Plus two for the sun. Minus six for the bias. Total: one. Above zero, so water the plant."
+  },
+  {
+   "t0": 638.21,
+   "t1": 648.18,
+   "scene": "together",
+   "text": "Tuesday: dryness six, sunny, but it rained yesterday. Six, plus two, minus three, minus six: minus one. Below zero. Don't water."
+  },
+  {
+   "t0": 648.68,
+   "t1": 655.35,
+   "scene": "together",
+   "text": "Notice the negative weight on rain. That's the neuron saying: rain yesterday is evidence against watering."
+  },
+  {
+   "t0": 656.8,
+   "t1": 657.7,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 658.2,
+   "t1": 666.02,
+   "scene": "summary",
+   "text": "A neuron multiplies each input by its weight, adds them up with a bias, and passes the total through an activation."
+  },
+  {
+   "t0": 666.52,
+   "t1": 675.15,
+   "scene": "summary",
+   "text": "Neurons are arranged in layers: input, hidden and output. Hidden layers let a network learn patterns one neuron can't."
+  },
+  {
+   "t0": 675.65,
+   "t1": 683.08,
+   "scene": "summary",
+   "text": "The weights are learned: forward pass, loss, back-propagation, and a small gradient-descent step, again and again."
+  },
+  {
+   "t0": 683.58,
+   "t1": 690.73,
+   "scene": "summary",
+   "text": "Neural networks are powerful with lots of data, but they're hard to explain, and they can be confidently wrong."
+  },
+  {
+   "t0": 692.18,
+   "t1": 696.06,
+   "scene": "practice",
+   "text": "Time to check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 696.56,
+   "t1": 707.11,
+   "scene": "practice",
+   "text": "Question one. A neuron has two inputs, both equal to one. The weights are four and two, and the bias is minus three. What's the total, and does it fire?"
+  },
+  {
+   "t0": 714.61,
+   "t1": 718.87,
+   "scene": "practice",
+   "text": "Four plus two, minus three, is three. Above zero, so it fires."
+  },
+  {
+   "t0": 719.37,
+   "t1": 726.91,
+   "scene": "practice",
+   "text": "Question two. Why can't a single neuron say whether a room is comfortable, between eighteen and twenty six degrees?"
+  },
+  {
+   "t0": 734.41,
+   "t1": 744.82,
+   "scene": "practice",
+   "text": "One neuron can only make one cut: above or below. The comfortable range has two edges, so it takes two hidden neurons, and one to combine them."
+  },
+  {
+   "t0": 745.32,
+   "t1": 757.37,
+   "scene": "practice",
+   "text": "Question three. A network has four inputs, one hidden layer of three neurons, and two outputs. Every neuron connects to every neuron in the next layer. How many weights are there?"
+  },
+  {
+   "t0": 764.87,
+   "t1": 769.66,
+   "scene": "practice",
+   "text": "Four times three is twelve, plus three times two is six. Eighteen weights."
+  },
+  {
+   "t0": 770.16,
+   "t1": 774.82,
+   "scene": "practice",
+   "text": "Question four. Who sets the weights in a neural network, and how?"
+  },
+  {
+   "t0": 782.32,
+   "t1": 793.39,
+   "scene": "practice",
+   "text": "Nobody sets them by hand. The network learns them: it predicts, measures the loss, back-propagation finds the nudges, and gradient descent takes small steps."
+  },
+  {
+   "t0": 794.84,
+   "t1": 800.27,
+   "scene": "outro",
+   "text": "Well done. You can now open up a neural network, and see the simple arithmetic inside."
+  },
+  {
+   "t0": 800.77,
+   "t1": 805.25,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: how chatbots generate text."
+  },
+  {
+   "t0": 805.75,
+   "t1": 811.12,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 811.62,
+   "t1": 814.36,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: neural networks, without the maths."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Multiply, add, compare (0:07)",
+   "t0": 7.467,
+   "text": "Your phone recognises your face in a fraction of a second. A chatbot writes a whole paragraph for you. Inside both, there's a neural network. It sounds mysterious. But zoom in, and every part of it does something you learned at primary school. Multiply. Add. Compare. By the end of this lesson, you'll be able to work out what a piece of a neural network does, with just a pencil."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:37)",
+   "t0": 37.104,
+   "text": "In this lesson, you will learn to: explain what one artificial neuron does; describe how neurons are stacked into layers, and why that matters; explain how a network learns its own weights; and say what neural networks do well, and where they fail."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Reminder from lessons 1 and 2 (0:54)",
+   "t0": 54.168,
+   "text": "First, two reminders. In lesson one, we met the words layers and weights. In lesson two, we saw the loss: one number that says how wrong a model is. And we saw gradient descent: lowering the loss with small steps downhill. Keep those two ideas in mind. We'll need them later."
+  },
+  {
+   "id": "video:neuron",
+   "kind": "video",
+   "title": "Video, One artificial neuron (1:15)",
+   "t0": 75.008,
+   "text": "Let's build one artificial neuron. Its job: look at an email, and say whether it's spam. It receives three inputs. Does the email contain the word winner? One for yes, zero for no. Is the sender unknown? Again, one or zero. And how many links does it have? Each input has a weight. Think of a weight as a volume knob. It says how much that input matters. Here, winner has a weight of three. Unknown sender, two. And each link, a half. Now an email arrives. It says winner, the sender is unknown, and it has four links. Multiply each input by its weight. One times three is three. One times two is two. Four times a half is two. Add them up: seven. Then the neuron adds one more number, called the bias. Here it's minus four. So the total is three. The total is above zero, so the neuron fires: spam. And that's it. Multiply, add, compare. These weights are illustrative, but real neurons work exactly like this."
+  },
+  {
+   "id": "video:weights",
+   "kind": "video",
+   "title": "Video, What weights and bias mean (2:25)",
+   "t0": 145.335,
+   "text": "What do the weights and the bias really mean? A positive weight pushes the answer towards yes. A bigger weight pushes harder. A weight of zero means the input is ignored. A negative weight pushes towards no. Suppose we add a fourth input: is the sender in your contacts? Give it a weight of minus six. If that same email came from a contact, the total drops from three to minus three. Not spam. And the bias sets how easily the neuron fires. At minus four, it needs quite a lot of evidence before it says yes."
+  },
+  {
+   "id": "video:activation",
+   "kind": "video",
+   "title": "Video, The activation (3:03)",
+   "t0": 183.016,
+   "text": "That last step, turning the total into an answer, is called the activation. The simplest activation is a switch. Above zero: on. Otherwise: off. But a switch can't say how sure it is. So many networks use a dimmer instead. A smooth curve turns any total into a score between zero and one. Our total of three becomes about point nine five. Very likely spam. A second email has no winner, an unknown sender and one link. Its total is minus one and a half. On the dimmer, that's about point one eight. Probably fine. Modern networks often use an even simpler activation: keep a positive total, and turn a negative one into zero. The idea is the same."
+  },
+  {
+   "id": "video:limit",
+   "kind": "video",
+   "title": "Video, What one neuron can't do (3:52)",
+   "t0": 232.355,
+   "text": "So, one neuron can make a decision. But it has a limit. Let's see it. Imagine a neuron that reads the temperature, and should say whether a room feels comfortable. Say, between eighteen and twenty six degrees. One neuron can only say: above a line, or below it. Above eighteen? It also says yes to a sweltering thirty five. There's no single cut that keeps the middle and rejects both ends. The fix is teamwork. One neuron checks: warmer than eighteen? A second checks: cooler than twenty six? Then a third neuron combines them. It fires only when both say yes. Try ten degrees: only the second says yes. No. Twenty two: both say yes. Comfortable. Thirty: only the first. No. The first two neurons are hidden in the middle. And together, the three can do what no single neuron can."
+  },
+  {
+   "id": "video:layers",
+   "kind": "video",
+   "title": "Video, Layers (4:52)",
+   "t0": 292.901,
+   "text": "That's a neural network: neurons arranged in layers. The input layer takes in the data. The output layer gives the answer. And the layers in between are called hidden layers. Every neuron in one layer passes its result to the neurons in the next. Information flows forward, from input to output. That's called a forward pass. A network with many hidden layers is called deep. That's where the name deep learning comes from."
+  },
+  {
+   "id": "video:digits",
+   "kind": "video",
+   "title": "Video, Reading handwritten digits (5:23)",
+   "t0": 323.316,
+   "text": "Let's look at a real kind of task: reading handwritten digits, like the numbers on an envelope. Each image is a grid of twenty eight by twenty eight pixels. That's seven hundred and eighty four inputs, one for each pixel's brightness. Say there's one hidden layer of one hundred neurons, and ten outputs, one for each digit from zero to nine. Every input connects to every hidden neuron, and every hidden neuron to every output. Count the weights, add the biases, and you get seventy nine thousand, five hundred and ten numbers. Now feed in this handwritten seven. The seven output gets the highest score: point eight three. The network's answer is seven. Notice the one output gets point zero nine. A seven and a one can look alike. These scores are illustrative. What do the hidden neurons detect? It's often said that early layers respond to simple things, like edges, and later layers to bigger shapes, like loops and strokes. That's a useful picture, but a simplified one. Nobody tells a network what to look for. It finds its own features, and they're often not so neat."
+  },
+  {
+   "id": "video:training",
+   "kind": "video",
+   "title": "Video, Learning the weights (6:39)",
+   "t0": 399.295,
+   "text": "Which brings us to the big question. Almost eighty thousand weights. Who chooses them? Nobody does. The network learns them, using the same loop you saw in lesson two. Let's train our spam neuron for real, on twelve labelled emails. At the start, every weight and the bias are zero. So it says point five, fifty fifty, for every email. Its loss, the average distance from the right answer, is point five. Each round, it makes its predictions, measures the loss, and nudges every weight a little downhill. That's gradient descent. Watch the loss fall. After three hundred rounds, it's about point one, and the neuron gets all twelve emails right. And look at the weights it found by itself. Winner and unknown sender ended up with the biggest weights. Nobody typed them in."
+  },
+  {
+   "id": "video:backprop",
+   "kind": "video",
+   "title": "Video, Back-propagation (7:34)",
+   "t0": 454.664,
+   "text": "With one neuron, it's easy to see which way to nudge each weight. But in a deep network, who's to blame for a wrong answer? The answer is a method called back-propagation. It starts at the output, with the error, and works backwards, layer by layer. For every single weight, it works out which way to nudge it, and how much, to make the loss a little smaller. Picture a cook tasting a soup that's too salty, and working back through the recipe to find which ingredients did the most damage. The limit of that picture: back-propagation doesn't guess. It calculates the exact nudge, for millions of weights at once. Then gradient descent takes a small step. Repeat with thousands of examples, for many epochs, and the network slowly gets good at its job."
+  },
+  {
+   "id": "video:strengths",
+   "kind": "video",
+   "title": "Video, Strengths and limits (8:29)",
+   "t0": 509.531,
+   "text": "So what are neural networks good at? Finding patterns in huge amounts of messy data: images, sound, and text. They recognise faces, turn speech into text, translate languages, and power chatbots. But they have real limits. They usually need a lot of examples, and a lot of computing power. It's hard to explain why a network gave a particular answer. Its knowledge is spread across thousands, or billions, of numbers. And it can be confidently wrong. A network trained only on daytime photos may fail at night, and still give a high score. Finally, a network learns whatever is in its data, including unfair patterns. We'll come back to that in lesson five."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Common myths (9:18)",
+   "t0": 558.651,
+   "text": "Let's clear up five common myths. One. A neural network is a digital brain. No. It was loosely inspired by the brain, but each neuron is just a little arithmetic. Two. Programmers write the weights. No. The weights are learned from examples. Three. Every neuron has a clear meaning. Not usually. Learned features are often hard to describe. Four. Bigger is always better. No. A bigger network needs more data and power, and can still overfit. Five. A confident answer is a correct one. No. A high score is not a guarantee. Always check."
+  },
+  {
+   "id": "video:together",
+   "kind": "video",
+   "title": "Video, Putting it together (9:59)",
+   "t0": 599.044,
+   "text": "Let's put it together, with a neuron that decides whether to water a plant today. Its inputs: how dry the soil is, on a scale from zero to ten. Is it sunny, one or zero? And did it rain yesterday, one or zero? The weights are one, two, and minus three. The bias is minus six. Monday: the soil dryness is five, it's sunny, no rain yesterday. What does the neuron say? Five times one is five. Plus two for the sun. Minus six for the bias. Total: one. Above zero, so water the plant. Tuesday: dryness six, sunny, but it rained yesterday. Six, plus two, minus three, minus six: minus one. Below zero. Don't water. Notice the negative weight on rain. That's the neuron saying: rain yesterday is evidence against watering."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:56)",
+   "t0": 656.449,
+   "text": "Let's recap. A neuron multiplies each input by its weight, adds them up with a bias, and passes the total through an activation. Neurons are arranged in layers: input, hidden and output. Hidden layers let a network learn patterns one neuron can't. The weights are learned: forward pass, loss, back-propagation, and a small gradient-descent step, again and again. Neural networks are powerful with lots of data, but they're hard to explain, and they can be confidently wrong."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (11:31)",
+   "t0": 691.826,
+   "text": "Time to check your understanding. Pause whenever you need more time. Question one. A neuron has two inputs, both equal to one. The weights are four and two, and the bias is minus three. What's the total, and does it fire? Four plus two, minus three, is three. Above zero, so it fires. Question two. Why can't a single neuron say whether a room is comfortable, between eighteen and twenty six degrees? One neuron can only make one cut: above or below. The comfortable range has two edges, so it takes two hidden neurons, and one to combine them. Question three. A network has four inputs, one hidden layer of three neurons, and two outputs. Every neuron connects to every neuron in the next layer. How many weights are there? Four times three is twelve, plus three times two is six. Eighteen weights. Question four. Who sets the weights in a neural network, and how? Nobody sets them by hand. The network learns them: it predicts, measures the loss, back-propagation finds the nudges, and gradient descent takes small steps."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:14)",
+   "t0": 794.492,
+   "text": "Well done. You can now open up a neural network, and see the simple arithmetic inside. Next in AI Foundations for Everyone: how chatbots generate text. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. One artificial neuron",
+   "text": "An artificial neuron takes several numbers in (its inputs), multiplies each by its own weight, adds the results, adds one more number called the bias, and passes the total through an activation that turns it into an answer. Written as one line: total = w1 x x1 + w2 x x2 + ... + bias. Lesson example (a spam neuron): inputs are 'contains the word winner?' (1 or 0), 'sender unknown?' (1 or 0) and the number of links; weights 3, 2 and 0.5; bias -4. For an email with winner, an unknown sender and 4 links: 1 x 3 + 1 x 2 + 4 x 0.5 = 7, plus the bias -4 gives 3. The total is above zero, so a switch-style neuron fires: spam. That is all a single neuron does: multiply, add, compare. A network's power comes from having very many of them, arranged in layers, with weights that are learned."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. What the weights and the bias mean",
+   "text": "A positive weight pushes the answer towards yes; a negative weight pushes towards no; a bigger weight (in size) pushes harder; a weight of zero means the input is ignored. Adding a fourth input, 'sender in your contacts?' with weight -6, turns the same email's total from 3 into -3: not spam. One strong piece of evidence can outweigh several weaker ones. The bias sets how easily the neuron fires. With bias -4, the weighted inputs must add up to more than 4 before the total passes zero, so the neuron needs plenty of evidence. A bias near zero would make it fire much more easily."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The activation",
+   "text": "Step (a switch): on if the total is above zero, otherwise off. Simple, but it cannot say how sure it is. Sigmoid (a dimmer): a smooth S-shaped curve that turns any total into a score between 0 and 1. Total 3 -> about 0.95; total -1.5 (no winner, unknown sender, one link) -> about 0.18; total 0 -> exactly 0.5. ReLU (keep positive): a negative total becomes 0, a positive total is kept as it is. It is the most common choice inside modern deep networks because it is fast and trains well. Whatever its shape, the activation must bend (be non-linear). Section E1 of the extra material shows why."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Layers and the forward pass",
+   "text": "Neurons are arranged in layers. The input layer holds the data (for an image, one number per pixel). The output layer gives the answer (for example, one score per possible digit). The layers in between are hidden layers. In a fully connected (dense) layer, every neuron receives the outputs of every neuron in the previous layer. Computing layer after layer, from input to output, is called a forward pass. Handwritten digits (28 x 28 pixels): 784 inputs, one hidden layer of 100 neurons and 10 outputs give 784 x 100 + 100 x 10 = 79,400 weights and 100 + 10 = 110 biases: 79,510 numbers to learn. Large modern language models have billions. A network with many hidden layers is called deep; training such networks is deep learning. The output with the highest score is the network's answer; in the lesson's illustrative run the 7 output scored 0.83 and the 1 output 0.09 (a 7 and a 1 can look alike)."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Why hidden layers matter",
+   "text": "A single neuron reading one number can only make one cut: 'above a value' or 'below a value'. It cannot say 'comfortable between 18 and 26 degrees', because that range has two edges. Two hidden neurons solve it: one fires when the temperature is above 18, the other when it is below 26; an output neuron fires only when both fire. Checks: 10 degrees -> 0, 1 -> 0 (no); 22 -> 1, 1 -> 1 (yes); 30 -> 1, 0 -> 0 (no). With two inputs, one neuron draws one straight line across the plane; hidden layers combine several lines (and, with smooth activations, curves) into far more complex shapes. In general, hidden layers let a network build complex patterns out of simple pieces. In image networks it is often said that early layers respond to edges and later layers to strokes, loops and whole objects. This is a useful simplification: the features are learned, not programmed, and many are hard to describe in words."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. How a network learns its weights",
+   "text": "Nobody types the weights in. Training starts from small random numbers (or, for the lesson's single neuron, zeros) and repeats the loop from lesson 2: predict (forward pass), measure the loss, find how to nudge each weight, take a small gradient-descent step. Lesson run: one sigmoid neuron trained on twelve labelled emails, learning rate 0.4. At the start every score is 0.5 and the loss (average distance from the label) is 0.5; after 300 rounds the loss is about 0.11 and all 12 emails are classified correctly. The learned weights were about 3.1 (winner), 2.8 (unknown sender), 1.1 per link, with bias -5.1. In a deep network, back-propagation works out each weight's nudge: it starts from the error at the output and works backwards, layer by layer, calculating how much each weight contributed. Gradient descent then changes every weight a little. One pass through all the training data is an epoch; training usually takes many epochs and a great many examples. Lesson 2's warnings still apply: keep a validation set to catch overfitting, and a sealed test set for the final, honest score."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Strengths and limits",
+   "text": "Strengths: finding patterns in huge amounts of messy data (images, sound, text); face recognition, speech to text, translation and chatbots all rely on neural networks. Limits: they usually need many examples and much computing power; their knowledge is spread over very many numbers, so explaining a particular answer is hard; they can be confidently wrong on data unlike their training data (a network trained only on daytime photos may fail at night); they learn whatever is in their data, including unfair patterns (lesson 5)."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, E1. Why the activation must bend",
+   "text": "Suppose a hidden neuron computes h = 2x + 1 and the output computes out = 3h - 2, with no activation. Then out = 3(2x + 1) - 2 = 6x + 1: exactly one neuron with weight 6 and bias 1 (check: x = 2 gives 13 both ways). So without a bending activation, any number of layers collapses into a single weighted sum and can still only make one straight cut. The activation is what lets hidden layers add power."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, E2. Counting weights and biases: a general method",
+   "text": "For fully connected layers of sizes n1, n2, ..., nk: weights = n1 x n2 + n2 x n3 + ... + n(k-1) x nk; biases = n2 + n3 + ... + nk (the input layer has no bias). Examples: 4-3-2 -> 18 weights, 5 biases, 23 numbers. 784-100-10 -> 79,400 weights, 110 biases, 79,510 numbers. 10-8-8-3 -> 168 weights, 19 biases, 187 numbers."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, E3. One learning step for one neuron, by hand",
+   "text": "For a sigmoid neuron trained with the usual classification loss, each weight changes by: - learning rate x (score - label) x input. The bias changes by - learning rate x (score - label). Lesson data, first email (winner 1, unknown 1, links 5, label spam = 1), all weights 0: score = 0.5, score - label = -0.5. With learning rate 0.4: winner weight 0 -> 0.2, unknown weight 0 -> 0.2, link weight 0 -> 1.0, bias 0 -> 0.2. The same email's new total is 5.6, score about 0.996: much closer to 1. Real training averages these nudges over many examples, so a single unusual email cannot drag the weights too far. Back-propagation applies the same idea through every layer."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, E4. A short history",
+   "text": "1958: Rosenblatt's perceptron, a single trainable neuron. 1969: Minsky and Papert analysed the limits of single-layer networks, which cannot learn patterns such as 'exactly one of two inputs is on'. 1986: Rumelhart, Hinton and Williams popularised back-propagation for training hidden layers. 1998: LeCun and colleagues read handwritten digits on 28 x 28 pixel images with a convolutional network. From about 2012, large datasets and graphics processors made deep networks practical at scale."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, E5. Mistakes to avoid",
+   "text": "Saying a network 'understands' or 'thinks': it computes weighted sums. Treating a score of 0.95 as 95% certainty that it is right: scores are often over-confident, especially on unfamiliar data. Assuming every neuron detects something nameable. Forgetting the bias when calculating a total. Counting biases for the input layer (it has none)."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, E6. Real-world applications",
+   "text": "Phones unlock with face recognition; voice assistants turn speech into text; translation services and chatbots generate text (lesson 4); photo apps group pictures by content; quality-control cameras spot faulty products on production lines. In medicine (general education only), networks help flag scans for review by qualified professionals, who make the decisions."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a neuron by hand",
+   "text": "Problem: A 'movie night?' neuron has inputs: friends free (0-5), new film out (1 or 0), early start tomorrow (1 or 0). Weights 1, 2, -3; bias -2; it fires if the total is above 0. (a) Friday: 3 friends free, new film out, no early start. (b) Sunday: 4 friends free, no new film, early start. Solution: (a) 3 x 1 + 1 x 2 + 0 x (-3) + (-2) = 3: above 0, movie night. (b) 4 x 1 + 0 x 2 + 1 x (-3) + (-2) = -1: below 0, no movie night. The negative weight on the early start outweighs one extra friend."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the comfortable-room network",
+   "text": "Problem: Hidden neuron A fires above 18 degrees, hidden neuron B fires below 26 degrees, and the output fires only when both fire. Complete the table for 15, 20 and 28 degrees. Solution: 15: A 0, B 1 -> output 0 (too cold). 20: A 1, B 1 -> output 1 (comfortable). 28: A 1, B 0 -> output 0 (too warm). The output neuron can be a neuron with weights 1 and 1 and bias -1.5: the total is above 0 only when both inputs are 1."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: counting the numbers in a network",
+   "text": "Problem: A fully connected network has 10 inputs, two hidden layers of 8 neurons each, and 3 outputs. How many weights, biases and numbers in total? Solution: Weights: 10 x 8 + 8 x 8 + 8 x 3 = 80 + 64 + 24 = 168. Biases: 8 + 8 + 3 = 19 (none for the input layer). Total: 187 numbers to learn."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: dimmer scores and one learning step",
+   "text": "Problem: (a) Give the sigmoid score for totals -2, 0 and 2. (b) A neuron with all weights and bias at 0 sees a spam email (winner 1, unknown 1, links 5). Using learning rate 0.4, find the new weights after one step. Solution: (a) -2 -> about 0.12; 0 -> 0.5; 2 -> about 0.88 (the curve is symmetric about 0.5). (b) The score is 0.5, so score - label = -0.5. Each weight changes by -0.4 x (-0.5) x input: winner 0.2, unknown 0.2, per link 1.0; bias 0.2. New total 5.6, score about 0.996."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a neural network is a digital brain"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "programmers write the weights"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "every neuron has a clear human meaning"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "bigger networks are always better"
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a confident answer is a correct one"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does one artificial neuron actually do?",
+   "text": "It does three simple things. It multiplies each input by its own weight, adds the results together with one extra number called the bias, and then compares the total with zero, or turns it into a score with an activation. In the lesson, the spam neuron had weights 3, 2 and 0.5 and a bias of -4. For an email with the word winner, an unknown sender and four links, the sum was 1 x 3 + 1 x 2 + 4 x 0.5 = 7, and with the bias the total was 7 - 4 = 3. Three is above zero, so the neuron fired and said spam."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is a weight, in plain words?",
+   "text": "A weight is like a volume knob for one input. It says how much that input matters and in which direction it pushes. A positive weight pushes the answer towards yes, a negative weight pushes towards no, a bigger weight pushes harder, and a weight of zero means the input is ignored. In the lesson, adding the input 'sender is in your contacts' with a weight of -6 turned the same email's total from 3 into -3, so the neuron said not spam. One strong piece of evidence can outweigh several weaker ones."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is the bias for?",
+   "text": "The bias sets how easily the neuron fires. It is added to the weighted sum before the comparison with zero. With a bias of -4, the weighted inputs must add up to more than 4 before the total goes above zero, so the neuron needs plenty of evidence before it says yes. A bias closer to zero would make it fire more easily, and a positive bias would make it lean towards yes even with little evidence. Like the weights, the bias is learned during training."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is an activation, and why are there different kinds?",
+   "text": "The activation turns the neuron's total into its answer. A step activation is a switch: on above zero, off otherwise. A sigmoid is a dimmer: it turns any total into a score between 0 and 1, so the spam email's total of 3 became about 0.95, and a second email with a total of -1.5 became about 0.18. ReLU keeps positive totals and turns negative ones into zero; it is common inside modern networks because it is fast and trains well."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why isn't one neuron enough?",
+   "text": "One neuron can only make one cut: above a value or below it. In the lesson, a room is comfortable between 18 and 26 degrees. A single neuron that says yes above 18 also says yes at a sweltering 35 degrees, and no single cut can keep the middle and reject both ends. The fix is a hidden layer: one neuron checks warmer than 18, another checks cooler than 26, and a third fires only when both say yes. Together they can do what one neuron cannot."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What are input, hidden and output layers?",
+   "text": "The input layer holds the data, for example one number for each pixel of an image. The output layer gives the answer, for example one score for each digit from 0 to 9. The layers in between are hidden layers: they build intermediate features that help the output decide. Information flows forward from input to output, which is called a forward pass. A network with many hidden layers is called deep, which is where the name deep learning comes from."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How did the lesson get 79,510 numbers for the digit network?",
+   "text": "Each image is 28 by 28 pixels, which gives 784 inputs. There is one hidden layer of 100 neurons and 10 outputs. Every input connects to every hidden neuron: 784 x 100 = 78,400 weights. Every hidden neuron connects to every output: 100 x 10 = 1,000 weights. That makes 79,400 weights. Each hidden and output neuron also has a bias: 100 + 10 = 110. Altogether, 79,400 + 110 = 79,510 numbers that the network has to learn."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What did the digit network's scores mean?",
+   "text": "For the handwritten seven, the network gave every digit a score, and the scores add up to 1. The 7 output got the highest score, 0.83, so the network's answer was seven. The 1 output got 0.09, the runner-up, because a seven and a one can look alike. These scores were illustrative, made up for teaching. A high score is not a guarantee that the answer is right: a network can be confidently wrong, especially on images unlike the ones it was trained on."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "If nobody chooses the weights, how are they found?",
+   "text": "They are learned. In the lesson, a spam neuron started with every weight and the bias at zero, so it gave a score of 0.5, fifty fifty, for all twelve emails, and its loss was 0.5. Each round it made predictions, measured the loss and nudged every weight a little downhill with gradient descent. After 300 rounds the loss was about 0.11 and it got all twelve emails right. It found by itself that winner and unknown sender deserved the biggest weights."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is back-propagation?",
+   "text": "Back-propagation is the method that works out, for every weight in a network, which way to nudge it and by how much to make the loss a little smaller. It starts from the error at the output and works backwards, layer by layer, sharing out the blame. The lesson compared it to a cook working back through a recipe to find which ingredients made the soup too salty, but unlike the cook, back-propagation does not guess: it calculates the exact nudges, for millions of weights at once. Gradient descent then takes the step."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Is a neural network like a brain?",
+   "text": "Only loosely. The idea of connected units was inspired by brain cells, but an artificial neuron is just arithmetic: multiply, add, compare. Real brains are far more complex, and a network does not understand or think about what it is doing. Other common myths: programmers do not write the weights, they are learned; individual neurons rarely have a clear human meaning; and bigger networks are not always better, because they need more data and computing power and can still overfit."
+  },
+  {
+   "id": "faq:11",
+   "kind": "faq",
+   "title": "Can you check my answer to the plant example?",
+   "text": "The plant neuron has inputs soil dryness from 0 to 10, sunny (1 or 0) and rained yesterday (1 or 0), with weights 1, 2 and -3 and a bias of -6. On Monday the dryness was 5, it was sunny and there was no rain yesterday: 5 x 1 + 1 x 2 + 0 x (-3) - 6 = 1. One is above zero, so water the plant. On Tuesday the dryness was 6, it was sunny and it rained yesterday: 6 + 2 - 3 - 6 = -1, below zero, so do not water. The negative weight on rain is evidence against watering."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does a single artificial neuron do with its inputs? (a) stores them (b) multiplies each by a weight, adds them and the bias, then applies an activation (c) sorts them",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Spam neuron (weights 3, 2, 0.5; bias -4). An email contains winner, the sender is known, and it has 3 links. Compute the total. Does a switch neuron fire?",
+   "answer": "1 x 3 + 0 x 2 + 3 x 0.5 - 4 = 0.5; fires (spam).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Same neuron. No winner, known sender, 6 links. Compute the total and the decision.",
+   "answer": "0 + 0 + 6 x 0.5 - 4 = -1; does not fire (not spam).",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Same neuron. Winner and unknown sender, but no links. Compute the total, then the sigmoid score to two decimals.",
+   "answer": "3 + 2 + 0 - 4 = 1; sigmoid(1) is about 0.73.",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain what a negative weight and a bias of -4 each tell you about a neuron.",
+   "answer": "A negative weight means that input is evidence against a yes answer (it pushes the total down). A bias of -4 means the weighted inputs must add up to more than 4 before the neuron fires: it needs plenty of evidence.",
+   "steps": [
+    "Negative weight (2); bias as firing threshold (2)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "comparison",
+   "question": "Compare the step, sigmoid and ReLU activations: what does each output, and when is a sigmoid more useful than a step?",
+   "answer": "Step: 0 or 1 (off/on). Sigmoid: a score between 0 and 1. ReLU: 0 for negative totals, the total itself for positive ones. A sigmoid is more useful when you need to know how sure the neuron is (a score, not just yes/no) and for learning with small smooth changes.",
+   "steps": [
+    "Each activation (1 each); when sigmoid helps (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Design a neuron with three inputs for a decision of your choice. Give the weights and bias, justify their signs and sizes, and compute the output for two different situations.",
+   "answer": "Model answer: clear inputs on sensible scales; weights whose signs match evidence for/against and sizes match importance; a bias that sets a sensible threshold; two correct totals with decisions.",
+   "steps": [
+    "Inputs defined (2); weights justified (3); bias justified (2); two correct calculations (2); decision stated (1). Total 10."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "definition",
+   "question": "Name the three kinds of layer in a neural network and say what each does.",
+   "answer": "Input layer: takes in the data. Hidden layers: in between, build intermediate features. Output layer: gives the answer.",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A fully connected network has layers 3-4-2. How many weights and biases?",
+   "answer": "weights 20, biases 6, total 26",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A fully connected network has layers 6-5-5-1. How many weights and biases?",
+   "answer": "weights 60, biases 11, total 71",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A digit network uses 784 inputs, 50 hidden neurons and 10 outputs. How many numbers must it learn? Compare with the lesson's 79,510.",
+   "answer": "784 x 50 + 50 x 10 = 39,700 weights; + 60 biases = 39,760; about half as many as the 79,510 of the 100-neuron version.",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "table",
+   "question": "Hidden neuron A fires above 18 degrees, B below 26; the output fires when both fire. What does the network say at 17, 24 and 33 degrees?",
+   "answer": "17: 0 (no); 24: 1 (yes); 33: 0 (no).",
+   "steps": []
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can't one neuron that reads the temperature say 'comfortable between 18 and 26 degrees'?",
+   "answer": "One neuron makes one cut (above or below a single value). The comfortable range has two edges, so you need two cuts combined: two hidden neurons and an output neuron.",
+   "steps": [
+    "One cut (2); two edges need combination (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain why stacking layers without an activation gives no extra power, using h = 2x + 1 and out = 3h - 2, and say what the activation adds.",
+   "answer": "out = 3(2x + 1) - 2 = 6x + 1, the same as one neuron, so linear layers collapse into one weighted sum. A bending (non-linear) activation stops the collapse and lets layers combine simple cuts into complex shapes.",
+   "steps": [
+    "Correct algebra (3); collapse explained (2); role of non-linearity (3). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Who chooses the weights of a trained neural network? (a) the programmer (b) the user (c) they are learned from examples",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "ordering",
+   "question": "Put the training loop in order: back-propagation; forward pass; gradient-descent step; measure the loss.",
+   "answer": "forward pass -> measure the loss -> back-propagation -> gradient-descent step (then repeat)",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A neuron with all weights and bias 0 gives which sigmoid score for every email, and what is its average distance loss on balanced spam/not-spam data?",
+   "answer": "0.5 for every email; loss 0.5.",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Using the rule change = - rate x (score - label) x input with rate 0.4, a neuron at all zeros sees a NOT-spam email with inputs winner 1, unknown 0, links 2. Find the new weights and bias.",
+   "answer": "score 0.5, score - label = +0.5; winner -0.2, unknown -0.0, per link -0.4, bias -0.2.",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What does back-propagation calculate, and in which direction does it work?",
+   "answer": "For every weight, which way to nudge it and by how much to reduce the loss (its share of the blame). It starts from the error at the output and works backwards, layer by layer.",
+   "steps": [
+    "What (2); direction (1)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "During training the loss falls steadily, but the validation error starts rising after epoch 15. What is happening and what should you do?",
+   "answer": "Overfitting (lesson 2): the network is learning details of its training examples. Keep the version from the epoch with the lowest validation error (early stopping), or add more varied data or a simpler network.",
+   "steps": []
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain to a friend, in about 120 words and without equations, how a neural network goes from random weights to reading handwritten digits.",
+   "answer": "Model answer: starts with random weights so its guesses are poor; sees a labelled image; forward pass gives scores; loss measures how wrong; back-propagation works backwards to find each weight's nudge; gradient descent changes all weights a little; repeated for many thousands of images and many epochs; validation set checks it generalises; weights are learned, not typed in.",
+   "steps": [
+    "Starting point (1); forward pass and loss (2); back-propagation (2); small steps repeated (2); checking on new data (1); clarity (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: an artificial neuron works like a brain cell.",
+   "answer": "False: networks were loosely inspired by the brain, but an artificial neuron is simple arithmetic (multiply, add, compare).",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which of these are typical strengths of neural networks? (a) explaining their reasoning (b) recognising patterns in images and sound (c) working well with very little data (d) translating text",
+   "answer": "(b) and (d)",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A network gives sigmoid scores; for a total of 4 what score does it give, and does a high score prove the answer is right?",
+   "answer": "about 0.98; no: a high score is not a guarantee, networks can be confidently wrong, especially on unfamiliar data.",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why is it hard to explain why a neural network gave a particular answer?",
+   "answer": "Its knowledge is spread over thousands to billions of weights, none of which is a readable rule; learned features are often hard to describe.",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A network trained only on daytime photos of roads is used at night and gives high-confidence wrong answers. Explain and suggest two fixes.",
+   "answer": "The night images are unlike the training data, so the learned patterns do not apply, but the score stays high. Fixes: train and validate on night images too; monitor performance after deployment; have a human check or a fallback when inputs look unfamiliar.",
+   "steps": [
+    "Explanation (2); two fixes (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "myth-buster",
+   "question": "Correct each myth in one sentence: (a) programmers write the weights (b) bigger networks are always better (c) every neuron has a clear meaning.",
+   "answer": "(a) The weights are learned from examples. (b) Bigger networks need more data and computing power and can still overfit. (c) Learned features are often hard to describe.",
+   "steps": []
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A company says its new neural network 'thinks like a human expert'. Write a short, balanced response (about 150 words) covering what the network really does, one strength and three limits.",
+   "answer": "Model answer: it computes weighted sums through layers with learned weights; it does not think or understand; strength: finds patterns in large data quickly and consistently; limits: needs lots of representative data, hard to explain, can be confidently wrong on unfamiliar cases, can learn bias from data; ask how it was tested (lesson 2).",
+   "steps": [
+    "What it does (3); strength (2); three limits (3); balance and clarity (2). Total 10."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does one artificial neuron actually do?",
+   "a": "It does three simple things. It multiplies each input by its own weight, adds the results together with one extra number called the bias, and then compares the total with zero, or turns it into a score with an activation. In the lesson, the spam neuron had weights 3, 2 and 0.5 and a bias of -4. For an email with the word winner, an unknown sender and four links, the sum was 1 x 3 + 1 x 2 + 4 x 0.5 = 7, and with the bias the total was 7 - 4 = 3. Three is above zero, so the neuron fired and said spam."
+  },
+  {
+   "q": "What is a weight, in plain words?",
+   "a": "A weight is like a volume knob for one input. It says how much that input matters and in which direction it pushes. A positive weight pushes the answer towards yes, a negative weight pushes towards no, a bigger weight pushes harder, and a weight of zero means the input is ignored. In the lesson, adding the input 'sender is in your contacts' with a weight of -6 turned the same email's total from 3 into -3, so the neuron said not spam. One strong piece of evidence can outweigh several weaker ones."
+  },
+  {
+   "q": "What is the bias for?",
+   "a": "The bias sets how easily the neuron fires. It is added to the weighted sum before the comparison with zero. With a bias of -4, the weighted inputs must add up to more than 4 before the total goes above zero, so the neuron needs plenty of evidence before it says yes. A bias closer to zero would make it fire more easily, and a positive bias would make it lean towards yes even with little evidence. Like the weights, the bias is learned during training."
+  },
+  {
+   "q": "What is an activation, and why are there different kinds?",
+   "a": "The activation turns the neuron's total into its answer. A step activation is a switch: on above zero, off otherwise. A sigmoid is a dimmer: it turns any total into a score between 0 and 1, so the spam email's total of 3 became about 0.95, and a second email with a total of -1.5 became about 0.18. ReLU keeps positive totals and turns negative ones into zero; it is common inside modern networks because it is fast and trains well."
+  },
+  {
+   "q": "Why isn't one neuron enough?",
+   "a": "One neuron can only make one cut: above a value or below it. In the lesson, a room is comfortable between 18 and 26 degrees. A single neuron that says yes above 18 also says yes at a sweltering 35 degrees, and no single cut can keep the middle and reject both ends. The fix is a hidden layer: one neuron checks warmer than 18, another checks cooler than 26, and a third fires only when both say yes. Together they can do what one neuron cannot."
+  },
+  {
+   "q": "What are input, hidden and output layers?",
+   "a": "The input layer holds the data, for example one number for each pixel of an image. The output layer gives the answer, for example one score for each digit from 0 to 9. The layers in between are hidden layers: they build intermediate features that help the output decide. Information flows forward from input to output, which is called a forward pass. A network with many hidden layers is called deep, which is where the name deep learning comes from."
+  },
+  {
+   "q": "How did the lesson get 79,510 numbers for the digit network?",
+   "a": "Each image is 28 by 28 pixels, which gives 784 inputs. There is one hidden layer of 100 neurons and 10 outputs. Every input connects to every hidden neuron: 784 x 100 = 78,400 weights. Every hidden neuron connects to every output: 100 x 10 = 1,000 weights. That makes 79,400 weights. Each hidden and output neuron also has a bias: 100 + 10 = 110. Altogether, 79,400 + 110 = 79,510 numbers that the network has to learn."
+  },
+  {
+   "q": "What did the digit network's scores mean?",
+   "a": "For the handwritten seven, the network gave every digit a score, and the scores add up to 1. The 7 output got the highest score, 0.83, so the network's answer was seven. The 1 output got 0.09, the runner-up, because a seven and a one can look alike. These scores were illustrative, made up for teaching. A high score is not a guarantee that the answer is right: a network can be confidently wrong, especially on images unlike the ones it was trained on."
+  },
+  {
+   "q": "If nobody chooses the weights, how are they found?",
+   "a": "They are learned. In the lesson, a spam neuron started with every weight and the bias at zero, so it gave a score of 0.5, fifty fifty, for all twelve emails, and its loss was 0.5. Each round it made predictions, measured the loss and nudged every weight a little downhill with gradient descent. After 300 rounds the loss was about 0.11 and it got all twelve emails right. It found by itself that winner and unknown sender deserved the biggest weights."
+  },
+  {
+   "q": "What is back-propagation?",
+   "a": "Back-propagation is the method that works out, for every weight in a network, which way to nudge it and by how much to make the loss a little smaller. It starts from the error at the output and works backwards, layer by layer, sharing out the blame. The lesson compared it to a cook working back through a recipe to find which ingredients made the soup too salty, but unlike the cook, back-propagation does not guess: it calculates the exact nudges, for millions of weights at once. Gradient descent then takes the step."
+  },
+  {
+   "q": "Is a neural network like a brain?",
+   "a": "Only loosely. The idea of connected units was inspired by brain cells, but an artificial neuron is just arithmetic: multiply, add, compare. Real brains are far more complex, and a network does not understand or think about what it is doing. Other common myths: programmers do not write the weights, they are learned; individual neurons rarely have a clear human meaning; and bigger networks are not always better, because they need more data and computing power and can still overfit."
+  },
+  {
+   "q": "Can you check my answer to the plant example?",
+   "a": "The plant neuron has inputs soil dryness from 0 to 10, sunny (1 or 0) and rained yesterday (1 or 0), with weights 1, 2 and -3 and a bias of -6. On Monday the dryness was 5, it was sunny and there was no rain yesterday: 5 x 1 + 1 x 2 + 0 x (-3) - 6 = 1. One is above zero, so water the plant. On Tuesday the dryness was 6, it was sunny and it rained yesterday: 6 + 2 - 3 - 6 = -1, below zero, so do not water. The negative weight on rain is evidence against watering."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Neural Networks Without the Maths. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
