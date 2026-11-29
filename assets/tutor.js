@@ -19,9 +19,14 @@
   function linkTimes(html) {  // "3:24" -> jump to that moment in the video
     return html.replace(/\b(\d{1,2}):([0-5]\d)\b/g, function (m, a, b) { return '<button type="button" class="tjump" data-t="' + (a * 60 + +b) + '">' + m + "</button>"; });
   }
+  function tidy(t) {   // models sometimes emit markdown/LaTeX despite instructions: show clean text
+    return t.replace(/\\[()\[\]]/g, "").replace(/\\(text|mathrm)\{([^}]*)\}/g, "$2").replace(/\\(cdot|times)/g, "×").replace(/\\;|\\,|\\!/g, " ")
+            .replace(/\\Longrightarrow|\\Rightarrow/g, "⇒").replace(/\$([^$\n]{1,80})\$/g, "$1").replace(/^#+\s*/gm, "").replace(/\^\{\*\}/g, "*").replace(/_\{?([A-Za-z0-9]{1,3})\}?/g, "$1").replace(/\\/g, "");
+  }
   function add(role, text, extra) {
+    if (role === "tutor") text = tidy(text);
     var d = document.createElement("div"); d.className = "msg " + role;
-    d.innerHTML = (role === "tutor" ? linkTimes(esc(text)) : esc(text)).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>");
+    d.innerHTML = (role === "tutor" ? linkTimes(esc(text)).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|\s)\*([^*\n]+)\*/g, "$1<i>$2</i>") : esc(text)).replace(/\n\n+/g, "</p><p>").replace(/\n/g, "<br>");
     d.innerHTML = "<p>" + d.innerHTML + "</p>" + (extra || "");
     log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
   }
@@ -39,7 +44,7 @@
   function speak(text) {
     if (!prefs.voice || !synth) return;
     stopSpeaking();
-    var clean = text.replace(/\b(\d{1,2}):([0-5]\d)\b/g, "$1 minutes $2").replace(/\s*=\s*/g, " equals ");
+    var clean = tidy(text).replace(/\*+/g, "").replace(/^\s*[-•]\s*/gm, "").replace(/\b(\d{1,2}):([0-5]\d)\b/g, "$1 minutes $2").replace(/\s*=\s*/g, " equals ").replace(/→|⇒/g, ", so ");
     var parts = clean.match(/[^.!?]+[.!?]*/g) || [clean];
     parts.forEach(function (p) { var u = new SpeechSynthesisUtterance(p.trim()); if (voice) u.voice = voice; u.rate = prefs.rate; synth.speak(u); });
   }
