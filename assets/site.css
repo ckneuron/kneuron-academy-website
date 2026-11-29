@@ -71,3 +71,5 @@ img{max-width:100%;height:auto;display:block}
 .schip.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.dot.st-done{background:#16b28f}.dot.st-dev{background:#f0a500}.dot.st-plan{background:#9aa7bd}
 .legend{margin:-12px 0 22px}.path li a .tag{margin-left:auto;flex:none}
 @media (max-width:600px){.path li a{flex-wrap:wrap}.path li a .tag{margin-left:50px}.chips{gap:6px}.chip,.schip{padding:6px 11px;font-size:.82rem}}
+
+.bt{display:flex;flex-direction:column;line-height:1.1}.bt small{font-family:Inter,system-ui,sans-serif;font-size:.68rem;color:#9fb3cf;font-weight:500;letter-spacing:.02em;margin-top:2px}
