@@ -1,0 +1,1275 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T04:27:13",
+ "code": "KN-GEN-AIN-C01-M01-T00-L01",
+ "title": "Welcome to AI Foundations: Your Map of the Course",
+ "video_title": "AI Foundations for Everyone: Course Introduction and Map | Learn AI from Zero",
+ "summary": "You probably use AI five times before breakfast: face unlock, a junk-mail filter, a route around traffic, a song suggestion and a chatbot. This first lesson of AI Foundations for Everyone gives you a one-sentence definition of an AI system, the four big ideas the course builds up (AI, machine learning, deep learning, generative AI), the full map of the course (3 parts, 8 modules, 48 lessons, about 23 hours), the six stages of any AI project shown on a made-up bakery, and exactly what you need to do to complete the course. No programming and no maths beyond fractions and percentages.",
+ "course": "AI Foundations for Everyone",
+ "module": "What AI is",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Say in one sentence what an AI system is, and name the four nested ideas the course builds up: AI, machine learning, deep learning and generative AI."
+  },
+  {
+   "id": "O2",
+   "text": "Describe the map of the course: its three parts and eight modules, what each covers, and how each builds on the last."
+  },
+  {
+   "id": "O3",
+   "text": "Name and explain the six stages of an AI project (problem, data, model, test, use, monitoring) and apply them to a simple example."
+  },
+  {
+   "id": "O4",
+   "text": "Plan your study of the course and state what you must do to complete it."
+  }
+ ],
+ "prerequisites": "None. This is the first lesson of KN-GEN-AIN-C01 AI Foundations for Everyone; reading at secondary-school level, fractions and percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M01-T01-L01 \"Understanding Artificial Intelligence from Scratch\". Purpose (blueprint kind \"intro\", objectives CO1 and CO10): show where the learner already meets AI, give a one-sentence working definition of an AI system and a preview of the four nested ideas (AI, machine learning, neural networks / deep learning, generative AI), walk through the map of the course (3 parts, 8 modules, 48 lessons, about 23 hours; read from BLUEPRINT.json), introduce the thread that runs through the whole course and the capstone (the six stages of an AI project, from problem to monitoring, on a made-up bakery), explain how the course works (lessons, practice pauses, learning package, module quizzes, three projects, final assessment and the completion requirements), what the learner needs, three misconceptions, a three-question starting check, and a summary. Sources (consulted, not reproduced): the course BLUEPRINT.json (structure, durations, completion requirements); OECD (2024) explanatory memorandum on the definition of an AI system (simplified input -> works out -> output, as in Lesson 1); World Economic Forum, The Future of Jobs Report 2025 (AI and big data are the fastest-growing skill; checked 30 Nov 2026); AI For Everyone (DeepLearning.AI) and NIST AI RMF 1.0 (2023) for the project life-cycle stages, simplified to six; Russell & Norvig AIMA 4th ed. (2020). ILLUSTRATIVE (said in narration and badged): the bakery, its data and its numbers (120 loaves predicted, 100 sold). SIMPLIFIED (badged): the nested-circles picture; the six-stage project cycle (real projects loop back between stages).",
+ "misconceptions": [
+  "you need to be good at maths or programming to understand AI",
+  "AI is magic, or thinks like a person",
+  "an AI answer is correct because a computer produced it. Every number shown or spoken is computed in scenes.py and checked in facts.py (course figures against BLUEPRINT.json)"
+ ],
+ "references": "- Course blueprint: curriculum/courses/KN-GEN-AIN-C01/BLUEPRINT.json (K-Neuron, 30 Nov 2026): parts, modules, lessons, durations, projects, completion requirements.\n- OECD (2024). Explanatory memorandum on the updated OECD definition of an AI system. OECD Artificial Intelligence Papers, No. 8. OECD Publishing, Paris. https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html\n- World Economic Forum (2025). The Future of Jobs Report 2025 (skills outlook: AI and big data are the fastest-growing skill). https://www.weforum.org/publications/the-future-of-jobs-report-2025/\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson. https://aima.cs.berkeley.edu/\n- University of Helsinki and MinnaLearn (2018). Elements of AI (free online course). https://www.elementsofai.com/\n- DeepLearning.AI (2019). AI For Everyone (course; non-technical AI project workflow). https://www.deeplearning.ai/courses/ai-for-everyone/\n- UNESCO (2024). AI competency framework for students. https://unesdoc.unesco.org/ark:/48223/pf0000391105\n- Touretzky, D., Gardner-McCune, C., Martin, F. and Seehorn, D. (2019). Envisioning AI for K-12: What should every child know about AI? Proceedings of AAAI-19 (the Five Big Ideas in AI). https://ai4k12.org/\n- National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (life-cycle view: design, data, model, deployment, monitoring). https://www.nist.gov/itl/ai-risk-management-framework\nIllustrative material (the bakery and its numbers) was invented for teaching.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.241
+  },
+  {
+   "name": "hook",
+   "title": "AI before breakfast",
+   "start": 7.241,
+   "end": 40.349
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 40.349,
+   "end": 64.093
+  },
+  {
+   "name": "why",
+   "title": "Why learn AI?",
+   "start": 64.093,
+   "end": 95.866
+  },
+  {
+   "name": "whatis",
+   "title": "What AI is, in one sentence",
+   "start": 95.866,
+   "end": 150.218
+  },
+  {
+   "name": "mapA",
+   "title": "Course map: Part A",
+   "start": 150.218,
+   "end": 182.485
+  },
+  {
+   "name": "mapB",
+   "title": "Course map: Part B",
+   "start": 182.485,
+   "end": 207.011
+  },
+  {
+   "name": "mapC",
+   "title": "Course map: Part C",
+   "start": 207.011,
+   "end": 234.89
+  },
+  {
+   "name": "cycle",
+   "title": "Six stages of an AI project",
+   "start": 234.89,
+   "end": 302.215
+  },
+  {
+   "name": "how",
+   "title": "How the course works",
+   "start": 302.215,
+   "end": 336.808
+  },
+  {
+   "name": "complete",
+   "title": "Completing the course",
+   "start": 336.808,
+   "end": 361.093
+  },
+  {
+   "name": "need",
+   "title": "What you need",
+   "start": 361.093,
+   "end": 382.34
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 382.34,
+   "end": 411.63
+  },
+  {
+   "name": "practice",
+   "title": "Starting check",
+   "start": 411.63,
+   "end": 483.211
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 483.211,
+   "end": 517.748
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 517.748,
+   "end": 537.465
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.54,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. This is AI Foundations for Everyone."
+  },
+  {
+   "t0": 7.59,
+   "t1": 9.43,
+   "scene": "hook",
+   "text": "Let's start with an ordinary morning."
+  },
+  {
+   "t0": 9.93,
+   "t1": 13.68,
+   "scene": "hook",
+   "text": "You look at your phone, and it unlocks, because it recognises your face."
+  },
+  {
+   "t0": 14.18,
+   "t1": 17.6,
+   "scene": "hook",
+   "text": "Your email has already moved the junk messages out of your inbox."
+  },
+  {
+   "t0": 18.1,
+   "t1": 23.81,
+   "scene": "hook",
+   "text": "Your map app picks a route around the traffic. Your music app suggests a song you've never heard."
+  },
+  {
+   "t0": 24.31,
+   "t1": 26.89,
+   "scene": "hook",
+   "text": "And you ask a chatbot to help you write a message."
+  },
+  {
+   "t0": 28.19,
+   "t1": 32.73,
+   "scene": "hook",
+   "text": "That's five times you've used artificial intelligence, and it isn't even breakfast time."
+  },
+  {
+   "t0": 33.23,
+   "t1": 39.25,
+   "scene": "hook",
+   "text": "So how does it work? When can you trust it? And when shouldn't you? That's what this course is about."
+  },
+  {
+   "t0": 40.7,
+   "t1": 43.29,
+   "scene": "objectives",
+   "text": "By the end of this first lesson, you'll be able to:"
+  },
+  {
+   "t0": 43.79,
+   "t1": 49.46,
+   "scene": "objectives",
+   "text": "say in one sentence what an AI system is, and name the four big ideas this course builds up;"
+  },
+  {
+   "t0": 49.96,
+   "t1": 53.93,
+   "scene": "objectives",
+   "text": "describe the map of the course, and how each part builds on the last;"
+  },
+  {
+   "t0": 54.43,
+   "t1": 56.57,
+   "scene": "objectives",
+   "text": "name the six stages of an AI project;"
+  },
+  {
+   "t0": 57.07,
+   "t1": 62.99,
+   "scene": "objectives",
+   "text": "and plan how you'll study, and what it takes to complete the course. You don't need anything before you start."
+  },
+  {
+   "t0": 64.44,
+   "t1": 66.44,
+   "scene": "why",
+   "text": "First, why learn this at all?"
+  },
+  {
+   "t0": 66.94,
+   "t1": 73.29,
+   "scene": "why",
+   "text": "AI is now part of work, study, health care, banking and daily life. You can't avoid meeting it."
+  },
+  {
+   "t0": 73.79,
+   "t1": 81.8,
+   "scene": "why",
+   "text": "In the World Economic Forum's Future of Jobs Report for twenty twenty five, AI and big data top the list of the fastest-growing skills."
+  },
+  {
+   "t0": 82.3,
+   "t1": 88.65,
+   "scene": "why",
+   "text": "But this course isn't only for people who want to build AI. It's for everyone who uses it, or is affected by it."
+  },
+  {
+   "t0": 89.15,
+   "t1": 94.77,
+   "scene": "why",
+   "text": "Here's the key idea. You'll learn to use AI well, to judge it, and to ask the right questions about it."
+  },
+  {
+   "t0": 96.22,
+   "t1": 100.39,
+   "scene": "whatis",
+   "text": "So what is AI? Here's a working definition, in one sentence."
+  },
+  {
+   "t0": 100.89,
+   "t1": 105.42,
+   "scene": "whatis",
+   "text": "An AI system takes an input, works something out, and produces an output."
+  },
+  {
+   "t0": 105.92,
+   "t1": 110.82,
+   "scene": "whatis",
+   "text": "The output can be a prediction, a decision, a recommendation, or some new content."
+  },
+  {
+   "t0": 111.32,
+   "t1": 118.64,
+   "scene": "whatis",
+   "text": "Your face goes in, and out comes: unlock, or don't. An email goes in, and out comes: junk, or not."
+  },
+  {
+   "t0": 119.14,
+   "t1": 124.95,
+   "scene": "whatis",
+   "text": "Inside AI, there are four big ideas, one inside the other, and the course builds them up in order."
+  },
+  {
+   "t0": 125.45,
+   "t1": 131.46,
+   "scene": "whatis",
+   "text": "Machine learning: systems that learn patterns from examples, instead of following rules written by hand."
+  },
+  {
+   "t0": 131.96,
+   "t1": 136.01,
+   "scene": "whatis",
+   "text": "Deep learning: machine learning with neural networks that have many layers."
+  },
+  {
+   "t0": 136.51,
+   "t1": 143.13,
+   "scene": "whatis",
+   "text": "And generative AI: systems that create new text, pictures or sound. Chatbots are one kind."
+  },
+  {
+   "t0": 143.63,
+   "t1": 149.12,
+   "scene": "whatis",
+   "text": "Don't worry if those words are new. Module one unpacks every one of them, slowly."
+  },
+  {
+   "t0": 150.57,
+   "t1": 154.63,
+   "scene": "mapA",
+   "text": "Now, the map. The course has three parts, and eight modules."
+  },
+  {
+   "t0": 155.13,
+   "t1": 161.61,
+   "scene": "mapA",
+   "text": "Part A is the foundations. Module one: what AI is, how machines learn, and how to question them."
+  },
+  {
+   "t0": 162.11,
+   "t1": 171.87,
+   "scene": "mapA",
+   "text": "Module two: data, the raw material of AI. How computers turn text, pictures and sound into numbers, and how to check data you can trust."
+  },
+  {
+   "t0": 172.37,
+   "t1": 181.38,
+   "scene": "mapA",
+   "text": "Module three: the main ways machines learn. Nearest neighbours, drawing the best line, decision trees, finding groups, and learning from rewards."
+  },
+  {
+   "t0": 182.84,
+   "t1": 190.72,
+   "scene": "mapB",
+   "text": "Part B goes inside modern AI. Module four: how AI plans and reasons, from finding a route to playing games."
+  },
+  {
+   "t0": 191.22,
+   "t1": 197.68,
+   "scene": "mapB",
+   "text": "Module five: deep learning. How computers see pictures, hear speech, and work with language."
+  },
+  {
+   "t0": 198.18,
+   "t1": 205.91,
+   "scene": "mapB",
+   "text": "Module six: generative AI in practice. How it makes pictures, how to ask it well, and how to check what it gives you."
+  },
+  {
+   "t0": 207.36,
+   "t1": 217.12,
+   "scene": "mapC",
+   "text": "Part C is AI in society, and your capstone. Module seven: jobs, fairness, safety, the rules for AI, and its footprint on the planet."
+  },
+  {
+   "t0": 217.62,
+   "t1": 226.93,
+   "scene": "mapC",
+   "text": "And module eight brings it all together. You'll plan an AI project, and judge a real AI tool, with a checklist you build up along the way."
+  },
+  {
+   "t0": 227.43,
+   "t1": 233.79,
+   "scene": "mapC",
+   "text": "That's forty eight lessons, and about twenty three hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "t0": 235.24,
+   "t1": 240.25,
+   "scene": "cycle",
+   "text": "There's one thread that runs through the whole course. The six stages of an AI project."
+  },
+  {
+   "t0": 240.75,
+   "t1": 244.82,
+   "scene": "cycle",
+   "text": "Let's see them on a made-up example: a small bakery that throws away too much bread."
+  },
+  {
+   "t0": 245.32,
+   "t1": 252.69,
+   "scene": "cycle",
+   "text": "Stage one, the problem. What exactly do we want? To bake about the right number of loaves each day, and waste less."
+  },
+  {
+   "t0": 253.19,
+   "t1": 257.0,
+   "scene": "cycle",
+   "text": "Stage two, the data. Past sales, the day of the week, the weather."
+  },
+  {
+   "t0": 257.5,
+   "t1": 264.47,
+   "scene": "cycle",
+   "text": "Stage three, the model. A system learns the pattern: rainy Mondays sell less, sunny Saturdays sell more."
+  },
+  {
+   "t0": 264.97,
+   "t1": 270.63,
+   "scene": "cycle",
+   "text": "Stage four, the test. Before anyone relies on it, we check it on weeks it has never seen."
+  },
+  {
+   "t0": 271.13,
+   "t1": 280.05,
+   "scene": "cycle",
+   "text": "Stage five, use. Each evening, the baker sees tomorrow's prediction. One day it says one hundred and twenty loaves, and the bakery sells one hundred."
+  },
+  {
+   "t0": 280.55,
+   "t1": 286.86,
+   "scene": "cycle",
+   "text": "Twenty loaves too many. Close, but not perfect. And the baker still decides how many to bake."
+  },
+  {
+   "t0": 287.36,
+   "t1": 294.76,
+   "scene": "cycle",
+   "text": "Stage six, monitoring. When a holiday or a new café changes the pattern, someone has to notice, and update the model."
+  },
+  {
+   "t0": 295.26,
+   "t1": 301.12,
+   "scene": "cycle",
+   "text": "Every module adds something to one of these stages. And in the capstone, you'll use all six."
+  },
+  {
+   "t0": 302.56,
+   "t1": 304.3,
+   "scene": "how",
+   "text": "So how does the course work?"
+  },
+  {
+   "t0": 304.8,
+   "t1": 311.37,
+   "scene": "how",
+   "text": "Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice."
+  },
+  {
+   "t0": 311.87,
+   "t1": 317.51,
+   "scene": "how",
+   "text": "When you see a question on screen, pause the video, and try it yourself before the answer appears."
+  },
+  {
+   "t0": 318.01,
+   "t1": 322.79,
+   "scene": "how",
+   "text": "Every lesson comes with lecture notes, a workbook of exercises, and full solutions."
+  },
+  {
+   "t0": 323.29,
+   "t1": 328.13,
+   "scene": "how",
+   "text": "Each module ends with a review and a quiz. Along the way, there are three projects."
+  },
+  {
+   "t0": 328.63,
+   "t1": 335.71,
+   "scene": "how",
+   "text": "A spreadsheet lab in module two, a prompt-and-check portfolio in module six, and the capstone in module eight."
+  },
+  {
+   "t0": 337.16,
+   "t1": 339.85,
+   "scene": "complete",
+   "text": "To complete the course, there are four things to do."
+  },
+  {
+   "t0": 340.35,
+   "t1": 346.65,
+   "scene": "complete",
+   "text": "Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them."
+  },
+  {
+   "t0": 347.15,
+   "t1": 353.05,
+   "scene": "complete",
+   "text": "Submit the spreadsheet lab and the prompt portfolio. And score at least sixty percent on the capstone."
+  },
+  {
+   "t0": 353.55,
+   "t1": 359.99,
+   "scene": "complete",
+   "text": "Then, the final assessment: forty questions from across the course. The pass mark is seventy percent."
+  },
+  {
+   "t0": 361.44,
+   "t1": 363.76,
+   "scene": "need",
+   "text": "What do you need? Less than you might think."
+  },
+  {
+   "t0": 364.26,
+   "t1": 370.35,
+   "scene": "need",
+   "text": "No programming. No maths beyond fractions and percentages, and module two refreshes those."
+  },
+  {
+   "t0": 370.85,
+   "t1": 374.53,
+   "scene": "need",
+   "text": "A notebook, a spreadsheet for one lab, and some curiosity."
+  },
+  {
+   "t0": 375.03,
+   "t1": 381.24,
+   "scene": "need",
+   "text": "If you study three lessons a week, you'll finish all forty eight in sixteen weeks. Go at your own pace."
+  },
+  {
+   "t0": 382.69,
+   "t1": 385.5,
+   "scene": "myths",
+   "text": "Before we begin, let's clear up three common myths."
+  },
+  {
+   "t0": 386.0,
+   "t1": 393.1,
+   "scene": "myths",
+   "text": "Myth one: you have to be good at maths or coding to understand AI. You don't. We build every idea from the ground up."
+  },
+  {
+   "t0": 393.6,
+   "t1": 402.59,
+   "scene": "myths",
+   "text": "Myth two: AI is magic, or thinks like a person. It isn't, and it doesn't. It finds patterns in data, using a lot of arithmetic."
+  },
+  {
+   "t0": 403.09,
+   "t1": 410.53,
+   "scene": "myths",
+   "text": "Myth three: if a computer produced the answer, it must be right. AI can be confidently wrong. You'll learn how to check."
+  },
+  {
+   "t0": 411.98,
+   "t1": 416.53,
+   "scene": "practice",
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time."
+  },
+  {
+   "t0": 417.03,
+   "t1": 425.46,
+   "scene": "practice",
+   "text": "Question one. Which is an AI system: a light on a timer that switches on at seven, or a music app that suggests songs from what you've played?"
+  },
+  {
+   "t0": 432.96,
+   "t1": 438.24,
+   "scene": "practice",
+   "text": "The music app. It learns from your listening. The timer just follows one fixed rule."
+  },
+  {
+   "t0": 438.74,
+   "t1": 444.52,
+   "scene": "practice",
+   "text": "Question two. In the bakery, which stage comes first: testing the model, or letting the baker rely on it?"
+  },
+  {
+   "t0": 451.02,
+   "t1": 456.04,
+   "scene": "practice",
+   "text": "Testing. You check the model on weeks it has never seen, before anyone relies on it."
+  },
+  {
+   "t0": 456.54,
+   "t1": 467.07,
+   "scene": "practice",
+   "text": "Question three. The model predicted one hundred and twenty loaves, and the bakery sold one hundred. How many too many was that, and which stage keeps an eye on errors like this?"
+  },
+  {
+   "t0": 475.57,
+   "t1": 482.11,
+   "scene": "practice",
+   "text": "Twenty too many. And it's monitoring: keep checking the predictions, and update the model when the pattern changes."
+  },
+  {
+   "t0": 483.56,
+   "t1": 484.29,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 484.79,
+   "t1": 489.15,
+   "scene": "summary",
+   "text": "An AI system turns an input into an output, by working something out from it."
+  },
+  {
+   "t0": 489.65,
+   "t1": 497.1,
+   "scene": "summary",
+   "text": "Inside AI: machine learning, then deep learning, then generative AI. The course builds them up in order."
+  },
+  {
+   "t0": 497.6,
+   "t1": 503.72,
+   "scene": "summary",
+   "text": "Three parts and eight modules, from foundations, through modern AI, to society and your capstone."
+  },
+  {
+   "t0": 504.22,
+   "t1": 510.25,
+   "scene": "summary",
+   "text": "Six stages for any AI project: problem, data, model, test, use, and monitoring."
+  },
+  {
+   "t0": 510.75,
+   "t1": 516.65,
+   "scene": "summary",
+   "text": "Practise in every lesson, pass the quizzes, do the projects, and the final assessment completes the course."
+  },
+  {
+   "t0": 518.1,
+   "t1": 519.75,
+   "scene": "outro",
+   "text": "That's your map. Welcome aboard."
+  },
+  {
+   "t0": 520.25,
+   "t1": 525.59,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: understanding artificial intelligence from scratch."
+  },
+  {
+   "t0": 526.09,
+   "t1": 531.42,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 531.92,
+   "t1": 534.57,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. This is AI Foundations for Everyone."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, AI before breakfast (0:07)",
+   "t0": 7.241,
+   "text": "Let's start with an ordinary morning. You look at your phone, and it unlocks, because it recognises your face. Your email has already moved the junk messages out of your inbox. Your map app picks a route around the traffic. Your music app suggests a song you've never heard. And you ask a chatbot to help you write a message. That's five times you've used artificial intelligence, and it isn't even breakfast time. So how does it work? When can you trust it? And when shouldn't you? That's what this course is about."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:40)",
+   "t0": 40.349,
+   "text": "By the end of this first lesson, you'll be able to: say in one sentence what an AI system is, and name the four big ideas this course builds up; describe the map of the course, and how each part builds on the last; name the six stages of an AI project; and plan how you'll study, and what it takes to complete the course. You don't need anything before you start."
+  },
+  {
+   "id": "video:why",
+   "kind": "video",
+   "title": "Video, Why learn AI? (1:04)",
+   "t0": 64.093,
+   "text": "First, why learn this at all? AI is now part of work, study, health care, banking and daily life. You can't avoid meeting it. In the World Economic Forum's Future of Jobs Report for twenty twenty five, AI and big data top the list of the fastest-growing skills. But this course isn't only for people who want to build AI. It's for everyone who uses it, or is affected by it. Here's the key idea. You'll learn to use AI well, to judge it, and to ask the right questions about it."
+  },
+  {
+   "id": "video:whatis",
+   "kind": "video",
+   "title": "Video, What AI is, in one sentence (1:35)",
+   "t0": 95.866,
+   "text": "So what is AI? Here's a working definition, in one sentence. An AI system takes an input, works something out, and produces an output. The output can be a prediction, a decision, a recommendation, or some new content. Your face goes in, and out comes: unlock, or don't. An email goes in, and out comes: junk, or not. Inside AI, there are four big ideas, one inside the other, and the course builds them up in order. Machine learning: systems that learn patterns from examples, instead of following rules written by hand. Deep learning: machine learning with neural networks that have many layers. And generative AI: systems that create new text, pictures or sound. Chatbots are one kind. Don't worry if those words are new. Module one unpacks every one of them, slowly."
+  },
+  {
+   "id": "video:mapA",
+   "kind": "video",
+   "title": "Video, Course map: Part A (2:30)",
+   "t0": 150.218,
+   "text": "Now, the map. The course has three parts, and eight modules. Part A is the foundations. Module one: what AI is, how machines learn, and how to question them. Module two: data, the raw material of AI. How computers turn text, pictures and sound into numbers, and how to check data you can trust. Module three: the main ways machines learn. Nearest neighbours, drawing the best line, decision trees, finding groups, and learning from rewards."
+  },
+  {
+   "id": "video:mapB",
+   "kind": "video",
+   "title": "Video, Course map: Part B (3:02)",
+   "t0": 182.485,
+   "text": "Part B goes inside modern AI. Module four: how AI plans and reasons, from finding a route to playing games. Module five: deep learning. How computers see pictures, hear speech, and work with language. Module six: generative AI in practice. How it makes pictures, how to ask it well, and how to check what it gives you."
+  },
+  {
+   "id": "video:mapC",
+   "kind": "video",
+   "title": "Video, Course map: Part C (3:27)",
+   "t0": 207.011,
+   "text": "Part C is AI in society, and your capstone. Module seven: jobs, fairness, safety, the rules for AI, and its footprint on the planet. And module eight brings it all together. You'll plan an AI project, and judge a real AI tool, with a checklist you build up along the way. That's forty eight lessons, and about twenty three hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "id": "video:cycle",
+   "kind": "video",
+   "title": "Video, Six stages of an AI project (3:54)",
+   "t0": 234.89,
+   "text": "There's one thread that runs through the whole course. The six stages of an AI project. Let's see them on a made-up example: a small bakery that throws away too much bread. Stage one, the problem. What exactly do we want? To bake about the right number of loaves each day, and waste less. Stage two, the data. Past sales, the day of the week, the weather. Stage three, the model. A system learns the pattern: rainy Mondays sell less, sunny Saturdays sell more. Stage four, the test. Before anyone relies on it, we check it on weeks it has never seen. Stage five, use. Each evening, the baker sees tomorrow's prediction. One day it says one hundred and twenty loaves, and the bakery sells one hundred. Twenty loaves too many. Close, but not perfect. And the baker still decides how many to bake. Stage six, monitoring. When a holiday or a new café changes the pattern, someone has to notice, and update the model. Every module adds something to one of these stages. And in the capstone, you'll use all six."
+  },
+  {
+   "id": "video:how",
+   "kind": "video",
+   "title": "Video, How the course works (5:02)",
+   "t0": 302.215,
+   "text": "So how does the course work? Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice. When you see a question on screen, pause the video, and try it yourself before the answer appears. Every lesson comes with lecture notes, a workbook of exercises, and full solutions. Each module ends with a review and a quiz. Along the way, there are three projects. A spreadsheet lab in module two, a prompt-and-check portfolio in module six, and the capstone in module eight."
+  },
+  {
+   "id": "video:complete",
+   "kind": "video",
+   "title": "Video, Completing the course (5:36)",
+   "t0": 336.808,
+   "text": "To complete the course, there are four things to do. Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them. Submit the spreadsheet lab and the prompt portfolio. And score at least sixty percent on the capstone. Then, the final assessment: forty questions from across the course. The pass mark is seventy percent."
+  },
+  {
+   "id": "video:need",
+   "kind": "video",
+   "title": "Video, What you need (6:01)",
+   "t0": 361.093,
+   "text": "What do you need? Less than you might think. No programming. No maths beyond fractions and percentages, and module two refreshes those. A notebook, a spreadsheet for one lab, and some curiosity. If you study three lessons a week, you'll finish all forty eight in sixteen weeks. Go at your own pace."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (6:22)",
+   "t0": 382.34,
+   "text": "Before we begin, let's clear up three common myths. Myth one: you have to be good at maths or coding to understand AI. You don't. We build every idea from the ground up. Myth two: AI is magic, or thinks like a person. It isn't, and it doesn't. It finds patterns in data, using a lot of arithmetic. Myth three: if a computer produced the answer, it must be right. AI can be confidently wrong. You'll learn how to check."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Starting check (6:51)",
+   "t0": 411.63,
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time. Question one. Which is an AI system: a light on a timer that switches on at seven, or a music app that suggests songs from what you've played? The music app. It learns from your listening. The timer just follows one fixed rule. Question two. In the bakery, which stage comes first: testing the model, or letting the baker rely on it? Testing. You check the model on weeks it has never seen, before anyone relies on it. Question three. The model predicted one hundred and twenty loaves, and the bakery sold one hundred. How many too many was that, and which stage keeps an eye on errors like this? Twenty too many. And it's monitoring: keep checking the predictions, and update the model when the pattern changes."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (8:03)",
+   "t0": 483.211,
+   "text": "Let's recap. An AI system turns an input into an output, by working something out from it. Inside AI: machine learning, then deep learning, then generative AI. The course builds them up in order. Three parts and eight modules, from foundations, through modern AI, to society and your capstone. Six stages for any AI project: problem, data, model, test, use, and monitoring. Practise in every lesson, pass the quizzes, do the projects, and the final assessment completes the course."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (8:37)",
+   "t0": 517.748,
+   "text": "That's your map. Welcome aboard. Next in AI Foundations for Everyone: understanding artificial intelligence from scratch. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. AI in an ordinary morning",
+   "text": "The lesson opened with 5 everyday uses of AI before breakfast: face unlock, a junk-mail filter, a route around traffic, a song suggestion and a chatbot. Each one takes something in (a face, an email, your location and the traffic, your listening history, your message) and produces something out (unlock or not, junk or not, a route, a suggestion, a reply). The course asks three questions about every such system: how does it work, when can you trust it, and when shouldn't you? Being able to answer them is what AI literacy means here."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. A working definition and four nested ideas",
+   "text": "An AI system takes an input, works something out, and produces an output: a prediction, a decision, a recommendation or new content. This is a simplified version of the OECD definition (2024), which Lesson 1 builds up with examples. Machine learning is the part of AI that learns patterns from examples instead of following rules written by hand. Deep learning is machine learning with neural networks that have many layers. Generative AI creates new text, pictures or sound; chatbots are one kind. Simplification: the nested circles are a teaching picture. Some AI is not machine learning at all (for example route planners and rule-based systems, Module 4), and real products often combine several techniques."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The map of the course",
+   "text": "The course has 3 parts, 8 modules and 48 lessons, about 23 hours of teaching (1,365 minutes). Part A, Foundations (9.5 h, 21 lessons): Module 1 What AI is; Module 2 Data; Module 3 The main ways machines learn. Part B, Inside modern AI (7.7 h, 16 lessons): Module 4 Search and reasoning; Module 5 Deep learning; Module 6 Generative AI in practice. Part C, AI in society and your capstone (5.6 h, 11 lessons): Module 7 AI in society (jobs, fairness, safety, rules, footprint); Module 8 Capstone. Each module ends with a review lesson and a quiz. Each lesson builds on the ones before it, so the course is best taken in order."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. The six stages of an AI project",
+   "text": "Problem: what exactly do we want, and how will we know it worked? Data: what examples do we have, and who or what is missing? Model: what pattern does the system learn? Test: how well does it work on cases it has never seen? Use: who sees the output, and who decides? Monitoring: is it still working as the world changes? In the made-up bakery, the model predicted 120 loaves one Monday and the bakery sold 100: 20 loaves too many. Close, but not perfect, and the baker still decides how many to bake. Simplification: real projects loop back between stages; a poor test result sends you back to the data or the model, and monitoring can send you back to the problem."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. How the course works and how to complete it",
+   "text": "Every lesson starts with a question, builds the ideas step by step, works through examples and ends with practice. When a question appears, pause and try it before the answer appears. Each lesson has lecture notes, a workbook and a solutions manual. Projects: Spreadsheet lab (Module 2), Prompt-and-check portfolio (Module 6), Capstone (Module 8). Completion: watch every lesson; score at least 70% on each of the 8 module quizzes (retakes allowed); submit the spreadsheet lab and the prompt portfolio; score at least 60% on the capstone; and pass the final assessment (40 questions, pass mark 70%, so at least 28 correct)."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. What you need, and three myths",
+   "text": "No programming; no maths beyond fractions and percentages (refreshed in Module 2); a notebook; a spreadsheet for one lab; curiosity. Myth: you must be good at maths or coding. Fact: every idea is built from the ground up. Myth: AI is magic or thinks like a person. Fact: it finds patterns in data with a lot of arithmetic. Myth: a computer produced it, so it must be right. Fact: AI can be confidently wrong, and the course teaches you how to check."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Where the structure of this course comes from",
+   "text": "The course follows the common ground of published curricula and frameworks rather than one company's view: the University of Helsinki's Elements of AI (what AI is, problem solving, real-world AI and probability, machine learning, neural networks, implications); Russell and Norvig's textbook Artificial Intelligence: A Modern Approach (search, games, logic, uncertainty, learning, perception, ethics); DeepLearning.AI's AI For Everyone (non-technical project workflow, AI and society); UNESCO's AI competency framework for students (2024); and the AI4K12 'five big ideas' (perception, representation and reasoning, learning, natural interaction, societal impact). Where they differ, the course keeps the shared foundation. For example, search and reasoning get a full chapter in Elements of AI and in Russell and Norvig but are left out of AI For Everyone; here they are a shorter module (Module 4). Practical use of generative AI (Module 6) goes beyond the older syllabi. The course is independent: it is not accredited or endorsed by any of these organisations."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, A first glossary",
+   "text": "Input: what goes into an AI system (a photo, an email, a sentence, a table of numbers). Output: what comes out (a label, a number, a decision, a recommendation, new text). Model: the part of an AI system that has learned the pattern; in machine learning it is a large set of numbers. Training: the process of learning the pattern from examples. Data: the examples. Prediction: the model's output for a new case. Error: the difference between the prediction and what really happened. Test: checking the model on cases it has never seen. Generative AI: AI that creates new content. Chatbot: a generative AI system you talk to in text or speech."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Questions to ask at each stage of an AI project",
+   "text": "Problem: Who has the problem? What would success look like, in numbers? What happens when the system is wrong, and who is affected? Data: Where do the examples come from? Are they recent, accurate and complete? Who or what is missing? Do we have permission to use them? Model: What pattern could it learn, including patterns we don't want? Is a simple rule good enough? Test: Was it checked on data it never saw? Which errors matter most, and how often do they happen? Use: Who sees the output, and who makes the final decision? Can people question a decision? Monitoring: How will we notice if it stops working? Who updates it, and how often? These questions grow into the capstone checklist in Module 8."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Measuring a prediction's error over a week",
+   "text": "One day's error tells you little. Over a week, the bakery compares every prediction with what sold. Error = predicted - sold: a positive error means loaves baked and wasted, a negative error means customers turned away. The illustrative week: predicted [120, 95, 100, 110, 130, 160, 140], sold [100, 98, 104, 105, 126, 170, 138], errors [20, -3, -4, 5, 4, -10, 2]. Too many on 4 days (31 loaves wasted in total), too few on 3 days (17 loaves short). Average error, ignoring the sign (the mean absolute error): (20 + 3 + 4 + 5 + 4 + 10 + 2) / 7 = 6.86 loaves a day. Is that good? Compare it with a simple baseline. If the baker just baked what sold on the same day last week ([112, 90, 96, 112, 120, 150, 145]), the average error would be 9.71 loaves a day. The model is better than the baseline, but a model that cannot beat a simple rule is not worth using. Module 2 and Module 3 return to measuring errors properly."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Study plans",
+   "text": "The lessons add up to about 23 hours of video. At 2 lessons a week you finish in 24 weeks; at 3 a week, 16 weeks; at 4 a week, 12 weeks. Part A is the largest part (42% of the teaching time), so plan more time for it; Parts B and C are 34% and 25%. Add time for practice: pausing on every question, about half an hour of workbook per lesson, and two to four hours for each project. Short, regular sessions work better than a long session once a month."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, How to study with this course",
+   "text": "Pause on every question and say or write your answer before it appears: retrieving an answer, even a wrong one, helps you remember more than re-watching. After each lesson, try the workbook questions without looking at the notes, then check them with the solutions manual and redo the ones you missed a few days later. Keep a page in your notebook for each of the six project stages and add what each module teaches you about it. By Module 8 you will have the start of your capstone checklist."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: input, output, AI or not",
+   "text": "Problem: For each system, name the input and the output and decide whether it is AI: (a) a light on a timer that switches on at 7; (b) a music app that suggests songs; (c) an email filter that moves junk mail. Solution: (a) Input: the time. Output: on or off. It follows one fixed rule written by a person and works nothing out from data or examples: simple automation, not AI. (b) Input: what you have played (and what others with similar tastes played). Output: a suggestion. It learns patterns from data: AI (machine learning). (c) Input: an email. Output: junk or not. Modern filters learn from labelled examples: AI (machine learning). Lesson 1 shows why hand-written rules fail here."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the bakery's week",
+   "text": "Problem: Predicted [120, 95, 100, 110, 130, 160, 140]; sold [100, 98, 104, 105, 126, 170, 138]. Find each day's error, the loaves wasted, the loaves short and the average error. Solution: Errors (predicted - sold): [20, -3, -4, 5, 4, -10, 2]. Wasted (positive errors): 20 + 5 + 4 + 2 = 31 loaves over 4 days. Short (negative errors): 3 + 4 + 10 = 17 loaves over 3 days. Average error ignoring the sign: 48 / 7 = 6.86 loaves a day; the last-week baseline gives 9.71, so the model helps."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: planning the course",
+   "text": "Problem: A learner can study about 1 hour 15 minutes a week of video plus practice time, and wants to finish in about four months. Is three lessons a week realistic? Solution: Average lesson length: 1,365 minutes / 48 lessons = 28.4 minutes. Three lessons a week = about 85 minutes of video, a little more than 1 hour 15 minutes, before any practice. At three a week the course takes 16 weeks (about four months); at two a week it takes 24 weeks (about six months). Conclusion: three a week fits four months only if the learner adds time for practice; otherwise choose two a week and accept about six months."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: passing a quiz",
+   "text": "Problem: Module quizzes need at least 70%. Which of these pass: 31 out of 44, 30 out of 44, 14 out of 20? Solution: 31 / 44 = 70.5% -> pass 30 / 44 = 68.2% -> not yet: retake 14 / 20 = 70% -> pass On the final (40 questions, 70%), 0.7 x 40 = 28, so at least 28 correct answers are needed."
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "you need to be good at maths or programming to understand AI"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "AI is magic, or thinks like a person"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "an AI answer is correct because a computer produced it. Every number shown or spoken is computed in scenes.py and checked in facts.py (course figures against BLUEPRINT.json)"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is an AI system, in one sentence?",
+   "text": "An AI system takes an input, works something out, and produces an output. The output can be a prediction, a decision, a recommendation or new content. When your phone unlocks, your face is the input and 'unlock or don't' is the output. When your email moves junk out of your inbox, the email is the input and 'junk or not' is the output. This is a simplified version of the definition used by the OECD, and Lesson 1 of Module 1 builds it up properly, with many more examples."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How do AI, machine learning, deep learning and generative AI fit together?",
+   "text": "Picture four circles, one inside the other. Artificial intelligence is the biggest. Inside it is machine learning: systems that learn patterns from examples instead of following rules written by hand. Inside that is deep learning: machine learning with neural networks that have many layers. Inside that is generative AI: systems that create new text, pictures or sound; chatbots are one kind. The picture is simplified, because real systems mix techniques, but it shows the order in which the course builds the ideas up."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How long is the course, and how is it organised?",
+   "text": "The course has 3 parts, 8 modules and 48 lessons, about 23 hours of teaching. Part A, the foundations, is about 9.5 hours: what AI is, data, and the main ways machines learn. Part B, inside modern AI, is about 7.7 hours: search and reasoning, deep learning, and generative AI in practice. Part C, AI in society and your capstone, is about 5.6 hours: jobs, fairness, safety, rules and footprint, then the capstone. Each lesson builds on the ones before it, so it is best taken in order."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Do I need to know programming or a lot of maths?",
+   "text": "No. The course needs no programming at all, and no maths beyond fractions and percentages. Module 2 refreshes those before they are used, and every new idea is built from the ground up with everyday examples. You will need a notebook, a spreadsheet for one lab in Module 2, and some curiosity. If a word is new to you, that is expected: Module 1 explains machine learning, neural networks and chatbots slowly, from scratch."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What are the six stages of an AI project?",
+   "text": "Problem, data, model, test, use and monitoring. In the lesson's made-up bakery: the problem is baking about the right number of loaves; the data is past sales, the day of the week and the weather; the model learns the pattern; the test checks it on weeks it has never seen; in use the baker sees tomorrow's prediction; and monitoring notices when a holiday or a new café changes the pattern. Real projects loop back between stages, so this picture is simplified."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Why does the bakery need monitoring if the model was already tested?",
+   "text": "Because the world changes after the test. In the lesson's made-up example the model predicted 120 loaves and the bakery sold 100, so it was 20 loaves too many: close, but not perfect. If a holiday or a new café nearby changes how people buy bread, the old pattern stops fitting. Monitoring means someone keeps comparing predictions with what really happened and updates the model when needed. And the baker still makes the final decision."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What do I need to do to complete the course?",
+   "text": "Four things. Watch every lesson (all 48). Score at least 70% on each of the 8 module quizzes; retakes are allowed. Submit the spreadsheet lab from Module 2 and the prompt-and-check portfolio from Module 6, and score at least 60% on the capstone in Module 8. Then pass the final assessment: 40 questions from across the course, with a pass mark of 70%. The marking schemes are published with each project, so you know exactly what is expected."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What are the three projects?",
+   "text": "There are three. In Module 2 you build and test a simple classifier in a spreadsheet, without any programming, and measure how well it works. In Module 6 you build a prompt-and-check portfolio: four real tasks done with a generative AI tool, with a record of how you checked every answer. In Module 8, the capstone, you judge a real AI tool with the checklist you build up during the course, and plan an improvement using the six stages of an AI project."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How long will the course take me?",
+   "text": "It depends on your pace. The lessons add up to about 23 hours of video, plus the time you spend on practice questions, workbooks and projects. If you study three lessons a week, you will finish all 48 lessons in 16 weeks; two a week takes 24 weeks. Pausing to try every question before the answer appears takes a little longer, but it is the best way to make the ideas stick, so build that time into your plan."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Why should I learn about AI if I don't want to build it?",
+   "text": "Because you already use it and are affected by it: at work, in study, in health care, banking and daily life. In the World Economic Forum's Future of Jobs Report 2025, AI and big data top the list of the fastest-growing skills. This course is for everyone, not only for people who build AI. You will learn to use AI tools well, to judge claims about them, and to ask the right questions, for example how a system was tested and when its answers should be checked."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Is AI always right, because a computer produced it?",
+   "text": "No. AI finds patterns in data using a lot of arithmetic. It is not magic and it does not think like a person, so it can be confidently wrong: a prediction can miss, and a chatbot can write fluent sentences that are not true. That is why the course teaches you how to check AI outputs, how systems are tested on data they have never seen, and why people stay responsible for decisions made with AI. Module 1 starts on these questions straight away."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which sentence describes an AI system? (a) a machine shaped like a person (b) a system that takes an input, works something out and produces an output (c) any computer program that stores data",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Order from the biggest idea to the smallest: generative AI; artificial intelligence; deep learning; machine learning.",
+   "answer": "artificial intelligence; machine learning; deep learning; generative AI",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Name the input and the output: (a) face unlock (b) a junk-mail filter (c) a route planner (d) a chatbot",
+   "answer": "(a) a face; unlock or not (b) an email; junk or not (c) start, destination and traffic; a route (d) a message; a reply",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: generative AI is a kind of machine learning that creates new text, pictures or sound.",
+   "answer": "True (in the course's simplified picture, generative AI sits inside deep learning, inside machine learning).",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain the difference between a system that follows rules written by hand and one that learns from examples, with one example of each.",
+   "answer": "A rule-based system does exactly what a person told it (a timer: on at 7); a learning system finds patterns in examples and applies them to new cases (a music app learning from listening history).",
+   "steps": [
+    "Rule-based explained with example (2); learning explained with example (2)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is the nested-circles picture labelled 'simplified'?",
+   "answer": "Some AI is not machine learning (route planning, rule-based systems), and real products often combine several techniques, so not every system fits neatly into one circle.",
+   "steps": [
+    "Non-ML AI (2); combined techniques (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend what AI is, using the one-sentence definition and the four nested ideas, with an everyday example for each idea.",
+   "answer": "Model: an AI system takes an input, works something out and produces an output (a route planner). Machine learning learns patterns from examples (a junk-mail filter). Deep learning uses neural networks with many layers (face unlock). Generative AI creates new content (a chatbot writing a message). Each sits inside the one before.",
+   "steps": [
+    "Definition (2); four ideas correct (4); suitable examples (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many modules does the course have? (a) 3 (b) 8 (c) 48",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match each part to its theme: A, B, C -> (i) AI in society and your capstone (ii) foundations (iii) inside modern AI",
+   "answer": "A (ii); B (iii); C (i)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Part A has 570 minutes of lessons, Part B 460 and Part C 335. Find the total in minutes and in hours, and Part A's share.",
+   "answer": "1,365 minutes = 22.75 hours (about 23); Part A 42%",
+   "steps": [
+    "570 + 460 + 335 = 1365",
+    "1365 / 60 = 22.75",
+    "570 / 1365 = 0.418"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "In which module would you learn (a) how computers store pictures as numbers (b) how to check a chatbot's answers in practice (c) how AI plans a route (d) the rules for AI?",
+   "answer": "(a) Module 2 (b) Module 6 (c) Module 4 (d) Module 7",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the course teach data (Module 2) before the main ways machines learn (Module 3)?",
+   "answer": "Machine learning learns from data, so you need to know how data is stored, collected, labelled and checked before you can understand what a learning method does with it and why bad data gives bad models.",
+   "steps": [
+    "Dependency on data (2); consequence of bad data (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Module 3 has 7 lessons totalling 210 minutes and Module 8 has 4 lessons totalling 135 minutes. Which module has longer lessons on average, and by how much?",
+   "answer": "Module 8: 33.75 minutes vs Module 3: 30 minutes, 3.75 minutes longer",
+   "steps": [
+    "210 / 7",
+    "135 / 4",
+    "Two averages (2); comparison (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, describe the journey through the course from Part A to Part C, saying what each part adds and why the order makes sense.",
+   "answer": "Model: Part A builds the foundations (what AI is, data, the main learning methods), because everything later depends on them. Part B goes inside modern AI (search and reasoning, deep learning for vision, speech and language, then generative AI in practice), using the foundations. Part C applies everything to society (jobs, fairness, safety, rules, footprint) and ends with the capstone, where the learner plans and judges a real AI project.",
+   "steps": [
+    "Part A content and role (2); Part B (2); Part C (2); justification of order (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Put the six stages in order: test; monitoring; problem; use; data; model.",
+   "answer": "problem; data; model; test; use; monitoring",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The model predicted (80, 90, 70, 100) loaves on four days; the bakery sold (75, 96, 70, 92). Find each error (predicted - sold) and the average error ignoring the sign.",
+   "answer": "errors [5, -6, 0, 8]; average 4.75 loaves",
+   "steps": [
+    "(5 + 6 + 0 + 8) / 4"
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which stage? (a) collecting last year's sales (b) checking predictions on weeks the model never saw (c) noticing that a new café changed sales (d) deciding to cut waste",
+   "answer": "(a) data (b) test (c) monitoring (d) problem",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "One day the model predicts 120 loaves and 100 are sold. How many loaves are wasted, and what percentage of the loaves baked is that?",
+   "answer": "20 loaves; 16.7% of 120",
+   "steps": [
+    "120 - 100 = 20",
+    "20 / 120 = 0.1667"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "The bakery's model worked well all year, but in December it keeps under-predicting. Which stage should have caught this, and what should happen next?",
+   "answer": "Monitoring: comparing predictions with sales would show the new pattern (holiday demand). Next: add data about holidays or recent weeks, update and re-test the model, and let the baker adjust in the meantime.",
+   "steps": [
+    "Monitoring named (1); why the pattern changed (1); update and re-test (1); human adjustment (1)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Over a week the model's average error is 6.86 loaves a day; baking what sold on the same day last week gives 9.71. Is the model worth using? Explain.",
+   "answer": "Yes, it is better than the simple baseline (6.86 < 9.71), by 2.86 loaves a day; keep testing it, because a model must beat a simple rule to be worth using.",
+   "steps": [
+    "Comparison (2); reason for comparing with a baseline (2)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Choose an everyday AI use (for example a school predicting which library books to buy). In about 150 words, describe its six stages, with one question you would ask at each stage.",
+   "answer": "Model: problem (buy books students will borrow; success = more loans per book); data (past loans, course lists; are some groups missing?); model (learns which kinds of books are borrowed); test (check on last term's loans it never saw); use (librarian sees suggestions and decides); monitoring (do loans rise; update each term).",
+   "steps": [
+    "Six stages applied correctly (4); one sensible question per stage (2); human decision and monitoring (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What is the pass mark on each module quiz? (a) 60% (b) 70% (c) 100%",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A learner scores 31 out of 44 on one quiz and 30 out of 44 on another. Did each pass?",
+   "answer": "70.5%: pass; 68.2%: not yet (retake)",
+   "steps": [
+    "31 / 44",
+    "30 / 44"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many weeks does the course take at 2 lessons a week, and at 4 a week?",
+   "answer": "24 weeks; 12 weeks",
+   "steps": [
+    "48 / 2",
+    "48 / 4"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The final assessment has 40 questions and a pass mark of 70%. How many correct answers are needed?",
+   "answer": "28",
+   "steps": [
+    "0.7 x 40 = 28"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the course ask you to pause and answer each question before the answer appears?",
+   "answer": "Trying to recall or work out an answer, even a wrong one, strengthens memory and shows you what you have not understood yet; watching the answer straight away feels easier but is remembered less.",
+   "steps": [
+    "Retrieval strengthens memory (2); reveals gaps (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "short answer",
+   "question": "List the four things you must do to complete the course.",
+   "answer": "Watch every lesson; at least 70% on each of the 8 module quizzes; submit the spreadsheet lab and the prompt portfolio and score at least 60% on the capstone; pass the final assessment (70%).",
+   "steps": [
+    "One mark per requirement (4)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a personal study plan (about 150 words) for this course: your pace, when and how long you will study, how you will use the workbook, and how you will prepare for the projects and the final assessment.",
+   "answer": "Model: three lessons a week (16 weeks), on Monday, Wednesday and Saturday mornings, about 45 minutes each including pauses; workbook questions the same day, missed ones redone at the weekend; a notebook page per project stage for the capstone; project time blocked in Modules 2, 6 and 8; module quizzes taken at the end of each module and retaken below 70%; two revision weeks before the final.",
+   "steps": [
+    "Realistic pace with weeks computed (2); schedule (1); workbook use (2); projects and assessments planned (2); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is an AI system, in one sentence?",
+   "a": "An AI system takes an input, works something out, and produces an output. The output can be a prediction, a decision, a recommendation or new content. When your phone unlocks, your face is the input and 'unlock or don't' is the output. When your email moves junk out of your inbox, the email is the input and 'junk or not' is the output. This is a simplified version of the definition used by the OECD, and Lesson 1 of Module 1 builds it up properly, with many more examples."
+  },
+  {
+   "q": "How do AI, machine learning, deep learning and generative AI fit together?",
+   "a": "Picture four circles, one inside the other. Artificial intelligence is the biggest. Inside it is machine learning: systems that learn patterns from examples instead of following rules written by hand. Inside that is deep learning: machine learning with neural networks that have many layers. Inside that is generative AI: systems that create new text, pictures or sound; chatbots are one kind. The picture is simplified, because real systems mix techniques, but it shows the order in which the course builds the ideas up."
+  },
+  {
+   "q": "How long is the course, and how is it organised?",
+   "a": "The course has 3 parts, 8 modules and 48 lessons, about 23 hours of teaching. Part A, the foundations, is about 9.5 hours: what AI is, data, and the main ways machines learn. Part B, inside modern AI, is about 7.7 hours: search and reasoning, deep learning, and generative AI in practice. Part C, AI in society and your capstone, is about 5.6 hours: jobs, fairness, safety, rules and footprint, then the capstone. Each lesson builds on the ones before it, so it is best taken in order."
+  },
+  {
+   "q": "Do I need to know programming or a lot of maths?",
+   "a": "No. The course needs no programming at all, and no maths beyond fractions and percentages. Module 2 refreshes those before they are used, and every new idea is built from the ground up with everyday examples. You will need a notebook, a spreadsheet for one lab in Module 2, and some curiosity. If a word is new to you, that is expected: Module 1 explains machine learning, neural networks and chatbots slowly, from scratch."
+  },
+  {
+   "q": "What are the six stages of an AI project?",
+   "a": "Problem, data, model, test, use and monitoring. In the lesson's made-up bakery: the problem is baking about the right number of loaves; the data is past sales, the day of the week and the weather; the model learns the pattern; the test checks it on weeks it has never seen; in use the baker sees tomorrow's prediction; and monitoring notices when a holiday or a new café changes the pattern. Real projects loop back between stages, so this picture is simplified."
+  },
+  {
+   "q": "Why does the bakery need monitoring if the model was already tested?",
+   "a": "Because the world changes after the test. In the lesson's made-up example the model predicted 120 loaves and the bakery sold 100, so it was 20 loaves too many: close, but not perfect. If a holiday or a new café nearby changes how people buy bread, the old pattern stops fitting. Monitoring means someone keeps comparing predictions with what really happened and updates the model when needed. And the baker still makes the final decision."
+  },
+  {
+   "q": "What do I need to do to complete the course?",
+   "a": "Four things. Watch every lesson (all 48). Score at least 70% on each of the 8 module quizzes; retakes are allowed. Submit the spreadsheet lab from Module 2 and the prompt-and-check portfolio from Module 6, and score at least 60% on the capstone in Module 8. Then pass the final assessment: 40 questions from across the course, with a pass mark of 70%. The marking schemes are published with each project, so you know exactly what is expected."
+  },
+  {
+   "q": "What are the three projects?",
+   "a": "There are three. In Module 2 you build and test a simple classifier in a spreadsheet, without any programming, and measure how well it works. In Module 6 you build a prompt-and-check portfolio: four real tasks done with a generative AI tool, with a record of how you checked every answer. In Module 8, the capstone, you judge a real AI tool with the checklist you build up during the course, and plan an improvement using the six stages of an AI project."
+  },
+  {
+   "q": "How long will the course take me?",
+   "a": "It depends on your pace. The lessons add up to about 23 hours of video, plus the time you spend on practice questions, workbooks and projects. If you study three lessons a week, you will finish all 48 lessons in 16 weeks; two a week takes 24 weeks. Pausing to try every question before the answer appears takes a little longer, but it is the best way to make the ideas stick, so build that time into your plan."
+  },
+  {
+   "q": "Why should I learn about AI if I don't want to build it?",
+   "a": "Because you already use it and are affected by it: at work, in study, in health care, banking and daily life. In the World Economic Forum's Future of Jobs Report 2025, AI and big data top the list of the fastest-growing skills. This course is for everyone, not only for people who build AI. You will learn to use AI tools well, to judge claims about them, and to ask the right questions, for example how a system was tested and when its answers should be checked."
+  },
+  {
+   "q": "Is AI always right, because a computer produced it?",
+   "a": "No. AI finds patterns in data using a lot of arithmetic. It is not magic and it does not think like a person, so it can be confidently wrong: a prediction can miss, and a chatbot can write fluent sentences that are not true. That is why the course teaches you how to check AI outputs, how systems are tested on data they have never seen, and why people stay responsible for decisions made with AI. Module 1 starts on these questions straight away."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Welcome to AI Foundations: Your Map of the Course. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
