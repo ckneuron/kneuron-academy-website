@@ -1,0 +1,1136 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-29T17:50:07",
+ "code": "KN-GEN-CAR-C01-M01-T01-L01",
+ "title": "How to Prepare for a Job Interview",
+ "video_title": "How to Prepare for a Job Interview: STAR Method, Common Questions & Mistakes",
+ "summary": "Interviews aren't a test of talent; they're a skill you can prepare for. Follow Priya through research, practical preparation, “tell me about yourself”, the most common questions, the STAR method for behavioural questions, body language, your own questions and the thank-you email, with side-by-side examples of what goes wrong and what goes right. Internationally relevant.",
+ "course": "Getting Hired",
+ "module": "Interviews",
+ "division": "Career",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "first-time job seekers, graduates, career changers; internationally relevant."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Research an employer and match your experience to the job."
+  },
+  {
+   "id": "O2",
+   "text": "Answer common interview questions, including 'Tell me about yourself'."
+  },
+  {
+   "id": "O3",
+   "text": "Use the STAR method to give clear, convincing examples."
+  },
+  {
+   "id": "O4",
+   "text": "Handle body language, your own questions and the follow-up."
+  }
+ ],
+ "prerequisites": "None. Having a real or imagined job advertisement to practise with helps.",
+ "next_lesson": "KN-GEN-CAR-C01-M01-T02-L01 Answering difficult interview questions (gaps, weaknesses and salary).",
+ "misconceptions": [
+  "interviews reward natural talent, not preparation",
+  "'perfectionism' is a good weakness answer",
+  "long answers sound impressive",
+  "asking questions makes you look unsure",
+  "the interview ends when you leave the room"
+ ],
+ "references": "university career-service guidance on the STAR method (Situation, Task, Action, Result), e.g. University of Reading \"STAR technique\" (structure; describe what YOU did rather than 'we'); UW-Madison SuccessWorks \"The STAR Method\"; Case Western Reserve University Career Center \"STAR Strategy Examples\". General interview preparation practice as taught by university career services. Cultural norms (handshakes, eye contact, formality, salary discussion) vary by country and employer: the lesson says so and advises checking local norms; it gives no legal advice on discriminatory questions beyond 'you may redirect politely'. Characters and dialogue are fictional (Ms Okafor, hiring manager; Priya, candidate). Two versions of the same candidate show ineffective (A) and effective (B) behaviour.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.282
+  },
+  {
+   "name": "hook",
+   "title": "Interviews are a skill",
+   "start": 6.282,
+   "end": 39.189
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 39.189,
+   "end": 58.917
+  },
+  {
+   "name": "research",
+   "title": "1 · Research",
+   "start": 58.917,
+   "end": 106.023
+  },
+  {
+   "name": "logistics",
+   "title": "2 · Practical preparation",
+   "start": 106.023,
+   "end": 151.155
+  },
+  {
+   "name": "aboutyou",
+   "title": "“Tell me about yourself”",
+   "start": 151.155,
+   "end": 218.329
+  },
+  {
+   "name": "common",
+   "title": "Common questions",
+   "start": 218.329,
+   "end": 259.794
+  },
+  {
+   "name": "star",
+   "title": "The STAR method",
+   "start": 259.794,
+   "end": 361.661
+  },
+  {
+   "name": "body",
+   "title": "Body language",
+   "start": 361.661,
+   "end": 418.744
+  },
+  {
+   "name": "yourq",
+   "title": "Your questions",
+   "start": 418.744,
+   "end": 455.002
+  },
+  {
+   "name": "mistakes",
+   "title": "Common mistakes",
+   "start": 455.002,
+   "end": 480.775
+  },
+  {
+   "name": "after",
+   "title": "After the interview",
+   "start": 480.775,
+   "end": 516.208
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 516.208,
+   "end": 546.21
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 546.21,
+   "end": 628.545
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 628.545,
+   "end": 647.292
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.58,
+   "scene": "intro",
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "t0": 6.63,
+   "t1": 18.16,
+   "scene": "hook",
+   "text": "For many people, a job interview is one of the most stressful conversations of their life. Your heart races. Your mind goes blank. And afterwards, you think of all the things you should have said."
+  },
+  {
+   "t0": 18.66,
+   "t1": 27.45,
+   "scene": "hook",
+   "text": "Here's the good news. Interviews are not a test of natural talent. They're a skill, and most of that skill is preparation, which anyone can learn."
+  },
+  {
+   "t0": 27.95,
+   "t1": 38.09,
+   "scene": "hook",
+   "text": "In this lesson, we'll follow Priya as she prepares for an interview. We'll watch what goes wrong, and what goes right, so you can walk into your next interview calm and ready."
+  },
+  {
+   "t0": 39.54,
+   "t1": 41.49,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 41.99,
+   "t1": 44.81,
+   "scene": "objectives",
+   "text": "research an employer, and match your experience to the job;"
+  },
+  {
+   "t0": 45.31,
+   "t1": 48.17,
+   "scene": "objectives",
+   "text": "answer common questions, including tell me about yourself;"
+  },
+  {
+   "t0": 48.67,
+   "t1": 52.14,
+   "scene": "objectives",
+   "text": "use the STAR method to give clear, convincing examples;"
+  },
+  {
+   "t0": 52.64,
+   "t1": 57.82,
+   "scene": "objectives",
+   "text": "and handle body language, your own questions, and the follow up. No experience is needed."
+  },
+  {
+   "t0": 59.27,
+   "t1": 67.52,
+   "scene": "research",
+   "text": "Priya has an interview on Friday for a customer support team leader role, at a company that sells home internet services. Step one: research."
+  },
+  {
+   "t0": 68.02,
+   "t1": 77.75,
+   "scene": "research",
+   "text": "She reads the job description carefully, and the company's website: what it sells, who its customers are, what it says it values, and any recent news."
+  },
+  {
+   "t0": 78.25,
+   "t1": 90.79,
+   "scene": "research",
+   "text": "Then she does the single most useful preparation exercise. She makes a two column table. On the left, each thing the employer asks for. On the right, a real example from her own experience that proves it."
+  },
+  {
+   "t0": 91.29,
+   "t1": 104.92,
+   "scene": "research",
+   "text": "Handles difficult customers: the angry customer at the phone shop. Leads a small team: training three new staff. Uses data to improve service: reducing waiting times. Now she knows exactly what stories to tell."
+  },
+  {
+   "t0": 106.37,
+   "t1": 111.95,
+   "scene": "logistics",
+   "text": "Step two: practical preparation. Nerves are much easier to manage when nothing else is uncertain."
+  },
+  {
+   "t0": 112.45,
+   "t1": 123.87,
+   "scene": "logistics",
+   "text": "Priya checks the time, the address and the name of the interviewer. She plans to arrive about ten minutes early. For a video interview, she would test the link, her camera and her microphone the day before."
+  },
+  {
+   "t0": 124.37,
+   "t1": 140.24,
+   "scene": "logistics",
+   "text": "She prepares copies of her CV, a pen, and a few notes. And she chooses clothes that are neat, and usually a little more formal than what people wear in that workplace every day. Expectations vary by country and industry, so if you're unsure, it's fine to ask the recruiter."
+  },
+  {
+   "t0": 140.74,
+   "t1": 150.06,
+   "scene": "logistics",
+   "text": "Most importantly, she practises her answers out loud, with a friend or in front of a mirror. Answers that sound fine in your head often come out messy the first time you say them."
+  },
+  {
+   "t0": 151.5,
+   "t1": 154.83,
+   "scene": "aboutyou",
+   "text": "Friday arrives. Here's almost always the first question."
+  },
+  {
+   "t0": 155.33,
+   "t1": 157.44,
+   "scene": "aboutyou",
+   "text": "So, Priya, tell me about yourself."
+  },
+  {
+   "t0": 157.94,
+   "t1": 160.77,
+   "scene": "aboutyou",
+   "text": "Let's watch two versions. First, version A."
+  },
+  {
+   "t0": 161.27,
+   "t1": 174.31,
+   "scene": "aboutyou",
+   "text": "Oh, well, I was born in Pune, and I went to school there, and I liked sports, and then I studied business, and I've had a few jobs, and, um, I'm a really hard worker, and I just really need a job right now."
+  },
+  {
+   "t0": 174.81,
+   "t1": 182.99,
+   "scene": "aboutyou",
+   "text": "Version A is a life story with no direction. It's long, it's mostly irrelevant, and it ends on what Priya needs, not what she offers."
+  },
+  {
+   "t0": 183.49,
+   "t1": 188.72,
+   "scene": "aboutyou",
+   "text": "Now version B. Priya uses a simple structure: present, past, future."
+  },
+  {
+   "t0": 189.22,
+   "t1": 210.05,
+   "scene": "aboutyou",
+   "text": "I'm currently a senior customer adviser at Northline Mobile, where I handle complex complaints and train new staff. Before that, I spent two years in retail, where I discovered I really enjoy solving customers' problems. Now I'm looking to lead a support team, and your focus on fast, friendly service is exactly the kind of team I want to build."
+  },
+  {
+   "t0": 210.55,
+   "t1": 217.23,
+   "scene": "aboutyou",
+   "text": "About a minute long. Relevant, confident, and it connects her experience directly to this job."
+  },
+  {
+   "t0": 218.68,
+   "t1": 222.98,
+   "scene": "common",
+   "text": "Some questions appear in almost every interview, so prepare for them in advance."
+  },
+  {
+   "t0": 223.48,
+   "t1": 229.74,
+   "scene": "common",
+   "text": "Why do you want this job? Show that you've researched the company, and connect the role to your skills and goals."
+  },
+  {
+   "t0": 230.24,
+   "t1": 235.44,
+   "scene": "common",
+   "text": "What are your strengths? Choose two or three that match the job description, each with a short example."
+  },
+  {
+   "t0": 235.94,
+   "t1": 249.25,
+   "scene": "common",
+   "text": "What's your greatest weakness? Here's a common mistake: answering, I'm a perfectionist. Interviewers have heard it thousands of times. Instead, name a real but manageable weakness, and what you're doing to improve it."
+  },
+  {
+   "t0": 249.75,
+   "t1": 258.69,
+   "scene": "common",
+   "text": "Why are you leaving your current job? Stay positive, and look forward. Never criticise a previous employer, even if your experience there was bad."
+  },
+  {
+   "t0": 260.14,
+   "t1": 271.64,
+   "scene": "star",
+   "text": "Now the most important type of question. Many employers ask behavioural questions, which usually start with, tell me about a time when. They're asking for evidence: what you actually did in the past."
+  },
+  {
+   "t0": 272.14,
+   "t1": 274.62,
+   "scene": "star",
+   "text": "Tell me about a time you dealt with a difficult customer."
+  },
+  {
+   "t0": 275.12,
+   "t1": 275.92,
+   "scene": "star",
+   "text": "Version A."
+  },
+  {
+   "t0": 276.42,
+   "t1": 283.78,
+   "scene": "star",
+   "text": "I'm really good with people. I always stay calm, and customers usually like me, so difficult customers aren't a problem for me."
+  },
+  {
+   "t0": 284.28,
+   "t1": 293.06,
+   "scene": "star",
+   "text": "That sounds positive, but it's only a claim. There's no situation, no action, and no result. The interviewer learns nothing they can believe."
+  },
+  {
+   "t0": 293.56,
+   "t1": 303.19,
+   "scene": "star",
+   "text": "The answer is the STAR method, recommended by career services at universities around the world. STAR stands for Situation, Task, Action, and Result."
+  },
+  {
+   "t0": 303.69,
+   "t1": 315.71,
+   "scene": "star",
+   "text": "Situation: set the scene briefly. Task: your responsibility in it. Action: the steps you took, and why. Result: what happened, ideally with a number, and what you learned."
+  },
+  {
+   "t0": 316.21,
+   "t1": 317.45,
+   "scene": "star",
+   "text": "Version B."
+  },
+  {
+   "t0": 317.95,
+   "t1": 323.86,
+   "scene": "star",
+   "text": "Last year, a customer's phone repair was delayed for a week, and he came into the shop very angry."
+  },
+  {
+   "t0": 324.36,
+   "t1": 328.89,
+   "scene": "star",
+   "text": "My job was to calm the situation and find a solution within our store policy."
+  },
+  {
+   "t0": 329.39,
+   "t1": 338.49,
+   "scene": "star",
+   "text": "I listened without interrupting, apologised, and checked the repair status myself. I offered him a loan phone, and I called him every day with an update."
+  },
+  {
+   "t0": 338.99,
+   "t1": 346.9,
+   "scene": "star",
+   "text": "His phone was fixed two days later. He left us a five star review, and my manager made loan phones part of our standard process."
+  },
+  {
+   "t0": 347.4,
+   "t1": 360.56,
+   "scene": "star",
+   "text": "Specific. Believable. And notice Priya says I, not we. The interviewer wants to know what you did. Aim for one to two minutes, and prepare five or six STAR stories that you can adapt to different questions."
+  },
+  {
+   "t0": 362.01,
+   "t1": 367.57,
+   "scene": "body",
+   "text": "Your words are only part of the message. Let's look at body language. Version A."
+  },
+  {
+   "t0": 368.07,
+   "t1": 376.82,
+   "scene": "body",
+   "text": "Slouching, avoiding eye contact, crossed arms, and fidgeting with a pen. Even with good answers, Priya looks uninterested, or nervous."
+  },
+  {
+   "t0": 377.32,
+   "t1": 385.61,
+   "scene": "body",
+   "text": "Version B. She sits upright but relaxed, makes natural eye contact, nods when listening, and uses open hand gestures when she explains something."
+  },
+  {
+   "t0": 386.11,
+   "t1": 393.96,
+   "scene": "body",
+   "text": "In a video interview, put the camera at eye level, look into the camera when you speak, sit facing a light, and choose a quiet place."
+  },
+  {
+   "t0": 394.46,
+   "t1": 408.59,
+   "scene": "body",
+   "text": "One international note: customs like handshakes, how much eye contact feels polite, and how formal to be all vary between countries and cultures. Learn the norms where you're interviewing, and when in doubt, follow the interviewer's lead."
+  },
+  {
+   "t0": 409.09,
+   "t1": 417.64,
+   "scene": "body",
+   "text": "And if you need a moment to think, it's perfectly fine to say, that's a good question, let me think for a second. A short pause sounds far more professional than rushing."
+  },
+  {
+   "t0": 419.09,
+   "t1": 421.03,
+   "scene": "yourq",
+   "text": "Near the end, you'll usually hear this."
+  },
+  {
+   "t0": 421.53,
+   "t1": 422.85,
+   "scene": "yourq",
+   "text": "Do you have any questions for us?"
+  },
+  {
+   "t0": 423.35,
+   "t1": 432.12,
+   "scene": "yourq",
+   "text": "Another misconception is that asking questions makes you look unsure. The opposite is true. Having no questions can suggest you aren't really interested."
+  },
+  {
+   "t0": 432.62,
+   "t1": 445.39,
+   "scene": "yourq",
+   "text": "Good questions show you're thinking about doing the job well. What would success look like in the first three months? How is the team organised? What are the biggest challenges for the team right now? And, what are the next steps in the process?"
+  },
+  {
+   "t0": 445.89,
+   "t1": 453.9,
+   "scene": "yourq",
+   "text": "Questions about salary and benefits are important too, but in many places it's best to wait until the employer raises them, or until you've received an offer."
+  },
+  {
+   "t0": 455.35,
+   "t1": 458.78,
+   "scene": "mistakes",
+   "text": "Let's collect the most common interview mistakes in one place."
+  },
+  {
+   "t0": 459.28,
+   "t1": 476.51,
+   "scene": "mistakes",
+   "text": "Arriving late, or joining a video call late. Not researching the company. Long, wandering answers. Vague claims without examples. Criticising a former employer. Exaggerating or lying, which is easy to discover. Leaving your phone on. And having no questions."
+  },
+  {
+   "t0": 477.01,
+   "t1": 479.68,
+   "scene": "mistakes",
+   "text": "Every one of these can be prevented with preparation."
+  },
+  {
+   "t0": 481.12,
+   "t1": 486.6,
+   "scene": "after",
+   "text": "The interview doesn't end when you leave the room. Within about a day, send a short thank you email to the interviewer."
+  },
+  {
+   "t0": 487.1,
+   "t1": 496.52,
+   "scene": "after",
+   "text": "Thank them for their time, mention one thing from the conversation that made you more interested in the role, and briefly restate why you'd be a good fit. Three or four sentences is enough."
+  },
+  {
+   "t0": 497.02,
+   "t1": 510.35,
+   "scene": "after",
+   "text": "Then reflect. Which answers went well? Which questions surprised you? Add them to your preparation for next time. And if you haven't heard back by the date they gave you, a polite follow up email is completely acceptable."
+  },
+  {
+   "t0": 510.85,
+   "t1": 515.11,
+   "scene": "after",
+   "text": "Even if you don't get this job, every interview makes you better at the next one."
+  },
+  {
+   "t0": 516.56,
+   "t1": 517.38,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 517.88,
+   "t1": 522.1,
+   "scene": "summary",
+   "text": "Research the employer, and match each requirement to a real example of your own."
+  },
+  {
+   "t0": 522.6,
+   "t1": 526.17,
+   "scene": "summary",
+   "text": "Prepare the practical details, and practise your answers out loud."
+  },
+  {
+   "t0": 526.67,
+   "t1": 531.54,
+   "scene": "summary",
+   "text": "Answer tell me about yourself with present, past and future, in about a minute."
+  },
+  {
+   "t0": 532.04,
+   "t1": 539.69,
+   "scene": "summary",
+   "text": "Use STAR for behavioural questions: Situation, Task, Action, Result, and say I, not we."
+  },
+  {
+   "t0": 540.19,
+   "t1": 545.11,
+   "scene": "summary",
+   "text": "Show open body language, ask thoughtful questions, and follow up with a thank you email."
+  },
+  {
+   "t0": 546.56,
+   "t1": 550.36,
+   "scene": "practice",
+   "text": "Now check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 550.86,
+   "t1": 554.43,
+   "scene": "practice",
+   "text": "Question one. What do the four letters of STAR stand for?"
+  },
+  {
+   "t0": 560.93,
+   "t1": 563.88,
+   "scene": "practice",
+   "text": "Situation, Task, Action, Result."
+  },
+  {
+   "t0": 564.38,
+   "t1": 572.44,
+   "scene": "practice",
+   "text": "Question two. A candidate answers, what's your greatest weakness, with, I'm a perfectionist and I work too hard. How could they improve the answer?"
+  },
+  {
+   "t0": 580.94,
+   "t1": 586.63,
+   "scene": "practice",
+   "text": "Name a real but manageable weakness, and explain the specific steps they're taking to improve it."
+  },
+  {
+   "t0": 587.13,
+   "t1": 594.45,
+   "scene": "practice",
+   "text": "Question three. In a STAR story, a candidate keeps saying, we solved the problem. Why might the interviewer be unsatisfied?"
+  },
+  {
+   "t0": 601.95,
+   "t1": 608.14,
+   "scene": "practice",
+   "text": "The interviewer can't tell what the candidate personally did. Say I, and describe your own actions."
+  },
+  {
+   "t0": 608.64,
+   "t1": 613.36,
+   "scene": "practice",
+   "text": "Question four. Name two good questions to ask an employer at the end of an interview."
+  },
+  {
+   "t0": 620.86,
+   "t1": 627.45,
+   "scene": "practice",
+   "text": "For example: what does success look like in the first three months? How is the team organised? What are the next steps in the process?"
+  },
+  {
+   "t0": 628.89,
+   "t1": 632.96,
+   "scene": "outro",
+   "text": "Well done. You're now ready to prepare for any interview with confidence."
+  },
+  {
+   "t0": 633.46,
+   "t1": 640.1,
+   "scene": "outro",
+   "text": "Next in Getting Hired: answering difficult interview questions, including gaps, weaknesses and salary."
+  },
+  {
+   "t0": 640.6,
+   "t1": 644.39,
+   "scene": "outro",
+   "text": "This is K-Neuron Academy. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Interviews are a skill (0:06)",
+   "t0": 6.282,
+   "text": "For many people, a job interview is one of the most stressful conversations of their life. Your heart races. Your mind goes blank. And afterwards, you think of all the things you should have said. Here's the good news. Interviews are not a test of natural talent. They're a skill, and most of that skill is preparation, which anyone can learn. In this lesson, we'll follow Priya as she prepares for an interview. We'll watch what goes wrong, and what goes right, so you can walk into your next interview calm and ready."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:39)",
+   "t0": 39.189,
+   "text": "In this lesson, you will learn to: research an employer, and match your experience to the job; answer common questions, including tell me about yourself; use the STAR method to give clear, convincing examples; and handle body language, your own questions, and the follow up. No experience is needed."
+  },
+  {
+   "id": "video:research",
+   "kind": "video",
+   "title": "Video, 1 · Research (0:58)",
+   "t0": 58.917,
+   "text": "Priya has an interview on Friday for a customer support team leader role, at a company that sells home internet services. Step one: research. She reads the job description carefully, and the company's website: what it sells, who its customers are, what it says it values, and any recent news. Then she does the single most useful preparation exercise. She makes a two column table. On the left, each thing the employer asks for. On the right, a real example from her own experience that proves it. Handles difficult customers: the angry customer at the phone shop. Leads a small team: training three new staff. Uses data to improve service: reducing waiting times. Now she knows exactly what stories to tell."
+  },
+  {
+   "id": "video:logistics",
+   "kind": "video",
+   "title": "Video, 2 · Practical preparation (1:46)",
+   "t0": 106.023,
+   "text": "Step two: practical preparation. Nerves are much easier to manage when nothing else is uncertain. Priya checks the time, the address and the name of the interviewer. She plans to arrive about ten minutes early. For a video interview, she would test the link, her camera and her microphone the day before. She prepares copies of her CV, a pen, and a few notes. And she chooses clothes that are neat, and usually a little more formal than what people wear in that workplace every day. Expectations vary by country and industry, so if you're unsure, it's fine to ask the recruiter. Most importantly, she practises her answers out loud, with a friend or in front of a mirror. Answers that sound fine in your head often come out messy the first time you say them."
+  },
+  {
+   "id": "video:aboutyou",
+   "kind": "video",
+   "title": "Video, “Tell me about yourself” (2:31)",
+   "t0": 151.155,
+   "text": "Friday arrives. Here's almost always the first question. So, Priya, tell me about yourself. Let's watch two versions. First, version A. Oh, well, I was born in Pune, and I went to school there, and I liked sports, and then I studied business, and I've had a few jobs, and, um, I'm a really hard worker, and I just really need a job right now. Version A is a life story with no direction. It's long, it's mostly irrelevant, and it ends on what Priya needs, not what she offers. Now version B. Priya uses a simple structure: present, past, future. I'm currently a senior customer adviser at Northline Mobile, where I handle complex complaints and train new staff. Before that, I spent two years in retail, where I discovered I really enjoy solving customers' problems. Now I'm looking to lead a support team, and your focus on fast, friendly service is exactly the kind of team I want to build. About a minute long. Relevant, confident, and it connects her experience directly to this job."
+  },
+  {
+   "id": "video:common",
+   "kind": "video",
+   "title": "Video, Common questions (3:38)",
+   "t0": 218.329,
+   "text": "Some questions appear in almost every interview, so prepare for them in advance. Why do you want this job? Show that you've researched the company, and connect the role to your skills and goals. What are your strengths? Choose two or three that match the job description, each with a short example. What's your greatest weakness? Here's a common mistake: answering, I'm a perfectionist. Interviewers have heard it thousands of times. Instead, name a real but manageable weakness, and what you're doing to improve it. Why are you leaving your current job? Stay positive, and look forward. Never criticise a previous employer, even if your experience there was bad."
+  },
+  {
+   "id": "video:star",
+   "kind": "video",
+   "title": "Video, The STAR method (4:19)",
+   "t0": 259.794,
+   "text": "Now the most important type of question. Many employers ask behavioural questions, which usually start with, tell me about a time when. They're asking for evidence: what you actually did in the past. Tell me about a time you dealt with a difficult customer. Version A. I'm really good with people. I always stay calm, and customers usually like me, so difficult customers aren't a problem for me. That sounds positive, but it's only a claim. There's no situation, no action, and no result. The interviewer learns nothing they can believe. The answer is the STAR method, recommended by career services at universities around the world. STAR stands for Situation, Task, Action, and Result. Situation: set the scene briefly. Task: your responsibility in it. Action: the steps you took, and why. Result: what happened, ideally with a number, and what you learned. Version B. Last year, a customer's phone repair was delayed for a week, and he came into the shop very angry. My job was to calm the situation and find a solution within our store policy. I listened without interrupting, apologised, and checked the repair status myself. I offered him a loan phone, and I called him every day with an update. His phone was fixed two days later. He left us a five star review, and my manager made loan phones part of our standard process. Specific. Believable. And notice Priya says I, not we. The interviewer wants to know what you did. Aim for one to two minutes, and prepare five or six STAR stories that you can adapt to different questions."
+  },
+  {
+   "id": "video:body",
+   "kind": "video",
+   "title": "Video, Body language (6:01)",
+   "t0": 361.661,
+   "text": "Your words are only part of the message. Let's look at body language. Version A. Slouching, avoiding eye contact, crossed arms, and fidgeting with a pen. Even with good answers, Priya looks uninterested, or nervous. Version B. She sits upright but relaxed, makes natural eye contact, nods when listening, and uses open hand gestures when she explains something. In a video interview, put the camera at eye level, look into the camera when you speak, sit facing a light, and choose a quiet place. One international note: customs like handshakes, how much eye contact feels polite, and how formal to be all vary between countries and cultures. Learn the norms where you're interviewing, and when in doubt, follow the interviewer's lead. And if you need a moment to think, it's perfectly fine to say, that's a good question, let me think for a second. A short pause sounds far more professional than rushing."
+  },
+  {
+   "id": "video:yourq",
+   "kind": "video",
+   "title": "Video, Your questions (6:58)",
+   "t0": 418.744,
+   "text": "Near the end, you'll usually hear this. Do you have any questions for us? Another misconception is that asking questions makes you look unsure. The opposite is true. Having no questions can suggest you aren't really interested. Good questions show you're thinking about doing the job well. What would success look like in the first three months? How is the team organised? What are the biggest challenges for the team right now? And, what are the next steps in the process? Questions about salary and benefits are important too, but in many places it's best to wait until the employer raises them, or until you've received an offer."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Common mistakes (7:35)",
+   "t0": 455.002,
+   "text": "Let's collect the most common interview mistakes in one place. Arriving late, or joining a video call late. Not researching the company. Long, wandering answers. Vague claims without examples. Criticising a former employer. Exaggerating or lying, which is easy to discover. Leaving your phone on. And having no questions. Every one of these can be prevented with preparation."
+  },
+  {
+   "id": "video:after",
+   "kind": "video",
+   "title": "Video, After the interview (8:00)",
+   "t0": 480.775,
+   "text": "The interview doesn't end when you leave the room. Within about a day, send a short thank you email to the interviewer. Thank them for their time, mention one thing from the conversation that made you more interested in the role, and briefly restate why you'd be a good fit. Three or four sentences is enough. Then reflect. Which answers went well? Which questions surprised you? Add them to your preparation for next time. And if you haven't heard back by the date they gave you, a polite follow up email is completely acceptable. Even if you don't get this job, every interview makes you better at the next one."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (8:36)",
+   "t0": 516.208,
+   "text": "Let's recap. Research the employer, and match each requirement to a real example of your own. Prepare the practical details, and practise your answers out loud. Answer tell me about yourself with present, past and future, in about a minute. Use STAR for behavioural questions: Situation, Task, Action, Result, and say I, not we. Show open body language, ask thoughtful questions, and follow up with a thank you email."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (9:06)",
+   "t0": 546.21,
+   "text": "Now check your understanding. Pause whenever you need more time. Question one. What do the four letters of STAR stand for? Situation, Task, Action, Result. Question two. A candidate answers, what's your greatest weakness, with, I'm a perfectionist and I work too hard. How could they improve the answer? Name a real but manageable weakness, and explain the specific steps they're taking to improve it. Question three. In a STAR story, a candidate keeps saying, we solved the problem. Why might the interviewer be unsatisfied? The interviewer can't tell what the candidate personally did. Say I, and describe your own actions. Question four. Name two good questions to ask an employer at the end of an interview. For example: what does success look like in the first three months? How is the team organised? What are the next steps in the process?"
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:28)",
+   "t0": 628.545,
+   "text": "Well done. You're now ready to prepare for any interview with confidence. Next in Getting Hired: answering difficult interview questions, including gaps, weaknesses and salary. This is K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. What an interview is really testing",
+   "text": "An interview answers three questions for the employer: can you do the job, will you do the job well, and will you work well with the people already there. Every answer you give should help them answer at least one of those questions with a confident 'yes'. The employer has already read your CV, so the interview is not a memory test of your history. It is a chance to show evidence: examples, results and the way you think and communicate. Preparation matters more than talent. Most strong candidates are not naturally confident; they have simply practised their key stories out loud until they come out clearly."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Researching the employer and the role",
+   "text": "Start with the job description. Mark every requirement (skills, experience, qualities) and every responsibility. These are the questions you will be asked, in disguise. Then research the organisation: what it sells or provides, who its customers are, its size and locations, its stated values, recent news, and its competitors. Use the official website, its social media, annual reports or news articles, and reviews from employees, while remembering that reviews are opinions. Finally, research the people where possible: the interviewer's role (from the invitation or a professional networking site) helps you predict what they will care about. A team leader cares about daily work; a director cares about results and strategy. The evidence table is the most useful preparation exercise. Left column: each requirement. Right column: a real example that proves it. Gaps in the right column tell you where to find a new example, or how to explain how you would learn quickly."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Practical preparation",
+   "text": "Remove every avoidable uncertainty: date, time and time zone, address or video link, the interviewer's name, the format (one-to-one, panel, test, presentation) and how long it will last. In person: plan the journey and arrive about ten minutes early. Online: test the link, camera, microphone and lighting the day before, use a quiet room and a neutral background, and keep a phone number to call if the connection fails. Bring or have ready: copies of your CV, the job description, a pen and a few notes, and the questions you want to ask. Notes are acceptable to glance at; reading full answers is not. Dress: neat, and usually a little more formal than what people wear in that workplace every day. When unsure, ask the recruiter; this is a normal question."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Common questions and what they are really asking",
+   "text": "'Tell me about yourself' asks for a short professional summary of about a minute, not a life story. Use present, past, future: what you do now, what you have done that is relevant, and why you want this role. 'Why do you want this job?' and 'Why us?' test your research and motivation. Connect something specific about the organisation to something specific about you. 'What are your strengths?' needs a strength that matters for this job, plus a short example as evidence. 'What is your greatest weakness?' tests self-awareness. Choose a real but non-essential weakness, and show what you are doing to improve it. Avoid fake weaknesses such as 'I work too hard'. 'Why are you leaving your current job?' needs a positive, forward-looking reason. Never criticise a previous employer. Behavioural questions ('Tell me about a time when...') ask for evidence of what you actually did. Answer them with STAR."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. The STAR method",
+   "text": "Situation: the context, in one or two sentences. Task: what you were responsible for, or the problem to solve. Action: what YOU did, step by step: this is the longest part. Result: what happened, with numbers where possible, and what you learned. Say 'I', not 'we', when describing actions. The interviewer is hiring you, not your former team. Keep each STAR answer to about one to two minutes. Prepare five or six stories that together cover the main requirements; one good story can often be adapted to answer several different questions. A strong result is specific ('waiting times fell from 9 to 4 minutes in six weeks') rather than vague ('things improved'). If a story ended badly, add what you learned and what you would do differently."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Body language, your questions and the follow-up",
+   "text": "Body language: sit upright, lean slightly forward, keep your hands visible and relaxed, and make natural eye contact (on video, look at the camera when you speak). Pause before answering difficult questions; a short silence looks thoughtful, not weak. Your own questions show interest and help you decide whether you want the job. Good topics: what success looks like in the first months, the team, training and development, and the next steps in the process. Questions about salary and benefits are important, but in many places it is best to wait until the employer raises them, or until you have an offer. Follow-up: within about a day, send a short thank-you email of three or four sentences: thank the interviewer, mention one point from the conversation that made you more interested, and briefly restate why you are a good fit. Then note down the questions you were asked and how you answered, so your next interview is easier."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Other interview formats",
+   "text": "Competency-based interviews: every question targets a listed competency (for example teamwork or problem solving). Your evidence table is your preparation. Situational questions ('What would you do if...?'): describe the steps you would take and why, and support them with a similar real example if you have one. Panel interviews: address your answer to the person who asked, then include the others with your eye contact. Note each panel member's name and role. Case or practical tasks: think aloud, state your assumptions, structure the problem before solving it, and check your answer. Interviewers are often assessing the process more than the final answer. Telephone screening: keep your evidence table and the job description in front of you, stand up to sound more energetic, and smile: it can be heard."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Difficult moments and how to handle them",
+   "text": "You do not know the answer: say so honestly, explain how you would find out, or give the closest related example. Your mind goes blank: ask to have the question repeated, or take a moment ('That's a good question; let me think for a second'). A question seems inappropriate or unrelated to the job (for example about family plans): you may politely redirect to your ability to do the job. Rules differ by country; this course does not give legal advice. Gaps in your CV: give a short, honest explanation and move on to what you learned or did during the gap and why you are ready now."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Preparation checklist",
+   "text": "Two weeks or more before: collect the job description, build the evidence table, choose five or six STAR stories. One week before: research the organisation and interviewer, prepare your 'tell me about yourself' answer, and write your questions. Two days before: practise out loud with a friend or a recording; time your answers; prepare clothes and documents. The day before: confirm time, place or link; test technology; plan the journey; sleep. After: thank-you message within a day; write down the questions; ask for feedback if you are not selected."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: building an evidence table",
+   "text": "Problem: An advertisement for a junior administrator asks for: accurate data entry, good phone manner, use of spreadsheets, and the ability to manage several tasks. Build the evidence table for a candidate who worked in a pharmacy and organised a sports club's fixtures. Solution: List each requirement in the left column, in the advertisement's own words. Accurate data entry: entered prescriptions into the pharmacy system; no errors found in a quarterly audit. Good phone manner: handled about 40 customer calls a day, including complaints. Spreadsheets: built the sports club's fixture spreadsheet for 12 teams, with automatic clash checking. Managing several tasks: served customers, took calls and restocked shelves during busy Saturday shifts. Every requirement now has a story; the strongest (the spreadsheet) becomes a STAR answer."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: improving 'Tell me about yourself'",
+   "text": "Problem: Weak answer: 'Well, I grew up in a small town, I liked football at school, then I did a business course and some different jobs, and now I'm looking for something new.' Rewrite it for a customer service team leader role. Solution: Present: 'I'm a senior customer adviser at a phone retailer, where I handle escalated complaints and train new staff.' Past: 'Over four years I've moved from the shop floor to leading a team of three on busy shifts, and I helped reduce waiting times by changing how we route queries.' Future: 'I'm applying because your company is growing its support team and values fast, friendly service, which is exactly what I want to lead.' The rewrite is about one minute long, relevant to the job, and ends by linking to the role."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: a complete STAR answer",
+   "text": "Problem: Question: 'Tell me about a time you dealt with a difficult customer.' Solution: Situation: 'A customer came into the shop very angry because his new phone had been charged twice.' Task: 'I was the senior adviser on duty, so it was my job to calm the situation and fix the billing.' Action: 'I listened without interrupting, repeated the problem back so he knew I understood, apologised, checked the account, found the duplicate charge, and arranged an immediate refund with our billing team while he waited.' Result: 'The refund was confirmed in 20 minutes; he thanked me, and he later gave us a five-star review. I now use the same listen-repeat-resolve approach with every complaint.' Check: the action is the longest part, uses 'I', and the result is specific."
+  },
+  {
+   "id": "misc:27",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "interviews reward natural talent, not preparation"
+  },
+  {
+   "id": "misc:28",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'perfectionism' is a good weakness answer"
+  },
+  {
+   "id": "misc:29",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "long answers sound impressive"
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "asking questions makes you look unsure"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the interview ends when you leave the room"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Name four things you should find out about an organisation before an interview.",
+   "answer": "Any four: what it sells or provides, its customers, values, size/locations, recent news, competitors.",
+   "steps": [
+    "Sources: official website, social media, news, annual reports, employee reviews (opinions)."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which document tells you most directly what the interview questions will be about? (a) the company logo (b) the job description (c) your school certificate (d) the office address",
+   "answer": "(b)",
+   "steps": [
+    "Each requirement and responsibility in the job description is likely to become a question."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "practical",
+   "question": "Explain what an evidence table is and why it is useful.",
+   "answer": "Requirements of the job on the left, matched to real examples on the right.",
+   "steps": [
+    "It shows which stories to prepare and reveals gaps where you need a new example."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: employee review websites give objective facts about a company.",
+   "answer": "False",
+   "steps": [
+    "Reviews are individual opinions; use them as one source among several."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "application",
+   "question": "A role requires 'experience of working to deadlines'. You have never had a paid job. Suggest two sources of evidence.",
+   "answer": "Examples: coursework or exam deadlines; organising an event; volunteering; a family business task.",
+   "steps": [
+    "Any activity with a fixed date and a result you were responsible for counts as evidence."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "analysis",
+   "question": "Why might a director and a team leader want different things from the same interview?",
+   "answer": "A team leader focuses on day-to-day work and teamwork; a director on results, strategy and long-term value.",
+   "steps": [
+    "Knowing the interviewer's role helps you choose which examples and outcomes to emphasise."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "application",
+   "question": "Choose a real job advertisement and build a complete evidence table with at least five requirements. Mark any gaps and say how you will address them.",
+   "answer": "Answers will vary; each requirement should be paired with a specific, real example.",
+   "steps": [
+    "Gaps can be addressed with a related example, a plan to learn, or a short course."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What three-part structure is recommended for 'Tell me about yourself'?",
+   "answer": "Present, past, future.",
+   "steps": [
+    "What you do now; relevant past experience; why you want this role."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "About how long should 'Tell me about yourself' last? (a) 10 seconds (b) about a minute (c) 10 minutes (d) as long as possible",
+   "answer": "(b)",
+   "steps": [
+    "Long enough to be informative, short enough to keep attention."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "conceptual",
+   "question": "Why is 'I work too hard' a poor answer to 'What is your greatest weakness?'",
+   "answer": "It sounds rehearsed and avoids the question, so it shows little self-awareness.",
+   "steps": [
+    "Choose a real, non-essential weakness and explain how you are improving it."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: it is acceptable to criticise a previous employer if they really treated you badly.",
+   "answer": "False (in an interview)",
+   "steps": [
+    "Stay positive and forward-looking; criticism worries the interviewer about how you will speak of them."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "writing",
+   "question": "Write a 'Why do you want to work here?' answer for a hospital receptionist role.",
+   "answer": "Should connect specific facts about the hospital (values, services, reputation) to the candidate's own skills and motivation.",
+   "steps": [
+    "Strong answers mention something only that organisation offers, then link it to the candidate."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "evaluation",
+   "question": "Evaluate this answer to 'What are your strengths?': 'I'm a people person.'",
+   "answer": "Weak: vague, no evidence, not linked to the job.",
+   "steps": [
+    "Improve by naming a specific strength relevant to the role and adding a brief example with a result."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "writing",
+   "question": "Write and time your own 'Tell me about yourself' answer for a job you want. Aim for about a minute, and end by linking to the role.",
+   "answer": "Answers will vary.",
+   "steps": [
+    "Check: present-past-future structure, relevance, a concrete achievement, a closing link to the role."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What do the letters S, T, A and R stand for in the STAR method?",
+   "answer": "Situation, Task, Action, Result.",
+   "steps": [
+    "Situation and Task set the scene briefly; Action is the longest part; Result gives the outcome."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which part of a STAR answer should usually be the longest? (a) Situation (b) Task (c) Action (d) Result",
+   "answer": "(c)",
+   "steps": [
+    "The interviewer most wants to know what you did."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "conceptual",
+   "question": "Why should you say 'I' rather than 'we' when describing your actions?",
+   "answer": "The interviewer is assessing your contribution, not the team's.",
+   "steps": [
+    "You can mention the team, but make your own role clear."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Label each sentence S, T, A or R: (1) 'Our team's waiting time was 9 minutes.' (2) 'I was asked to cut it.' (3) 'I changed the order in which calls were routed.' (4) 'Waiting fell to 4 minutes.'",
+   "answer": "1 S, 2 T, 3 A, 4 R",
+   "steps": [
+    "Situation = context; Task = responsibility; Action = what you did; Result = outcome."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "evaluation",
+   "question": "This answer has a weak result: '...and in the end things went better.' Rewrite the result to make it convincing.",
+   "answer": "Example: 'Complaints fell from 12 to 3 a month within two months, and my manager asked me to train two colleagues in the method.'",
+   "steps": [
+    "Use numbers, time frames and recognition where possible."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "writing",
+   "question": "Write a STAR answer to 'Tell me about a time you worked in a team under pressure.'",
+   "answer": "Answers will vary.",
+   "steps": [
+    "Check: brief S and T, detailed A in the first person, specific R, one to two minutes spoken."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "analysis",
+   "question": "A story ended badly: your project missed its deadline. How can you still use it in an interview?",
+   "answer": "Use STAR, take responsibility, explain what you learned and what you would do differently, and give evidence you applied it later.",
+   "steps": [
+    "Interviewers value honest reflection and learning."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Give two examples of positive body language in an interview.",
+   "answer": "Any two: upright posture, slight lean forward, natural eye contact, relaxed visible hands, a genuine smile.",
+   "steps": [
+    "On video, look at the camera while speaking."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: having no questions to ask at the end can look like a lack of interest.",
+   "answer": "True",
+   "steps": [
+    "Prepare two or three genuine questions."
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Suggest two good questions to ask an employer at the end of an interview.",
+   "answer": "Examples: what success looks like in the first months; how the team works; training and development; the next steps.",
+   "steps": [
+    "Avoid questions answered on the website; salary is usually best left until the employer raises it or makes an offer."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "multiple choice",
+   "question": "When should a thank-you message usually be sent? (a) within a day (b) after a month (c) only if you get the job (d) never",
+   "answer": "(a)",
+   "steps": [
+    "A short message within a day shows interest and professionalism."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "writing",
+   "question": "Write a thank-you email of three or four sentences after an interview for a library assistant role, mentioning one specific point from the conversation.",
+   "answer": "Answers will vary.",
+   "steps": [
+    "Include: thanks, one specific detail, renewed interest, polite close; check spelling and the interviewer's name."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "application",
+   "question": "During a video interview your connection fails. What should you do?",
+   "answer": "Reconnect quickly; if that fails, call or message the contact you prepared, apologise briefly and offer to continue.",
+   "steps": [
+    "Preparing a backup phone number in advance makes this easy."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "analysis",
+   "question": "A candidate gives excellent answers but avoids eye contact, speaks very fast and never pauses. What impression may this create, and what practice would help?",
+   "answer": "May seem nervous or rehearsed; practise with a friend or recording, slow down, pause before answering, and practise looking at the listener or camera.",
+   "steps": [
+    "Delivery affects how content is received."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on How to Prepare for a Job Interview! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}

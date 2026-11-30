@@ -1,6 +1,6 @@
 {
  "pack_version": 1,
- "built": "2026-11-29T16:50:04",
+ "built": "2026-11-29T17:50:07",
  "code": "KN-UGR-ECO-C01-M01-T02-L01",
  "title": "Price Elasticity of Demand",
  "video_title": "Price Elasticity of Demand Explained: Midpoint Method and Total Revenue Test | Economics",
@@ -49,565 +49,565 @@
    "name": "intro",
    "title": "Intro",
    "start": 0.0,
-   "end": 5.705
+   "end": 6.016
   },
   {
    "name": "hook",
    "title": "Kofi's price question",
-   "start": 5.705,
-   "end": 40.591
+   "start": 6.016,
+   "end": 45.974
   },
   {
    "name": "objectives",
    "title": "Learning objectives",
-   "start": 40.591,
-   "end": 67.15
+   "start": 45.974,
+   "end": 75.64
   },
   {
    "name": "idea",
    "title": "What is elasticity?",
-   "start": 67.15,
-   "end": 108.841
+   "start": 75.64,
+   "end": 123.895
   },
   {
    "name": "percent",
    "title": "Why percentages?",
-   "start": 108.841,
-   "end": 161.294
+   "start": 123.895,
+   "end": 183.55
   },
   {
    "name": "midpoint",
    "title": "The midpoint method",
-   "start": 161.294,
-   "end": 209.98
+   "start": 183.55,
+   "end": 237.833
   },
   {
    "name": "example1",
    "title": "Example 1: $2 to $3",
-   "start": 209.98,
-   "end": 257.658
+   "start": 237.833,
+   "end": 293.688
   },
   {
    "name": "categories",
    "title": "Elastic or inelastic?",
-   "start": 257.658,
-   "end": 313.524
+   "start": 293.688,
+   "end": 357.906
   },
   {
    "name": "example2",
    "title": "Example 2: $4 to $5",
-   "start": 313.524,
-   "end": 345.275
+   "start": 357.906,
+   "end": 392.082
   },
   {
    "name": "slope",
    "title": "Elasticity is not slope",
-   "start": 345.275,
-   "end": 388.04
+   "start": 392.082,
+   "end": 439.239
   },
   {
    "name": "revenue",
    "title": "The total revenue test",
-   "start": 388.04,
-   "end": 458.485
+   "start": 439.239,
+   "end": 521.861
   },
   {
    "name": "determinants",
    "title": "What makes demand elastic?",
-   "start": 458.485,
-   "end": 530.504
+   "start": 521.861,
+   "end": 606.492
   },
   {
    "name": "supply",
    "title": "Elasticity of supply",
-   "start": 530.504,
-   "end": 569.846
+   "start": 606.492,
+   "end": 648.552
   },
   {
    "name": "realworld",
    "title": "Elasticity in real life",
-   "start": 569.846,
-   "end": 618.994
+   "start": 648.552,
+   "end": 703.965
   },
   {
    "name": "summary",
    "title": "Summary",
-   "start": 618.994,
-   "end": 662.423
+   "start": 703.965,
+   "end": 752.453
   },
   {
    "name": "practice",
    "title": "Check your understanding",
-   "start": 662.423,
-   "end": 759.447
+   "start": 752.453,
+   "end": 859.405
   },
   {
    "name": "outro",
    "title": "Outro",
-   "start": 759.447,
-   "end": 780.317
+   "start": 859.405,
+   "end": 884.279
   }
  ],
  "transcript": [
   {
    "t0": 1.15,
-   "t1": 4.0,
+   "t1": 4.32,
    "scene": "intro",
    "text": "K-Neuron Academy. Knowledge without limits."
   },
   {
-   "t0": 6.05,
-   "t1": 11.61,
+   "t0": 6.37,
+   "t1": 13.79,
    "scene": "hook",
    "text": "Meet Kofi. He sells mangoes at the city market. And meet Lena, one of his regular customers."
   },
   {
-   "t0": 12.11,
-   "t1": 18.74,
+   "t0": 14.29,
+   "t1": 21.25,
    "scene": "hook",
    "text": "Kofi is thinking about raising his price from two dollars to three dollars a kilogram. Will he earn more money, or less?"
   },
   {
-   "t0": 19.24,
-   "t1": 27.64,
+   "t0": 21.75,
+   "t1": 31.38,
    "scene": "hook",
    "text": "If he raises the price, he earns more on every kilogram he sells. But he will sell fewer kilograms, because some buyers, like Lena, will buy less."
   },
   {
-   "t0": 28.14,
-   "t1": 39.49,
+   "t0": 31.88,
+   "t1": 44.87,
    "scene": "hook",
    "text": "So which effect wins? The answer depends on one question: how strongly do buyers react to a change in price? Economists have a name and a number for that reaction. It's called elasticity."
   },
   {
-   "t0": 40.94,
-   "t1": 42.77,
+   "t0": 46.32,
+   "t1": 48.41,
    "scene": "objectives",
    "text": "In this lesson, you will learn to:"
   },
   {
-   "t0": 43.27,
-   "t1": 46.24,
+   "t0": 48.91,
+   "t1": 52.38,
    "scene": "objectives",
    "text": "explain what price elasticity of demand measures;"
   },
   {
-   "t0": 46.74,
-   "t1": 48.81,
+   "t0": 52.88,
+   "t1": 55.02,
    "scene": "objectives",
    "text": "calculate it with the midpoint method;"
   },
   {
-   "t0": 49.31,
-   "t1": 53.02,
+   "t0": 55.52,
+   "t1": 59.84,
    "scene": "objectives",
    "text": "tell elastic from inelastic demand, with real examples;"
   },
   {
-   "t0": 53.52,
-   "t1": 58.37,
+   "t0": 60.34,
+   "t1": 65.9,
    "scene": "objectives",
    "text": "use the total revenue test to predict what a price change does to a seller's income;"
   },
   {
-   "t0": 58.87,
-   "t1": 66.05,
+   "t0": 66.4,
+   "t1": 74.54,
    "scene": "objectives",
    "text": "and explain what makes demand more or less elastic. You'll need the demand curve from lesson one, and simple percentages."
   },
   {
-   "t0": 67.5,
-   "t1": 75.25,
+   "t0": 75.99,
+   "t1": 85.47,
    "scene": "idea",
    "text": "Let's start with the idea. Price elasticity of demand measures how strongly the quantity demanded responds when the price changes."
   },
   {
-   "t0": 75.75,
-   "t1": 86.41,
+   "t0": 85.97,
+   "t1": 98.64,
    "scene": "idea",
    "text": "Think of a rubber band and a steel bar. Pull the rubber band a little, and it stretches a lot. That's like elastic demand: a small price change, and buyers change their purchases a lot."
   },
   {
-   "t0": 86.91,
-   "t1": 95.64,
+   "t0": 99.14,
+   "t1": 108.86,
    "scene": "idea",
    "text": "Pull the steel bar, and it hardly moves. That's like inelastic demand: even a big price change makes buyers change their purchases only a little."
   },
   {
-   "t0": 96.14,
-   "t1": 107.74,
+   "t0": 109.36,
+   "t1": 122.8,
    "scene": "idea",
    "text": "Like every analogy, this one has a limit. A rubber band always stretches by the same rule, but as we'll see, the elasticity of demand can change from one part of the same demand curve to another."
   },
   {
-   "t0": 109.19,
-   "t1": 114.95,
+   "t0": 124.25,
+   "t1": 130.82,
    "scene": "percent",
    "text": "To turn this idea into a number, economists compare two changes, both measured in percentages."
   },
   {
-   "t0": 115.45,
-   "t1": 130.79,
+   "t0": 131.32,
+   "t1": 148.92,
    "scene": "percent",
    "text": "Why percentages? Because they don't depend on units. A change of two hundred kilograms sounds big, but it's only point two of a tonne. A price rise of one dollar is the same as one hundred cents. Percentages give the same answer whatever units we choose."
   },
   {
-   "t0": 131.29,
-   "t1": 139.05,
+   "t0": 149.42,
+   "t1": 158.95,
    "scene": "percent",
    "text": "They also let us compare very different goods. A one dollar rise means a lot for a kilogram of mangoes, and almost nothing for a car."
   },
   {
-   "t0": 139.55,
-   "t1": 149.03,
+   "t0": 159.45,
+   "t1": 169.2,
    "scene": "percent",
    "text": "So here's the definition. Price elasticity of demand equals the percentage change in quantity demanded, divided by the percentage change in price."
   },
   {
-   "t0": 149.53,
-   "t1": 160.19,
+   "t0": 169.7,
+   "t1": 182.45,
    "scene": "percent",
    "text": "When the price rises, the quantity demanded falls, so this number is negative. By convention, most economists simply drop the minus sign and report the size. We'll do that too."
   },
   {
-   "t0": 161.64,
-   "t1": 176.06,
+   "t0": 183.9,
+   "t1": 199.72,
    "scene": "midpoint",
    "text": "Now, a hidden problem. Percentage change of what, exactly? Let's use our mango demand curve from lesson one, where the price rises from two dollars to three dollars, and the quantity demanded falls from seven hundred to five hundred kilograms."
   },
   {
-   "t0": 176.56,
-   "t1": 187.41,
+   "t0": 200.22,
+   "t1": 211.47,
    "scene": "midpoint",
    "text": "Measured from the starting point, the price rises by fifty percent, and the quantity falls by about twenty nine percent. That gives an elasticity of about zero point five seven."
   },
   {
-   "t0": 187.91,
-   "t1": 197.44,
+   "t0": 211.97,
+   "t1": 223.71,
    "scene": "midpoint",
    "text": "But go the other way, from three dollars down to two dollars, and the same two points give about one point two. Same two points, two different answers. That's not much use."
   },
   {
-   "t0": 197.94,
-   "t1": 208.88,
+   "t0": 224.21,
+   "t1": 236.73,
    "scene": "midpoint",
    "text": "The fix is the midpoint method. Instead of dividing by the starting value, we divide by the average of the starting and ending values. Then the answer is the same in both directions."
   },
   {
-   "t0": 210.33,
-   "t1": 226.31,
+   "t0": 238.18,
+   "t1": 256.98,
    "scene": "example1",
    "text": "Let's calculate, step by step. Step one: the change in quantity. Seven hundred to five hundred is a change of two hundred kilograms. The average quantity is six hundred. So the percentage change is two hundred divided by six hundred, about thirty three percent."
   },
   {
-   "t0": 226.81,
-   "t1": 239.02,
+   "t0": 257.48,
+   "t1": 271.78,
    "scene": "example1",
    "text": "Step two: the change in price. Two dollars to three dollars is a change of one dollar. The average price is two dollars fifty. So the percentage change is one divided by two point five, which is forty percent."
   },
   {
-   "t0": 239.52,
-   "t1": 245.29,
+   "t0": 272.28,
+   "t1": 279.05,
    "scene": "example1",
    "text": "Step three: divide. Thirty three percent divided by forty percent gives zero point eight three."
   },
   {
-   "t0": 245.79,
-   "t1": 256.56,
+   "t0": 279.55,
+   "t1": 292.59,
    "scene": "example1",
    "text": "What does that number mean? Each one percent rise in price, in this range, cuts the quantity demanded by about zero point eight three percent. Buyers do react, but less than one for one."
   },
   {
-   "t0": 258.01,
-   "t1": 268.38,
+   "t0": 294.04,
+   "t1": 305.64,
    "scene": "categories",
    "text": "That comparison with one is the key idea. When the elasticity is greater than one, the quantity changes by a bigger percentage than the price. We call demand elastic."
   },
   {
-   "t0": 268.88,
-   "t1": 277.17,
+   "t0": 306.14,
+   "t1": 315.15,
    "scene": "categories",
    "text": "When it's less than one, like our zero point eight three, the quantity changes by a smaller percentage than the price. Demand is inelastic."
   },
   {
-   "t0": 277.67,
-   "t1": 282.79,
+   "t0": 315.65,
+   "t1": 322.05,
    "scene": "categories",
    "text": "And when it's exactly one, the two percentages are equal. That's called unit elastic."
   },
   {
-   "t0": 283.29,
-   "t1": 303.67,
+   "t0": 322.55,
+   "t1": 346.87,
    "scene": "categories",
    "text": "There are two extreme cases. If buyers keep buying exactly the same amount, whatever the price, the elasticity is zero, and the demand curve is vertical. That's perfectly inelastic. If buyers would stop buying entirely after the smallest price rise, the curve is horizontal. That's perfectly elastic. Real goods lie somewhere in between."
   },
   {
-   "t0": 304.17,
-   "t1": 312.42,
+   "t0": 347.37,
+   "t1": 356.81,
    "scene": "categories",
    "text": "One common mistake: inelastic doesn't mean buyers don't react at all. It means they react by a smaller percentage than the price changed."
   },
   {
-   "t0": 313.87,
-   "t1": 320.08,
+   "t0": 358.26,
+   "t1": 365.16,
    "scene": "example2",
    "text": "Now let's try a different part of the same demand curve. The price rises from four dollars to five dollars."
   },
   {
-   "t0": 320.58,
-   "t1": 329.97,
+   "t0": 365.66,
+   "t1": 375.86,
    "scene": "example2",
    "text": "The quantity demanded falls from three hundred to one hundred kilograms. That's a change of two hundred, and the average is two hundred, so a one hundred percent change."
   },
   {
-   "t0": 330.47,
-   "t1": 336.75,
+   "t0": 376.36,
+   "t1": 382.75,
    "scene": "example2",
    "text": "The price changes by one dollar, and the average price is four dollars fifty. That's about twenty two percent."
   },
   {
-   "t0": 337.25,
-   "t1": 344.18,
+   "t0": 383.25,
+   "t1": 390.98,
    "scene": "example2",
    "text": "One hundred percent divided by twenty two percent gives four point five. Up here, demand is strongly elastic."
   },
   {
-   "t0": 345.62,
-   "t1": 358.33,
+   "t0": 392.43,
+   "t1": 407.3,
    "scene": "slope",
    "text": "Wait. That's the same straight line, with the same slope everywhere. Every one dollar rise cuts the quantity by two hundred kilograms. So why is demand inelastic down at two dollars, and elastic up at four dollars?"
   },
   {
-   "t0": 358.83,
-   "t1": 371.33,
+   "t0": 407.8,
+   "t1": 421.24,
    "scene": "slope",
    "text": "Because elasticity uses percentages. Near the bottom of the line, two hundred kilograms is a small share of a large quantity, and one dollar is a big share of a low price. Near the top, it's the other way round."
   },
   {
-   "t0": 371.83,
-   "t1": 386.94,
+   "t0": 421.74,
+   "t1": 438.14,
    "scene": "slope",
    "text": "So here's the misconception to avoid: elasticity is not the same as slope. Along a straight demand curve, demand is elastic at high prices, inelastic at low prices, and unit elastic exactly halfway, here at two dollars seventy five."
   },
   {
-   "t0": 388.39,
-   "t1": 398.37,
+   "t0": 439.59,
+   "t1": 450.84,
    "scene": "revenue",
    "text": "Now we can answer Kofi's question. Total revenue is the money sellers receive: the price, times the quantity sold. On the graph, it's the area of a rectangle."
   },
   {
-   "t0": 398.87,
-   "t1": 406.0,
+   "t0": 451.34,
+   "t1": 459.3,
    "scene": "revenue",
    "text": "At two dollars, buyers take seven hundred kilograms. Revenue is two times seven hundred, fourteen hundred dollars a day."
   },
   {
-   "t0": 406.5,
-   "t1": 424.1,
+   "t0": 459.8,
+   "t1": 481.11,
    "scene": "revenue",
    "text": "Raise the price to three dollars. Sellers gain one extra dollar on each of the five hundred kilograms still sold: plus five hundred dollars. But they lose the two hundred kilograms no longer sold, at two dollars each: minus four hundred. The gain is bigger, so revenue rises to fifteen hundred dollars."
   },
   {
-   "t0": 424.6,
-   "t1": 440.0,
+   "t0": 481.61,
+   "t1": 500.3,
    "scene": "revenue",
    "text": "Now compare four dollars to five dollars, where demand is elastic. The gain is one dollar on one hundred kilograms: plus one hundred. The loss is two hundred kilograms at four dollars: minus eight hundred. Revenue falls, from twelve hundred dollars to just five hundred."
   },
   {
-   "t0": 440.5,
-   "t1": 457.38,
+   "t0": 500.8,
+   "t1": 520.76,
    "scene": "revenue",
    "text": "This is the total revenue test. When demand is inelastic, a price rise increases revenue. When demand is elastic, a price rise reduces revenue. And when demand is unit elastic, revenue stays about the same. So raising the price does not always raise income."
   },
   {
-   "t0": 458.83,
-   "t1": 465.05,
+   "t0": 522.21,
+   "t1": 530.19,
    "scene": "determinants",
    "text": "So what makes demand for a good elastic or inelastic? Economists usually point to four main factors."
   },
   {
-   "t0": 465.55,
-   "t1": 477.28,
+   "t0": 530.69,
+   "t1": 544.35,
    "scene": "determinants",
    "text": "First, substitutes. If there are close alternatives, buyers switch easily, so demand is more elastic. Lena can buy bananas instead of mangoes. There are few substitutes for table salt."
   },
   {
-   "t0": 477.78,
-   "t1": 489.96,
+   "t0": 544.85,
+   "t1": 559.33,
    "scene": "determinants",
    "text": "Second, necessity or luxury. Things people feel they must have, like basic food or the fuel to get to work, tend to have inelastic demand. Luxuries, like foreign holidays, tend to be more elastic."
   },
   {
-   "t0": 490.46,
-   "t1": 501.24,
+   "t0": 559.83,
+   "t1": 572.54,
    "scene": "determinants",
    "text": "Third, the share of income. If a good takes a tiny part of your budget, like salt, you barely notice a price rise. If it takes a big part, like rent or a car, you notice a lot."
   },
   {
-   "t0": 501.74,
-   "t1": 514.21,
+   "t0": 573.04,
+   "t1": 588.04,
    "scene": "determinants",
    "text": "Fourth, time. Right after a fuel price rise, most people still have to drive. Over several years, they can move closer to work, or buy a more efficient car. So demand usually becomes more elastic over time."
   },
   {
-   "t0": 514.71,
-   "t1": 529.4,
+   "t0": 588.54,
+   "t1": 605.39,
    "scene": "determinants",
    "text": "And one more point: how we define the market. Demand for food in general is very inelastic. Demand for mangoes is more elastic. And demand for mangoes from Kofi's stall alone is highly elastic, because the stall next door sells mangoes too."
   },
   {
-   "t0": 530.85,
-   "t1": 542.07,
+   "t0": 606.84,
+   "t1": 619.15,
    "scene": "supply",
    "text": "Sellers respond to prices too, and the same idea applies. Price elasticity of supply is the percentage change in quantity supplied, divided by the percentage change in price."
   },
   {
-   "t0": 542.57,
-   "t1": 558.78,
+   "t0": 619.65,
+   "t1": 637.16,
    "scene": "supply",
    "text": "In our mango market, when the price rises from two dollars to three dollars, the quantity supplied rises from three hundred to five hundred kilograms. With the midpoint method, that's fifty percent, divided by forty percent: one point two five. Supply here is elastic."
   },
   {
-   "t0": 559.28,
-   "t1": 568.75,
+   "t0": 637.66,
+   "t1": 647.45,
    "scene": "supply",
    "text": "Supply is usually more elastic when production can be expanded quickly, and when sellers have more time to adjust. We'll use this idea again in later lessons."
   },
   {
-   "t0": 570.2,
-   "t1": 582.05,
+   "t0": 648.9,
+   "t1": 662.43,
    "scene": "realworld",
    "text": "Where does this matter in real life? Businesses use it when setting prices. A shop facing elastic demand knows that a price rise could drive customers away, so it may compete with discounts instead."
   },
   {
-   "t0": 582.55,
-   "t1": 596.12,
+   "t0": 662.93,
+   "t1": 678.24,
    "scene": "realworld",
    "text": "Governments use it too. A tax on a good with inelastic demand, like fuel or tobacco, raises a lot of money, because people keep buying. But for the same reason, it changes behaviour only a little, at least in the short run."
   },
   {
-   "t0": 596.62,
-   "t1": 607.66,
+   "t0": 678.74,
+   "t1": 690.27,
    "scene": "realworld",
    "text": "And farmers know a surprising result. Food demand is inelastic, so a bumper harvest can push prices down so far that farmers' total revenue falls, even though they sold more."
   },
   {
-   "t0": 608.16,
-   "t1": 617.89,
+   "t0": 690.77,
+   "t1": 702.87,
    "scene": "realworld",
    "text": "These are general patterns. The actual elasticity of any real good has to be estimated from data, and it varies between countries, groups of buyers, and time periods."
   },
   {
-   "t0": 619.34,
-   "t1": 620.41,
+   "t0": 704.32,
+   "t1": 705.13,
    "scene": "summary",
    "text": "Let's recap."
   },
   {
-   "t0": 620.91,
-   "t1": 628.33,
+   "t0": 705.63,
+   "t1": 713.38,
    "scene": "summary",
    "text": "Price elasticity of demand is the percentage change in quantity demanded, divided by the percentage change in price."
   },
   {
-   "t0": 628.83,
-   "t1": 635.04,
+   "t0": 713.88,
+   "t1": 720.46,
    "scene": "summary",
    "text": "The midpoint method divides each change by the average value, so the answer is the same in both directions."
   },
   {
-   "t0": 635.54,
-   "t1": 640.67,
+   "t0": 720.96,
+   "t1": 728.27,
    "scene": "summary",
    "text": "Greater than one: elastic. Less than one: inelastic. Exactly one: unit elastic."
   },
   {
-   "t0": 641.17,
-   "t1": 648.08,
+   "t0": 728.77,
+   "t1": 736.32,
    "scene": "summary",
    "text": "Elasticity is not the slope. A straight demand curve is elastic at high prices and inelastic at low prices."
   },
   {
-   "t0": 648.58,
-   "t1": 654.41,
+   "t0": 736.82,
+   "t1": 743.69,
    "scene": "summary",
    "text": "Inelastic demand: a price rise raises revenue. Elastic demand: a price rise lowers it."
   },
   {
-   "t0": 654.91,
-   "t1": 661.32,
+   "t0": 744.19,
+   "t1": 751.35,
    "scene": "summary",
    "text": "Substitutes, necessity, budget share, time, and the market definition decide how elastic demand is."
   },
   {
-   "t0": 662.77,
-   "t1": 666.36,
+   "t0": 752.8,
+   "t1": 757.02,
    "scene": "practice",
    "text": "Now check your understanding. Pause whenever you need more time."
   },
   {
-   "t0": 666.86,
-   "t1": 677.23,
+   "t0": 757.52,
+   "t1": 768.94,
    "scene": "practice",
    "text": "Question one. A price rises by ten percent, and the quantity demanded falls by twenty percent. What is the elasticity, and is demand elastic or inelastic?"
   },
   {
-   "t0": 684.73,
-   "t1": 689.6,
+   "t0": 776.44,
+   "t1": 782.55,
    "scene": "practice",
    "text": "Twenty divided by ten is two. That's greater than one, so demand is elastic."
   },
   {
-   "t0": 690.1,
-   "t1": 701.58,
+   "t0": 783.05,
+   "t1": 796.05,
    "scene": "practice",
    "text": "Question two. Using the midpoint method, the price falls from three dollars to two dollars, and the quantity demanded rises from five hundred to seven hundred kilograms. What's the elasticity?"
   },
   {
-   "t0": 710.08,
-   "t1": 715.65,
+   "t0": 804.55,
+   "t1": 811.18,
    "scene": "practice",
    "text": "Zero point eight three, the same as going up. That's exactly why we use the midpoint method."
   },
   {
-   "t0": 716.15,
-   "t1": 724.61,
+   "t0": 811.68,
+   "t1": 821.41,
    "scene": "practice",
    "text": "Question three. A cinema raises its ticket price, and its total revenue falls. Was demand elastic or inelastic in that price range?"
   },
   {
-   "t0": 732.11,
-   "t1": 737.05,
+   "t0": 828.91,
+   "t1": 834.82,
    "scene": "practice",
    "text": "Elastic. The quantity fell by a bigger percentage than the price rose, so revenue fell."
   },
   {
-   "t0": 737.55,
-   "t1": 744.15,
+   "t0": 835.32,
+   "t1": 843.11,
    "scene": "practice",
    "text": "Question four. Which has more elastic demand: petrol in general, or petrol from one particular filling station?"
   },
   {
-   "t0": 751.65,
-   "t1": 758.35,
+   "t0": 850.61,
+   "t1": 858.3,
    "scene": "practice",
    "text": "Petrol from one filling station. Drivers can easily go to the station down the road, so there are close substitutes."
   },
   {
-   "t0": 759.8,
-   "t1": 766.43,
+   "t0": 859.75,
+   "t1": 867.93,
    "scene": "outro",
    "text": "Well done. You can now measure how strongly buyers respond to prices, and predict what a price change does to revenue."
   },
   {
-   "t0": 766.93,
-   "t1": 773.63,
+   "t0": 868.43,
+   "t1": 876.69,
    "scene": "outro",
    "text": "Next in Principles of Economics: consumer and producer surplus, or how much buyers and sellers gain from trading."
   },
   {
-   "t0": 774.13,
-   "t1": 777.42,
+   "t0": 877.19,
+   "t1": 881.38,
    "scene": "outro",
    "text": "This is K-Neuron Academy. Knowledge without limits."
   }
@@ -623,113 +623,113 @@
   {
    "id": "video:hook",
    "kind": "video",
-   "title": "Video, Kofi's price question (0:05)",
-   "t0": 5.705,
+   "title": "Video, Kofi's price question (0:06)",
+   "t0": 6.016,
    "text": "Meet Kofi. He sells mangoes at the city market. And meet Lena, one of his regular customers. Kofi is thinking about raising his price from two dollars to three dollars a kilogram. Will he earn more money, or less? If he raises the price, he earns more on every kilogram he sells. But he will sell fewer kilograms, because some buyers, like Lena, will buy less. So which effect wins? The answer depends on one question: how strongly do buyers react to a change in price? Economists have a name and a number for that reaction. It's called elasticity."
   },
   {
    "id": "video:objectives",
    "kind": "video",
-   "title": "Video, Learning objectives (0:40)",
-   "t0": 40.591,
+   "title": "Video, Learning objectives (0:45)",
+   "t0": 45.974,
    "text": "In this lesson, you will learn to: explain what price elasticity of demand measures; calculate it with the midpoint method; tell elastic from inelastic demand, with real examples; use the total revenue test to predict what a price change does to a seller's income; and explain what makes demand more or less elastic. You'll need the demand curve from lesson one, and simple percentages."
   },
   {
    "id": "video:idea",
    "kind": "video",
-   "title": "Video, What is elasticity? (1:07)",
-   "t0": 67.15,
+   "title": "Video, What is elasticity? (1:15)",
+   "t0": 75.64,
    "text": "Let's start with the idea. Price elasticity of demand measures how strongly the quantity demanded responds when the price changes. Think of a rubber band and a steel bar. Pull the rubber band a little, and it stretches a lot. That's like elastic demand: a small price change, and buyers change their purchases a lot. Pull the steel bar, and it hardly moves. That's like inelastic demand: even a big price change makes buyers change their purchases only a little. Like every analogy, this one has a limit. A rubber band always stretches by the same rule, but as we'll see, the elasticity of demand can change from one part of the same demand curve to another."
   },
   {
    "id": "video:percent",
    "kind": "video",
-   "title": "Video, Why percentages? (1:48)",
-   "t0": 108.841,
+   "title": "Video, Why percentages? (2:03)",
+   "t0": 123.895,
    "text": "To turn this idea into a number, economists compare two changes, both measured in percentages. Why percentages? Because they don't depend on units. A change of two hundred kilograms sounds big, but it's only point two of a tonne. A price rise of one dollar is the same as one hundred cents. Percentages give the same answer whatever units we choose. They also let us compare very different goods. A one dollar rise means a lot for a kilogram of mangoes, and almost nothing for a car. So here's the definition. Price elasticity of demand equals the percentage change in quantity demanded, divided by the percentage change in price. When the price rises, the quantity demanded falls, so this number is negative. By convention, most economists simply drop the minus sign and report the size. We'll do that too."
   },
   {
    "id": "video:midpoint",
    "kind": "video",
-   "title": "Video, The midpoint method (2:41)",
-   "t0": 161.294,
+   "title": "Video, The midpoint method (3:03)",
+   "t0": 183.55,
    "text": "Now, a hidden problem. Percentage change of what, exactly? Let's use our mango demand curve from lesson one, where the price rises from two dollars to three dollars, and the quantity demanded falls from seven hundred to five hundred kilograms. Measured from the starting point, the price rises by fifty percent, and the quantity falls by about twenty nine percent. That gives an elasticity of about zero point five seven. But go the other way, from three dollars down to two dollars, and the same two points give about one point two. Same two points, two different answers. That's not much use. The fix is the midpoint method. Instead of dividing by the starting value, we divide by the average of the starting and ending values. Then the answer is the same in both directions."
   },
   {
    "id": "video:example1",
    "kind": "video",
-   "title": "Video, Example 1: $2 to $3 (3:29)",
-   "t0": 209.98,
+   "title": "Video, Example 1: $2 to $3 (3:57)",
+   "t0": 237.833,
    "text": "Let's calculate, step by step. Step one: the change in quantity. Seven hundred to five hundred is a change of two hundred kilograms. The average quantity is six hundred. So the percentage change is two hundred divided by six hundred, about thirty three percent. Step two: the change in price. Two dollars to three dollars is a change of one dollar. The average price is two dollars fifty. So the percentage change is one divided by two point five, which is forty percent. Step three: divide. Thirty three percent divided by forty percent gives zero point eight three. What does that number mean? Each one percent rise in price, in this range, cuts the quantity demanded by about zero point eight three percent. Buyers do react, but less than one for one."
   },
   {
    "id": "video:categories",
    "kind": "video",
-   "title": "Video, Elastic or inelastic? (4:17)",
-   "t0": 257.658,
+   "title": "Video, Elastic or inelastic? (4:53)",
+   "t0": 293.688,
    "text": "That comparison with one is the key idea. When the elasticity is greater than one, the quantity changes by a bigger percentage than the price. We call demand elastic. When it's less than one, like our zero point eight three, the quantity changes by a smaller percentage than the price. Demand is inelastic. And when it's exactly one, the two percentages are equal. That's called unit elastic. There are two extreme cases. If buyers keep buying exactly the same amount, whatever the price, the elasticity is zero, and the demand curve is vertical. That's perfectly inelastic. If buyers would stop buying entirely after the smallest price rise, the curve is horizontal. That's perfectly elastic. Real goods lie somewhere in between. One common mistake: inelastic doesn't mean buyers don't react at all. It means they react by a smaller percentage than the price changed."
   },
   {
    "id": "video:example2",
    "kind": "video",
-   "title": "Video, Example 2: $4 to $5 (5:13)",
-   "t0": 313.524,
+   "title": "Video, Example 2: $4 to $5 (5:57)",
+   "t0": 357.906,
    "text": "Now let's try a different part of the same demand curve. The price rises from four dollars to five dollars. The quantity demanded falls from three hundred to one hundred kilograms. That's a change of two hundred, and the average is two hundred, so a one hundred percent change. The price changes by one dollar, and the average price is four dollars fifty. That's about twenty two percent. One hundred percent divided by twenty two percent gives four point five. Up here, demand is strongly elastic."
   },
   {
    "id": "video:slope",
    "kind": "video",
-   "title": "Video, Elasticity is not slope (5:45)",
-   "t0": 345.275,
+   "title": "Video, Elasticity is not slope (6:32)",
+   "t0": 392.082,
    "text": "Wait. That's the same straight line, with the same slope everywhere. Every one dollar rise cuts the quantity by two hundred kilograms. So why is demand inelastic down at two dollars, and elastic up at four dollars? Because elasticity uses percentages. Near the bottom of the line, two hundred kilograms is a small share of a large quantity, and one dollar is a big share of a low price. Near the top, it's the other way round. So here's the misconception to avoid: elasticity is not the same as slope. Along a straight demand curve, demand is elastic at high prices, inelastic at low prices, and unit elastic exactly halfway, here at two dollars seventy five."
   },
   {
    "id": "video:revenue",
    "kind": "video",
-   "title": "Video, The total revenue test (6:28)",
-   "t0": 388.04,
+   "title": "Video, The total revenue test (7:19)",
+   "t0": 439.239,
    "text": "Now we can answer Kofi's question. Total revenue is the money sellers receive: the price, times the quantity sold. On the graph, it's the area of a rectangle. At two dollars, buyers take seven hundred kilograms. Revenue is two times seven hundred, fourteen hundred dollars a day. Raise the price to three dollars. Sellers gain one extra dollar on each of the five hundred kilograms still sold: plus five hundred dollars. But they lose the two hundred kilograms no longer sold, at two dollars each: minus four hundred. The gain is bigger, so revenue rises to fifteen hundred dollars. Now compare four dollars to five dollars, where demand is elastic. The gain is one dollar on one hundred kilograms: plus one hundred. The loss is two hundred kilograms at four dollars: minus eight hundred. Revenue falls, from twelve hundred dollars to just five hundred. This is the total revenue test. When demand is inelastic, a price rise increases revenue. When demand is elastic, a price rise reduces revenue. And when demand is unit elastic, revenue stays about the same. So raising the price does not always raise income."
   },
   {
    "id": "video:determinants",
    "kind": "video",
-   "title": "Video, What makes demand elastic? (7:38)",
-   "t0": 458.485,
+   "title": "Video, What makes demand elastic? (8:41)",
+   "t0": 521.861,
    "text": "So what makes demand for a good elastic or inelastic? Economists usually point to four main factors. First, substitutes. If there are close alternatives, buyers switch easily, so demand is more elastic. Lena can buy bananas instead of mangoes. There are few substitutes for table salt. Second, necessity or luxury. Things people feel they must have, like basic food or the fuel to get to work, tend to have inelastic demand. Luxuries, like foreign holidays, tend to be more elastic. Third, the share of income. If a good takes a tiny part of your budget, like salt, you barely notice a price rise. If it takes a big part, like rent or a car, you notice a lot. Fourth, time. Right after a fuel price rise, most people still have to drive. Over several years, they can move closer to work, or buy a more efficient car. So demand usually becomes more elastic over time. And one more point: how we define the market. Demand for food in general is very inelastic. Demand for mangoes is more elastic. And demand for mangoes from Kofi's stall alone is highly elastic, because the stall next door sells mangoes too."
   },
   {
    "id": "video:supply",
    "kind": "video",
-   "title": "Video, Elasticity of supply (8:50)",
-   "t0": 530.504,
+   "title": "Video, Elasticity of supply (10:06)",
+   "t0": 606.492,
    "text": "Sellers respond to prices too, and the same idea applies. Price elasticity of supply is the percentage change in quantity supplied, divided by the percentage change in price. In our mango market, when the price rises from two dollars to three dollars, the quantity supplied rises from three hundred to five hundred kilograms. With the midpoint method, that's fifty percent, divided by forty percent: one point two five. Supply here is elastic. Supply is usually more elastic when production can be expanded quickly, and when sellers have more time to adjust. We'll use this idea again in later lessons."
   },
   {
    "id": "video:realworld",
    "kind": "video",
-   "title": "Video, Elasticity in real life (9:29)",
-   "t0": 569.846,
+   "title": "Video, Elasticity in real life (10:48)",
+   "t0": 648.552,
    "text": "Where does this matter in real life? Businesses use it when setting prices. A shop facing elastic demand knows that a price rise could drive customers away, so it may compete with discounts instead. Governments use it too. A tax on a good with inelastic demand, like fuel or tobacco, raises a lot of money, because people keep buying. But for the same reason, it changes behaviour only a little, at least in the short run. And farmers know a surprising result. Food demand is inelastic, so a bumper harvest can push prices down so far that farmers' total revenue falls, even though they sold more. These are general patterns. The actual elasticity of any real good has to be estimated from data, and it varies between countries, groups of buyers, and time periods."
   },
   {
    "id": "video:summary",
    "kind": "video",
-   "title": "Video, Summary (10:18)",
-   "t0": 618.994,
+   "title": "Video, Summary (11:43)",
+   "t0": 703.965,
    "text": "Let's recap. Price elasticity of demand is the percentage change in quantity demanded, divided by the percentage change in price. The midpoint method divides each change by the average value, so the answer is the same in both directions. Greater than one: elastic. Less than one: inelastic. Exactly one: unit elastic. Elasticity is not the slope. A straight demand curve is elastic at high prices and inelastic at low prices. Inelastic demand: a price rise raises revenue. Elastic demand: a price rise lowers it. Substitutes, necessity, budget share, time, and the market definition decide how elastic demand is."
   },
   {
    "id": "video:practice",
    "kind": "video",
-   "title": "Video, Check your understanding (11:02)",
-   "t0": 662.423,
+   "title": "Video, Check your understanding (12:32)",
+   "t0": 752.453,
    "text": "Now check your understanding. Pause whenever you need more time. Question one. A price rises by ten percent, and the quantity demanded falls by twenty percent. What is the elasticity, and is demand elastic or inelastic? Twenty divided by ten is two. That's greater than one, so demand is elastic. Question two. Using the midpoint method, the price falls from three dollars to two dollars, and the quantity demanded rises from five hundred to seven hundred kilograms. What's the elasticity? Zero point eight three, the same as going up. That's exactly why we use the midpoint method. Question three. A cinema raises its ticket price, and its total revenue falls. Was demand elastic or inelastic in that price range? Elastic. The quantity fell by a bigger percentage than the price rose, so revenue fell. Question four. Which has more elastic demand: petrol in general, or petrol from one particular filling station? Petrol from one filling station. Drivers can easily go to the station down the road, so there are close substitutes."
   },
   {
    "id": "video:outro",
    "kind": "video",
-   "title": "Video, Outro (12:39)",
-   "t0": 759.447,
+   "title": "Video, Outro (14:19)",
+   "t0": 859.405,
    "text": "Well done. You can now measure how strongly buyers respond to prices, and predict what a price change does to revenue. Next in Principles of Economics: consumer and producer surplus, or how much buyers and sellers gain from trading. This is K-Neuron Academy. Knowledge without limits."
   },
   {
