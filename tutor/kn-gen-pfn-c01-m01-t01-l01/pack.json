@@ -1,0 +1,1186 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T22:27:42",
+ "code": "KN-GEN-PFN-C01-M01-T01-L01",
+ "title": "Understanding Personal Finance and Compound Interest",
+ "video_title": "Personal Finance Basics: Budgeting, Debt and Compound Interest Explained",
+ "summary": "Two friends save the same $100 a month. One starts ten years earlier and ends up with about $65,000 more. This lesson explains income, expenses, budgeting (including the 50/30/20 guideline), saving, debt, and simple vs compound interest, with every calculation shown step by step.",
+ "course": "Personal Finance Foundations",
+ "module": "Money basics",
+ "division": "Life Skills",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "teenagers and adults with no financial background."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain income, expenses and a simple budget."
+  },
+  {
+   "id": "O2",
+   "text": "Understand saving, debt and interest."
+  },
+  {
+   "id": "O3",
+   "text": "Calculate simple and compound interest, step by step."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why time matters so much in long-term planning."
+  }
+ ],
+ "prerequisites": "Basic arithmetic: multiplication, percentages and using a calculator's power key (x^y).",
+ "next_lesson": "KN-GEN-PFN-C01-M01-T02-L01 Building a budget that works: tracking, needs and wants. GENERAL EDUCATION, NOT FINANCIAL ADVICE: stated in narration and on screen. Rates are illustrative and not guaranteed.",
+ "misconceptions": [
+  "budgeting means never spending on fun",
+  "saving small amounts is pointless",
+  "interest only matters for the rich",
+  "compound growth is guaranteed",
+  "minimum payments are 'safe'"
+ ],
+ "references": "U.S. Consumer Financial Protection Bureau, \"How does compound interest work?\" (consumerfinance.gov: $1,000 at 5% -> $1,050 after year 1 -> $1,102.50 after year 2); U.S. SEC Investor.gov compound interest calculator and glossary (simple interest, compounding, Rule of 72). The 50/30/20 budget is presented as one popular starting guideline (popularised by Elizabeth Warren and Amelia Warren Tyagi, \"All Your Worth\", 2005), not a rule. Checks (python, 2026-11-27): simple 1000@5%: 1050/1100/1150; 30 y 2500. Compound: 1050, 1102.50, 1157.63; 10 y 1628.89; 20 y 2653.30; 30 y 4321.94. Rule of 72: 72/5 = 14.4 y (1.05^14.4 = 2.02); 72/6 = 12 y. Saving $1,200/yr at 5% (end of year): 40 y = $144,959.73 (paid in $48,000); 30 y = $79,726.62 (paid in $36,000). Card $2,000 at 20% APR compounded monthly, 12 months, no payments: interest $438.78. 50/30/20 of $3,000 = 1500/900/600; of $2,500 = 1250/750/500. 2000@10% 2 y = 2420.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.237
+  },
+  {
+   "name": "hook",
+   "title": "Amina and Ben",
+   "start": 8.237,
+   "end": 52.321
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 52.321,
+   "end": 72.345
+  },
+  {
+   "name": "flow",
+   "title": "Income and expenses",
+   "start": 72.345,
+   "end": 115.742
+  },
+  {
+   "name": "budget",
+   "title": "Budgeting",
+   "start": 115.742,
+   "end": 166.111
+  },
+  {
+   "name": "saving",
+   "title": "Saving",
+   "start": 166.111,
+   "end": 199.963
+  },
+  {
+   "name": "debt",
+   "title": "Debt and interest",
+   "start": 199.963,
+   "end": 248.499
+  },
+  {
+   "name": "simple",
+   "title": "Simple interest",
+   "start": 248.499,
+   "end": 292.031
+  },
+  {
+   "name": "compound",
+   "title": "Compound interest",
+   "start": 292.031,
+   "end": 349.179
+  },
+  {
+   "name": "growth",
+   "title": "Growth over time",
+   "start": 349.179,
+   "end": 394.957
+  },
+  {
+   "name": "time",
+   "title": "Why starting early matters",
+   "start": 394.957,
+   "end": 440.515
+  },
+  {
+   "name": "against",
+   "title": "When compounding works against you",
+   "start": 440.515,
+   "end": 462.296
+  },
+  {
+   "name": "reality",
+   "title": "Honest limits",
+   "start": 462.296,
+   "end": 506.435
+  },
+  {
+   "name": "plan",
+   "title": "Long-term planning",
+   "start": 506.435,
+   "end": 536.844
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 536.844,
+   "end": 566.771
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 566.771,
+   "end": 662.933
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 662.933,
+   "end": 688.088
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 6.54,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how money flows, and how compound interest works."
+  },
+  {
+   "t0": 8.59,
+   "t1": 18.84,
+   "scene": "hook",
+   "text": "Meet two friends, Amina and Ben. Each saves the same amount: one hundred dollars a month, which is twelve hundred dollars a year. Both keep going until age sixty five."
+  },
+  {
+   "t0": 19.34,
+   "t1": 25.49,
+   "scene": "hook",
+   "text": "There's just one difference. Amina starts at twenty five. Ben starts ten years later, at thirty five."
+  },
+  {
+   "t0": 25.99,
+   "t1": 40.57,
+   "scene": "hook",
+   "text": "If their savings grow at five percent a year, by sixty five Ben has about eighty thousand dollars. And Amina? About one hundred and forty five thousand. She paid in only twelve thousand dollars more, but she ended up with sixty five thousand more."
+  },
+  {
+   "t0": 41.07,
+   "t1": 51.22,
+   "scene": "hook",
+   "text": "That difference comes from an idea called compound interest. By the end of this lesson, you'll understand exactly how it works, and how to make it work for you, not against you."
+  },
+  {
+   "t0": 52.67,
+   "t1": 54.46,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 54.96,
+   "t1": 58.18,
+   "scene": "objectives",
+   "text": "explain income, expenses and a simple budget;"
+  },
+  {
+   "t0": 58.68,
+   "t1": 61.3,
+   "scene": "objectives",
+   "text": "understand saving, debt and interest;"
+  },
+  {
+   "t0": 61.8,
+   "t1": 65.34,
+   "scene": "objectives",
+   "text": "calculate simple and compound interest, step by step;"
+  },
+  {
+   "t0": 65.84,
+   "t1": 71.25,
+   "scene": "objectives",
+   "text": "and see why time matters so much in long term planning. You only need basic arithmetic."
+  },
+  {
+   "t0": 72.69,
+   "t1": 81.38,
+   "scene": "flow",
+   "text": "Let's start with the basics. Income is money coming in: wages, a salary, money from a small business, or support from family or the government."
+  },
+  {
+   "t0": 81.88,
+   "t1": 87.61,
+   "scene": "flow",
+   "text": "Usually we focus on take home pay: what actually arrives after taxes and other deductions."
+  },
+  {
+   "t0": 88.11,
+   "t1": 99.6,
+   "scene": "flow",
+   "text": "Expenses, or expenditure, are money going out. Some are needs: rent, food, transport, electricity. Others are wants: eating out, new clothes, subscriptions, holidays."
+  },
+  {
+   "t0": 100.1,
+   "t1": 114.64,
+   "scene": "flow",
+   "text": "Picture your money as water in a tank. Income flows in at the top. Expenses drain out at the bottom. If more drains out than flows in, the tank empties, and people often fill the gap with borrowing. That's the start of most money problems."
+  },
+  {
+   "t0": 116.09,
+   "t1": 121.87,
+   "scene": "budget",
+   "text": "A budget is simply a plan for your money. It decides, in advance, where each part of your income will go."
+  },
+  {
+   "t0": 122.37,
+   "t1": 133.48,
+   "scene": "budget",
+   "text": "One popular starting guideline is called the fifty thirty twenty rule. About fifty percent of take home pay goes to needs, thirty percent to wants, and twenty percent to savings and paying off debt."
+  },
+  {
+   "t0": 133.98,
+   "t1": 142.59,
+   "scene": "budget",
+   "text": "With take home pay of three thousand dollars a month, that's fifteen hundred for needs, nine hundred for wants, and six hundred for savings and debt."
+  },
+  {
+   "t0": 143.09,
+   "t1": 155.65,
+   "scene": "budget",
+   "text": "It's a guideline, not a law. Where housing is expensive, needs may take far more than half, and that's normal. The real point is to choose deliberately, instead of finding out at the end of the month where the money went."
+  },
+  {
+   "t0": 156.15,
+   "t1": 165.01,
+   "scene": "budget",
+   "text": "And a misconception: budgeting doesn't mean never having fun. A good budget includes wants on purpose, so you can enjoy them without guilt."
+  },
+  {
+   "t0": 166.46,
+   "t1": 176.78,
+   "scene": "saving",
+   "text": "Saving means keeping part of your income for the future. Many people find it works best to save first, automatically, on payday, rather than saving whatever happens to be left."
+  },
+  {
+   "t0": 177.28,
+   "t1": 190.47,
+   "scene": "saving",
+   "text": "A common first goal is an emergency fund: money set aside for surprises, like a medical bill, a broken phone, or losing a job. Many financial educators suggest building towards several months of essential expenses over time."
+  },
+  {
+   "t0": 190.97,
+   "t1": 198.86,
+   "scene": "saving",
+   "text": "That can sound impossible, but start small. Even a few hundred dollars can stop a surprise bill from turning into expensive debt."
+  },
+  {
+   "t0": 200.31,
+   "t1": 211.71,
+   "scene": "debt",
+   "text": "Debt is money you've borrowed and must pay back, usually with interest. Interest is the price of borrowing money. Or, when you save, it's the reward a bank pays you for using your money."
+  },
+  {
+   "t0": 212.21,
+   "t1": 218.82,
+   "scene": "debt",
+   "text": "Interest is usually given as a yearly percentage. Five percent means five dollars for every hundred dollars, each year."
+  },
+  {
+   "t0": 219.32,
+   "t1": 230.52,
+   "scene": "debt",
+   "text": "Not all debt is the same. A reasonable loan for education or a home can be part of a plan. But high interest debt, like an unpaid credit card balance, can grow alarmingly fast."
+  },
+  {
+   "t0": 231.02,
+   "t1": 247.4,
+   "scene": "debt",
+   "text": "For example, a two thousand dollar card balance at twenty percent a year, with interest added monthly and no payments, would grow by about four hundred and thirty nine dollars in a single year. Card rates vary, but they're often high. Paying only the minimum keeps that cost running for years."
+  },
+  {
+   "t0": 248.85,
+   "t1": 257.26,
+   "scene": "simple",
+   "text": "Now let's understand interest precisely, starting with the simpler kind. Simple interest is calculated only on the original amount, called the principal."
+  },
+  {
+   "t0": 257.76,
+   "t1": 267.5,
+   "scene": "simple",
+   "text": "Suppose you deposit one thousand dollars at five percent simple interest. Five percent of one thousand is fifty dollars. So you earn fifty dollars every year."
+  },
+  {
+   "t0": 268.0,
+   "t1": 279.51,
+   "scene": "simple",
+   "text": "After one year, one thousand and fifty. After two years, eleven hundred. After three, eleven hundred and fifty. It grows by the same fifty dollars each year, in a straight line."
+  },
+  {
+   "t0": 280.01,
+   "t1": 290.93,
+   "scene": "simple",
+   "text": "As a formula: interest equals principal, times rate, times time. One thousand, times zero point zero five, times three years, equals one hundred and fifty dollars."
+  },
+  {
+   "t0": 292.38,
+   "t1": 302.06,
+   "scene": "compound",
+   "text": "Compound interest is different. You earn interest on your original money, and also on the interest you've already earned. In other words, interest earns interest."
+  },
+  {
+   "t0": 302.56,
+   "t1": 314.17,
+   "scene": "compound",
+   "text": "Same one thousand dollars, same five percent, but now compounding once a year. Year one: five percent of one thousand is fifty. Total: one thousand and fifty. Exactly the same as before."
+  },
+  {
+   "t0": 314.67,
+   "t1": 328.34,
+   "scene": "compound",
+   "text": "Year two: five percent of one thousand and fifty, which is fifty two dollars fifty. Total: one thousand one hundred and two dollars fifty. You earned two dollars fifty more, because last year's interest is now earning too."
+  },
+  {
+   "t0": 328.84,
+   "t1": 337.81,
+   "scene": "compound",
+   "text": "Year three: five percent of eleven hundred and two fifty is about fifty five dollars thirteen. Total: about eleven hundred and fifty seven dollars sixty three."
+  },
+  {
+   "t0": 338.31,
+   "t1": 348.08,
+   "scene": "compound",
+   "text": "The formula: the final amount equals the principal, times one plus the rate, raised to the number of years. Each year, you multiply by one point zero five again."
+  },
+  {
+   "t0": 349.53,
+   "t1": 354.19,
+   "scene": "growth",
+   "text": "In the first few years, the difference looks tiny. Watch what happens over time."
+  },
+  {
+   "t0": 354.69,
+   "t1": 361.55,
+   "scene": "growth",
+   "text": "After ten years: simple interest gives fifteen hundred dollars. Compound gives about sixteen hundred and twenty nine."
+  },
+  {
+   "t0": 362.05,
+   "t1": 366.9,
+   "scene": "growth",
+   "text": "After twenty years: two thousand, versus about two thousand six hundred and fifty three."
+  },
+  {
+   "t0": 367.4,
+   "t1": 379.4,
+   "scene": "growth",
+   "text": "After thirty years: two thousand five hundred, versus about four thousand three hundred and twenty two. The compound line curves upwards, faster and faster. That curve is the whole secret."
+  },
+  {
+   "t0": 379.9,
+   "t1": 393.86,
+   "scene": "growth",
+   "text": "Here's a handy shortcut called the rule of seventy two. Divide seventy two by the yearly interest rate, and you get roughly how many years it takes for money to double. At five percent, seventy two divided by five is about fourteen and a half years."
+  },
+  {
+   "t0": 395.31,
+   "t1": 401.9,
+   "scene": "time",
+   "text": "Now back to Amina and Ben. Remember, they both save twelve hundred dollars a year, at an illustrative five percent."
+  },
+  {
+   "t0": 402.4,
+   "t1": 410.05,
+   "scene": "time",
+   "text": "Amina saves for forty years, paying in forty eight thousand dollars. Ben saves for thirty years, paying in thirty six thousand."
+  },
+  {
+   "t0": 410.55,
+   "t1": 425.6,
+   "scene": "time",
+   "text": "Look at the bars. Amina's money has ten extra years to compound, and those last ten years add the most, because the balance is already large. She finishes with about one hundred and forty five thousand dollars. Ben finishes with about eighty thousand."
+  },
+  {
+   "t0": 426.1,
+   "t1": 439.42,
+   "scene": "time",
+   "text": "The lesson isn't that Ben failed. Starting at thirty five is still far better than not starting at all. The lesson is that time is one of the most powerful tools you have, so starting early, even with small amounts, really matters."
+  },
+  {
+   "t0": 440.87,
+   "t1": 450.85,
+   "scene": "against",
+   "text": "Compounding works in both directions. When you owe money, interest can be charged on unpaid interest too. That's why a credit card balance left unpaid can snowball."
+  },
+  {
+   "t0": 451.35,
+   "t1": 461.2,
+   "scene": "against",
+   "text": "So a practical order of priorities often looks like this: build a small emergency fund, pay down high interest debt as fast as you can, and then grow your long term savings."
+  },
+  {
+   "t0": 462.65,
+   "t1": 466.82,
+   "scene": "reality",
+   "text": "Now some honest limits. Our five percent was an example, not a promise."
+  },
+  {
+   "t0": 467.32,
+   "t1": 480.57,
+   "scene": "reality",
+   "text": "Bank savings rates go up and down over time. Investments, such as shares or funds, can earn more over long periods, but their value can also fall, and past returns don't guarantee future returns."
+  },
+  {
+   "t0": 481.07,
+   "t1": 489.73,
+   "scene": "reality",
+   "text": "And there's inflation: prices tend to rise over time, so the same amount of money buys less in the future. Real growth is what's left after inflation."
+  },
+  {
+   "t0": 490.23,
+   "t1": 505.33,
+   "scene": "reality",
+   "text": "If anyone promises you guaranteed high returns with no risk, treat it as a serious warning sign of a scam. Official regulators, like the U.S. Securities and Exchange Commission's Investor dot gov website, offer free calculators and guidance to check the numbers yourself."
+  },
+  {
+   "t0": 506.79,
+   "t1": 510.43,
+   "scene": "plan",
+   "text": "So what does long term financial planning look like in practice?"
+  },
+  {
+   "t0": 510.93,
+   "t1": 519.64,
+   "scene": "plan",
+   "text": "Set goals for the short term, like an emergency fund, the medium term, like a course or a deposit for a home, and the long term, like retirement."
+  },
+  {
+   "t0": 520.14,
+   "t1": 535.74,
+   "scene": "plan",
+   "text": "Make a simple budget, and review it each month. Save automatically, as early as you can. Avoid high interest debt, and pay it off first if you have it. And keep learning, because the more you understand, the harder it is for anyone to take advantage of you."
+  },
+  {
+   "t0": 537.19,
+   "t1": 537.9,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 538.4,
+   "t1": 543.7,
+   "scene": "summary",
+   "text": "Income flows in, expenses flow out. A budget plans where every part goes."
+  },
+  {
+   "t0": 544.2,
+   "t1": 548.95,
+   "scene": "summary",
+   "text": "Save first and automatically, and build an emergency fund, even a small one."
+  },
+  {
+   "t0": 549.45,
+   "t1": 554.7,
+   "scene": "summary",
+   "text": "Simple interest is earned only on the principal. Compound interest is earned on interest too."
+  },
+  {
+   "t0": 555.2,
+   "t1": 561.23,
+   "scene": "summary",
+   "text": "Over long periods, compounding grows faster and faster, so time matters enormously."
+  },
+  {
+   "t0": 561.73,
+   "t1": 565.67,
+   "scene": "summary",
+   "text": "Compounding also makes debt grow, and returns are never guaranteed."
+  },
+  {
+   "t0": 567.12,
+   "t1": 571.68,
+   "scene": "practice",
+   "text": "Time to practise. Grab a calculator if you like, and pause whenever you need more time."
+  },
+  {
+   "t0": 572.18,
+   "t1": 580.02,
+   "scene": "practice",
+   "text": "Question one. You put five hundred dollars in an account paying four percent simple interest. How much interest do you earn in three years?"
+  },
+  {
+   "t0": 589.52,
+   "t1": 594.2,
+   "scene": "practice",
+   "text": "Sixty dollars. Five hundred, times zero point zero four, times three."
+  },
+  {
+   "t0": 594.7,
+   "t1": 601.35,
+   "scene": "practice",
+   "text": "Question two. Two thousand dollars grows at ten percent a year, compounded yearly. How much is there after two years?"
+  },
+  {
+   "t0": 610.85,
+   "t1": 619.32,
+   "scene": "practice",
+   "text": "Two thousand four hundred and twenty dollars. After one year, twenty two hundred. Then ten percent of twenty two hundred is two hundred and twenty more."
+  },
+  {
+   "t0": 619.82,
+   "t1": 626.54,
+   "scene": "practice",
+   "text": "Question three. Using the rule of seventy two, roughly how long does it take money to double at six percent a year?"
+  },
+  {
+   "t0": 634.04,
+   "t1": 637.64,
+   "scene": "practice",
+   "text": "About twelve years. Seventy two divided by six."
+  },
+  {
+   "t0": 638.14,
+   "t1": 646.75,
+   "scene": "practice",
+   "text": "Question four. With take home pay of twenty five hundred dollars a month, what does the fifty thirty twenty guideline suggest for savings and debt repayment?"
+  },
+  {
+   "t0": 655.25,
+   "t1": 661.83,
+   "scene": "practice",
+   "text": "Five hundred dollars: twenty percent of twenty five hundred. Needs would be twelve fifty, and wants seven fifty."
+  },
+  {
+   "t0": 663.28,
+   "t1": 669.74,
+   "scene": "outro",
+   "text": "Great work. You now understand how money flows, and how compound interest can work for you, or against you."
+  },
+  {
+   "t0": 670.24,
+   "t1": 676.09,
+   "scene": "outro",
+   "text": "Next in Personal Finance Foundations: financial wellbeing, and setting money goals that work."
+  },
+  {
+   "t0": 676.59,
+   "t1": 681.7,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 682.2,
+   "t1": 685.19,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how money flows, and how compound interest works."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Amina and Ben (0:08)",
+   "t0": 8.237,
+   "text": "Meet two friends, Amina and Ben. Each saves the same amount: one hundred dollars a month, which is twelve hundred dollars a year. Both keep going until age sixty five. There's just one difference. Amina starts at twenty five. Ben starts ten years later, at thirty five. If their savings grow at five percent a year, by sixty five Ben has about eighty thousand dollars. And Amina? About one hundred and forty five thousand. She paid in only twelve thousand dollars more, but she ended up with sixty five thousand more. That difference comes from an idea called compound interest. By the end of this lesson, you'll understand exactly how it works, and how to make it work for you, not against you."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:52)",
+   "t0": 52.321,
+   "text": "In this lesson, you will learn to: explain income, expenses and a simple budget; understand saving, debt and interest; calculate simple and compound interest, step by step; and see why time matters so much in long term planning. You only need basic arithmetic."
+  },
+  {
+   "id": "video:flow",
+   "kind": "video",
+   "title": "Video, Income and expenses (1:12)",
+   "t0": 72.345,
+   "text": "Let's start with the basics. Income is money coming in: wages, a salary, money from a small business, or support from family or the government. Usually we focus on take home pay: what actually arrives after taxes and other deductions. Expenses, or expenditure, are money going out. Some are needs: rent, food, transport, electricity. Others are wants: eating out, new clothes, subscriptions, holidays. Picture your money as water in a tank. Income flows in at the top. Expenses drain out at the bottom. If more drains out than flows in, the tank empties, and people often fill the gap with borrowing. That's the start of most money problems."
+  },
+  {
+   "id": "video:budget",
+   "kind": "video",
+   "title": "Video, Budgeting (1:55)",
+   "t0": 115.742,
+   "text": "A budget is simply a plan for your money. It decides, in advance, where each part of your income will go. One popular starting guideline is called the fifty thirty twenty rule. About fifty percent of take home pay goes to needs, thirty percent to wants, and twenty percent to savings and paying off debt. With take home pay of three thousand dollars a month, that's fifteen hundred for needs, nine hundred for wants, and six hundred for savings and debt. It's a guideline, not a law. Where housing is expensive, needs may take far more than half, and that's normal. The real point is to choose deliberately, instead of finding out at the end of the month where the money went. And a misconception: budgeting doesn't mean never having fun. A good budget includes wants on purpose, so you can enjoy them without guilt."
+  },
+  {
+   "id": "video:saving",
+   "kind": "video",
+   "title": "Video, Saving (2:46)",
+   "t0": 166.111,
+   "text": "Saving means keeping part of your income for the future. Many people find it works best to save first, automatically, on payday, rather than saving whatever happens to be left. A common first goal is an emergency fund: money set aside for surprises, like a medical bill, a broken phone, or losing a job. Many financial educators suggest building towards several months of essential expenses over time. That can sound impossible, but start small. Even a few hundred dollars can stop a surprise bill from turning into expensive debt."
+  },
+  {
+   "id": "video:debt",
+   "kind": "video",
+   "title": "Video, Debt and interest (3:19)",
+   "t0": 199.963,
+   "text": "Debt is money you've borrowed and must pay back, usually with interest. Interest is the price of borrowing money. Or, when you save, it's the reward a bank pays you for using your money. Interest is usually given as a yearly percentage. Five percent means five dollars for every hundred dollars, each year. Not all debt is the same. A reasonable loan for education or a home can be part of a plan. But high interest debt, like an unpaid credit card balance, can grow alarmingly fast. For example, a two thousand dollar card balance at twenty percent a year, with interest added monthly and no payments, would grow by about four hundred and thirty nine dollars in a single year. Card rates vary, but they're often high. Paying only the minimum keeps that cost running for years."
+  },
+  {
+   "id": "video:simple",
+   "kind": "video",
+   "title": "Video, Simple interest (4:08)",
+   "t0": 248.499,
+   "text": "Now let's understand interest precisely, starting with the simpler kind. Simple interest is calculated only on the original amount, called the principal. Suppose you deposit one thousand dollars at five percent simple interest. Five percent of one thousand is fifty dollars. So you earn fifty dollars every year. After one year, one thousand and fifty. After two years, eleven hundred. After three, eleven hundred and fifty. It grows by the same fifty dollars each year, in a straight line. As a formula: interest equals principal, times rate, times time. One thousand, times zero point zero five, times three years, equals one hundred and fifty dollars."
+  },
+  {
+   "id": "video:compound",
+   "kind": "video",
+   "title": "Video, Compound interest (4:52)",
+   "t0": 292.031,
+   "text": "Compound interest is different. You earn interest on your original money, and also on the interest you've already earned. In other words, interest earns interest. Same one thousand dollars, same five percent, but now compounding once a year. Year one: five percent of one thousand is fifty. Total: one thousand and fifty. Exactly the same as before. Year two: five percent of one thousand and fifty, which is fifty two dollars fifty. Total: one thousand one hundred and two dollars fifty. You earned two dollars fifty more, because last year's interest is now earning too. Year three: five percent of eleven hundred and two fifty is about fifty five dollars thirteen. Total: about eleven hundred and fifty seven dollars sixty three. The formula: the final amount equals the principal, times one plus the rate, raised to the number of years. Each year, you multiply by one point zero five again."
+  },
+  {
+   "id": "video:growth",
+   "kind": "video",
+   "title": "Video, Growth over time (5:49)",
+   "t0": 349.179,
+   "text": "In the first few years, the difference looks tiny. Watch what happens over time. After ten years: simple interest gives fifteen hundred dollars. Compound gives about sixteen hundred and twenty nine. After twenty years: two thousand, versus about two thousand six hundred and fifty three. After thirty years: two thousand five hundred, versus about four thousand three hundred and twenty two. The compound line curves upwards, faster and faster. That curve is the whole secret. Here's a handy shortcut called the rule of seventy two. Divide seventy two by the yearly interest rate, and you get roughly how many years it takes for money to double. At five percent, seventy two divided by five is about fourteen and a half years."
+  },
+  {
+   "id": "video:time",
+   "kind": "video",
+   "title": "Video, Why starting early matters (6:34)",
+   "t0": 394.957,
+   "text": "Now back to Amina and Ben. Remember, they both save twelve hundred dollars a year, at an illustrative five percent. Amina saves for forty years, paying in forty eight thousand dollars. Ben saves for thirty years, paying in thirty six thousand. Look at the bars. Amina's money has ten extra years to compound, and those last ten years add the most, because the balance is already large. She finishes with about one hundred and forty five thousand dollars. Ben finishes with about eighty thousand. The lesson isn't that Ben failed. Starting at thirty five is still far better than not starting at all. The lesson is that time is one of the most powerful tools you have, so starting early, even with small amounts, really matters."
+  },
+  {
+   "id": "video:against",
+   "kind": "video",
+   "title": "Video, When compounding works against you (7:20)",
+   "t0": 440.515,
+   "text": "Compounding works in both directions. When you owe money, interest can be charged on unpaid interest too. That's why a credit card balance left unpaid can snowball. So a practical order of priorities often looks like this: build a small emergency fund, pay down high interest debt as fast as you can, and then grow your long term savings."
+  },
+  {
+   "id": "video:reality",
+   "kind": "video",
+   "title": "Video, Honest limits (7:42)",
+   "t0": 462.296,
+   "text": "Now some honest limits. Our five percent was an example, not a promise. Bank savings rates go up and down over time. Investments, such as shares or funds, can earn more over long periods, but their value can also fall, and past returns don't guarantee future returns. And there's inflation: prices tend to rise over time, so the same amount of money buys less in the future. Real growth is what's left after inflation. If anyone promises you guaranteed high returns with no risk, treat it as a serious warning sign of a scam. Official regulators, like the U.S. Securities and Exchange Commission's Investor dot gov website, offer free calculators and guidance to check the numbers yourself."
+  },
+  {
+   "id": "video:plan",
+   "kind": "video",
+   "title": "Video, Long-term planning (8:26)",
+   "t0": 506.435,
+   "text": "So what does long term financial planning look like in practice? Set goals for the short term, like an emergency fund, the medium term, like a course or a deposit for a home, and the long term, like retirement. Make a simple budget, and review it each month. Save automatically, as early as you can. Avoid high interest debt, and pay it off first if you have it. And keep learning, because the more you understand, the harder it is for anyone to take advantage of you."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (8:56)",
+   "t0": 536.844,
+   "text": "Let's recap. Income flows in, expenses flow out. A budget plans where every part goes. Save first and automatically, and build an emergency fund, even a small one. Simple interest is earned only on the principal. Compound interest is earned on interest too. Over long periods, compounding grows faster and faster, so time matters enormously. Compounding also makes debt grow, and returns are never guaranteed."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (9:26)",
+   "t0": 566.771,
+   "text": "Time to practise. Grab a calculator if you like, and pause whenever you need more time. Question one. You put five hundred dollars in an account paying four percent simple interest. How much interest do you earn in three years? Sixty dollars. Five hundred, times zero point zero four, times three. Question two. Two thousand dollars grows at ten percent a year, compounded yearly. How much is there after two years? Two thousand four hundred and twenty dollars. After one year, twenty two hundred. Then ten percent of twenty two hundred is two hundred and twenty more. Question three. Using the rule of seventy two, roughly how long does it take money to double at six percent a year? About twelve years. Seventy two divided by six. Question four. With take home pay of twenty five hundred dollars a month, what does the fifty thirty twenty guideline suggest for savings and debt repayment? Five hundred dollars: twenty percent of twenty five hundred. Needs would be twelve fifty, and wants seven fifty."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:02)",
+   "t0": 662.933,
+   "text": "Great work. You now understand how money flows, and how compound interest can work for you, or against you. Next in Personal Finance Foundations: financial wellbeing, and setting money goals that work. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Income, expenses and the money 'tank'",
+   "text": "Income is money coming in: wages, salary, business income, pensions, support from family or government. Plan with take-home pay: what actually arrives after tax and other deductions. Expenses (expenditure) are money going out. Needs are essential (housing, food, transport, utilities, minimum debt payments); wants are optional (eating out, entertainment, upgrades). Some items are partly both: you need clothes, but not necessarily new ones every month. Picture a water tank: income flows in, expenses drain out. If more drains out than flows in for long, the gap is usually filled with borrowing, which then adds interest to the drain."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Budgeting",
+   "text": "A budget is a plan for your money, made in advance. The steps: record take-home income; list fixed expenses (the same each month) and variable expenses (that change); set amounts for saving and debt repayment; then track what actually happens and adjust. The 50/30/20 guideline is one popular starting point: about 50% needs, 30% wants, 20% saving and extra debt repayment. On $3,000 take-home pay that is $1,500, $900 and $600. It is a guideline, not a rule: where housing is expensive, needs may take far more than half. An emergency fund, money kept aside for unexpected costs such as repairs or a lost job, stops a surprise from turning into expensive debt. Many guides suggest building it gradually towards several months of essential expenses."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Saving, debt and interest",
+   "text": "Interest is the price of using money. When you save, the bank or borrower pays you interest; when you borrow, you pay interest to the lender. Rates are usually quoted per year (APR, annual percentage rate). A higher rate, a larger amount and a longer time all mean more interest. Debt is not always bad: a reasonable loan can pay for education or a home. But expensive, unplanned debt such as an unpaid credit card balance can grow quickly, because interest is charged on interest."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Simple and compound interest",
+   "text": "Simple interest is paid only on the original amount (the principal): interest = principal x rate x time. $1,000 at 5% simple interest earns $50 every year: $1,050, $1,100, $1,150... Compound interest is paid on the principal plus interest already added: balance = principal x (1 + rate)^years. $1,000 at 5% compounded yearly becomes $1,050, then $1,102.50, then about $1,157.63. When interest is added more often (monthly, daily), the formula becomes principal x (1 + rate/n)^(n x years), where n is the number of compounding periods per year. Rule of 72: divide 72 by the yearly percentage rate to estimate the years needed to double. At 6%, about 12 years; at 5%, about 14.4 years. It is an approximation."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Time: the most powerful ingredient",
+   "text": "Because each year's interest is added to the base, growth accelerates. $1,000 at 5% becomes about $1,628.89 after 10 years, $2,653.30 after 20 and $4,321.94 after 30: the third decade adds more than the first two together. Starting early matters more than most people expect. Saving $1,200 a year at 5% for 40 years grows to about $144,960; starting ten years later and saving for 30 years gives about $79,727. The early starter paid in $12,000 more but ends with about $65,000 more. The same power works against borrowers: a $2,000 card balance at 20% APR compounded monthly, with no payments, grows by about $438.78 in one year."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Real-world factors the simple model leaves out",
+   "text": "Inflation: prices tend to rise over time, so money loses purchasing power. A 5% return with 3% inflation is roughly a 2% gain in what money can buy. Fees and taxes reduce returns; compare the total cost of products, not only the headline rate. Risk: savings accounts usually offer low risk and low returns; investments such as shares can grow more over long periods but can also fall in value. Past returns do not guarantee future ones. Protection schemes, product rules and taxes differ by country. Check official sources where you live."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Good habits",
+   "text": "Pay yourself first: move savings automatically on payday. Pay credit card balances in full when possible, and always make at least the minimum payment on time. Compare costs before borrowing. Review your budget every month. Be suspicious of any offer that promises high returns with no risk."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a 50/30/20 budget",
+   "text": "Problem: Take-home pay is $2,500 a month. Apply the 50/30/20 guideline. Solution: Needs: 50% x 2,500 = $1,250. Wants: 30% x 2,500 = $750. Saving and debt repayment: 20% x 2,500 = $500. Check: 1,250 + 750 + 500 = 2,500. Adjust if essential costs such as rent are higher in your area."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: simple versus compound over 2 years",
+   "text": "Problem: Compare $2,000 at 10% a year for 2 years with simple and with yearly compound interest. Solution: Simple: interest = 2,000 x 0.10 x 2 = $400, balance $2,400.00. Compound, year 1: 2,000 x 1.10 = $2,200. Year 2: 2,200 x 1.10 = $2,420.00. The extra $20 is interest earned on the first year's $200 of interest."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: credit card growth",
+   "text": "Problem: A $2,000 balance is charged 20% APR, compounded monthly. No payments are made for 12 months. How much interest is added? Solution: Monthly rate = 20% / 12 = 1.6667%. Balance after 12 months = 2,000 x (1 + 0.20/12)^12 = $2,438.78. Interest = $438.78, more than the simple 20% ($400) because interest is charged on interest. Real cards also have fees and minimum-payment rules: read the terms."
+  },
+  {
+   "id": "misc:27",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "budgeting means never spending on fun"
+  },
+  {
+   "id": "misc:28",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "saving small amounts is pointless"
+  },
+  {
+   "id": "misc:29",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "interest only matters for the rich"
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "compound growth is guaranteed"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "minimum payments are 'safe'"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is the difference between simple and compound interest?",
+   "text": "Simple interest is paid only on the original amount, the principal. Compound interest is paid on the principal and on the interest you have already earned, so interest earns interest. Take the lesson's $1,000 at 5% a year. With simple interest you earn $50 every year: $1,050, then $1,100, then $1,150, a straight line. With yearly compounding, year one is the same, $1,050. But in year two you earn 5% of $1,050, which is $52.50, giving $1,102.50. That extra $2.50 is last year's interest earning interest. After three years the compound total is about $1,157.63, and the gap keeps widening."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How do I work out compound interest myself?",
+   "text": "Use the formula: final amount = principal × (1 + rate) raised to the number of years. Write the rate as a decimal, so 5% becomes 0.05 and you multiply by 1.05 once for every year. For $1,000 at 5% for three years: 1,000 × 1.05 × 1.05 × 1.05, which is about $1,157.63. You can also go year by year, as in practice question two: $2,000 at 10% grows to $2,200 after one year, then 10% of $2,200 adds $220, giving $2,420 after two years. A phone calculator is enough. Official tools such as the compound interest calculator on Investor.gov let you check your answers."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How do I calculate simple interest?",
+   "text": "Multiply three things: interest = principal × rate × time. Write the rate as a decimal and the time in years. In the lesson, $1,000 × 0.05 × 3 years = $150 of interest, so the balance after three years is $1,150. In practice question one, $500 at 4% simple interest for three years gives $500 × 0.04 × 3 = $60. Because simple interest is always worked out on the original amount, it grows by the same sum every year. That is why its line on the growth chart is straight, while the compound line curves upwards."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why did Amina end up with so much more than Ben?",
+   "text": "Time. Both save $1,200 a year at an illustrative 5%. Amina starts at 25 and saves for 40 years, paying in $48,000. Ben starts at 35 and saves for 30 years, paying in $36,000. Amina paid in only $12,000 more, but she finishes with about $145,000 against Ben's roughly $80,000, a difference of about $65,000. Her extra ten years matter most at the end, because by then her balance is large and 5% of a large balance is a large sum each year. Compounding rewards the money that has been growing longest."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "I'm already older. Is it too late for compounding to help me?",
+   "text": "No. The lesson is not that Ben failed. Starting at 35, he paid in $36,000 and finished with about $80,000, more than twice what he paid in. Starting later than you'd like is still far better than not starting at all. What changes is the plan: someone who starts later may need to save a larger share of their income, keep high-interest debt low, and stay consistent, because they have fewer years for growth. The best time to start was earlier; the next best time is now, even with a small amount."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is the rule of 72, and how accurate is it?",
+   "text": "It's a quick mental shortcut for how long money takes to double with compound growth. Divide 72 by the yearly interest rate. At 5%, 72 ÷ 5 = 14.4, so roughly fourteen and a half years. Check: 1.05 raised to the power 14.4 is about 2.02, almost exactly double. At 6%, 72 ÷ 6 = 12 years, as in practice question three. It's an approximation that works well for typical everyday rates and gets less accurate for very high ones. For an exact answer, use the compound interest formula or a calculator. It also works for debt: it tells you how fast an unpaid balance could double."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Do I have to follow the 50/30/20 rule exactly?",
+   "text": "No. It's one popular starting guideline, not a law. It suggests about 50% of take-home pay for needs, 30% for wants and 20% for savings and paying off debt. With $3,000 a month that's $1,500, $900 and $600; with $2,500 it's $1,250, $750 and $500. Where rent is high, needs may take far more than half, and that's normal. Then you adjust the other parts. The real point is to decide in advance where your money goes, instead of discovering at the end of the month that it has gone. A good budget also includes wants on purpose."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Is 5% a year a guaranteed return?",
+   "text": "No. The 5% in this lesson is an example chosen to make the arithmetic clear, not a promise. Bank savings rates rise and fall over time. Investments such as shares or funds may earn more over long periods, but their value can also fall, and past returns don't guarantee future ones. Inflation matters too: prices tend to rise, so what counts is growth after inflation. If anyone promises guaranteed high returns with no risk, treat it as a serious warning sign of a scam. This lesson is general education, not financial advice about any product."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why is credit card debt so dangerous?",
+   "text": "Because compounding works against you. Card interest rates are often high, and unpaid interest can itself be charged interest. In the lesson's example, a $2,000 balance at 20% a year, with interest added monthly and no payments, grows by about $439 in a single year. Paying only the minimum keeps that cost running for years, because most of each small payment goes on interest rather than reducing what you owe. Card rates and terms vary, so check the rate on your own statement or card agreement, and pay more than the minimum whenever you can."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Should I save first or pay off debt first?",
+   "text": "The lesson suggests a common order of priorities. First, build a small emergency fund, so a surprise bill doesn't push you into new borrowing. Second, pay down high-interest debt, such as an unpaid credit card balance, as fast as you can, because that debt compounds against you. Third, grow your long-term savings. Not all debt is the same: a reasonable loan for education or a home can be part of a plan. This is general education, not personal financial advice; your situation may differ, and a qualified, independent adviser can help with specific decisions."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "How big should an emergency fund be?",
+   "text": "Many financial educators suggest building towards several months of essential expenses, things like rent, food, transport and electricity, over time. That can sound impossible at first, so start small. Even a few hundred dollars can stop a surprise, like a medical bill or a broken phone, from turning into expensive debt. A practical approach from the lesson: save first and automatically on payday, rather than saving whatever happens to be left. Keep the fund somewhere safe and easy to reach, and refill it after you use it."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What is take-home pay?",
+   "answer": "Income actually received after tax and other deductions.",
+   "steps": [
+    "Budgets should be based on take-home pay."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "classification",
+   "question": "Classify as need or want: rent, streaming subscription, electricity, restaurant meal.",
+   "answer": "Needs: rent, electricity. Wants: streaming subscription, restaurant meal.",
+   "steps": [
+    "Needs are essential to live and work."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Apply 50/30/20 to $4,200 take-home pay.",
+   "answer": "$2,100 / $1,260 / $840",
+   "steps": [
+    "0.5, 0.3 and 0.2 x 4,200."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: the 50/30/20 rule must be followed exactly by everyone.",
+   "answer": "False",
+   "steps": [
+    "It is a starting guideline; local costs vary."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "application",
+   "question": "Sam's take-home pay is $2,000; needs cost $1,300. Using 50/30/20 as a guide, how much is left for wants and saving, and what would you suggest?",
+   "answer": "$700 left; needs take 65%, so reduce wants (e.g. to $400) to keep saving about $300 (15%).",
+   "steps": [
+    "Adapt the guideline: protect saving where possible."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does an emergency fund help prevent debt?",
+   "answer": "Unexpected costs can be paid from savings instead of borrowing at interest.",
+   "steps": [
+    "It breaks the link between surprises and expensive debt."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What is interest, from a borrower's point of view?",
+   "answer": "The price paid for using borrowed money.",
+   "steps": [
+    "Savers earn it; borrowers pay it."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does APR stand for? (a) annual percentage rate (b) average payment ratio (c) annual payment return (d) account profit rate",
+   "answer": "(a)",
+   "steps": [
+    "Rates are usually quoted per year."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A loan of $1,500 has simple interest of 8% a year. How much interest is due after one year?",
+   "answer": "$120",
+   "steps": [
+    "1,500 x 0.08 = 120."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: all debt is harmful.",
+   "answer": "False",
+   "steps": [
+    "Planned, affordable borrowing (e.g. for education) can be reasonable; expensive unplanned debt is the danger."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can an unpaid credit card balance grow faster than the headline rate suggests?",
+   "answer": "Interest is compounded (often monthly), so interest is charged on previous interest.",
+   "steps": [
+    "$2,000 at 20% APR monthly: $438.78 in a year, not $400."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "evaluation",
+   "question": "An advert promises '30% guaranteed returns, no risk'. What should you think and do?",
+   "answer": "Be very suspicious: high returns usually involve high risk; check official regulator warnings and seek independent advice.",
+   "steps": [
+    "Offers that sound too good to be true often are scams."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Simple interest: $1,000 at 5% for 3 years. Final balance?",
+   "answer": "$1,150.00",
+   "steps": [
+    "Interest 1,000 x 0.05 x 3 = 150."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Compound interest: $1,000 at 5% yearly for 2 years. Final balance?",
+   "answer": "$1,102.50",
+   "steps": [
+    "1,000 x 1.05 = 1,050; 1,050 x 1.05 = 1,102.50."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "$500 at 4% compounded yearly for 5 years. Final balance to the nearest cent?",
+   "answer": "$608.33",
+   "steps": [
+    "500 x 1.04^5."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Use the Rule of 72 to estimate how long money takes to double at 8% a year.",
+   "answer": "About 9 years",
+   "steps": [
+    "72 / 8 = 9. (Exact: 1.08^9 = 2.00)."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "$3,000 at 6% for 10 years: calculate the difference between compound (yearly) and simple interest.",
+   "answer": "$572.54",
+   "steps": [
+    "Compound: 3,000 x 1.06^10 = 5,372.54; simple: 3,000 x (1 + 0.6) = 4,800.00."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "$1,000 at 12% a year, compounded monthly, for 1 year. Final balance?",
+   "answer": "$1,126.83",
+   "steps": [
+    "1,000 x (1 + 0.01)^12."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "numerical",
+   "question": "How many whole years does $1,000 need at 5% yearly compounding to exceed $2,000? Check the Rule of 72.",
+   "answer": "15 years",
+   "steps": [
+    "1.05^14 = 1.980 (not yet), 1.05^15 = 2.079. Rule of 72: 14.4 years, a good estimate."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: with compound interest, the amount added each year grows over time.",
+   "answer": "True",
+   "steps": [
+    "Each year's interest is calculated on a larger balance."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the lesson's figures, how much more did Amina pay in than Ben, and how much more did she end with?",
+   "answer": "$12,000 more paid in; about $65,233 more at 65.",
+   "steps": [
+    "Amina: 40 x 1,200 = 48,000 paid, about 144,960 at the end; Ben: 36,000 paid, about 79,727."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Why is the third decade of compound growth larger than the first?",
+   "answer": "Interest is calculated on a much larger balance by then.",
+   "steps": [
+    "$1,000 at 5%: +628.89 in years 1-10, +1,668.64 in years 21-30."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain how inflation affects long-term saving.",
+   "answer": "Rising prices reduce what money can buy, so the real growth is roughly the interest rate minus inflation.",
+   "steps": [
+    "5% return with 3% inflation is about 2% real growth."
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "application",
+   "question": "A 20-year-old can save $50 a month now, or $100 a month from age 30. Without exact calculation, which is likely to give more by 60 at the same rate, and why?",
+   "answer": "Often the earlier, smaller saving can match or beat the later, larger one because it compounds for 10 extra years; the exact answer depends on the rate.",
+   "steps": [
+    "Time multiplies every deposit."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "numerical",
+   "question": "At 5% (end-of-year deposits), what does saving $1,200 a year for 20 years grow to?",
+   "answer": "$39,679.14",
+   "steps": [
+    "Future value = 1,200 x ((1.05^20 - 1) / 0.05)."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between simple and compound interest?",
+   "a": "Simple interest is paid only on the original amount, the principal. Compound interest is paid on the principal and on the interest you have already earned, so interest earns interest. Take the lesson's $1,000 at 5% a year. With simple interest you earn $50 every year: $1,050, then $1,100, then $1,150, a straight line. With yearly compounding, year one is the same, $1,050. But in year two you earn 5% of $1,050, which is $52.50, giving $1,102.50. That extra $2.50 is last year's interest earning interest. After three years the compound total is about $1,157.63, and the gap keeps widening."
+  },
+  {
+   "q": "How do I work out compound interest myself?",
+   "a": "Use the formula: final amount = principal × (1 + rate) raised to the number of years. Write the rate as a decimal, so 5% becomes 0.05 and you multiply by 1.05 once for every year. For $1,000 at 5% for three years: 1,000 × 1.05 × 1.05 × 1.05, which is about $1,157.63. You can also go year by year, as in practice question two: $2,000 at 10% grows to $2,200 after one year, then 10% of $2,200 adds $220, giving $2,420 after two years. A phone calculator is enough. Official tools such as the compound interest calculator on Investor.gov let you check your answers."
+  },
+  {
+   "q": "How do I calculate simple interest?",
+   "a": "Multiply three things: interest = principal × rate × time. Write the rate as a decimal and the time in years. In the lesson, $1,000 × 0.05 × 3 years = $150 of interest, so the balance after three years is $1,150. In practice question one, $500 at 4% simple interest for three years gives $500 × 0.04 × 3 = $60. Because simple interest is always worked out on the original amount, it grows by the same sum every year. That is why its line on the growth chart is straight, while the compound line curves upwards."
+  },
+  {
+   "q": "Why did Amina end up with so much more than Ben?",
+   "a": "Time. Both save $1,200 a year at an illustrative 5%. Amina starts at 25 and saves for 40 years, paying in $48,000. Ben starts at 35 and saves for 30 years, paying in $36,000. Amina paid in only $12,000 more, but she finishes with about $145,000 against Ben's roughly $80,000, a difference of about $65,000. Her extra ten years matter most at the end, because by then her balance is large and 5% of a large balance is a large sum each year. Compounding rewards the money that has been growing longest."
+  },
+  {
+   "q": "I'm already older. Is it too late for compounding to help me?",
+   "a": "No. The lesson is not that Ben failed. Starting at 35, he paid in $36,000 and finished with about $80,000, more than twice what he paid in. Starting later than you'd like is still far better than not starting at all. What changes is the plan: someone who starts later may need to save a larger share of their income, keep high-interest debt low, and stay consistent, because they have fewer years for growth. The best time to start was earlier; the next best time is now, even with a small amount."
+  },
+  {
+   "q": "What is the rule of 72, and how accurate is it?",
+   "a": "It's a quick mental shortcut for how long money takes to double with compound growth. Divide 72 by the yearly interest rate. At 5%, 72 ÷ 5 = 14.4, so roughly fourteen and a half years. Check: 1.05 raised to the power 14.4 is about 2.02, almost exactly double. At 6%, 72 ÷ 6 = 12 years, as in practice question three. It's an approximation that works well for typical everyday rates and gets less accurate for very high ones. For an exact answer, use the compound interest formula or a calculator. It also works for debt: it tells you how fast an unpaid balance could double."
+  },
+  {
+   "q": "Do I have to follow the 50/30/20 rule exactly?",
+   "a": "No. It's one popular starting guideline, not a law. It suggests about 50% of take-home pay for needs, 30% for wants and 20% for savings and paying off debt. With $3,000 a month that's $1,500, $900 and $600; with $2,500 it's $1,250, $750 and $500. Where rent is high, needs may take far more than half, and that's normal. Then you adjust the other parts. The real point is to decide in advance where your money goes, instead of discovering at the end of the month that it has gone. A good budget also includes wants on purpose."
+  },
+  {
+   "q": "Is 5% a year a guaranteed return?",
+   "a": "No. The 5% in this lesson is an example chosen to make the arithmetic clear, not a promise. Bank savings rates rise and fall over time. Investments such as shares or funds may earn more over long periods, but their value can also fall, and past returns don't guarantee future ones. Inflation matters too: prices tend to rise, so what counts is growth after inflation. If anyone promises guaranteed high returns with no risk, treat it as a serious warning sign of a scam. This lesson is general education, not financial advice about any product."
+  },
+  {
+   "q": "Why is credit card debt so dangerous?",
+   "a": "Because compounding works against you. Card interest rates are often high, and unpaid interest can itself be charged interest. In the lesson's example, a $2,000 balance at 20% a year, with interest added monthly and no payments, grows by about $439 in a single year. Paying only the minimum keeps that cost running for years, because most of each small payment goes on interest rather than reducing what you owe. Card rates and terms vary, so check the rate on your own statement or card agreement, and pay more than the minimum whenever you can."
+  },
+  {
+   "q": "Should I save first or pay off debt first?",
+   "a": "The lesson suggests a common order of priorities. First, build a small emergency fund, so a surprise bill doesn't push you into new borrowing. Second, pay down high-interest debt, such as an unpaid credit card balance, as fast as you can, because that debt compounds against you. Third, grow your long-term savings. Not all debt is the same: a reasonable loan for education or a home can be part of a plan. This is general education, not personal financial advice; your situation may differ, and a qualified, independent adviser can help with specific decisions."
+  },
+  {
+   "q": "How big should an emergency fund be?",
+   "a": "Many financial educators suggest building towards several months of essential expenses, things like rent, food, transport and electricity, over time. That can sound impossible at first, so start small. Even a few hundred dollars can stop a surprise, like a medical bill or a broken phone, from turning into expensive debt. A practical approach from the lesson: save first and automatically on payday, rather than saving whatever happens to be left. Keep the fund somewhere safe and easy to reach, and refill it after you use it."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Understanding Personal Finance and Compound Interest! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
