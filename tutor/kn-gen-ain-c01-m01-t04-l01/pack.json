@@ -1,0 +1,1460 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T15:27:27",
+ "code": "KN-GEN-AIN-C01-M01-T04-L01",
+ "title": "How Chatbots Generate Text",
+ "video_title": "How Chatbots Generate Text: Tokens, Next-Word Prediction and Hallucinations | AI for Beginners",
+ "summary": "A chatbot writes a whole paragraph in seconds, yet underneath it does one simple thing over and over: it guesses what comes next. This beginner's lesson explains tokens, next-token probabilities and the predict-pick-add loop, builds a tiny language model by counting ten sentences, shows how large models are trained and fine-tuned, explains attention, the context window and temperature, and why fluent answers can still be false. Ends with five myths and practice questions.",
+ "course": "AI Foundations for Everyone",
+ "module": "What AI is",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain that a chatbot writes by predicting a probability for every possible next token and then picking, adding and repeating, one token at a time; say what a token is and why tokens have ID numbers."
+  },
+  {
+   "id": "O2",
+   "text": "Describe how a language model is trained: next-token prediction on very large amounts of text, using the loss, back-propagation and gradient descent from lesson 3, followed by fine-tuning on example conversations and human preferences."
+  },
+  {
+   "id": "O3",
+   "text": "Explain in plain words how a chatbot uses context (attention; the context window and its limit) and why random sampling and the temperature setting make answers vary."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why chatbots can produce fluent but false answers (hallucinations), when they are more likely, how to check answers, and correct common myths about how chatbots work."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T01-L01 Understanding Artificial Intelligence from Scratch (next-token prediction, hallucinations), KN-GEN-AIN-C01-M01-T02-L01 How Machines Learn (the loss, gradient descent) and KN-GEN-AIN-C01-M01-T03-L01 Neural Networks Without the Maths.",
+ "next_lesson": "KN-GEN-AIN-C01-M01-T05-L01 Using AI responsibly: bias, privacy and checking answers. Sources (consulted, not reproduced): Russell & Norvig, Artificial Intelligence: A Modern Approach, 4th ed. (Pearson, 2020), ch. 23-24 (language models, n-grams, transformers); Jurafsky & Martin, Speech and Language Processing, 3rd ed. draft, ch. 3 (n-gram language models) and ch. 9-10 (transformers, large language models, sampling and temperature); Vaswani et al. (2017) \"Attention is all you need\" (the transformer and attention); Radford et al. (2019) GPT-2 report (byte-pair tokens, vocabulary of 50,257); Brown et al. (2020) \"Language models are few-shot learners\" (GPT-3: 175 billion parameters, about 300 billion training tokens, context of 2,048 tokens); Ouyang et al. (2022) InstructGPT (fine-tuning with human feedback); Levesque, Davis & Morgenstern (2012) Winograd Schema Challenge (the trophy and suitcase sentence); OpenAI Help Center \"What are tokens and how to count them?\" (100 tokens ~ 75 English words). ILLUSTRATIVE (said in narration and badged): the token split, token ID numbers, the ten-sentence counting corpus and its probabilities, the attention shares, the base-model continuation and the made-up reference. Every number shown or spoken is computed in scenes.py and checked in facts.py. SIMPLIFIED (badged): attention drawn as clean shares from one word; temperature shown on four tokens; the two training stages.",
+ "misconceptions": [
+  "a chatbot looks answers up in a database",
+  "a fluent answer is a true answer",
+  "it remembers everything you have ever told it",
+  "it copies sentences from the internet",
+  "the same question always gets the same answer"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Chapters 23-24 (language models, n-gram models, transformers and pretrained language models).\n- Jurafsky, D. and Martin, J. H. *Speech and Language Processing*, 3rd ed. draft (web.stanford.edu/~jurafsky/slp3). Chapter 3 (n-gram language models: counting and probabilities) and the chapters on transformers and large language models (sampling, temperature).\n- Vaswani, A. et al. (2017). Attention is all you need. *Advances in Neural Information Processing Systems 30* (the transformer; attention).\n- Radford, A. et al. (2019). Language models are unsupervised multitask learners. OpenAI technical report (GPT-2; byte-level BPE vocabulary of 50,257 tokens).\n- Brown, T. B. et al. (2020). Language models are few-shot learners. *Advances in Neural Information Processing Systems 33* (GPT-3: 175 billion parameters, about 300 billion training tokens, context window of 2,048 tokens).\n- Ouyang, L. et al. (2022). Training language models to follow instructions with human feedback. *Advances in Neural Information Processing Systems 35* (InstructGPT: supervised fine-tuning on demonstrations, then human preference comparisons).\n- Levesque, H. J., Davis, E. and Morgenstern, L. (2012). The Winograd Schema Challenge. *Proceedings of KR 2012* (the trophy and suitcase sentence; paraphrased).\n- OpenAI Help Center. \"What are tokens and how to count them?\" (rule of thumb: 100 tokens is about 75 English words).\nAll sources were consulted for accuracy only; no text or figures are reproduced. The token split and ID numbers, the ten-sentence counting corpus and its probabilities, the attention shares, the base-model continuation, the ten draws and the made-up paper-clip reference are ILLUSTRATIVE (stated in the narration and badged on screen; the reference is labelled on screen as not existing). The two training stages and the attention picture are SIMPLIFIED. The \"more than seven thousand years\" figure assumes 1 token = 0.75 words and one word per second. Verify bibliographic details and links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.062
+  },
+  {
+   "name": "hook",
+   "title": "Guess what comes next",
+   "start": 7.062,
+   "end": 34.546
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 34.546,
+   "end": 51.563
+  },
+  {
+   "name": "recap",
+   "title": "Reminder from lessons 1 and 3",
+   "start": 51.563,
+   "end": 72.972
+  },
+  {
+   "name": "tokens",
+   "title": "Tokens",
+   "start": 72.972,
+   "end": 124.279
+  },
+  {
+   "name": "predict",
+   "title": "Predicting the next token",
+   "start": 124.279,
+   "end": 165.683
+  },
+  {
+   "name": "generate",
+   "title": "One token at a time",
+   "start": 165.683,
+   "end": 203.871
+  },
+  {
+   "name": "counting",
+   "title": "A counting model",
+   "start": 203.871,
+   "end": 268.805
+  },
+  {
+   "name": "training",
+   "title": "How it's trained",
+   "start": 268.805,
+   "end": 332.151
+  },
+  {
+   "name": "attention",
+   "title": "Attention",
+   "start": 332.151,
+   "end": 379.701
+  },
+  {
+   "name": "context",
+   "title": "The context window",
+   "start": 379.701,
+   "end": 417.916
+  },
+  {
+   "name": "temperature",
+   "title": "Picking a token",
+   "start": 417.916,
+   "end": 466.57
+  },
+  {
+   "name": "assistant",
+   "title": "From predictor to assistant",
+   "start": 466.57,
+   "end": 507.965
+  },
+  {
+   "name": "hallucinate",
+   "title": "Hallucinations",
+   "start": 507.965,
+   "end": 552.275
+  },
+  {
+   "name": "mistakes",
+   "title": "Common myths",
+   "start": 552.275,
+   "end": 597.565
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 597.565,
+   "end": 631.206
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 631.206,
+   "end": 712.708
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 712.708,
+   "end": 737.327
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.36,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how chatbots generate text."
+  },
+  {
+   "t0": 7.41,
+   "t1": 12.49,
+   "scene": "hook",
+   "text": "You type a question. A second later, a chatbot writes you a clear, confident paragraph."
+  },
+  {
+   "t0": 12.99,
+   "t1": 17.43,
+   "scene": "hook",
+   "text": "So what's going on inside? Is it searching the internet? Is it thinking?"
+  },
+  {
+   "t0": 18.73,
+   "t1": 24.21,
+   "scene": "hook",
+   "text": "Here's the surprise. Underneath, it does one simple thing, over and over again."
+  },
+  {
+   "t0": 24.71,
+   "t1": 26.29,
+   "scene": "hook",
+   "text": "It guesses what comes next."
+  },
+  {
+   "t0": 26.79,
+   "t1": 33.45,
+   "scene": "hook",
+   "text": "Your phone's keyboard does a tiny version of this when it suggests the next word. A chatbot does it on a gigantic scale."
+  },
+  {
+   "t0": 34.9,
+   "t1": 36.74,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 37.24,
+   "t1": 40.38,
+   "scene": "objectives",
+   "text": "explain how a chatbot writes, one token at a time;"
+  },
+  {
+   "t0": 40.88,
+   "t1": 42.19,
+   "scene": "objectives",
+   "text": "describe how it's trained;"
+  },
+  {
+   "t0": 42.69,
+   "t1": 46.64,
+   "scene": "objectives",
+   "text": "explain how it uses context, and why its answers vary;"
+  },
+  {
+   "t0": 47.14,
+   "t1": 50.46,
+   "scene": "objectives",
+   "text": "and explain why it can sound right, and still be wrong."
+  },
+  {
+   "t0": 51.91,
+   "t1": 58.05,
+   "scene": "recap",
+   "text": "Two reminders. In lesson one, you heard that generative AI works by predicting the next piece of text."
+  },
+  {
+   "t0": 58.55,
+   "t1": 64.54,
+   "scene": "recap",
+   "text": "In lesson three, you saw that a neural network is made of simple neurons, with weights that are learned, not typed in."
+  },
+  {
+   "t0": 65.04,
+   "t1": 71.87,
+   "scene": "recap",
+   "text": "Today, we put those together. A chatbot is a very large neural network, trained to predict the next piece of text."
+  },
+  {
+   "t0": 73.32,
+   "t1": 80.63,
+   "scene": "tokens",
+   "text": "First, what is a piece of text, exactly? Chatbots don't read letters, or even whole words. They read tokens."
+  },
+  {
+   "t0": 81.13,
+   "t1": 88.03,
+   "scene": "tokens",
+   "text": "A token is a common chunk of text. Often a whole word. Sometimes part of a word, or a comma, or a full stop."
+  },
+  {
+   "t0": 88.53,
+   "t1": 98.11,
+   "scene": "tokens",
+   "text": "Here's one way a sentence might be split. Seven words become nine tokens. Chat, and bots, are two separate tokens. So is the full stop."
+  },
+  {
+   "t0": 98.61,
+   "t1": 106.68,
+   "scene": "tokens",
+   "text": "Each model has its own way of splitting, so treat this as an illustration. A rough rule for English: a hundred tokens is about seventy five words."
+  },
+  {
+   "t0": 107.18,
+   "t1": 114.81,
+   "scene": "tokens",
+   "text": "And remember, a neural network only works with numbers. So every token in the model's vocabulary has its own ID number."
+  },
+  {
+   "t0": 115.31,
+   "t1": 123.18,
+   "scene": "tokens",
+   "text": "How big is that vocabulary? An early chatbot model, called GPT two, had fifty thousand, two hundred and fifty seven tokens."
+  },
+  {
+   "t0": 124.63,
+   "t1": 129.4,
+   "scene": "predict",
+   "text": "Now the main idea. Give the model some text, and it predicts what token comes next."
+  },
+  {
+   "t0": 129.9,
+   "t1": 134.76,
+   "scene": "predict",
+   "text": "The text so far is: the cat sat on the. What comes next?"
+  },
+  {
+   "t0": 136.26,
+   "t1": 141.24,
+   "scene": "predict",
+   "text": "The model doesn't give one answer. It gives a probability for every token in its vocabulary."
+  },
+  {
+   "t0": 141.74,
+   "t1": 149.47,
+   "scene": "predict",
+   "text": "Here are the top four. Mat, point four. Floor, point three. Sofa, point two. And roof, point one."
+  },
+  {
+   "t0": 149.97,
+   "t1": 156.73,
+   "scene": "predict",
+   "text": "A probability of point four means: in situations like this, mat comes next about four times in ten."
+  },
+  {
+   "t0": 157.23,
+   "t1": 164.58,
+   "scene": "predict",
+   "text": "These numbers are illustrative. In a real model, thousands of other tokens get tiny shares too, and they all add up to one."
+  },
+  {
+   "t0": 166.03,
+   "t1": 169.27,
+   "scene": "generate",
+   "text": "So how does a whole answer appear? With a loop."
+  },
+  {
+   "t0": 169.77,
+   "t1": 177.74,
+   "scene": "generate",
+   "text": "Step one: predict the probabilities for the next token. Step two: pick one. Step three: add it to the end of the text."
+  },
+  {
+   "t0": 178.24,
+   "t1": 183.31,
+   "scene": "generate",
+   "text": "Then repeat, with the longer text. Predict, pick, add. Predict, pick, add."
+  },
+  {
+   "t0": 183.81,
+   "t1": 189.26,
+   "scene": "generate",
+   "text": "The text grows one token at a time, until the model picks a special token that means: stop."
+  },
+  {
+   "t0": 189.76,
+   "t1": 196.25,
+   "scene": "generate",
+   "text": "That's why a chatbot's answer seems to be typed out in front of you. It really is being made, piece by piece."
+  },
+  {
+   "t0": 196.75,
+   "t1": 202.77,
+   "scene": "generate",
+   "text": "And every single token needs a full forward pass through the network. A long answer means thousands of them."
+  },
+  {
+   "t0": 204.22,
+   "t1": 210.14,
+   "scene": "counting",
+   "text": "Where could those probabilities come from? Let's build the simplest possible language model, by counting."
+  },
+  {
+   "t0": 210.64,
+   "t1": 216.07,
+   "scene": "counting",
+   "text": "Here's a tiny training text: ten short sentences. I made it up for this lesson."
+  },
+  {
+   "t0": 216.57,
+   "t1": 220.43,
+   "scene": "counting",
+   "text": "Find every place where the words on the appear, and count what comes next."
+  },
+  {
+   "t0": 220.93,
+   "t1": 227.22,
+   "scene": "counting",
+   "text": "Mat comes next four times. Floor, three. Sofa, two. Roof, once. Ten in total."
+  },
+  {
+   "t0": 227.72,
+   "t1": 234.73,
+   "scene": "counting",
+   "text": "Four out of ten is point four. Three out of ten is point three. Those are exactly the probabilities you just saw."
+  },
+  {
+   "t0": 235.23,
+   "t1": 244.47,
+   "scene": "counting",
+   "text": "Now let it write. Start with the cat. Always pick the most likely next word. It writes: the cat sat on the mat. Then a full stop."
+  },
+  {
+   "t0": 244.97,
+   "t1": 248.99,
+   "scene": "counting",
+   "text": "But counting has a big limit. It only looks at the last two words."
+  },
+  {
+   "t0": 249.49,
+   "t1": 258.48,
+   "scene": "counting",
+   "text": "Try: I put my keys on the. The table only sees on the, so it says mat. And for a phrase it has never seen, it has nothing at all."
+  },
+  {
+   "t0": 258.98,
+   "t1": 267.7,
+   "scene": "counting",
+   "text": "A real chatbot replaces the counting table with a huge neural network. It can use the whole text so far, and handle sentences it has never seen."
+  },
+  {
+   "t0": 269.15,
+   "t1": 273.86,
+   "scene": "training",
+   "text": "So how is that network trained? With the same loop you saw in lesson three."
+  },
+  {
+   "t0": 274.36,
+   "t1": 279.49,
+   "scene": "training",
+   "text": "Take a sentence from the training text. Hide the next word. Ask the network to predict it."
+  },
+  {
+   "t0": 279.99,
+   "t1": 286.07,
+   "scene": "training",
+   "text": "Then check. If it gave the right word a probability of point four, the loss says: not good enough."
+  },
+  {
+   "t0": 286.57,
+   "t1": 292.74,
+   "scene": "training",
+   "text": "Back-propagation finds how to nudge every weight, so the right word gets a little more probability next time."
+  },
+  {
+   "t0": 293.24,
+   "t1": 300.57,
+   "scene": "training",
+   "text": "Notice something clever. Nobody has to label anything. The text labels itself: the answer is always just the next word."
+  },
+  {
+   "t0": 301.07,
+   "t1": 307.18,
+   "scene": "training",
+   "text": "One sentence of six words gives five practice questions. And there's a lot of text."
+  },
+  {
+   "t0": 307.68,
+   "t1": 315.73,
+   "scene": "training",
+   "text": "GPT three, from twenty twenty, was trained on about three hundred billion tokens, from websites, books and more."
+  },
+  {
+   "t0": 316.23,
+   "t1": 321.55,
+   "scene": "training",
+   "text": "Reading one word a second, nonstop, that would take you more than seven thousand years."
+  },
+  {
+   "t0": 322.05,
+   "t1": 331.05,
+   "scene": "training",
+   "text": "And it had one hundred and seventy five billion weights. Our digit network in lesson three had about eighty thousand. That's more than two million times as many."
+  },
+  {
+   "t0": 332.5,
+   "t1": 336.19,
+   "scene": "attention",
+   "text": "Here's the hard part of language. Meaning depends on context."
+  },
+  {
+   "t0": 336.69,
+   "t1": 341.91,
+   "scene": "attention",
+   "text": "Read this. The trophy didn't fit in the suitcase, because it was too big. What was too big?"
+  },
+  {
+   "t0": 343.61,
+   "t1": 349.16,
+   "scene": "attention",
+   "text": "The trophy. Now change one word: because it was too small. Now it means the suitcase."
+  },
+  {
+   "t0": 349.66,
+   "t1": 353.74,
+   "scene": "attention",
+   "text": "To predict well, a model must link the word it to the right earlier word."
+  },
+  {
+   "t0": 354.24,
+   "t1": 363.29,
+   "scene": "attention",
+   "text": "Modern chatbots do this with a method called attention. Each token can look back at every earlier token, and decide which ones matter most right now."
+  },
+  {
+   "t0": 363.79,
+   "t1": 370.32,
+   "scene": "attention",
+   "text": "Here, it pays most attention to trophy, and to big. These shares are simplified, but the idea is real."
+  },
+  {
+   "t0": 370.82,
+   "t1": 378.6,
+   "scene": "attention",
+   "text": "The network design built around attention is called a transformer. It was introduced in twenty seventeen, and it's the T in GPT."
+  },
+  {
+   "t0": 380.05,
+   "t1": 384.64,
+   "scene": "context",
+   "text": "Everything the model can see at one moment is called its context window."
+  },
+  {
+   "t0": 385.14,
+   "t1": 391.48,
+   "scene": "context",
+   "text": "In a chat, that includes hidden instructions from the app, the conversation so far, and your latest message."
+  },
+  {
+   "t0": 391.98,
+   "t1": 400.85,
+   "scene": "context",
+   "text": "The window has a limit. GPT three could see two thousand and forty eight tokens, about fifteen hundred words. Many newer models can see hundreds of thousands."
+  },
+  {
+   "t0": 401.35,
+   "t1": 407.75,
+   "scene": "context",
+   "text": "If a conversation gets longer than the window, the oldest parts no longer fit. The model simply can't see them."
+  },
+  {
+   "t0": 408.25,
+   "t1": 416.82,
+   "scene": "context",
+   "text": "And the model doesn't remember you between chats by itself. Some apps save notes, and put them back into the window. That's the app, not the network learning."
+  },
+  {
+   "t0": 418.27,
+   "t1": 421.66,
+   "scene": "temperature",
+   "text": "Back to step two of the loop: pick a token. How?"
+  },
+  {
+   "t0": 422.16,
+   "t1": 428.04,
+   "scene": "temperature",
+   "text": "One way: always take the most likely token. That's safe, but it can be dull and repetitive."
+  },
+  {
+   "t0": 428.54,
+   "t1": 435.54,
+   "scene": "temperature",
+   "text": "So most chatbots draw at random, using the probabilities. Mat gets picked four times in ten, roof once in ten."
+  },
+  {
+   "t0": 436.04,
+   "t1": 439.74,
+   "scene": "temperature",
+   "text": "That's why the same question can give you a different answer each time."
+  },
+  {
+   "t0": 440.24,
+   "t1": 444.31,
+   "scene": "temperature",
+   "text": "A setting called temperature controls how adventurous the draw is."
+  },
+  {
+   "t0": 444.81,
+   "t1": 451.57,
+   "scene": "temperature",
+   "text": "At a low temperature, the favourite gets even more likely. Mat rises from point four to about point five three."
+  },
+  {
+   "t0": 452.07,
+   "t1": 458.97,
+   "scene": "temperature",
+   "text": "At a high temperature, the shares even out. Mat falls to about point three three, and roof rises to about point one six."
+  },
+  {
+   "t0": 459.47,
+   "t1": 465.47,
+   "scene": "temperature",
+   "text": "Low temperature: more predictable. High temperature: more surprising, and more likely to go wrong."
+  },
+  {
+   "t0": 466.92,
+   "t1": 470.52,
+   "scene": "assistant",
+   "text": "There's one more step between a text predictor and a helpful chatbot."
+  },
+  {
+   "t0": 471.02,
+   "t1": 479.57,
+   "scene": "assistant",
+   "text": "After the first training, the model just continues text. Ask it: what is the capital of France? And it might carry on with more quiz questions."
+  },
+  {
+   "t0": 480.07,
+   "t1": 485.76,
+   "scene": "assistant",
+   "text": "So it's trained again, on example conversations written by people, showing how a good assistant replies."
+  },
+  {
+   "t0": 486.26,
+   "t1": 492.3,
+   "scene": "assistant",
+   "text": "Then people compare pairs of answers and pick the better one. The model is nudged towards the answers people prefer."
+  },
+  {
+   "t0": 492.8,
+   "t1": 498.9,
+   "scene": "assistant",
+   "text": "That's called fine-tuning with human feedback. Now it answers: the capital of France is Paris."
+  },
+  {
+   "t0": 499.4,
+   "t1": 506.87,
+   "scene": "assistant",
+   "text": "But underneath, it's still predicting the next token. Fine-tuning changes which answers are likely. It doesn't add a fact-checker."
+  },
+  {
+   "t0": 508.31,
+   "t1": 511.31,
+   "scene": "hallucinate",
+   "text": "And that's the key to a famous problem: hallucinations."
+  },
+  {
+   "t0": 511.81,
+   "t1": 517.96,
+   "scene": "hallucinate",
+   "text": "The model was trained to produce text that's likely to come next. Likely-sounding is not the same as true."
+  },
+  {
+   "t0": 518.46,
+   "t1": 527.76,
+   "scene": "hallucinate",
+   "text": "Ask for a reference on an unusual topic, and it may write one with an author, a title, a journal and a year. It looks perfect. It doesn't exist."
+  },
+  {
+   "t0": 528.26,
+   "t1": 534.14,
+   "scene": "hallucinate",
+   "text": "This one on screen is made up, on purpose. That's exactly the danger: it looks just like a real one."
+  },
+  {
+   "t0": 534.64,
+   "t1": 543.16,
+   "scene": "hallucinate",
+   "text": "Hallucinations are more likely with rare facts, exact numbers, quotes, and recent events. The model only learned from text up to a certain date."
+  },
+  {
+   "t0": 543.66,
+   "t1": 551.17,
+   "scene": "hallucinate",
+   "text": "Some chatbot apps also search the web, and show their sources. That helps, but it's no guarantee. So check anything important."
+  },
+  {
+   "t0": 552.62,
+   "t1": 554.45,
+   "scene": "mistakes",
+   "text": "Let's clear up five common myths."
+  },
+  {
+   "t0": 554.95,
+   "t1": 563.72,
+   "scene": "mistakes",
+   "text": "One. It looks the answer up in a database. No. The network predicts text from patterns in its weights. Only some apps add a search."
+  },
+  {
+   "t0": 564.22,
+   "t1": 571.01,
+   "scene": "mistakes",
+   "text": "Two. A fluent answer is a true answer. No. Fluent and true are different things. Check."
+  },
+  {
+   "t0": 571.51,
+   "t1": 579.15,
+   "scene": "mistakes",
+   "text": "Three. It remembers everything you've ever told it. No. It sees only its context window, plus whatever an app saves."
+  },
+  {
+   "t0": 579.65,
+   "t1": 588.88,
+   "scene": "mistakes",
+   "text": "Four. It copies sentences from the internet. Mostly no. It builds new text token by token, though it can sometimes repeat famous passages."
+  },
+  {
+   "t0": 589.38,
+   "t1": 596.47,
+   "scene": "mistakes",
+   "text": "Five. The same question always gets the same answer. No. Tokens are drawn at random, so answers vary."
+  },
+  {
+   "t0": 597.91,
+   "t1": 598.69,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 599.19,
+   "t1": 605.37,
+   "scene": "summary",
+   "text": "A chatbot writes one token at a time: predict the probabilities, pick a token, add it, repeat."
+  },
+  {
+   "t0": 605.87,
+   "t1": 613.25,
+   "scene": "summary",
+   "text": "It's a huge neural network, trained to predict the next token on vast amounts of text, then fine-tuned with human feedback."
+  },
+  {
+   "t0": 613.75,
+   "t1": 621.45,
+   "scene": "summary",
+   "text": "Attention links each token to the words that matter. It sees only its context window. Temperature controls how adventurous it is."
+  },
+  {
+   "t0": 621.95,
+   "t1": 630.11,
+   "scene": "summary",
+   "text": "It produces likely text, not checked facts. So it can be fluent, and still be wrong. That's why you check what matters."
+  },
+  {
+   "t0": 631.56,
+   "t1": 635.24,
+   "scene": "practice",
+   "text": "Time to check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 635.74,
+   "t1": 642.38,
+   "scene": "practice",
+   "text": "Question one. In the counting table, after on the, floor came three times out of ten. What's its probability?"
+  },
+  {
+   "t0": 649.88,
+   "t1": 651.63,
+   "scene": "practice",
+   "text": "Three out of ten: point three."
+  },
+  {
+   "t0": 652.13,
+   "t1": 658.05,
+   "scene": "practice",
+   "text": "Question two. You ask a chatbot the same question twice, and get two different answers. Why?"
+  },
+  {
+   "t0": 665.55,
+   "t1": 672.12,
+   "scene": "practice",
+   "text": "Because it picks each token at random, using the probabilities. So the answer can take a different path each time."
+  },
+  {
+   "t0": 672.62,
+   "t1": 678.61,
+   "scene": "practice",
+   "text": "Question three. A training sentence has eight words. How many next-word practice questions does it give?"
+  },
+  {
+   "t0": 686.11,
+   "t1": 690.14,
+   "scene": "practice",
+   "text": "Seven. Every word after the first can be predicted from the words before it."
+  },
+  {
+   "t0": 690.64,
+   "t1": 695.98,
+   "scene": "practice",
+   "text": "Question four. A chatbot gives you a reference for your essay. What should you do, and why?"
+  },
+  {
+   "t0": 703.48,
+   "t1": 711.61,
+   "scene": "practice",
+   "text": "Check that it really exists, in a library or a search engine. The chatbot predicts likely text, so it can invent references that look real."
+  },
+  {
+   "t0": 713.06,
+   "t1": 717.94,
+   "scene": "outro",
+   "text": "Well done. You now know what's really happening when a chatbot types out its answer."
+  },
+  {
+   "t0": 718.44,
+   "t1": 725.11,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: using AI responsibly. Bias, privacy, and checking answers."
+  },
+  {
+   "t0": 725.61,
+   "t1": 730.73,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 731.23,
+   "t1": 734.43,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how chatbots generate text."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Guess what comes next (0:07)",
+   "t0": 7.062,
+   "text": "You type a question. A second later, a chatbot writes you a clear, confident paragraph. So what's going on inside? Is it searching the internet? Is it thinking? Here's the surprise. Underneath, it does one simple thing, over and over again. It guesses what comes next. Your phone's keyboard does a tiny version of this when it suggests the next word. A chatbot does it on a gigantic scale."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:34)",
+   "t0": 34.546,
+   "text": "In this lesson, you will learn to: explain how a chatbot writes, one token at a time; describe how it's trained; explain how it uses context, and why its answers vary; and explain why it can sound right, and still be wrong."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Reminder from lessons 1 and 3 (0:51)",
+   "t0": 51.563,
+   "text": "Two reminders. In lesson one, you heard that generative AI works by predicting the next piece of text. In lesson three, you saw that a neural network is made of simple neurons, with weights that are learned, not typed in. Today, we put those together. A chatbot is a very large neural network, trained to predict the next piece of text."
+  },
+  {
+   "id": "video:tokens",
+   "kind": "video",
+   "title": "Video, Tokens (1:12)",
+   "t0": 72.972,
+   "text": "First, what is a piece of text, exactly? Chatbots don't read letters, or even whole words. They read tokens. A token is a common chunk of text. Often a whole word. Sometimes part of a word, or a comma, or a full stop. Here's one way a sentence might be split. Seven words become nine tokens. Chat, and bots, are two separate tokens. So is the full stop. Each model has its own way of splitting, so treat this as an illustration. A rough rule for English: a hundred tokens is about seventy five words. And remember, a neural network only works with numbers. So every token in the model's vocabulary has its own ID number. How big is that vocabulary? An early chatbot model, called GPT two, had fifty thousand, two hundred and fifty seven tokens."
+  },
+  {
+   "id": "video:predict",
+   "kind": "video",
+   "title": "Video, Predicting the next token (2:04)",
+   "t0": 124.279,
+   "text": "Now the main idea. Give the model some text, and it predicts what token comes next. The text so far is: the cat sat on the. What comes next? The model doesn't give one answer. It gives a probability for every token in its vocabulary. Here are the top four. Mat, point four. Floor, point three. Sofa, point two. And roof, point one. A probability of point four means: in situations like this, mat comes next about four times in ten. These numbers are illustrative. In a real model, thousands of other tokens get tiny shares too, and they all add up to one."
+  },
+  {
+   "id": "video:generate",
+   "kind": "video",
+   "title": "Video, One token at a time (2:45)",
+   "t0": 165.683,
+   "text": "So how does a whole answer appear? With a loop. Step one: predict the probabilities for the next token. Step two: pick one. Step three: add it to the end of the text. Then repeat, with the longer text. Predict, pick, add. Predict, pick, add. The text grows one token at a time, until the model picks a special token that means: stop. That's why a chatbot's answer seems to be typed out in front of you. It really is being made, piece by piece. And every single token needs a full forward pass through the network. A long answer means thousands of them."
+  },
+  {
+   "id": "video:counting",
+   "kind": "video",
+   "title": "Video, A counting model (3:23)",
+   "t0": 203.871,
+   "text": "Where could those probabilities come from? Let's build the simplest possible language model, by counting. Here's a tiny training text: ten short sentences. I made it up for this lesson. Find every place where the words on the appear, and count what comes next. Mat comes next four times. Floor, three. Sofa, two. Roof, once. Ten in total. Four out of ten is point four. Three out of ten is point three. Those are exactly the probabilities you just saw. Now let it write. Start with the cat. Always pick the most likely next word. It writes: the cat sat on the mat. Then a full stop. But counting has a big limit. It only looks at the last two words. Try: I put my keys on the. The table only sees on the, so it says mat. And for a phrase it has never seen, it has nothing at all. A real chatbot replaces the counting table with a huge neural network. It can use the whole text so far, and handle sentences it has never seen."
+  },
+  {
+   "id": "video:training",
+   "kind": "video",
+   "title": "Video, How it's trained (4:28)",
+   "t0": 268.805,
+   "text": "So how is that network trained? With the same loop you saw in lesson three. Take a sentence from the training text. Hide the next word. Ask the network to predict it. Then check. If it gave the right word a probability of point four, the loss says: not good enough. Back-propagation finds how to nudge every weight, so the right word gets a little more probability next time. Notice something clever. Nobody has to label anything. The text labels itself: the answer is always just the next word. One sentence of six words gives five practice questions. And there's a lot of text. GPT three, from twenty twenty, was trained on about three hundred billion tokens, from websites, books and more. Reading one word a second, nonstop, that would take you more than seven thousand years. And it had one hundred and seventy five billion weights. Our digit network in lesson three had about eighty thousand. That's more than two million times as many."
+  },
+  {
+   "id": "video:attention",
+   "kind": "video",
+   "title": "Video, Attention (5:32)",
+   "t0": 332.151,
+   "text": "Here's the hard part of language. Meaning depends on context. Read this. The trophy didn't fit in the suitcase, because it was too big. What was too big? The trophy. Now change one word: because it was too small. Now it means the suitcase. To predict well, a model must link the word it to the right earlier word. Modern chatbots do this with a method called attention. Each token can look back at every earlier token, and decide which ones matter most right now. Here, it pays most attention to trophy, and to big. These shares are simplified, but the idea is real. The network design built around attention is called a transformer. It was introduced in twenty seventeen, and it's the T in GPT."
+  },
+  {
+   "id": "video:context",
+   "kind": "video",
+   "title": "Video, The context window (6:19)",
+   "t0": 379.701,
+   "text": "Everything the model can see at one moment is called its context window. In a chat, that includes hidden instructions from the app, the conversation so far, and your latest message. The window has a limit. GPT three could see two thousand and forty eight tokens, about fifteen hundred words. Many newer models can see hundreds of thousands. If a conversation gets longer than the window, the oldest parts no longer fit. The model simply can't see them. And the model doesn't remember you between chats by itself. Some apps save notes, and put them back into the window. That's the app, not the network learning."
+  },
+  {
+   "id": "video:temperature",
+   "kind": "video",
+   "title": "Video, Picking a token (6:57)",
+   "t0": 417.916,
+   "text": "Back to step two of the loop: pick a token. How? One way: always take the most likely token. That's safe, but it can be dull and repetitive. So most chatbots draw at random, using the probabilities. Mat gets picked four times in ten, roof once in ten. That's why the same question can give you a different answer each time. A setting called temperature controls how adventurous the draw is. At a low temperature, the favourite gets even more likely. Mat rises from point four to about point five three. At a high temperature, the shares even out. Mat falls to about point three three, and roof rises to about point one six. Low temperature: more predictable. High temperature: more surprising, and more likely to go wrong."
+  },
+  {
+   "id": "video:assistant",
+   "kind": "video",
+   "title": "Video, From predictor to assistant (7:46)",
+   "t0": 466.57,
+   "text": "There's one more step between a text predictor and a helpful chatbot. After the first training, the model just continues text. Ask it: what is the capital of France? And it might carry on with more quiz questions. So it's trained again, on example conversations written by people, showing how a good assistant replies. Then people compare pairs of answers and pick the better one. The model is nudged towards the answers people prefer. That's called fine-tuning with human feedback. Now it answers: the capital of France is Paris. But underneath, it's still predicting the next token. Fine-tuning changes which answers are likely. It doesn't add a fact-checker."
+  },
+  {
+   "id": "video:hallucinate",
+   "kind": "video",
+   "title": "Video, Hallucinations (8:27)",
+   "t0": 507.965,
+   "text": "And that's the key to a famous problem: hallucinations. The model was trained to produce text that's likely to come next. Likely-sounding is not the same as true. Ask for a reference on an unusual topic, and it may write one with an author, a title, a journal and a year. It looks perfect. It doesn't exist. This one on screen is made up, on purpose. That's exactly the danger: it looks just like a real one. Hallucinations are more likely with rare facts, exact numbers, quotes, and recent events. The model only learned from text up to a certain date. Some chatbot apps also search the web, and show their sources. That helps, but it's no guarantee. So check anything important."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Common myths (9:12)",
+   "t0": 552.275,
+   "text": "Let's clear up five common myths. One. It looks the answer up in a database. No. The network predicts text from patterns in its weights. Only some apps add a search. Two. A fluent answer is a true answer. No. Fluent and true are different things. Check. Three. It remembers everything you've ever told it. No. It sees only its context window, plus whatever an app saves. Four. It copies sentences from the internet. Mostly no. It builds new text token by token, though it can sometimes repeat famous passages. Five. The same question always gets the same answer. No. Tokens are drawn at random, so answers vary."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (9:57)",
+   "t0": 597.565,
+   "text": "Let's recap. A chatbot writes one token at a time: predict the probabilities, pick a token, add it, repeat. It's a huge neural network, trained to predict the next token on vast amounts of text, then fine-tuned with human feedback. Attention links each token to the words that matter. It sees only its context window. Temperature controls how adventurous it is. It produces likely text, not checked facts. So it can be fluent, and still be wrong. That's why you check what matters."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (10:31)",
+   "t0": 631.206,
+   "text": "Time to check your understanding. Pause whenever you need more time. Question one. In the counting table, after on the, floor came three times out of ten. What's its probability? Three out of ten: point three. Question two. You ask a chatbot the same question twice, and get two different answers. Why? Because it picks each token at random, using the probabilities. So the answer can take a different path each time. Question three. A training sentence has eight words. How many next-word practice questions does it give? Seven. Every word after the first can be predicted from the words before it. Question four. A chatbot gives you a reference for your essay. What should you do, and why? Check that it really exists, in a library or a search engine. The chatbot predicts likely text, so it can invent references that look real."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:52)",
+   "t0": 712.708,
+   "text": "Well done. You now know what's really happening when a chatbot types out its answer. Next in AI Foundations for Everyone: using AI responsibly. Bias, privacy, and checking answers. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Tokens",
+   "text": "Chatbots do not read letters or whole words: they read tokens, common chunks of text. A token is often a whole word, sometimes part of a word, a punctuation mark or a space plus a word. In the lesson's illustrative split, the 7-word sentence 'Chatbots write one token at a time.' became 9 tokens: 'Chat', 'bots', ' write', ' one', ' token', ' at', ' a', ' time', '.'. Each model has its own tokeniser (its own way of splitting), built from statistics of its training text: frequent words get one token, rare words are built from several. A rough rule for English is that 100 tokens is about 75 words. A neural network only works with numbers, so every token in the vocabulary has an ID number. GPT-2's vocabulary had 50,257 tokens (Radford et al., 2019)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Predicting the next token",
+   "text": "Given the text so far, the model outputs a probability for every token in its vocabulary; together they add up to 1. In the lesson's illustrative example, after 'the cat sat on the' the top four were mat 0.4, floor 0.3, sofa 0.2 and roof 0.1. A probability of 0.4 means: in situations like this, mat comes next about 4 times in 10. The model does not 'know' the answer; it scores possibilities."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The generation loop",
+   "text": "Step 1: predict the probabilities for the next token. Step 2: pick one. Step 3: add it to the end of the text. Repeat with the longer text, until the model picks a special stop token. Each new token needs a full forward pass through the network, so a long answer means thousands of passes. The lesson's sample answer to 'Why is the sky blue?' took 14 tokens, including the stop token."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. A counting language model",
+   "text": "The simplest language model counts. In the lesson's ten-sentence training text, 'on the' is followed by mat 4 times, floor 3, sofa 2 and roof 1: 10 in total, so the probabilities are mat 4/10 = 0.4, floor 3/10 = 0.3, sofa 2/10 = 0.2, roof 1/10 = 0.1. Always picking the most likely next word from 'the cat' writes: 'the cat sat on the mat .'. Limits: it only sees the last two words, so 'I put my keys on the' still gets 'mat'; and a phrase it has never seen (such as 'keys on') has no counts at all. A real chatbot replaces the table with a large neural network that uses the whole text so far and generalises to new sentences."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. How a large language model is trained",
+   "text": "Pre-training uses the loop from lesson 3: take text, hide the next token, let the network predict it, measure the loss, use back-propagation to find how to nudge every weight, and take a small gradient-descent step. Repeat over enormous amounts of text. No one has to label anything: the text labels itself, because the answer is always the next token. A sentence of 6 words gives 5 practice questions. Scale: GPT-3 (Brown et al., 2020) had about 175 billion weights and was trained on about 300 billion tokens. Lesson 3's digit network had 79,510 numbers, so GPT-3 had about 2.2 million times as many. Reading the training text at one word per second would take more than 7,000 years. Fine-tuning then turns the text predictor into an assistant: first training on example conversations written by people, then on people's comparisons of pairs of answers (fine-tuning with human feedback; Ouyang et al., 2022). The model still predicts the next token; fine-tuning changes which answers are likely, it does not add a fact-checker."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Context: attention and the context window",
+   "text": "Meaning depends on context: in 'The trophy didn't fit in the suitcase because it was too big', 'it' is the trophy; change 'big' to 'small' and 'it' is the suitcase (a Winograd schema; Levesque et al., 2012). Attention lets each token look back at every earlier token and weigh how much each one matters right now. In the lesson's simplified picture, 'it' in 'The trophy was too big, so it' gave the largest shares to trophy (0.42) and big (0.2). The transformer, introduced in 2017 (Vaswani et al.), is the network design built around attention: the T in GPT. The context window is everything the model can see at once: hidden app instructions, the conversation so far and the latest message. GPT-3 could see 2,048 tokens (about 1,500 words); many newer models can see hundreds of thousands. Parts of a long chat that no longer fit cannot be seen. The network does not remember you between chats; some apps save notes and put them back into the window."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Picking a token: sampling and temperature",
+   "text": "Always taking the most likely token (greedy decoding) is predictable but can be dull and repetitive. Most chatbots draw at random using the probabilities, which is why the same question can give different answers. Temperature controls how adventurous the draw is. At a low temperature (0.5) mat rises from 0.4 to about 0.53; at a high temperature (2) mat falls to about 0.33 and roof rises from 0.1 to about 0.16."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Hallucinations",
+   "text": "A hallucination is a fluent, confident answer that is false. It happens because the model is trained to produce likely text, and likely-sounding is not the same as true. A typical example is an invented reference with a plausible author, title, journal and year. They are more likely with rare facts, exact numbers, quotes and recent events (the model only learned from text up to a certain date). Some apps search the web and show sources; that helps, but is no guarantee. Check anything important in a reliable source. Lesson 5 covers responsible use in more depth."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, E1. Writing with a counting model, by hand",
+   "text": "The probability of a whole sentence is the product of the next-word probabilities. From 'the cat': P('the cat sat on the mat .') = 0.20; P('the cat slept on the sofa .') = 0.050; P('the cat sat on the roof .') = 0.05. So even when every single step looks reasonable, a long answer is one of a huge number of possible paths. Random sampling picks one path; a different draw early on leads to a different answer."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, E2. The temperature rule",
+   "text": "Temperature T reshapes the probabilities: raise each probability to the power 1/T, then divide by the total so they add up to 1 again. T below 1 sharpens the favourite; T above 1 flattens the shares; T = 1 leaves them unchanged. Example with mat, floor, sofa, roof = 0.4, 0.3, 0.2, 0.1: T = 0.5 squares them (0.16, 0.09, 0.04, 0.01, total 0.30) giving 0.53, 0.30, 0.13, 0.03. T = 2 takes square roots, giving 0.33, 0.28, 0.23, 0.16."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, E3. The loss for language: surprise",
+   "text": "For next-token prediction the usual loss is cross-entropy: the 'surprise' of the right token, -log2(probability) in bits. A right token given probability 1 costs 0 bits; probability 0.5 costs 1 bit; small probabilities cost a lot. With the lesson's probabilities: mat 1.32 bits, floor 1.74, sofa 2.32, roof 3.32. Training lowers the average surprise over billions of examples."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, E4. From counting to transformers: a short history",
+   "text": "1948: Shannon estimated the statistics of English with letter and word n-grams. 1980s-2000s: n-gram models powered speech recognition and machine translation. 2003: Bengio and colleagues used a neural network to predict the next word. 2017: the transformer (attention). 2018-2020: GPT, GPT-2 and GPT-3 showed that next-token prediction at scale produces fluent text. 2022: fine-tuning with human feedback made chat assistants widely usable."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, E5. A checklist for using a chatbot well",
+   "text": "Give context: who you are, what you need, the format you want. Ask for sources, then open them and check they exist and say what is claimed. Double-check numbers, quotes, names and dates. Ask the same question twice or rephrase it: if the answers disagree, be careful. Never paste private or confidential information you would not want stored. Remember you are responsible for what you hand in or publish."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, E6. Mistakes to avoid",
+   "text": "Treating a fluent answer as a verified fact. Assuming the chatbot searched the internet (only some apps do, and the answer may still be wrong). Assuming it remembers earlier chats. Confusing tokens with words when reading limits and prices. Thinking a low temperature makes answers true: it makes them more predictable, not more correct."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, E7. Real-world applications",
+   "text": "Drafting and summarising text, translation, writing and explaining code, customer-service assistants, tutoring, and searching large document collections when combined with retrieval. In medicine, law and finance (general education only), outputs must be checked by qualified professionals, who make the decisions."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: probabilities from counts",
+   "text": "Problem: In the lesson's corpus, what follows 'the dog', and what are the probabilities? Which word does a greedy counting model pick, and why is that a problem? Solution: 'the dog' is followed by sat 1, slept 1, ran 1 (total 3), so each has probability 1/3, 1/3, 1/3 = about 0.33. All three are tied, so 'the most likely word' is not defined: a rule is needed to break ties (for example, take the first seen, or draw at random). Real models rarely tie exactly, but near-ties are common, which is one reason sampling matters."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: temperature by hand",
+   "text": "Problem: Probabilities for the next token are mat 0.4, floor 0.3, sofa 0.2, roof 0.1. Find the new probabilities at T = 0.5 and T = 2. Solution: T = 0.5: raise to the power 2 -> 0.16, 0.09, 0.04, 0.01; total 0.30; divide -> mat 0.53, floor 0.30, sofa 0.13, roof 0.03. T = 2: take square roots -> 0.63, 0.55, 0.45, 0.32; total 1.94; divide -> mat 0.33, floor 0.28, sofa 0.23, roof 0.16."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: counting training questions",
+   "text": "Problem: A training text has three sentences of 6, 9 and 12 words. How many next-word practice questions does it give? (Treat each sentence separately and count words, not tokens.) Solution: Each sentence gives words - 1: 5 + 8 + 11 = 24. In real training the text is one long stream of tokens, so almost every token is a practice question. That is why huge text collections give billions of examples without anyone labelling them."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: will it fit in the context window?",
+   "text": "Problem: A model can see 2,048 tokens. You paste a 1,800-word essay and ask for feedback. Using the rule 100 tokens ~ 75 words, will it fit? Solution: 1,800 words x 100/75 = 2,400 tokens, more than 2,048, so it will not fit (before even counting the app's instructions and the reply). The window holds about 1,500 words. Split the essay, summarise parts, or use a model with a larger window."
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a chatbot looks answers up in a database"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a fluent answer is a true answer"
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "it remembers everything you have ever told it"
+  },
+  {
+   "id": "misc:40",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "it copies sentences from the internet"
+  },
+  {
+   "id": "misc:41",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the same question always gets the same answer"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "How does a chatbot actually write its answer?",
+   "text": "One small piece at a time. The network looks at all the text so far and gives a probability for every possible next token. One token is picked, added to the end of the text, and the whole thing repeats: predict, pick, add. In the lesson, after 'the cat sat on the' the top four guesses were mat 0.4, floor 0.3, sofa 0.2 and roof 0.1. The answer keeps growing until the model picks a special stop token. That is why the reply seems to be typed out in front of you: it really is being made piece by piece."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is a token?",
+   "text": "A token is a common chunk of text. Often it is a whole word, but it can be part of a word, a comma or a full stop. In the lesson, the seven-word sentence 'Chatbots write one token at a time.' was split into nine tokens, because Chat and bots were separate tokens and so was the full stop. Each model splits text in its own way, so that split was only an illustration. A rough rule for English is that 100 tokens is about 75 words. Every token has an ID number, because a neural network can only work with numbers. GPT-2, an early model, had a vocabulary of 50,257 tokens."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What does a probability of 0.4 mean here?",
+   "text": "It means that in situations like this one, that token comes next about 4 out of 10 times. In the counting model from the lesson, the words 'on the' appeared ten times in the training text, and mat came next four times, so mat got 4 out of 10, which is 0.4. Floor came three times, so 0.3; sofa twice, 0.2; roof once, 0.1. A real chatbot gives a probability to every token in its vocabulary, and all of them together add up to 1. Most get tiny shares."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "If counting works, why do chatbots need a neural network?",
+   "text": "Because counting only works for phrases it has already seen, and only looks at the last couple of words. Our table only looked at the last two words, so for 'I put my keys on the' it still said mat, even though table or shelf fits better. For a phrase it had never seen, such as 'keys on', it had no counts at all. A neural network replaces the table. It learns patterns from the training text, can use the whole text so far, and can make sensible guesses for sentences it has never seen before."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How is a chatbot trained?",
+   "text": "With the same loop as lesson three. Take a sentence from the training text, hide the next word, and ask the network to predict it. The loss measures how far off it was: if it gave the right word only 0.4, that is not good enough. Back-propagation works out how to nudge every weight so the right word gets a bit more probability next time, and gradient descent takes a small step. No one needs to label anything, because the text labels itself: one sentence of six words gives five practice questions. GPT-3 was trained on about 300 billion tokens and had 175 billion weights, compared with 79,510 in the digit network from lesson three."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is attention?",
+   "text": "Attention is the method modern chatbots use to make sense of context. Each token can look back at every token before it and decide which ones matter most right now. In 'The trophy was too big, so it', the word 'it' needs to be linked to the right earlier word. In the lesson's simplified picture, 'it' paid most attention to trophy and to big. The network design built around attention is called a transformer. It was introduced in 2017, and it is the T in GPT, which stands for Generative Pre-trained Transformer."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is the context window, and does a chatbot remember me?",
+   "text": "The context window is everything the model can see at one moment: hidden instructions from the app, the conversation so far and your latest message. It has a limit. GPT-3 could see 2,048 tokens, about 1,500 words, and many newer models can see hundreds of thousands of tokens. If a chat gets longer than the window, the oldest parts no longer fit and the model cannot see them. The network does not remember you between chats by itself. Some apps save notes and put them back into the window, but that is the app, not the network learning."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Why do I get a different answer when I ask the same question again?",
+   "text": "Because most chatbots do not always take the most likely token. They draw one at random, using the probabilities, so mat is picked about 4 out of 10 times and roof about 1 out of 10. A small difference early on can send the rest of the answer down a different path. A setting called temperature controls how adventurous the draw is. In the lesson, a low temperature raised mat from 0.4 to about 0.53, and a high temperature lowered it to about 0.33 while roof rose to about 0.16."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is fine-tuning with human feedback?",
+   "text": "It is the second stage of training that turns a text predictor into a helpful assistant. After the first stage, the model just continues text, so a question might be followed by more questions. Then it is trained on example conversations written by people, showing how a good assistant replies. After that, people compare pairs of answers and pick the better one, and the model is nudged towards the answers people prefer. Underneath, it is still predicting the next token. Fine-tuning changes which answers are likely; it does not add a fact-checker."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is a hallucination, and why does it happen?",
+   "text": "A hallucination is a fluent, confident answer that is false, such as a reference with an author, title, journal and year that does not exist. It happens because the model was trained to produce text that is likely to come next, and likely-sounding is not the same as true. Hallucinations are more likely with rare facts, exact numbers, quotes and recent events, partly because the model only learned from text up to a certain date. Some apps search the web and show sources, which helps but is no guarantee. Always check anything important in a reliable source."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Does a chatbot copy sentences from the internet?",
+   "text": "Mostly no. It builds new text token by token from patterns stored in its weights, rather than pasting stored sentences. However, it can sometimes repeat well-known passages it saw many times during training. It also does not look answers up in a database: the network predicts text. Some chatbot apps add a web search and feed the results into the context window, which is a separate step added by the app. Either way, a fluent answer is not automatically a true one, so check what matters."
+  },
+  {
+   "id": "faq:11",
+   "kind": "faq",
+   "title": "How many practice questions does one training sentence give?",
+   "text": "One fewer than the number of words, because every word after the first can be predicted from the words before it. The lesson's sentence 'the cat sat on the mat' has six words, so it gives five practice questions: 'the' predicts cat, 'the cat' predicts sat, and so on up to 'the cat sat on the' predicting mat. An eight-word sentence gives seven. Real training uses tokens rather than whole words, but the idea is the same, which is why a huge collection of text gives billions of practice questions without anyone labelling anything."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does a chatbot produce at each step? (a) a whole sentence (b) a probability for every possible next token, from which one is picked (c) a database search result",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "definition",
+   "question": "What is a token? Give two examples of things a token can be.",
+   "answer": "A common chunk of text the model reads and writes; for example a whole word, part of a word, or a punctuation mark.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "After 'the cat' the lesson's corpus has sat 2, slept 1, jumped 1. Give the probability of each next word.",
+   "answer": "sat 2/4 = 0.5, slept 1/4 = 0.25, jumped 1/4 = 0.25",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the rule 100 tokens ~ 75 words, about how many tokens are 600 words, 1500 words, 3000 words?",
+   "answer": "600 words -> about 800 tokens, 1500 words -> about 2,000 tokens, 3000 words -> about 4,000 tokens",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "ordering",
+   "question": "Put the generation loop in order and say when it stops: add the token; predict probabilities; pick a token.",
+   "answer": "predict probabilities -> pick a token -> add the token -> repeat; it stops when the model picks the special stop token.",
+   "steps": []
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does every token need an ID number, and why can a long answer take a while to appear?",
+   "answer": "A neural network only works with numbers, so tokens are turned into ID numbers. Each new token needs a full forward pass through a very large network, and a long answer has thousands of tokens.",
+   "steps": [
+    "IDs and numbers (2); forward pass per token (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain to a friend, in about 120 words and without jargon, what happens inside a chatbot between pressing send and seeing the full answer.",
+   "answer": "Model answer: the text (with hidden instructions and the conversation) is split into tokens with ID numbers; the network computes a probability for every possible next token; one is picked (often at random by probability); it is added to the text; this repeats token by token until a stop token; the answer appears as it is built.",
+   "steps": [
+    "Tokens (2); probabilities (2); pick and add (2); repetition and stop (2); clarity (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: people must label every training sentence for a chatbot to learn next-token prediction.",
+   "answer": "False: the text labels itself; the answer is always the next token.",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many next-word practice questions do sentences of 5, 10, 15 words give in total?",
+   "answer": "4 + 9 + 14 = 27",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "GPT-3 had about 175 billion weights. Lesson 3's digit network had 79,510. About how many times as many is that?",
+   "answer": "175,000,000,000 / 79,510 = about 2.2 million times.",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "ordering",
+   "question": "Order the training steps for one example: back-propagation; hide the next token and predict it; gradient-descent step; measure the loss.",
+   "answer": "hide the next token and predict it -> measure the loss -> back-propagation -> gradient-descent step",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What does fine-tuning with human feedback change, and what does it not change?",
+   "answer": "It trains the model on example conversations and on people's preferences between answers, so helpful, polite, on-topic replies become more likely. It does not change the basic method (predicting the next token) and does not add a fact-checker.",
+   "steps": [
+    "Changes (2); does not change (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A model that has only been pre-trained is asked 'What is the capital of France?' and replies with more quiz questions. Explain why.",
+   "answer": "Pre-training teaches the model to continue text in the style of its training data; lists of quiz questions are a likely continuation. It has not yet been fine-tuned to answer as an assistant.",
+   "steps": []
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Describe the two stages that turn a neural network with random weights into a chat assistant, in about 150 words.",
+   "answer": "Model answer: stage 1 pre-training: next-token prediction on huge amounts of text using the loss, back-propagation and gradient descent; the text labels itself; result: a text predictor. Stage 2 fine-tuning: example conversations written by people, then people compare answers and the model is nudged towards preferred answers; result: an assistant that still predicts tokens and can still be wrong.",
+   "steps": [
+    "Stage 1 (4); stage 2 (4); limits stated (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "definition",
+   "question": "What is the context window?",
+   "answer": "Everything the model can see at one moment: hidden instructions, the conversation so far and the latest message, up to a limit in tokens.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At temperature 0.5, what is mat's probability if the original probabilities are 0.4, 0.3, 0.2, 0.1?",
+   "answer": "about 0.53 (square each, divide by the total 0.30).",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At temperature 2, what are mat's and roof's probabilities (originals 0.4 and 0.1)?",
+   "answer": "mat about 0.33, roof about 0.16.",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A window holds 2,048 tokens. About how many English words is that?",
+   "answer": "2,048 x 0.75 = 1,536, about 1,500 words.",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In 'The trophy didn't fit in the suitcase because it was too small', what does 'it' refer to, and how does attention help a model with sentences like this?",
+   "answer": "The suitcase. Attention lets each token weigh every earlier token, so the model can link 'it' to the word that makes sense in context.",
+   "steps": [
+    "Referent (1); attention explained (3)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "You ask a chatbot for a story twice and get two different stories. Then a friend sets the temperature very low and gets almost the same story every time. Explain both.",
+   "answer": "Tokens are drawn at random by probability, so different draws lead to different paths. A low temperature makes the most likely tokens even more likely, so the draws become predictable.",
+   "steps": []
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A user complains: 'The chatbot forgot what I told it at the start of our very long chat, and it doesn't remember me from yesterday.' Explain both, and suggest what the user can do.",
+   "answer": "The model sees only its context window; very long chats push the oldest parts out of view. It does not learn from your chat or remember you between chats unless an app saves notes and feeds them back. Suggestions: restate key facts, summarise the conversation and start a new chat with the summary, use app memory features knowingly.",
+   "steps": [
+    "Window limit (3); no memory by itself (3); suggestions (2); clarity (2). Total 10."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a fluent, confident answer from a chatbot is very likely to be true.",
+   "answer": "False: fluent and true are different; chatbots produce likely-sounding text and can hallucinate.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which requests carry a higher risk of hallucination? (a) explain what a noun is (b) give the exact population of a small town (c) quote a speech word for word (d) list recent news from last week",
+   "answer": "(b), (c) and (d): exact numbers, quotes and recent events.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why can a chatbot invent a reference that looks real?",
+   "answer": "It is trained to produce text that is likely to come next; references have a familiar pattern (author, year, title, journal), so it can produce a plausible pattern without checking that the work exists.",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "myth-buster",
+   "question": "Correct each myth in one sentence: (a) it looks answers up in a database (b) it copies sentences from the internet (c) the same question always gets the same answer.",
+   "answer": "(a) The network predicts text from patterns in its weights; only some apps add a search. (b) It mostly builds new text token by token, though it can repeat famous passages. (c) Tokens are drawn at random, so answers vary.",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A classmate's essay cites three sources suggested by a chatbot. Describe how to check them and what to do if one does not exist.",
+   "answer": "Search for each in a library catalogue or a scholarly search engine; open the source and check it says what is claimed. If one does not exist, remove it and find a real source; never cite a source you have not read.",
+   "steps": [
+    "Checking method (2); action (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Does web search inside a chatbot app remove the risk of hallucination? Explain.",
+   "answer": "No: search helps by putting real sources into the context window, but the model can still misread, mix up or invent details, and sources can be wrong. Check important claims.",
+   "steps": []
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a short guide (about 150 words) for new students on using a chatbot for homework honestly and safely.",
+   "answer": "Model answer: use it to explain, brainstorm and check understanding; give context; verify facts, numbers, quotes and references in reliable sources; expect hallucinations; do not paste private information; follow your school's rules and say when you used it; you are responsible for your work.",
+   "steps": [
+    "How to use it well (3); verification (3); privacy and honesty (2); clarity (2). Total 10."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How does a chatbot actually write its answer?",
+   "a": "One small piece at a time. The network looks at all the text so far and gives a probability for every possible next token. One token is picked, added to the end of the text, and the whole thing repeats: predict, pick, add. In the lesson, after 'the cat sat on the' the top four guesses were mat 0.4, floor 0.3, sofa 0.2 and roof 0.1. The answer keeps growing until the model picks a special stop token. That is why the reply seems to be typed out in front of you: it really is being made piece by piece."
+  },
+  {
+   "q": "What is a token?",
+   "a": "A token is a common chunk of text. Often it is a whole word, but it can be part of a word, a comma or a full stop. In the lesson, the seven-word sentence 'Chatbots write one token at a time.' was split into nine tokens, because Chat and bots were separate tokens and so was the full stop. Each model splits text in its own way, so that split was only an illustration. A rough rule for English is that 100 tokens is about 75 words. Every token has an ID number, because a neural network can only work with numbers. GPT-2, an early model, had a vocabulary of 50,257 tokens."
+  },
+  {
+   "q": "What does a probability of 0.4 mean here?",
+   "a": "It means that in situations like this one, that token comes next about 4 out of 10 times. In the counting model from the lesson, the words 'on the' appeared ten times in the training text, and mat came next four times, so mat got 4 out of 10, which is 0.4. Floor came three times, so 0.3; sofa twice, 0.2; roof once, 0.1. A real chatbot gives a probability to every token in its vocabulary, and all of them together add up to 1. Most get tiny shares."
+  },
+  {
+   "q": "If counting works, why do chatbots need a neural network?",
+   "a": "Because counting only works for phrases it has already seen, and only looks at the last couple of words. Our table only looked at the last two words, so for 'I put my keys on the' it still said mat, even though table or shelf fits better. For a phrase it had never seen, such as 'keys on', it had no counts at all. A neural network replaces the table. It learns patterns from the training text, can use the whole text so far, and can make sensible guesses for sentences it has never seen before."
+  },
+  {
+   "q": "How is a chatbot trained?",
+   "a": "With the same loop as lesson three. Take a sentence from the training text, hide the next word, and ask the network to predict it. The loss measures how far off it was: if it gave the right word only 0.4, that is not good enough. Back-propagation works out how to nudge every weight so the right word gets a bit more probability next time, and gradient descent takes a small step. No one needs to label anything, because the text labels itself: one sentence of six words gives five practice questions. GPT-3 was trained on about 300 billion tokens and had 175 billion weights, compared with 79,510 in the digit network from lesson three."
+  },
+  {
+   "q": "What is attention?",
+   "a": "Attention is the method modern chatbots use to make sense of context. Each token can look back at every token before it and decide which ones matter most right now. In 'The trophy was too big, so it', the word 'it' needs to be linked to the right earlier word. In the lesson's simplified picture, 'it' paid most attention to trophy and to big. The network design built around attention is called a transformer. It was introduced in 2017, and it is the T in GPT, which stands for Generative Pre-trained Transformer."
+  },
+  {
+   "q": "What is the context window, and does a chatbot remember me?",
+   "a": "The context window is everything the model can see at one moment: hidden instructions from the app, the conversation so far and your latest message. It has a limit. GPT-3 could see 2,048 tokens, about 1,500 words, and many newer models can see hundreds of thousands of tokens. If a chat gets longer than the window, the oldest parts no longer fit and the model cannot see them. The network does not remember you between chats by itself. Some apps save notes and put them back into the window, but that is the app, not the network learning."
+  },
+  {
+   "q": "Why do I get a different answer when I ask the same question again?",
+   "a": "Because most chatbots do not always take the most likely token. They draw one at random, using the probabilities, so mat is picked about 4 out of 10 times and roof about 1 out of 10. A small difference early on can send the rest of the answer down a different path. A setting called temperature controls how adventurous the draw is. In the lesson, a low temperature raised mat from 0.4 to about 0.53, and a high temperature lowered it to about 0.33 while roof rose to about 0.16."
+  },
+  {
+   "q": "What is fine-tuning with human feedback?",
+   "a": "It is the second stage of training that turns a text predictor into a helpful assistant. After the first stage, the model just continues text, so a question might be followed by more questions. Then it is trained on example conversations written by people, showing how a good assistant replies. After that, people compare pairs of answers and pick the better one, and the model is nudged towards the answers people prefer. Underneath, it is still predicting the next token. Fine-tuning changes which answers are likely; it does not add a fact-checker."
+  },
+  {
+   "q": "What is a hallucination, and why does it happen?",
+   "a": "A hallucination is a fluent, confident answer that is false, such as a reference with an author, title, journal and year that does not exist. It happens because the model was trained to produce text that is likely to come next, and likely-sounding is not the same as true. Hallucinations are more likely with rare facts, exact numbers, quotes and recent events, partly because the model only learned from text up to a certain date. Some apps search the web and show sources, which helps but is no guarantee. Always check anything important in a reliable source."
+  },
+  {
+   "q": "Does a chatbot copy sentences from the internet?",
+   "a": "Mostly no. It builds new text token by token from patterns stored in its weights, rather than pasting stored sentences. However, it can sometimes repeat well-known passages it saw many times during training. It also does not look answers up in a database: the network predicts text. Some chatbot apps add a web search and feed the results into the context window, which is a separate step added by the app. Either way, a fluent answer is not automatically a true one, so check what matters."
+  },
+  {
+   "q": "How many practice questions does one training sentence give?",
+   "a": "One fewer than the number of words, because every word after the first can be predicted from the words before it. The lesson's sentence 'the cat sat on the mat' has six words, so it gives five practice questions: 'the' predicts cat, 'the cat' predicts sat, and so on up to 'the cat sat on the' predicting mat. An eight-word sentence gives seven. Real training uses tokens rather than whole words, but the idea is the same, which is why a huge collection of text gives billions of practice questions without anyone labelling anything."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at How Chatbots Generate Text. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
