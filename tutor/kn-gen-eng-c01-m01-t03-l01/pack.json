@@ -1,0 +1,1150 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T02:27:49",
+ "code": "KN-GEN-ENG-C01-M01-T03-L01",
+ "title": "Pronouns (Subject, Object and Possessive)",
+ "video_title": "Pronouns Explained Simply: I or me? my or mine? its or it's? | English Grammar for Beginners",
+ "summary": "“Is this bag yours?” “No, it isn't mine. I think it's hers.” Five small words tell us who owns what. This lesson explains English pronouns from the beginning: first, second and third person, subject pronouns (I, she, they), object pronouns (me, her, them), possessive adjectives (my, their) and possessive pronouns (mine, theirs), the full pronoun table, why possessives never take an apostrophe, its vs it's, your vs you're, their vs they're vs there, and how to fix “me and him went” and “between you and I”. Ends with practice questions.",
+ "course": "English Grammar Foundations",
+ "module": "Words and sentences",
+ "division": "Language",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "beginners (CEFR A1-A2 grammar); also native speakers revising grammar terms."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what a pronoun does and why we use it, including first, second and third person."
+  },
+  {
+   "id": "O2",
+   "text": "Use subject pronouns before the verb and object pronouns after verbs and prepositions."
+  },
+  {
+   "id": "O3",
+   "text": "Show possession with possessive adjectives (before a noun) and possessive pronouns (standing alone), without apostrophes."
+  },
+  {
+   "id": "O4",
+   "text": "Avoid common pronoun mistakes: me and him went, between you and I, its / it's, your / you're, their / they're / there, unclear reference."
+  }
+ ],
+ "prerequisites": "KN-GEN-ENG-C01-M01-T01-L01 (parts of speech) and KN-GEN-ENG-C01-M01-T02-L01 (singular and plural).",
+ "next_lesson": "KN-GEN-ENG-C01-M01-T04-L01 Verbs: action, linking and helping verbs. Sources (consulted, not reproduced): Swan, Practical English Usage, 4th ed. (Oxford University Press, 2016), entries on personal pronouns, possessives and singular 'they'; Cambridge Dictionary, English Grammar Today, \"Pronouns: personal\" and \"Pronouns: possessive\"; Merriam-Webster and Oxford Learner's Dictionaries on singular 'they' (long-established use for an unknown person).",
+ "misconceptions": [
+  "'me and him went'",
+  "'between you and I'",
+  "apostrophes in possessive pronouns (her's, your's, it's for its)",
+  "sound-alikes its/it's, your/you're, their/there/they're",
+  "'they' is only plural. Every table on screen is built from the data in scenes.py and checked in facts.py"
+ ],
+ "references": "<!-- curated -->\n- Swan, M. (2016). *Practical English Usage*, 4th ed. Oxford University Press. Entries on personal pronouns, possessives and singular 'they'.\n- Cambridge Dictionary. *English Grammar Today*. https://dictionary.cambridge.org/grammar/british-grammar/ Entries \"Pronouns: personal\" and \"Pronouns: possessive\".\n- Merriam-Webster and Oxford Learner's Dictionaries: usage notes on singular 'they' (long-established use for a person whose gender is unknown or not stated).\nTerminology: 'possessive adjective' (traditional, used in most school books) = 'possessive determiner' (modern grammars); both are named in the lesson.\nAll sources were consulted for accuracy only; no text or figures are reproduced in the video. Rebuilt on 30 Nov 2026 by authoring session A from the sources named in lesson.py after the old kn_deliver.py parser had left this file empty; bibliographic details as cited in the lesson. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.159
+  },
+  {
+   "name": "hook",
+   "title": "Is this bag yours?",
+   "start": 6.159,
+   "end": 33.878
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 33.878,
+   "end": 58.402
+  },
+  {
+   "name": "recap",
+   "title": "Reminder: pronouns",
+   "start": 58.402,
+   "end": 81.754
+  },
+  {
+   "name": "person",
+   "title": "First, second, third person",
+   "start": 81.754,
+   "end": 120.949
+  },
+  {
+   "name": "subject",
+   "title": "Subject pronouns",
+   "start": 120.949,
+   "end": 150.079
+  },
+  {
+   "name": "object",
+   "title": "Object pronouns",
+   "start": 150.079,
+   "end": 179.996
+  },
+  {
+   "name": "switch",
+   "title": "Swapping roles",
+   "start": 179.996,
+   "end": 205.21
+  },
+  {
+   "name": "possessive",
+   "title": "Possessives",
+   "start": 205.21,
+   "end": 246.487
+  },
+  {
+   "name": "table",
+   "title": "The whole family",
+   "start": 246.487,
+   "end": 285.119
+  },
+  {
+   "name": "apostrophe",
+   "title": "No apostrophes: its / it's",
+   "start": 285.119,
+   "end": 323.705
+  },
+  {
+   "name": "soundalike",
+   "title": "your / you're, their / they're",
+   "start": 323.705,
+   "end": 354.074
+  },
+  {
+   "name": "mistakes",
+   "title": "Common mistakes",
+   "start": 354.074,
+   "end": 393.049
+  },
+  {
+   "name": "together",
+   "title": "Putting it together",
+   "start": 393.049,
+   "end": 433.351
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 433.351,
+   "end": 468.989
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 468.989,
+   "end": 551.028
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 551.028,
+   "end": 576.964
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.46,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: pronouns."
+  },
+  {
+   "t0": 6.51,
+   "t1": 11.14,
+   "scene": "hook",
+   "text": "Picture an airport. A man finds a blue bag and asks a woman: Is this bag yours?"
+  },
+  {
+   "t0": 11.64,
+   "t1": 17.42,
+   "scene": "hook",
+   "text": "She says: No, it isn't mine. I think it's hers. And she points at another passenger."
+  },
+  {
+   "t0": 17.92,
+   "t1": 25.71,
+   "scene": "hook",
+   "text": "Count the little words: yours, mine, it, I, hers. They tell us exactly who owns what, without a single name."
+  },
+  {
+   "t0": 26.21,
+   "t1": 32.78,
+   "scene": "hook",
+   "text": "These words are pronouns. In this lesson, you'll learn their three main forms, and how to choose the right one every time."
+  },
+  {
+   "t0": 34.23,
+   "t1": 36.08,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 36.58,
+   "t1": 39.45,
+   "scene": "objectives",
+   "text": "explain what a pronoun does, and why we need it;"
+  },
+  {
+   "t0": 39.95,
+   "t1": 45.15,
+   "scene": "objectives",
+   "text": "use subject pronouns, like I and she, and object pronouns, like me and her;"
+  },
+  {
+   "t0": 45.65,
+   "t1": 49.16,
+   "scene": "objectives",
+   "text": "show who owns something, with words like my and mine;"
+  },
+  {
+   "t0": 49.66,
+   "t1": 57.3,
+   "scene": "objectives",
+   "text": "and avoid the most common pronoun mistakes. You'll need lesson one, and the idea of singular and plural from lesson two."
+  },
+  {
+   "t0": 58.75,
+   "t1": 63.39,
+   "scene": "recap",
+   "text": "Remember from lesson one: a pronoun stands in for a noun, so we don't have to repeat it."
+  },
+  {
+   "t0": 63.89,
+   "t1": 70.72,
+   "scene": "recap",
+   "text": "Sam lost Sam's keys, so Sam called Sam's sister, becomes: Sam lost his keys, so he called his sister."
+  },
+  {
+   "t0": 71.22,
+   "t1": 80.65,
+   "scene": "recap",
+   "text": "Here's the new idea for today. The same person can appear as different pronouns: he, him, his. The form depends on the job the pronoun does in the sentence."
+  },
+  {
+   "t0": 82.1,
+   "t1": 88.79,
+   "scene": "person",
+   "text": "First, pronouns are organised by person. Not a human person, but the person's role in the conversation."
+  },
+  {
+   "t0": 89.29,
+   "t1": 99.92,
+   "scene": "person",
+   "text": "First person is the speaker: I, or we if there are more of us. Second person is the listener: you. In English, you is both singular and plural."
+  },
+  {
+   "t0": 100.42,
+   "t1": 109.27,
+   "scene": "person",
+   "text": "Third person is everyone and everything else: he for a man or boy, she for a woman or girl, it for a thing or an animal, and they for more than one."
+  },
+  {
+   "t0": 109.77,
+   "t1": 119.85,
+   "scene": "person",
+   "text": "They can also mean one person, when we don't know or don't need to say if the person is a man or a woman. Someone left their umbrella. This use is very old, and it's correct English."
+  },
+  {
+   "t0": 121.3,
+   "t1": 129.66,
+   "scene": "subject",
+   "text": "Now the first form: subject pronouns. The subject is the person or thing that does the action. It usually comes before the verb."
+  },
+  {
+   "t0": 130.16,
+   "t1": 135.21,
+   "scene": "subject",
+   "text": "She plays football. We are hungry. They live in Lagos. I love music."
+  },
+  {
+   "t0": 135.71,
+   "t1": 143.09,
+   "scene": "subject",
+   "text": "To find the subject, ask: who, or what, does the action? Who plays football? She does. So she is the subject."
+  },
+  {
+   "t0": 143.59,
+   "t1": 148.98,
+   "scene": "subject",
+   "text": "Here are all the subject pronouns: I, you, he, she, it, we, they."
+  },
+  {
+   "t0": 150.43,
+   "t1": 156.52,
+   "scene": "object",
+   "text": "The second form: object pronouns. The object receives the action. It usually comes after the verb."
+  },
+  {
+   "t0": 157.02,
+   "t1": 160.59,
+   "scene": "object",
+   "text": "Maria called him. The teacher helped us. I don't know them."
+  },
+  {
+   "t0": 161.09,
+   "t1": 170.67,
+   "scene": "object",
+   "text": "Object pronouns also come after prepositions, small words like with, for, to and between. Come with me. This is for her. Give it to them."
+  },
+  {
+   "t0": 171.17,
+   "t1": 178.9,
+   "scene": "object",
+   "text": "Here are all the object pronouns: me, you, him, her, it, us, them. Notice that you and it don't change."
+  },
+  {
+   "t0": 180.35,
+   "t1": 182.94,
+   "scene": "switch",
+   "text": "Watch what happens when two people swap roles."
+  },
+  {
+   "t0": 183.44,
+   "t1": 185.45,
+   "scene": "switch",
+   "text": "I see him. Now he sees me."
+  },
+  {
+   "t0": 185.95,
+   "t1": 195.75,
+   "scene": "switch",
+   "text": "The people are the same, but their jobs have changed. I became me, because I'm now the object. And him became he, because he's now the subject."
+  },
+  {
+   "t0": 196.25,
+   "t1": 204.11,
+   "scene": "switch",
+   "text": "That's the whole secret: before the verb, use the subject form. After the verb, or after a preposition, use the object form."
+  },
+  {
+   "t0": 205.56,
+   "t1": 211.08,
+   "scene": "possessive",
+   "text": "The third form shows who owns something. There are two kinds of possessive words, and they work differently."
+  },
+  {
+   "t0": 211.58,
+   "t1": 218.4,
+   "scene": "possessive",
+   "text": "The first kind goes before a noun: my bag, your phone, his car, her book, its tail, our house, their teacher."
+  },
+  {
+   "t0": 218.9,
+   "t1": 226.84,
+   "scene": "possessive",
+   "text": "Most school books call these possessive adjectives. Modern grammar books often call them possessive determiners. Same words, two names."
+  },
+  {
+   "t0": 227.34,
+   "t1": 237.24,
+   "scene": "possessive",
+   "text": "The second kind stands alone, with no noun after it: mine, yours, his, hers, ours, theirs. These are the possessive pronouns."
+  },
+  {
+   "t0": 237.74,
+   "t1": 245.39,
+   "scene": "possessive",
+   "text": "Compare: This is my bag. This bag is mine. Both are correct. Mine replaces my bag, so we don't repeat the noun."
+  },
+  {
+   "t0": 246.84,
+   "t1": 251.26,
+   "scene": "table",
+   "text": "Let's put the whole family in one table. Read each row from left to right."
+  },
+  {
+   "t0": 251.76,
+   "t1": 258.84,
+   "scene": "table",
+   "text": "I, me, my, mine. You, you, your, yours. He, him, his, his."
+  },
+  {
+   "t0": 259.34,
+   "t1": 268.64,
+   "scene": "table",
+   "text": "She, her, her, hers. It, it, its. We, us, our, ours. They, them, their, theirs."
+  },
+  {
+   "t0": 269.14,
+   "t1": 278.21,
+   "scene": "table",
+   "text": "Notice two small surprises. Her appears twice, as an object and as a possessive. And his is the same before a noun, and alone."
+  },
+  {
+   "t0": 278.71,
+   "t1": 284.02,
+   "scene": "table",
+   "text": "Its as a possessive pronoun, standing alone, is very rare, so we usually leave it out."
+  },
+  {
+   "t0": 285.47,
+   "t1": 290.28,
+   "scene": "apostrophe",
+   "text": "Now an important spelling rule. Possessive pronouns never use an apostrophe."
+  },
+  {
+   "t0": 290.78,
+   "t1": 299.3,
+   "scene": "apostrophe",
+   "text": "Hers, not her apostrophe s. Yours, not your apostrophe s. Ours and theirs, no apostrophe."
+  },
+  {
+   "t0": 299.8,
+   "t1": 308.22,
+   "scene": "apostrophe",
+   "text": "And the most famous one: its. I T S, with no apostrophe, means belonging to it. The dog wagged its tail."
+  },
+  {
+   "t0": 308.72,
+   "t1": 315.43,
+   "scene": "apostrophe",
+   "text": "It apostrophe s is short for it is, or it has. It's raining. It's been a long day."
+  },
+  {
+   "t0": 315.93,
+   "t1": 322.61,
+   "scene": "apostrophe",
+   "text": "A quick test: try saying it is. If it is works, write it's. If it doesn't, write its."
+  },
+  {
+   "t0": 324.06,
+   "t1": 326.88,
+   "scene": "soundalike",
+   "text": "Two more pairs sound the same but mean different things."
+  },
+  {
+   "t0": 327.38,
+   "t1": 335.17,
+   "scene": "soundalike",
+   "text": "Your, Y O U R, means belonging to you: your coat. You're, with an apostrophe, means you are: you're late."
+  },
+  {
+   "t0": 335.67,
+   "t1": 345.37,
+   "scene": "soundalike",
+   "text": "Their means belonging to them: their car. They're means they are: they're here. And there, with a T H E R E, is about a place: over there."
+  },
+  {
+   "t0": 345.87,
+   "t1": 352.97,
+   "scene": "soundalike",
+   "text": "Same test as before: expand the short form. If you are, or they are, fits, use the apostrophe."
+  },
+  {
+   "t0": 354.42,
+   "t1": 357.36,
+   "scene": "mistakes",
+   "text": "Let's fix the mistakes that even fluent speakers make."
+  },
+  {
+   "t0": 357.86,
+   "t1": 364.01,
+   "scene": "mistakes",
+   "text": "Me and him went to the shop. The pronouns are the subject, so use subject forms: He and I went to the shop."
+  },
+  {
+   "t0": 364.51,
+   "t1": 374.04,
+   "scene": "mistakes",
+   "text": "Here's a trick. Remove the other person. Me went to the shop? No. I went to the shop. Yes. So: he and I. It's polite to put yourself last."
+  },
+  {
+   "t0": 374.54,
+   "t1": 380.11,
+   "scene": "mistakes",
+   "text": "Between you and I. Between is a preposition, so it needs object forms: between you and me."
+  },
+  {
+   "t0": 380.61,
+   "t1": 391.95,
+   "scene": "mistakes",
+   "text": "And always make sure the reader knows who a pronoun points to. Anna told Lisa that she had won. Who won? If it's unclear, use the name: Anna told Lisa, Lisa, you've won!"
+  },
+  {
+   "t0": 393.4,
+   "t1": 397.13,
+   "scene": "together",
+   "text": "Let's practise on the airport story. Here it is, with the pronouns missing."
+  },
+  {
+   "t0": 397.63,
+   "t1": 404.05,
+   "scene": "together",
+   "text": "The man asks: Is this bag, blank? He's talking to the woman, and the word stands alone, so: yours."
+  },
+  {
+   "t0": 404.55,
+   "t1": 416.76,
+   "scene": "together",
+   "text": "She answers: No, blank isn't, blank. The first gap is the subject, before the verb, so: it. The second stands alone and shows the owner, so: mine. No, it isn't mine."
+  },
+  {
+   "t0": 417.26,
+   "t1": 424.41,
+   "scene": "together",
+   "text": "The owner, a young woman, runs over: Thank you! That's, blank, bag! Before a noun: my bag."
+  },
+  {
+   "t0": 424.91,
+   "t1": 432.25,
+   "scene": "together",
+   "text": "And the man says: Please give, blank, the bag. After the verb give, the object form: give her the bag."
+  },
+  {
+   "t0": 433.7,
+   "t1": 434.48,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 434.98,
+   "t1": 442.02,
+   "scene": "summary",
+   "text": "Pronouns stand in for nouns. They're organised by person: first, the speaker; second, the listener; third, everyone else."
+  },
+  {
+   "t0": 442.52,
+   "t1": 447.59,
+   "scene": "summary",
+   "text": "Subject pronouns, like I, he and they, do the action, and come before the verb."
+  },
+  {
+   "t0": 448.09,
+   "t1": 453.54,
+   "scene": "summary",
+   "text": "Object pronouns, like me, him and them, come after the verb, or after a preposition."
+  },
+  {
+   "t0": 454.04,
+   "t1": 461.8,
+   "scene": "summary",
+   "text": "Possessive adjectives, like my and their, go before a noun. Possessive pronouns, like mine and theirs, stand alone."
+  },
+  {
+   "t0": 462.3,
+   "t1": 467.89,
+   "scene": "summary",
+   "text": "No apostrophes in possessive pronouns. Its means belonging to it. It's means it is."
+  },
+  {
+   "t0": 469.34,
+   "t1": 472.33,
+   "scene": "practice",
+   "text": "Your turn. Pause the video whenever you need more time."
+  },
+  {
+   "t0": 472.83,
+   "t1": 478.12,
+   "scene": "practice",
+   "text": "Question one. Choose the right word. Her, or she, is my best friend."
+  },
+  {
+   "t0": 484.62,
+   "t1": 490.78,
+   "scene": "practice",
+   "text": "She is my best friend. The word is the subject, before the verb, so we need the subject form."
+  },
+  {
+   "t0": 491.28,
+   "t1": 497.05,
+   "scene": "practice",
+   "text": "Question two. Complete with one word. This phone belongs to me. It's, blank."
+  },
+  {
+   "t0": 503.55,
+   "t1": 509.35,
+   "scene": "practice",
+   "text": "It's mine. A possessive pronoun stands alone, with no noun after it, and it never has an apostrophe."
+  },
+  {
+   "t0": 509.85,
+   "t1": 514.71,
+   "scene": "practice",
+   "text": "Question three. Its or it's? The cat is cleaning, blank, paws."
+  },
+  {
+   "t0": 521.21,
+   "t1": 529.03,
+   "scene": "practice",
+   "text": "Its, with no apostrophe. Try the test: the cat is cleaning it is paws? That doesn't work, so we write its."
+  },
+  {
+   "t0": 529.53,
+   "t1": 534.49,
+   "scene": "practice",
+   "text": "Question four. Find and correct the mistake. The teacher gave the books to Sara and I."
+  },
+  {
+   "t0": 541.99,
+   "t1": 549.93,
+   "scene": "practice",
+   "text": "To Sara and me. To is a preposition, so we need the object form. Remove Sara: gave the books to me. That sounds right."
+  },
+  {
+   "t0": 551.38,
+   "t1": 557.83,
+   "scene": "outro",
+   "text": "Great work. You can now choose between subject, object and possessive pronouns, and avoid the most common traps."
+  },
+  {
+   "t0": 558.33,
+   "t1": 564.8,
+   "scene": "outro",
+   "text": "Next in English Grammar Foundations: verbs. Action verbs, linking verbs and helping verbs."
+  },
+  {
+   "t0": 565.3,
+   "t1": 570.32,
+   "scene": "outro",
+   "text": "For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy."
+  },
+  {
+   "t0": 570.82,
+   "t1": 574.06,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: pronouns."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Is this bag yours? (0:06)",
+   "t0": 6.159,
+   "text": "Picture an airport. A man finds a blue bag and asks a woman: Is this bag yours? She says: No, it isn't mine. I think it's hers. And she points at another passenger. Count the little words: yours, mine, it, I, hers. They tell us exactly who owns what, without a single name. These words are pronouns. In this lesson, you'll learn their three main forms, and how to choose the right one every time."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:33)",
+   "t0": 33.878,
+   "text": "In this lesson, you will learn to: explain what a pronoun does, and why we need it; use subject pronouns, like I and she, and object pronouns, like me and her; show who owns something, with words like my and mine; and avoid the most common pronoun mistakes. You'll need lesson one, and the idea of singular and plural from lesson two."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Reminder: pronouns (0:58)",
+   "t0": 58.402,
+   "text": "Remember from lesson one: a pronoun stands in for a noun, so we don't have to repeat it. Sam lost Sam's keys, so Sam called Sam's sister, becomes: Sam lost his keys, so he called his sister. Here's the new idea for today. The same person can appear as different pronouns: he, him, his. The form depends on the job the pronoun does in the sentence."
+  },
+  {
+   "id": "video:person",
+   "kind": "video",
+   "title": "Video, First, second, third person (1:21)",
+   "t0": 81.754,
+   "text": "First, pronouns are organised by person. Not a human person, but the person's role in the conversation. First person is the speaker: I, or we if there are more of us. Second person is the listener: you. In English, you is both singular and plural. Third person is everyone and everything else: he for a man or boy, she for a woman or girl, it for a thing or an animal, and they for more than one. They can also mean one person, when we don't know or don't need to say if the person is a man or a woman. Someone left their umbrella. This use is very old, and it's correct English."
+  },
+  {
+   "id": "video:subject",
+   "kind": "video",
+   "title": "Video, Subject pronouns (2:00)",
+   "t0": 120.949,
+   "text": "Now the first form: subject pronouns. The subject is the person or thing that does the action. It usually comes before the verb. She plays football. We are hungry. They live in Lagos. I love music. To find the subject, ask: who, or what, does the action? Who plays football? She does. So she is the subject. Here are all the subject pronouns: I, you, he, she, it, we, they."
+  },
+  {
+   "id": "video:object",
+   "kind": "video",
+   "title": "Video, Object pronouns (2:30)",
+   "t0": 150.079,
+   "text": "The second form: object pronouns. The object receives the action. It usually comes after the verb. Maria called him. The teacher helped us. I don't know them. Object pronouns also come after prepositions, small words like with, for, to and between. Come with me. This is for her. Give it to them. Here are all the object pronouns: me, you, him, her, it, us, them. Notice that you and it don't change."
+  },
+  {
+   "id": "video:switch",
+   "kind": "video",
+   "title": "Video, Swapping roles (2:59)",
+   "t0": 179.996,
+   "text": "Watch what happens when two people swap roles. I see him. Now he sees me. The people are the same, but their jobs have changed. I became me, because I'm now the object. And him became he, because he's now the subject. That's the whole secret: before the verb, use the subject form. After the verb, or after a preposition, use the object form."
+  },
+  {
+   "id": "video:possessive",
+   "kind": "video",
+   "title": "Video, Possessives (3:25)",
+   "t0": 205.21,
+   "text": "The third form shows who owns something. There are two kinds of possessive words, and they work differently. The first kind goes before a noun: my bag, your phone, his car, her book, its tail, our house, their teacher. Most school books call these possessive adjectives. Modern grammar books often call them possessive determiners. Same words, two names. The second kind stands alone, with no noun after it: mine, yours, his, hers, ours, theirs. These are the possessive pronouns. Compare: This is my bag. This bag is mine. Both are correct. Mine replaces my bag, so we don't repeat the noun."
+  },
+  {
+   "id": "video:table",
+   "kind": "video",
+   "title": "Video, The whole family (4:06)",
+   "t0": 246.487,
+   "text": "Let's put the whole family in one table. Read each row from left to right. I, me, my, mine. You, you, your, yours. He, him, his, his. She, her, her, hers. It, it, its. We, us, our, ours. They, them, their, theirs. Notice two small surprises. Her appears twice, as an object and as a possessive. And his is the same before a noun, and alone. Its as a possessive pronoun, standing alone, is very rare, so we usually leave it out."
+  },
+  {
+   "id": "video:apostrophe",
+   "kind": "video",
+   "title": "Video, No apostrophes: its / it's (4:45)",
+   "t0": 285.119,
+   "text": "Now an important spelling rule. Possessive pronouns never use an apostrophe. Hers, not her apostrophe s. Yours, not your apostrophe s. Ours and theirs, no apostrophe. And the most famous one: its. I T S, with no apostrophe, means belonging to it. The dog wagged its tail. It apostrophe s is short for it is, or it has. It's raining. It's been a long day. A quick test: try saying it is. If it is works, write it's. If it doesn't, write its."
+  },
+  {
+   "id": "video:soundalike",
+   "kind": "video",
+   "title": "Video, your / you're, their / they're (5:23)",
+   "t0": 323.705,
+   "text": "Two more pairs sound the same but mean different things. Your, Y O U R, means belonging to you: your coat. You're, with an apostrophe, means you are: you're late. Their means belonging to them: their car. They're means they are: they're here. And there, with a T H E R E, is about a place: over there. Same test as before: expand the short form. If you are, or they are, fits, use the apostrophe."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Common mistakes (5:54)",
+   "t0": 354.074,
+   "text": "Let's fix the mistakes that even fluent speakers make. Me and him went to the shop. The pronouns are the subject, so use subject forms: He and I went to the shop. Here's a trick. Remove the other person. Me went to the shop? No. I went to the shop. Yes. So: he and I. It's polite to put yourself last. Between you and I. Between is a preposition, so it needs object forms: between you and me. And always make sure the reader knows who a pronoun points to. Anna told Lisa that she had won. Who won? If it's unclear, use the name: Anna told Lisa, Lisa, you've won!"
+  },
+  {
+   "id": "video:together",
+   "kind": "video",
+   "title": "Video, Putting it together (6:33)",
+   "t0": 393.049,
+   "text": "Let's practise on the airport story. Here it is, with the pronouns missing. The man asks: Is this bag, blank? He's talking to the woman, and the word stands alone, so: yours. She answers: No, blank isn't, blank. The first gap is the subject, before the verb, so: it. The second stands alone and shows the owner, so: mine. No, it isn't mine. The owner, a young woman, runs over: Thank you! That's, blank, bag! Before a noun: my bag. And the man says: Please give, blank, the bag. After the verb give, the object form: give her the bag."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (7:13)",
+   "t0": 433.351,
+   "text": "Let's recap. Pronouns stand in for nouns. They're organised by person: first, the speaker; second, the listener; third, everyone else. Subject pronouns, like I, he and they, do the action, and come before the verb. Object pronouns, like me, him and them, come after the verb, or after a preposition. Possessive adjectives, like my and their, go before a noun. Possessive pronouns, like mine and theirs, stand alone. No apostrophes in possessive pronouns. Its means belonging to it. It's means it is."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (7:48)",
+   "t0": 468.989,
+   "text": "Your turn. Pause the video whenever you need more time. Question one. Choose the right word. Her, or she, is my best friend. She is my best friend. The word is the subject, before the verb, so we need the subject form. Question two. Complete with one word. This phone belongs to me. It's, blank. It's mine. A possessive pronoun stands alone, with no noun after it, and it never has an apostrophe. Question three. Its or it's? The cat is cleaning, blank, paws. Its, with no apostrophe. Try the test: the cat is cleaning it is paws? That doesn't work, so we write its. Question four. Find and correct the mistake. The teacher gave the books to Sara and I. To Sara and me. To is a preposition, so we need the object form. Remove Sara: gave the books to me. That sounds right."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (9:11)",
+   "t0": 551.028,
+   "text": "Great work. You can now choose between subject, object and possessive pronouns, and avoid the most common traps. Next in English Grammar Foundations: verbs. Action verbs, linking verbs and helping verbs. For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. What a pronoun does",
+   "text": "A pronoun stands in for a noun so that we do not repeat it: 'Sam lost his keys, so he called his sister' instead of 'Sam lost Sam's keys, so Sam called Sam's sister.' The noun a pronoun refers back to is called its antecedent (here: Sam). Pronouns change form according to their job in the sentence. The same person can be he (doing the action), him (receiving it) or his (owning something)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Person and number",
+   "text": "First person is the speaker: I (one), we (more than one). Second person is the listener: you (one or more; English uses the same word). Third person is everyone and everything else: he, she, it (one), they (more than one). They can also refer to one person whose gender is unknown or not important: 'If a student is late, they should sign in.' This use has a long history and is accepted by modern dictionaries and style guides. Some people also use they for themselves; respect the pronouns a person asks you to use."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Subject and object pronouns",
+   "text": "Subject pronouns (I, you, he, she, it, we, they) do the action and usually come before the verb: She plays football. They live in Lagos. Object pronouns (me, you, him, her, it, us, them) receive the action and come after the verb: Maria called him. They also come after prepositions (with, for, to, between, about, from): Come with me. This is for her. Test: Who or what does the action? That is the subject. Who or what receives it, or follows a preposition? That is the object."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Possessive adjectives and possessive pronouns",
+   "text": "Possessive adjectives (also called possessive determiners) go before a noun: my bag, your phone, his car, her book, its tail, our house, their teacher. Possessive pronouns stand alone, replacing the possessive adjective and its noun: mine, yours, his, hers, ours, theirs. 'This bag is mine' = 'This bag is my bag.' Its is almost never used alone. The complete table (subject / object / possessive adjective / possessive pronoun): I / me / my / mine; you / you / your / yours; he / him / his / his; she / her / her / hers; it / it / its / (rare); we / us / our / ours; they / them / their / theirs."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Apostrophes and sound-alikes",
+   "text": "Possessive pronouns and possessive adjectives never take an apostrophe: hers, yours, ours, theirs, its. (Nouns do: Sam's keys.) it's = it is or it has (It's raining; It's been a long day). its = belonging to it (The dog wagged its tail). Test: replace with 'it is'; if the sentence still works, write it's. you're = you are; your = belonging to you. they're = they are; their = belonging to them; there = a place (or 'there is / there are')."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Common mistakes and how to fix them",
+   "text": "Two subjects: 'Me and him went' → 'He and I went.' Remove the other person to test: 'I went' (not 'me went'). Politeness: put yourself last. After a preposition: 'between you and I' → 'between you and me'; 'for my sister and I' → 'for my sister and me'. Test: 'for me' (not 'for I'). Unclear reference: 'Anna told Lisa that she had won' could mean either. Rewrite with a name or direct speech."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Reflexive pronouns",
+   "text": "When the subject and the object are the same person, use a reflexive pronoun: myself, yourself / yourselves, himself, herself, itself, ourselves, themselves. I hurt myself. They enjoyed themselves. Reflexives also add emphasis: 'I made it myself.' Do not use them as ordinary subjects or objects: 'Please contact me' (not 'Please contact myself')."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, After 'than', 'as' and 'be'",
+   "text": "In everyday English we use object pronouns after than and as: 'She is taller than me.' In formal English, a subject pronoun plus verb is preferred: 'She is taller than I am.' After be, everyday English says 'It's me'; very formal English says 'It is I'. Both are understood; choose the everyday form in conversation."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Generic 'you' and 'one'",
+   "text": "You can mean people in general: 'You should drink water every day.' The formal equivalent is one: 'One should drink water every day.' Generic you is far more common."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Preview: who and whom",
+   "text": "Who works like a subject pronoun and whom like an object pronoun: 'Who called?' (he called) / 'Whom did you call?' (you called him). In everyday English, who is often used for both; whom is common after prepositions in formal writing: 'To whom it may concern'."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, A method for choosing the right form",
+   "text": "1. Is the word before the verb, doing the action? Use the subject form. 2. Is it after a verb or a preposition? Use the object form. 3. Does it show ownership before a noun? Use a possessive adjective. 4. Does it show ownership with no noun after it? Use a possessive pronoun. 5. Are the subject and object the same person? Use a reflexive. 6. Check: no apostrophe in any possessive; it's only if 'it is / it has' fits. Example: '(I / me) and Tom finished (our / ours) project, and the teacher gave (we / us) a prize.' → 'Tom and I finished our project, and the teacher gave us a prize.'"
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Real-world application: emails and forms",
+   "text": "Emails: 'Thank you for your message. My colleague and I will send you our report on Monday. If you have any questions, please contact me.' Forms often ask for 'your name' (possessive adjective) and say 'the information you provide' (subject you). Polite requests use you and your: 'Could you send me your address?'"
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: choosing subject or object",
+   "text": "Problem: Choose the correct pronoun: (a) (They / Them) invited (we / us) to dinner. (b) Can you help (I / me)? (c) (She / Her) and her brother are twins. Solution: (a) The first gap is before the verb 'invited' and does the action → They. The second receives the action → us. They invited us to dinner. (b) After the verb 'help' → object form: Can you help me? (c) Remove 'and her brother': 'She is a twin' (not 'Her is') → She and her brother are twins."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: my or mine?",
+   "text": "Problem: Complete: (a) Is this ___ pen? — No, ___ is blue. (Answer as the speaker, 'I'.) (b) Their house is big, but ___ is bigger. (we) Solution: (a) Before the noun 'pen' → possessive adjective: 'Is this your pen?' Standing alone → possessive pronoun: 'No, mine is blue.' (b) Standing alone, replacing 'our house' → ours: 'Their house is big, but ours is bigger.'"
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: apostrophe check",
+   "text": "Problem: Correct the message: 'Its a great day! The team won it's match, and the trophy is their's. Your all invited to there party.' Solution: 'Its a great day' → 'It is a great day' fits → It's a great day! 'won it's match' → 'it is match' does not fit → its match. 'their's' → theirs (no apostrophe in possessive pronouns). 'Your all invited' → 'you are all invited' fits → You're all invited. 'to there party' → belonging to them → their party. Corrected: 'It's a great day! The team won its match, and the trophy is theirs. You're all invited to their party.'"
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: removing an unclear pronoun",
+   "text": "Problem: Rewrite so the meaning is clear: 'When Ravi met Tom, he gave him his book.' Solution: Problem: he, him and his could each point to Ravi or Tom. Decide the meaning, then use a name where needed: 'When Ravi met Tom, Ravi gave Tom his own book back.' or 'When Ravi met Tom, Tom gave Ravi a book.'"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'me and him went'"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'between you and I'"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "apostrophes in possessive pronouns (her's, your's, it's for its)"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "sound-alikes its/it's, your/you're, their/there/they're"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'they' is only plural. Every table on screen is built from the data in scenes.py and checked in facts.py"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What is a pronoun?",
+   "answer": "A word that stands in for a noun, so we do not repeat the noun.",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "classification",
+   "question": "Which person is each pronoun? we, you, they, I, she.",
+   "answer": "we 1st, you 2nd, they 3rd, I 1st, she 3rd.",
+   "steps": [
+    "1st speaker, 2nd listener, 3rd others."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "rewrite",
+   "question": "Replace the repeated nouns: 'Lina finished Lina's homework, and then Lina helped Lina's brother.'",
+   "answer": "Lina finished her homework, and then she helped her brother.",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "identification",
+   "question": "Find the antecedent of each pronoun: 'The students opened their books because they had a test.'",
+   "answer": "their → the students; they → the students.",
+   "steps": [
+    "The antecedent is the noun the pronoun refers to."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give two meanings of 'they' and an example of each.",
+   "answer": "Plural: 'My parents are here; they arrived today.' Singular for an unknown person: 'Someone called, but they didn't leave a name.'",
+   "steps": []
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Why does English need different forms like he / him / his, when other words (like 'Sam') do not change?",
+   "answer": "Pronouns show their job in the sentence by their form: subject, object or possessive; nouns show it mostly by word order (and 's for possession).",
+   "steps": [
+    "Mentions job/function (1); contrast with nouns (1)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "analysis",
+   "question": "Count and classify every pronoun in: 'I told them that their idea was better than mine, and they thanked me.'",
+   "answer": "I (subject), them (object), their (possessive adjective), mine (possessive pronoun), they (subject), me (object): 6 pronouns.",
+   "steps": [
+    "1 mark each (6)."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "gap fill",
+   "question": "Write the object form of each subject pronoun: I, you, he, she, it, we, they.",
+   "answer": "me, you, him, her, it, us, them.",
+   "steps": [
+    "you and it do not change."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "Choose: (a) (We / Us) are ready. (b) Please call (they / them). (c) This gift is for (she / her).",
+   "answer": "(a) We (b) them (c) her",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "choice",
+   "question": "Choose: (a) My friend and (I / me) visited Rome. (b) The guide showed my friend and (I / me) the museum.",
+   "answer": "(a) I (subject) (b) me (object of 'showed').",
+   "steps": [
+    "Remove 'my friend and' to test."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "transformation",
+   "question": "Swap the roles: 'She thanked him.' → (he thanks her)",
+   "answer": "He thanked her.",
+   "steps": [
+    "Subject before the verb, object after it."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "correction",
+   "question": "Correct: 'Between you and I, him and her are not happy.'",
+   "answer": "Between you and me, he and she are not happy.",
+   "steps": [
+    "Preposition → object forms; subjects → subject forms."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Is 'She is taller than me' correct? Explain formal and everyday choices.",
+   "answer": "Yes in everyday English (object after than); formal: 'She is taller than I am.'",
+   "steps": [
+    "See extra section."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "writing",
+   "question": "Write four sentences about your family using at least three subject and three object pronouns correctly. Underline subjects once and objects twice.",
+   "answer": "Model: 'My sister calls me every day. We talk about her job. Our parents visit us on Sundays, and they bring us food.'",
+   "steps": [
+    "Correct forms (6); correct underlining (2)."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "gap fill",
+   "question": "Write the possessive adjective: I → ___, you → ___, he → ___, she → ___, we → ___, they → ___.",
+   "answer": "my, your, his, her, our, their.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "Choose: (a) Is this (your / yours) coat? (b) The coat is (your / yours).",
+   "answer": "(a) your (before a noun) (b) yours (stands alone)",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "rewrite",
+   "question": "Rewrite with a possessive pronoun: 'This is our car.' 'Those are her keys.'",
+   "answer": "This car is ours. Those keys are hers.",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "correction",
+   "question": "Correct: 'The house is their's and the garden is our's.'",
+   "answer": "The house is theirs and the garden is ours.",
+   "steps": [
+    "No apostrophes in possessive pronouns."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do we write 'Sam's book' with an apostrophe but 'his book' and 'its cover' without one?",
+   "answer": "Nouns form possessives with 's; pronouns have their own possessive forms (his, its), which never take an apostrophe.",
+   "steps": []
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "terminology",
+   "question": "A grammar book calls 'my' a determiner; your school book calls it an adjective. Who is right?",
+   "answer": "Both: possessive adjective is the traditional name, possessive determiner the modern one, for the same words.",
+   "steps": []
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "dialogue",
+   "question": "Write a six-line dialogue at a lost-property desk using mine, yours, hers, my, your and her correctly.",
+   "answer": "Model: A: Is this umbrella yours? B: No, mine is red. A: What about this bag? B: That's my sister's. It's hers. A: And this is your phone? B: Yes! Thank you. Her phone is at home.",
+   "steps": [
+    "Each correct use 1 mark (6)."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "its or it's? (a) ___ cold today. (b) The company changed ___ name.",
+   "answer": "(a) It's (b) its",
+   "steps": [
+    "Test with 'it is'."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "your or you're? (a) ___ welcome. (b) Is this ___ seat?",
+   "answer": "(a) You're (b) your",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "choice",
+   "question": "their, they're or there? (a) ___ coming at six. (b) Put the box over ___. (c) ___ car is new.",
+   "answer": "(a) They're (b) there (c) Their",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "correction",
+   "question": "Correct: 'Me and my friends is going to the cinema.'",
+   "answer": "My friends and I are going to the cinema.",
+   "steps": [
+    "Subject form; plural verb; yourself last."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Make the pronoun clear: 'Grace phoned Ama after she got home.'",
+   "answer": "Example: 'After Grace got home, she phoned Ama.' or 'Grace phoned Ama after Ama got home.'",
+   "steps": []
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "editing",
+   "question": "Find and correct four errors: 'Your going to love it's new design. Them and me worked on it, and the idea was our's.'",
+   "answer": "You're; its; They and I; ours.",
+   "steps": [
+    "1 mark each (4)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain to a classmate, in about 80 words, how to choose between I and me, with two tests and three examples.",
+   "answer": "Model: I is the subject form (before the verb), me the object form (after a verb or preposition). Test 1: remove the other person ('my friend and I went' → 'I went'). Test 2: after a preposition always use me ('for me'). Examples: 'Tom and I cooked.' 'She invited Tom and me.' 'This is between you and me.'",
+   "steps": [
+    "Correct rule (2); two tests (2); three correct examples (3); clear explanation (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Pronouns (Subject, Object and Possessive). I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
