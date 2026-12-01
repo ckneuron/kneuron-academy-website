@@ -1,0 +1,980 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T15:28:09",
+ "code": "KN-UGR-ECO-C01-M01-T05-L01",
+ "title": "Module 1 Review (Markets, Demand and Supply)",
+ "video_title": "One Problem, Four Tools: Supply, Demand, Elasticity, Surplus and Price Controls | Economics Review",
+ "summary": "A storm hits the mango farms. What happens to the price, will sellers earn more, who is worse off, and should the council cap the price? This module review answers all four questions in order with the tools from Lessons 1-4: supply shifts, the midpoint elasticity and total revenue test, consumer and producer surplus, and a binding price ceiling with its deadweight loss. Ends with the five most common mistakes and a mixed test; the full module test is in the workbook.",
+ "course": "Principles of Economics I",
+ "module": "Markets, demand and supply",
+ "division": "Business",
+ "level": {
+  "code": "UGR",
+  "label": "University",
+  "audience": "complete beginners, first-year university, business learners."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Analyse a market event: decide which curve shifts, in which direction, and find the new equilibrium (Lesson 1)."
+  },
+  {
+   "id": "O2",
+   "text": "Use the price elasticity of demand and the total revenue test to predict what happens to sellers' revenue (Lesson 2)."
+  },
+  {
+   "id": "O3",
+   "text": "Measure the gains and losses of buyers and sellers with consumer, producer and total surplus (Lesson 3)."
+  },
+  {
+   "id": "O4",
+   "text": "Evaluate a price ceiling or floor using the whole toolkit, separating evidence from value judgements (Lesson 4)."
+  }
+ ],
+ "prerequisites": "All of Module 1: Lessons 1-4 (supply and demand; elasticity; consumer and producer surplus; price ceilings and floors).",
+ "next_lesson": "Module 2 of KN-UGR-ECO-C01 (not yet mapped).",
+ "misconceptions": [
+  "demand vs quantity demanded",
+  "a higher price does not always raise revenue",
+  "the storm's fall in total surplus is not a deadweight loss (the market is still efficient given the new costs)",
+  "a ceiling helps only buyers who get the good"
+ ],
+ "references": "OpenStax, Principles of Economics 3e (2023), ch. 3 \"Demand and Supply\" and ch. 5 \"Elasticity\"; Mankiw, Principles of Economics, chs. 4-7. Cited only; no text or figures are reproduced (OpenStax licence CC BY-NC-SA). ILLUSTRATIVE market (stated in narration), the same as Lessons 1-4: Qd = 1100 - 200P, Qs = -100 + 200P, equilibrium $3, 500 kg.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 5.885
+  },
+  {
+   "name": "hook",
+   "title": "A storm hits the farms",
+   "start": 5.885,
+   "end": 46.512
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 46.512,
+   "end": 72.369
+  },
+  {
+   "name": "toolkit",
+   "title": "Your toolkit",
+   "start": 72.369,
+   "end": 103.316
+  },
+  {
+   "name": "step1",
+   "title": "Step 1: which curve shifts?",
+   "start": 103.316,
+   "end": 158.179
+  },
+  {
+   "name": "step2",
+   "title": "Step 2: elasticity and revenue",
+   "start": 158.179,
+   "end": 219.527
+  },
+  {
+   "name": "step3",
+   "title": "Step 3: who is worse off?",
+   "start": 219.527,
+   "end": 280.647
+  },
+  {
+   "name": "step4",
+   "title": "Step 4: a price ceiling?",
+   "start": 280.647,
+   "end": 335.412
+  },
+  {
+   "name": "verdict",
+   "title": "Weighing it up",
+   "start": 335.412,
+   "end": 384.686
+  },
+  {
+   "name": "mistakes",
+   "title": "Five common mistakes",
+   "start": 384.686,
+   "end": 425.541
+  },
+  {
+   "name": "summary",
+   "title": "Module summary",
+   "start": 425.541,
+   "end": 459.189
+  },
+  {
+   "name": "practice",
+   "title": "Mixed test",
+   "start": 459.189,
+   "end": 593.361
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 593.361,
+   "end": 616.711
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.18,
+   "scene": "intro",
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "t0": 6.24,
+   "t1": 15.72,
+   "scene": "hook",
+   "text": "A storm sweeps through the mango farms overnight. Many trees lose their fruit. Kofi arrives at the market with far fewer mangoes than usual."
+  },
+  {
+   "t0": 16.22,
+   "t1": 32.24,
+   "scene": "hook",
+   "text": "By the afternoon, the price has gone up, and the town is full of questions. How high will the price go? Will Kofi earn more or less? Who's worse off, and by how much? And should the council step in and hold the price down?"
+  },
+  {
+   "t0": 32.74,
+   "t1": 45.41,
+   "scene": "hook",
+   "text": "Good news: you already have every tool you need to answer these questions. In this review, we'll use all four lessons of module one, one after the other, on a single real-looking problem."
+  },
+  {
+   "t0": 46.86,
+   "t1": 49.62,
+   "scene": "objectives",
+   "text": "By the end of this review, you will be able to:"
+  },
+  {
+   "t0": 50.12,
+   "t1": 55.78,
+   "scene": "objectives",
+   "text": "analyse a market shock by deciding which curve shifts, and finding the new equilibrium;"
+  },
+  {
+   "t0": 56.28,
+   "t1": 60.23,
+   "scene": "objectives",
+   "text": "use elasticity to predict what happens to sellers' revenue;"
+  },
+  {
+   "t0": 60.73,
+   "t1": 64.93,
+   "scene": "objectives",
+   "text": "measure who gains and who loses with consumer and producer surplus;"
+  },
+  {
+   "t0": 65.43,
+   "t1": 71.27,
+   "scene": "objectives",
+   "text": "and judge a price control using the whole toolkit. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 72.72,
+   "t1": 76.08,
+   "scene": "toolkit",
+   "text": "Here's your toolkit, one tool from each lesson."
+  },
+  {
+   "t0": 76.58,
+   "t1": 82.41,
+   "scene": "toolkit",
+   "text": "Lesson one, supply and demand, tells us what happens to the price and the quantity."
+  },
+  {
+   "t0": 82.91,
+   "t1": 89.07,
+   "scene": "toolkit",
+   "text": "Lesson two, elasticity, tells us how strongly buyers respond, and so what happens to revenue."
+  },
+  {
+   "t0": 89.57,
+   "t1": 93.99,
+   "scene": "toolkit",
+   "text": "Lesson three, surplus, measures who gains and who loses, in dollars."
+  },
+  {
+   "t0": 94.49,
+   "t1": 102.22,
+   "scene": "toolkit",
+   "text": "And lesson four, price controls, shows what happens when the price isn't allowed to adjust. Let's use them in order."
+  },
+  {
+   "t0": 103.67,
+   "t1": 115.72,
+   "scene": "step1",
+   "text": "Step one: which curve shifts? The storm doesn't change how much people want mangoes. It changes how many mangoes farmers can bring to market. So it's supply that shifts."
+  },
+  {
+   "t0": 116.22,
+   "t1": 123.01,
+   "scene": "step1",
+   "text": "At every price, farmers now offer two hundred kilograms fewer. The supply curve shifts to the left."
+  },
+  {
+   "t0": 123.51,
+   "t1": 139.66,
+   "scene": "step1",
+   "text": "At the old price of three dollars, buyers still want five hundred kilograms, but only three hundred are offered. That shortage pushes the price up, until a new equilibrium is reached at three dollars fifty, with four hundred kilograms a day."
+  },
+  {
+   "t0": 140.16,
+   "t1": 157.08,
+   "scene": "step1",
+   "text": "Notice the language. Supply decreased: the whole curve moved. But demand did not change. Buyers simply moved along the same demand curve, so the quantity demanded fell. Mixing up demand and quantity demanded is the most common mistake in this module."
+  },
+  {
+   "t0": 158.53,
+   "t1": 167.49,
+   "scene": "step2",
+   "text": "Step two: will Kofi and the other sellers earn more? The price went up, so it's tempting to say yes. Let's check with elasticity."
+  },
+  {
+   "t0": 167.99,
+   "t1": 177.78,
+   "scene": "step2",
+   "text": "Use the midpoint method. The quantity fell by one hundred kilograms. Divide by the average quantity, four hundred and fifty: that's about twenty two percent."
+  },
+  {
+   "t0": 178.28,
+   "t1": 185.47,
+   "scene": "step2",
+   "text": "The price rose by fifty cents. Divide by the average price, three dollars twenty five: about fifteen percent."
+  },
+  {
+   "t0": 185.97,
+   "t1": 196.61,
+   "scene": "step2",
+   "text": "Twenty two percent, divided by fifteen percent, gives an elasticity of about one point four four. That's greater than one, so demand is elastic over this range."
+  },
+  {
+   "t0": 197.11,
+   "t1": 218.43,
+   "scene": "step2",
+   "text": "And the total revenue test tells us what that means. With elastic demand, a higher price reduces revenue. Before the storm, sellers earned three dollars times five hundred: fifteen hundred dollars a day. Now it's three fifty times four hundred: fourteen hundred dollars. The price went up, and revenue went down."
+  },
+  {
+   "t0": 219.88,
+   "t1": 226.21,
+   "scene": "step3",
+   "text": "Step three: who is worse off, and by how much? Let's measure surplus before and after."
+  },
+  {
+   "t0": 226.71,
+   "t1": 234.61,
+   "scene": "step3",
+   "text": "Before the storm, consumer surplus and producer surplus were each six hundred and twenty five dollars a day: twelve hundred and fifty in total."
+  },
+  {
+   "t0": 235.11,
+   "t1": 253.48,
+   "scene": "step3",
+   "text": "After the storm, consumer surplus is one half, times four hundred, times five fifty minus three fifty: four hundred dollars. The new supply curve meets the price axis at one dollar fifty, so producer surplus is one half, times four hundred, times two dollars: also four hundred."
+  },
+  {
+   "t0": 253.98,
+   "t1": 261.87,
+   "scene": "step3",
+   "text": "Total surplus falls from twelve hundred and fifty, to eight hundred dollars a day. Both buyers and sellers are worse off."
+  },
+  {
+   "t0": 262.37,
+   "t1": 279.55,
+   "scene": "step3",
+   "text": "Here's a subtle point. This loss is not a deadweight loss. The storm made mangoes more costly to supply. Given those new costs, the market still trades exactly the efficient quantity. The economy is poorer, but the market is still doing its job."
+  },
+  {
+   "t0": 281.0,
+   "t1": 288.42,
+   "scene": "step4",
+   "text": "Step four: the council is under pressure, and proposes a price ceiling at the old price, three dollars. Is it binding?"
+  },
+  {
+   "t0": 288.92,
+   "t1": 303.38,
+   "scene": "step4",
+   "text": "Yes. The new equilibrium price is three fifty, and three dollars is below it. At three dollars, buyers want five hundred kilograms, but sellers offer only three hundred. That's a shortage of two hundred kilograms a day."
+  },
+  {
+   "t0": 303.88,
+   "t1": 314.77,
+   "scene": "step4",
+   "text": "The short side decides, so three hundred kilograms are traded. At three hundred kilograms, the demand curve is at four dollars, and the new supply curve is at three dollars."
+  },
+  {
+   "t0": 315.27,
+   "t1": 334.31,
+   "scene": "step4",
+   "text": "Consumer surplus becomes a triangle worth two hundred and twenty five, plus a rectangle worth three hundred: five hundred and twenty five dollars. Producer surplus falls to two hundred and twenty five. Total surplus is seven hundred and fifty, so the ceiling adds a deadweight loss of fifty dollars a day."
+  },
+  {
+   "t0": 335.76,
+   "t1": 346.42,
+   "scene": "verdict",
+   "text": "So what should the council weigh up? The ceiling helps buyers who manage to get mangoes: consumer surplus rises by one hundred and twenty five dollars a day."
+  },
+  {
+   "t0": 346.92,
+   "t1": 363.08,
+   "scene": "verdict",
+   "text": "But sellers, who were already hit by the storm, lose another one hundred and seventy five. Fifty dollars a day of value disappears. And two hundred kilograms of demand go unmet, so queues and under the counter sales are likely."
+  },
+  {
+   "t0": 363.58,
+   "t1": 383.59,
+   "scene": "verdict",
+   "text": "The model can't tell the council whether that's worth it. That's a question of values, such as how much weight to give to struggling families, or to struggling farmers. Other tools exist too, like direct help for households, or help for farmers to replant. But the model makes the trade off clear, and puts numbers on it."
+  },
+  {
+   "t0": 385.04,
+   "t1": 389.56,
+   "scene": "mistakes",
+   "text": "Before the test, here are the five most common mistakes in this module."
+  },
+  {
+   "t0": 390.06,
+   "t1": 397.54,
+   "scene": "mistakes",
+   "text": "One. Confusing a change in demand, a shift of the curve, with a change in quantity demanded, a movement along it."
+  },
+  {
+   "t0": 398.04,
+   "t1": 404.37,
+   "scene": "mistakes",
+   "text": "Two. Assuming a higher price always means more revenue. It depends on elasticity."
+  },
+  {
+   "t0": 404.87,
+   "t1": 410.23,
+   "scene": "mistakes",
+   "text": "Three. Mixing up the two meanings of surplus: unsold goods, and gains from trade."
+  },
+  {
+   "t0": 410.73,
+   "t1": 418.03,
+   "scene": "mistakes",
+   "text": "Four. Using the long side of the market under a price control. The quantity traded is always the smaller one."
+  },
+  {
+   "t0": 418.53,
+   "t1": 424.44,
+   "scene": "mistakes",
+   "text": "And five. Treating deadweight loss as money someone receives. Nobody receives it."
+  },
+  {
+   "t0": 425.89,
+   "t1": 428.35,
+   "scene": "summary",
+   "text": "Let's recap the module in one picture."
+  },
+  {
+   "t0": 428.85,
+   "t1": 434.13,
+   "scene": "summary",
+   "text": "Supply and demand find the price and quantity, and tell us which curve a shock moves."
+  },
+  {
+   "t0": 434.63,
+   "t1": 440.56,
+   "scene": "summary",
+   "text": "Elasticity tells us how strongly quantities respond, and whether revenue rises or falls."
+  },
+  {
+   "t0": 441.06,
+   "t1": 445.84,
+   "scene": "summary",
+   "text": "Consumer and producer surplus measure who gains and who loses, in dollars."
+  },
+  {
+   "t0": 446.34,
+   "t1": 452.01,
+   "scene": "summary",
+   "text": "Price controls create shortages or surpluses, transfers, and deadweight losses."
+  },
+  {
+   "t0": 452.51,
+   "t1": 458.09,
+   "scene": "summary",
+   "text": "Together, they turn a messy real-world event into clear, checkable answers."
+  },
+  {
+   "t0": 459.54,
+   "t1": 466.42,
+   "scene": "practice",
+   "text": "Now, a short mixed test. Pause whenever you need more time. The full module test is in the workbook."
+  },
+  {
+   "t0": 466.92,
+   "t1": 476.51,
+   "scene": "practice",
+   "text": "Question one. A new study finds that mangoes are very good for your health. Which curve shifts, which way, and what happens to the price and quantity?"
+  },
+  {
+   "t0": 484.01,
+   "t1": 489.18,
+   "scene": "practice",
+   "text": "Demand shifts to the right. The equilibrium price and quantity both rise."
+  },
+  {
+   "t0": 489.68,
+   "t1": 501.33,
+   "scene": "practice",
+   "text": "Question two. The price of bus tickets rises by ten percent, and the number of tickets bought falls by five percent. What is the elasticity, and what happens to revenue?"
+  },
+  {
+   "t0": 509.83,
+   "t1": 516.84,
+   "scene": "practice",
+   "text": "Five, divided by ten, is zero point five. Demand is inelastic, so revenue rises."
+  },
+  {
+   "t0": 517.34,
+   "t1": 524.99,
+   "scene": "practice",
+   "text": "Question three. After the storm, the council considers a price floor of three dollars, instead of a ceiling. What would it do?"
+  },
+  {
+   "t0": 532.49,
+   "t1": 538.37,
+   "scene": "practice",
+   "text": "Nothing. The equilibrium price is three fifty, above the floor, so the floor isn't binding."
+  },
+  {
+   "t0": 538.87,
+   "t1": 545.86,
+   "scene": "practice",
+   "text": "Question four. Before the storm, what was total surplus in the mango market, and why was it the largest possible?"
+  },
+  {
+   "t0": 554.36,
+   "t1": 565.17,
+   "scene": "practice",
+   "text": "Twelve hundred and fifty dollars a day. At the equilibrium quantity, every kilogram worth more to a buyer than it costs a seller is traded, and no other kilogram is."
+  },
+  {
+   "t0": 565.67,
+   "t1": 575.04,
+   "scene": "practice",
+   "text": "Question five. True or false: after the storm, the fall in total surplus from twelve hundred and fifty to eight hundred dollars is a deadweight loss."
+  },
+  {
+   "t0": 582.54,
+   "t1": 592.26,
+   "scene": "practice",
+   "text": "False. The storm raised the cost of supplying mangoes. Without a price control, the market still trades the efficient quantity, given those new costs."
+  },
+  {
+   "t0": 593.71,
+   "t1": 605.83,
+   "scene": "outro",
+   "text": "Congratulations. You've completed module one. You can now take a real market event, and work out what happens, how strongly, who gains, who loses, and what any price control would cost."
+  },
+  {
+   "t0": 606.33,
+   "t1": 609.57,
+   "scene": "outro",
+   "text": "Next in Principles of Economics: module two."
+  },
+  {
+   "t0": 610.07,
+   "t1": 613.81,
+   "scene": "outro",
+   "text": "This is K-Neuron Academy. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A storm hits the farms (0:05)",
+   "t0": 5.885,
+   "text": "A storm sweeps through the mango farms overnight. Many trees lose their fruit. Kofi arrives at the market with far fewer mangoes than usual. By the afternoon, the price has gone up, and the town is full of questions. How high will the price go? Will Kofi earn more or less? Who's worse off, and by how much? And should the council step in and hold the price down? Good news: you already have every tool you need to answer these questions. In this review, we'll use all four lessons of module one, one after the other, on a single real-looking problem."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:46)",
+   "t0": 46.512,
+   "text": "By the end of this review, you will be able to: analyse a market shock by deciding which curve shifts, and finding the new equilibrium; use elasticity to predict what happens to sellers' revenue; measure who gains and who loses with consumer and producer surplus; and judge a price control using the whole toolkit. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:toolkit",
+   "kind": "video",
+   "title": "Video, Your toolkit (1:12)",
+   "t0": 72.369,
+   "text": "Here's your toolkit, one tool from each lesson. Lesson one, supply and demand, tells us what happens to the price and the quantity. Lesson two, elasticity, tells us how strongly buyers respond, and so what happens to revenue. Lesson three, surplus, measures who gains and who loses, in dollars. And lesson four, price controls, shows what happens when the price isn't allowed to adjust. Let's use them in order."
+  },
+  {
+   "id": "video:step1",
+   "kind": "video",
+   "title": "Video, Step 1: which curve shifts? (1:43)",
+   "t0": 103.316,
+   "text": "Step one: which curve shifts? The storm doesn't change how much people want mangoes. It changes how many mangoes farmers can bring to market. So it's supply that shifts. At every price, farmers now offer two hundred kilograms fewer. The supply curve shifts to the left. At the old price of three dollars, buyers still want five hundred kilograms, but only three hundred are offered. That shortage pushes the price up, until a new equilibrium is reached at three dollars fifty, with four hundred kilograms a day. Notice the language. Supply decreased: the whole curve moved. But demand did not change. Buyers simply moved along the same demand curve, so the quantity demanded fell. Mixing up demand and quantity demanded is the most common mistake in this module."
+  },
+  {
+   "id": "video:step2",
+   "kind": "video",
+   "title": "Video, Step 2: elasticity and revenue (2:38)",
+   "t0": 158.179,
+   "text": "Step two: will Kofi and the other sellers earn more? The price went up, so it's tempting to say yes. Let's check with elasticity. Use the midpoint method. The quantity fell by one hundred kilograms. Divide by the average quantity, four hundred and fifty: that's about twenty two percent. The price rose by fifty cents. Divide by the average price, three dollars twenty five: about fifteen percent. Twenty two percent, divided by fifteen percent, gives an elasticity of about one point four four. That's greater than one, so demand is elastic over this range. And the total revenue test tells us what that means. With elastic demand, a higher price reduces revenue. Before the storm, sellers earned three dollars times five hundred: fifteen hundred dollars a day. Now it's three fifty times four hundred: fourteen hundred dollars. The price went up, and revenue went down."
+  },
+  {
+   "id": "video:step3",
+   "kind": "video",
+   "title": "Video, Step 3: who is worse off? (3:39)",
+   "t0": 219.527,
+   "text": "Step three: who is worse off, and by how much? Let's measure surplus before and after. Before the storm, consumer surplus and producer surplus were each six hundred and twenty five dollars a day: twelve hundred and fifty in total. After the storm, consumer surplus is one half, times four hundred, times five fifty minus three fifty: four hundred dollars. The new supply curve meets the price axis at one dollar fifty, so producer surplus is one half, times four hundred, times two dollars: also four hundred. Total surplus falls from twelve hundred and fifty, to eight hundred dollars a day. Both buyers and sellers are worse off. Here's a subtle point. This loss is not a deadweight loss. The storm made mangoes more costly to supply. Given those new costs, the market still trades exactly the efficient quantity. The economy is poorer, but the market is still doing its job."
+  },
+  {
+   "id": "video:step4",
+   "kind": "video",
+   "title": "Video, Step 4: a price ceiling? (4:40)",
+   "t0": 280.647,
+   "text": "Step four: the council is under pressure, and proposes a price ceiling at the old price, three dollars. Is it binding? Yes. The new equilibrium price is three fifty, and three dollars is below it. At three dollars, buyers want five hundred kilograms, but sellers offer only three hundred. That's a shortage of two hundred kilograms a day. The short side decides, so three hundred kilograms are traded. At three hundred kilograms, the demand curve is at four dollars, and the new supply curve is at three dollars. Consumer surplus becomes a triangle worth two hundred and twenty five, plus a rectangle worth three hundred: five hundred and twenty five dollars. Producer surplus falls to two hundred and twenty five. Total surplus is seven hundred and fifty, so the ceiling adds a deadweight loss of fifty dollars a day."
+  },
+  {
+   "id": "video:verdict",
+   "kind": "video",
+   "title": "Video, Weighing it up (5:35)",
+   "t0": 335.412,
+   "text": "So what should the council weigh up? The ceiling helps buyers who manage to get mangoes: consumer surplus rises by one hundred and twenty five dollars a day. But sellers, who were already hit by the storm, lose another one hundred and seventy five. Fifty dollars a day of value disappears. And two hundred kilograms of demand go unmet, so queues and under the counter sales are likely. The model can't tell the council whether that's worth it. That's a question of values, such as how much weight to give to struggling families, or to struggling farmers. Other tools exist too, like direct help for households, or help for farmers to replant. But the model makes the trade off clear, and puts numbers on it."
+  },
+  {
+   "id": "video:mistakes",
+   "kind": "video",
+   "title": "Video, Five common mistakes (6:24)",
+   "t0": 384.686,
+   "text": "Before the test, here are the five most common mistakes in this module. One. Confusing a change in demand, a shift of the curve, with a change in quantity demanded, a movement along it. Two. Assuming a higher price always means more revenue. It depends on elasticity. Three. Mixing up the two meanings of surplus: unsold goods, and gains from trade. Four. Using the long side of the market under a price control. The quantity traded is always the smaller one. And five. Treating deadweight loss as money someone receives. Nobody receives it."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Module summary (7:05)",
+   "t0": 425.541,
+   "text": "Let's recap the module in one picture. Supply and demand find the price and quantity, and tell us which curve a shock moves. Elasticity tells us how strongly quantities respond, and whether revenue rises or falls. Consumer and producer surplus measure who gains and who loses, in dollars. Price controls create shortages or surpluses, transfers, and deadweight losses. Together, they turn a messy real-world event into clear, checkable answers."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Mixed test (7:39)",
+   "t0": 459.189,
+   "text": "Now, a short mixed test. Pause whenever you need more time. The full module test is in the workbook. Question one. A new study finds that mangoes are very good for your health. Which curve shifts, which way, and what happens to the price and quantity? Demand shifts to the right. The equilibrium price and quantity both rise. Question two. The price of bus tickets rises by ten percent, and the number of tickets bought falls by five percent. What is the elasticity, and what happens to revenue? Five, divided by ten, is zero point five. Demand is inelastic, so revenue rises. Question three. After the storm, the council considers a price floor of three dollars, instead of a ceiling. What would it do? Nothing. The equilibrium price is three fifty, above the floor, so the floor isn't binding. Question four. Before the storm, what was total surplus in the mango market, and why was it the largest possible? Twelve hundred and fifty dollars a day. At the equilibrium quantity, every kilogram worth more to a buyer than it costs a seller is traded, and no other kilogram is. Question five. True or false: after the storm, the fall in total surplus from twelve hundred and fifty to eight hundred dollars is a deadweight loss. False. The storm raised the cost of supplying mangoes. Without a price control, the market still trades the efficient quantity, given those new costs."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (9:53)",
+   "t0": 593.361,
+   "text": "Congratulations. You've completed module one. You can now take a real market event, and work out what happens, how strongly, who gains, who loses, and what any price control would cost. Next in Principles of Economics: module two. This is K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. A four-step method for any market event",
+   "text": "Module 1 gives you four tools. Used in order, they turn almost any news story about a market into clear, checkable answers. Step 1 (Lesson 1): which curve shifts, which way, and what is the new equilibrium? Step 2 (Lesson 2): how strongly do quantities respond, and what happens to revenue? Step 3 (Lesson 3): who gains and who loses, measured with consumer and producer surplus? Step 4 (Lesson 4): if a government controls the price, does the control bind, and what does it cost? The rest of these notes works through the storm case from the video, then collects the module's key definitions, its most common mistakes and advice for the module test."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Step 1: the storm shifts supply",
+   "text": "A storm destroys fruit on the trees. It does not change how much buyers want mangoes at each price, so demand does not shift. It reduces how much farmers can bring to market at every price, so supply shifts to the left. Before: Qd = 1100 - 200P and Qs = -100 + 200P give $3 and 500 kg. After: Qs' = -300 + 200P (200 kg less at every price). At the old price of $3 buyers want 500 kg but only 300 kg are offered: a shortage of 200 kg, which pushes the price up. New equilibrium: 1100 - 200P = -300 + 200P gives P = $3.50, Q = 400 kg. Language matters: supply decreased (the curve moved); demand did not change; the quantity demanded fell (a movement along the demand curve)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Step 2: elasticity and sellers' revenue",
+   "text": "Midpoint method: %change in quantity = 100 / 450 = 22.2%; %change in price = 0.50 / 3.25 = 15.4%. Elasticity = 1.44, greater than 1, so demand is elastic over this range. Total revenue test: with elastic demand, a higher price reduces revenue. Revenue falls from 3 x 500 = $1,500 to 3.50 x 400 = $1,400 a day. This is why 'a bad harvest is good for farmers' is not a general rule. It holds when demand is inelastic over the relevant range (Lesson 2's bumper-harvest puzzle) and fails when demand is elastic, as here."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Step 3: who is worse off",
+   "text": "Before: consumer surplus = 1/2 x 500 x (5.50 - 3) = $625; producer surplus = 1/2 x 500 x (3 - 0.50) = $625; total $1,250 a day. After: the new supply curve meets the price axis at $1.50. Consumer surplus = 1/2 x 400 x (5.50 - 3.50) = $400; producer surplus = 1/2 x 400 x (3.50 - 1.50) = $400; total $800. Buyers lose $225 and sellers lose $225 a day. This fall is NOT a deadweight loss: supplying mangoes has become more costly, and given those new costs the market still trades exactly the quantity that maximises total surplus. The economy is poorer; the market has not failed."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Step 4: should the council impose a ceiling?",
+   "text": "A ceiling at the old price, $3, is below the new equilibrium price of $3.50, so it binds. At $3: Qd = 500, Qs' = 300, shortage 200 kg; the short side (sellers) decides, so 300 kg are traded. At 300 kg the demand curve is at $4 and the new supply curve at $3. Consumer surplus = 225 + 300 = $525 (up $125); producer surplus = $225 (down $175); deadweight loss $50 a day, at least. The model cannot say whether helping buyers who get mangoes is worth the cost to sellers, the lost surplus and the unmet demand: that involves value judgements. It can list the alternatives to compare (for example direct help for low-income households, or support for farmers to replant) and put numbers on each option's trade-offs."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Key ideas of Module 1 in one place",
+   "text": "Market: buyers and sellers who trade a good. Demand: how much buyers want at each price (law of demand). Supply: how much sellers offer at each price (law of supply). Equilibrium: the price at which quantity demanded equals quantity supplied. Shift vs movement: a change in a non-price factor shifts a curve; a change in the good's own price moves along it. Shortage: quantity demanded exceeds quantity supplied (price tends to rise). Surplus (Lesson 1 meaning): quantity supplied exceeds quantity demanded (price tends to fall). Price elasticity of demand: % change in quantity demanded / % change in price (midpoint method). Elastic > 1, inelastic < 1, unit elastic = 1. Total revenue test: with inelastic demand, price and revenue move together; with elastic demand, in opposite directions. Consumer surplus: willingness to pay minus price; producer surplus: price minus lowest acceptable price; total surplus is largest at a competitive equilibrium (efficiency, not fairness). Price ceiling: legal maximum, binds below equilibrium, shortage. Price floor: legal minimum, binds above equilibrium, surplus. Quantity traded = the short side. Deadweight loss: surplus that disappears because trades worth making do not happen."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Five common mistakes",
+   "text": "1. Saying 'demand fell' when the price rose: the quantity demanded fell; demand (the curve) did not move. 2. Assuming a higher price always means more revenue: it depends on elasticity. 3. Mixing the two meanings of 'surplus': unsold goods versus gains from trade. 4. Using the long side of the market under a price control: the quantity traded is always the smaller of quantity demanded and quantity supplied. 5. Treating deadweight loss as money someone receives: it is value that is never created."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Preparing for the module test",
+   "text": "The module test in the workbook has three sections. Section A: short questions (1-2 marks) drawn from each lesson's question bank. Section B: applied problems (4 marks each), one from each lesson. Section C: one extended answer (8 marks). The marking scheme is in the solutions manual. Show your working: for every calculation write the formula in words, substitute the numbers, then state the answer with units. Draw and label a diagram whenever a question involves a shift, an area or a price control. Suggested time: about 60 minutes. Attempt the whole test before looking at the solutions, then use the lesson numbers on each item to revise what you missed."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: why the storm's loss is not a deadweight loss",
+   "text": "A deadweight loss arises when the quantity traded differs from the quantity at which the value to buyers of the last unit equals its cost to sellers. After the storm the cost of supplying each kilogram is higher (the supply curve is higher), and the market quantity, 400 kg, is exactly where demand meets the new supply curve. Total surplus falls because the economy has lost productive capacity, not because the market has misallocated resources. Policy can redistribute the loss, or help restore capacity, but a price control cannot recover it; it can only add a deadweight loss on top."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: who bears a supply shock depends on elasticity",
+   "text": "In the 200 kg storm, buyers lose $225 of consumer surplus and sellers lose $225 of producer surplus: an equal split, because the demand and supply curves have equally steep slopes here. If demand were steeper (less elastic), the price would rise more and buyers would bear more of the loss; if demand were flatter, sellers would bear more. This links Lessons 2 and 3 and prepares later work on who bears the burden of a tax."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, A one-page concept map",
+   "text": "Event -> which curve? (non-price factor of buyers: demand; of sellers: supply) -> new equilibrium (direction of price and quantity) -> size of the response (elasticity) -> revenue (total revenue test) -> welfare (consumer, producer and total surplus) -> policy (binding test, short side, transfer, deadweight loss) -> judgement (evidence and values). Use this chain as a checklist whenever you analyse a market in the news."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a smaller storm (100 kg)",
+   "text": "Problem: Supply falls to Qs = -200 + 200P. Find the new equilibrium, the elasticity of demand between the two prices, and the change in revenue. Solution: 1100 - 200P = -200 + 200P gives P = $3.25, Q = 450 kg. Midpoint elasticity: (50/475) / (0.25/3.125) = 1.32: elastic. Revenue $1,500 -> $1,462.50: it falls, as the total revenue test predicts for elastic demand."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a demand increase and a storm together",
+   "text": "Problem: Demand rises to Qd' = 1300 - 200P while the storm cuts supply to Qs' = -300 + 200P. Find the new equilibrium and explain the result. Solution: 1300 - 200P = -300 + 200P gives P = $4, Q = 500 kg. Both shocks raise the price, so it rises a lot. The demand increase raises the quantity and the supply decrease lowers it; here they cancel exactly, so the quantity is unchanged. In general, with two shocks, one variable's direction is certain and the other depends on their sizes (Lesson 1)."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: a floor of $4 after the storm",
+   "text": "Problem: After the storm (Qs' = -300 + 200P), farmers ask for a price floor of $4. Does it bind? Find the surplus of mangoes and the deadweight loss. Solution: $4 is above the new equilibrium price $3.50, so it binds. Qs' = 500, Qd = 300: surplus 200 kg; sold 300 kg (short side: buyers). At 300 kg: demand height $4, supply height $3. DWL = 1/2 x 100 x 1 = $50 a day. Consumer surplus $225, producer surplus $525 (from $400 and $400)."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: a gentler ceiling",
+   "text": "Problem: After the storm, the council considers a ceiling of $3.25 instead of $3. Compare it with the $3 ceiling. Solution: At $3.25: Qd = 450, Qs' = 350, shortage 100 kg, traded 350 kg. At 350 kg: demand height $3.75, supply height $3.25; DWL = 1/2 x 50 x 0.50 = $12.50. Compared with the $3 ceiling (shortage 200 kg, DWL $50), the gentler ceiling helps buyers less but loses much less: the closer a ceiling is to the equilibrium price, the smaller its side effects."
+  },
+  {
+   "id": "misc:28",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "demand vs quantity demanded"
+  },
+  {
+   "id": "misc:29",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a higher price does not always raise revenue"
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the storm's fall in total surplus is not a deadweight loss (the market is still efficient given the new costs)"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a ceiling helps only buyers who get the good"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A storm destroys part of the mango harvest. Which curve shifts, and which way? (a) demand, left (b) demand, right (c) supply, left (d) supply, right",
+   "answer": "(c)",
+   "steps": [
+    "The storm changes what sellers can offer at each price."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: after the storm, 'the demand for mangoes fell'.",
+   "answer": "False",
+   "steps": [
+    "Demand did not shift; the quantity demanded fell because the price rose (a movement along the curve)."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A smaller storm cuts supply to Qs = -200 + 200P. Find the new equilibrium price and quantity.",
+   "answer": "$3.25, 450 kg",
+   "steps": [
+    "1100 - 200P = -200 + 200P.",
+    "P = 1300/400 = 3.25; Q = 450."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A larger storm cuts supply to Qs = -400 + 200P. Find the new equilibrium.",
+   "answer": "$3.75, 350 kg",
+   "steps": [
+    "P = 1500/400 = 3.75; Q = 1100 - 200 x 3.75 = 350."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand rises to Qd' = 1300 - 200P at the same time as the storm cuts supply to Qs' = -300 + 200P. Find the new equilibrium and say which change was certain in advance.",
+   "answer": "$4, 500 kg; the price rise was certain",
+   "steps": [
+    "Both shocks push the price up; they push the quantity in opposite directions.",
+    "1300 - 200P = -300 + 200P gives P = 4, Q = 500."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain, using the correct vocabulary, what happened in the mango market after the storm.",
+   "answer": "Supply decreased (the supply curve shifted left); at the old price there was a shortage, so the price rose to $3.50; the quantity demanded fell along the unchanged demand curve to 400 kg.",
+   "steps": [
+    "Shift vs movement; shortage drives the price up."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: when a good's price rises, sellers' total revenue always rises.",
+   "answer": "False",
+   "steps": [
+    "With elastic demand, revenue falls when the price rises."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The bus fare rises by 10% and the number of tickets sold falls by 5%. Find the elasticity and say what happens to revenue.",
+   "answer": "0.5; revenue rises",
+   "steps": [
+    "5 / 10 = 0.5 < 1: inelastic.",
+    "With inelastic demand, price and revenue move together."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "After the 100 kg storm the mango price rises from $3 to $3.25 and the quantity falls from 500 to 450 kg. Find the midpoint elasticity and the change in revenue.",
+   "answer": "1.32; revenue $1,500 -> $1,462.50",
+   "steps": [
+    "(50/475) / (0.25/3.125).",
+    "Elastic, so revenue falls."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "After the 300 kg storm the price rises from $3 to $3.75 and the quantity falls from 500 to 350 kg. Find the midpoint elasticity and the change in revenue.",
+   "answer": "1.59; revenue $1,500 -> $1,312.50",
+   "steps": [
+    "(150/425) / (0.75/3.375).",
+    "Elastic, so revenue falls."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "A farmers' leader says: 'A storm is good news for us: prices go up.' Using elasticity, explain when this is true and when it is false.",
+   "answer": "True only if demand is inelastic over the range of the price rise (revenue rises with price); false if demand is elastic, as in the mango storm, where revenue fell from $1,500 to $1,400. Individual farmers who lost their crop can lose even when total revenue rises.",
+   "steps": [
+    "Total revenue test; distribution across farmers."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "critical thinking",
+   "question": "Why might the same storm raise farmers' revenue in the long run but lower it in the short run, or the other way round? Explain using elasticity.",
+   "answer": "Elasticity changes with time: buyers find substitutes and sellers adjust over time. If demand becomes more elastic in the long run, a lasting price rise loses more buyers, so revenue is more likely to fall; if supply recovers, the price falls back. The answer depends on how elasticities change with time.",
+   "steps": [
+    "Time as a determinant of elasticity (Lesson 2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "After the 200 kg storm (price $3.50, 400 kg), find consumer surplus.",
+   "answer": "$400",
+   "steps": [
+    "1/2 x 400 x (5.50 - 3.50)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "After the 200 kg storm, the new supply curve meets the price axis at $1.50. Find producer surplus and total surplus.",
+   "answer": "PS $400; total $800",
+   "steps": [
+    "1/2 x 400 x (3.50 - 1.50) = 400.",
+    "400 + 400 = 800."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "By how much do buyers and sellers each lose from the 200 kg storm?",
+   "answer": "buyers $225; sellers $225",
+   "steps": [
+    "CS 625 -> 400; PS 625 -> 400."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "For the 100 kg storm (Qs = -200 + 200P), find consumer, producer and total surplus.",
+   "answer": "CS $506.25, PS $506.25, total $1,012.50",
+   "steps": [
+    "Equilibrium $3.25, 450 kg; supply meets the price axis at $1.",
+    "CS = 1/2 x 450 x (5.50 - 3.25); PS = 1/2 x 450 x (3.25 - 1)."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain why the fall in total surplus after the storm is not a deadweight loss.",
+   "answer": "The storm raised the cost of supply; given the new costs the market trades the quantity where value to buyers equals cost to sellers, so no trade worth making is missed. The loss is a loss of productive capacity, not a market failure.",
+   "steps": [
+    "Compare with the ceiling, which does create a deadweight loss."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Demand rises to Qd' = 1300 - 200P with the original supply. Find the new producer surplus.",
+   "answer": "$900",
+   "steps": [
+    "Equilibrium $3.50, 600 kg.",
+    "PS = 1/2 x 600 x (3.5 - 0.50) = 900."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: after the storm, a price floor of $3 would have no effect.",
+   "answer": "True",
+   "steps": [
+    "The equilibrium price is $3.50, above the floor."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "After the storm, the council sets a ceiling of $3. Find the shortage, the quantity traded and the deadweight loss.",
+   "answer": "shortage 200 kg; traded 300 kg; DWL $50",
+   "steps": [
+    "Qd(3) = 500; Qs'(3) = 300.",
+    "DWL = 1/2 x 100 x (4 - 3)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "After the storm, the council considers a ceiling of $3.25 instead. Find the shortage and the deadweight loss.",
+   "answer": "shortage 100 kg; DWL $12.50",
+   "steps": [
+    "Qd = 450, Qs' = 350.",
+    "At 350 kg: value 3.75, cost 3.25; 1/2 x 50 x 0.5."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "After the storm, farmers ask for a floor of $4. Find the surplus of mangoes, the quantity sold and the deadweight loss.",
+   "answer": "surplus 200 kg; sold 300 kg; DWL $50",
+   "steps": [
+    "Qs' = 500, Qd = 300.",
+    "DWL = 1/2 x 100 x (4 - 3)."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 250 words, advise the council whether to impose the $3 ceiling after the storm. Use all four tools, give numbers, and separate evidence from value judgements.",
+   "answer": "Marking points: supply shift and new equilibrium ($3.50, 400 kg); elasticity and revenue (1.44; $1,500 -> $1,400); surplus before/after (1,250 -> 800, not a DWL); ceiling binds: shortage 200, traded 300, CS +125, PS -175, DWL 50; side effects (queues, informal sales); value judgement made explicit; at least one alternative policy considered.",
+   "steps": [
+    "1 mark each for the seven marking points, 1 for clarity (max 8)."
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "critical thinking",
+   "question": "Suggest one alternative to a price ceiling that could help low-income households after the storm, and compare it with the ceiling using the Module 1 tools.",
+   "answer": "Example: a temporary cash transfer or voucher for low-income households. It lets the price clear the market (no shortage, no deadweight loss from a control) while supporting those most affected; costs fall on taxpayers, and demand may rise slightly, raising the price a little. Any well-argued alternative with a fair comparison earns credit.",
+   "steps": [
+    "Compare shortage, deadweight loss, who pays, who benefits."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Welcome to Module 1 Review (Markets, Demand and Supply)! I'm your AI tutor for this lesson. Ask me anything as you go: I can explain an idea from first principles, walk through a worked example or test your understanding with practice questions. Let's get started.",
+  "audio": "welcome.mp3"
+ }
+}
