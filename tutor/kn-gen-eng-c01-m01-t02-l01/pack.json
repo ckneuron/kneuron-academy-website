@@ -1,6 +1,6 @@
 {
  "pack_version": 1,
- "built": "2026-11-30T15:27:27",
+ "built": "2026-11-30T17:27:33",
  "code": "KN-GEN-ENG-C01-M01-T02-L01",
  "title": "Nouns in Depth (Countable and Uncountable Nouns)",
  "video_title": "Countable and Uncountable Nouns Explained Simply | many or much? | English Grammar for Beginners",
@@ -88,73 +88,73 @@
    "name": "tests",
    "title": "Three quick tests",
    "start": 224.621,
-   "end": 263.097
+   "end": 263.95
   },
   {
    "name": "plurals",
    "title": "Making plurals",
-   "start": 263.097,
-   "end": 317.179
+   "start": 263.95,
+   "end": 318.032
   },
   {
    "name": "irregular",
    "title": "Irregular plurals",
-   "start": 317.179,
-   "end": 348.231
+   "start": 318.032,
+   "end": 349.084
   },
   {
    "name": "partners",
    "title": "a / an and the verb",
-   "start": 348.231,
-   "end": 393.352
+   "start": 349.084,
+   "end": 394.205
   },
   {
    "name": "quantity",
    "title": "many, much, a few, a little",
-   "start": 393.352,
-   "end": 436.128
+   "start": 394.205,
+   "end": 436.838
   },
   {
    "name": "units",
    "title": "Counting the uncountable",
-   "start": 436.128,
-   "end": 469.933
+   "start": 436.838,
+   "end": 470.643
   },
   {
    "name": "both",
    "title": "Nouns that can be both",
-   "start": 469.933,
-   "end": 508.316
+   "start": 470.643,
+   "end": 509.344
   },
   {
    "name": "mistakes",
    "title": "Common mistakes",
-   "start": 508.316,
-   "end": 537.322
+   "start": 509.344,
+   "end": 538.35
   },
   {
    "name": "together",
    "title": "Putting it together",
-   "start": 537.322,
-   "end": 568.376
+   "start": 538.35,
+   "end": 568.703
   },
   {
    "name": "summary",
    "title": "Summary",
-   "start": 568.376,
-   "end": 601.326
+   "start": 568.703,
+   "end": 601.654
   },
   {
    "name": "practice",
    "title": "Check your understanding",
-   "start": 601.326,
-   "end": 685.463
+   "start": 601.654,
+   "end": 685.79
   },
   {
    "name": "outro",
    "title": "Outro",
-   "start": 685.463,
-   "end": 710.198
+   "start": 685.79,
+   "end": 709.954
   }
  ],
  "transcript": [
@@ -328,355 +328,355 @@
   },
   {
    "t0": 241.9,
-   "t1": 247.63,
+   "t1": 248.49,
    "scene": "tests",
    "text": "Test three: can you put a, or an, in front of it? A chair, yes. A furniture? No."
   },
   {
-   "t0": 248.13,
-   "t1": 262.0,
+   "t0": 248.99,
+   "t1": 262.85,
    "scene": "tests",
    "text": "Chair passes all three tests, so chair is countable. Furniture fails all three, so furniture is uncountable. If you're not sure, a good learner's dictionary marks every noun with a C for countable, or a U for uncountable."
   },
   {
-   "t0": 263.45,
-   "t1": 273.88,
+   "t0": 264.3,
+   "t1": 274.73,
    "scene": "plurals",
    "text": "Now let's make plurals. Remember, only countable nouns have them. For most nouns, just add the letter S. Book, books. Car, cars. Apple, apples."
   },
   {
-   "t0": 274.38,
-   "t1": 290.19,
+   "t0": 275.23,
+   "t1": 291.05,
    "scene": "plurals",
    "text": "When a noun ends in S, S H, C H, or X, add E S. Bus, buses. Dish, dishes. Watch, watches. Box, boxes. The extra E S adds a small extra sound, so it's easier to say."
   },
   {
-   "t0": 290.69,
-   "t1": 303.67,
+   "t0": 291.55,
+   "t1": 304.52,
    "scene": "plurals",
    "text": "When a noun ends in a consonant plus Y, change the Y to I, and add E S. City, cities. Baby, babies. But after a vowel, just add S. Boy, boys. Day, days."
   },
   {
-   "t0": 304.17,
-   "t1": 316.08,
+   "t0": 305.02,
+   "t1": 316.93,
    "scene": "plurals",
    "text": "Many nouns ending in F or F E change to V E S. Knife, knives. Leaf, leaves. Wife, wives. But not all of them: roof, roofs."
   },
   {
-   "t0": 317.53,
-   "t1": 323.52,
+   "t0": 318.38,
+   "t1": 324.38,
    "scene": "irregular",
    "text": "Some very common nouns break the rules. They're called irregular plurals, and you simply need to learn them."
   },
   {
-   "t0": 324.02,
-   "t1": 329.03,
+   "t0": 324.88,
+   "t1": 329.88,
    "scene": "irregular",
    "text": "Child, children. Man, men. Woman, women. Person, people."
   },
   {
-   "t0": 329.53,
-   "t1": 333.0,
+   "t0": 330.38,
+   "t1": 333.85,
    "scene": "irregular",
    "text": "Foot, feet. Tooth, teeth. Mouse, mice."
   },
   {
-   "t0": 333.5,
-   "t1": 339.92,
+   "t0": 334.35,
+   "t1": 340.78,
    "scene": "irregular",
    "text": "And a few nouns stay the same in the plural: one sheep, two sheep. One fish, three fish."
   },
   {
-   "t0": 340.42,
-   "t1": 347.13,
+   "t0": 341.28,
+   "t1": 347.98,
    "scene": "irregular",
    "text": "Here's a common mistake. People is already plural. So we say, the people are friendly, not the people is friendly."
   },
   {
-   "t0": 348.58,
-   "t1": 356.6,
+   "t0": 349.43,
+   "t1": 357.45,
    "scene": "partners",
    "text": "Now the most useful part. Countable and uncountable nouns go with different partner words. Let's start with a, an and verbs."
   },
   {
-   "t0": 357.1,
-   "t1": 366.66,
+   "t0": 357.95,
+   "t1": 367.52,
    "scene": "partners",
    "text": "A and an mean one. So we use them only with singular countable nouns. A chair. An egg. An idea. Never a rice, or an advice."
   },
   {
-   "t0": 367.16,
-   "t1": 375.19,
+   "t0": 368.02,
+   "t1": 376.04,
    "scene": "partners",
    "text": "Use an before a vowel sound: an apple, an hour. Use a before a consonant sound: a book, a university."
   },
   {
-   "t0": 375.69,
-   "t1": 383.15,
+   "t0": 376.54,
+   "t1": 384.0,
    "scene": "partners",
    "text": "Uncountable nouns take a singular verb. Say, the water is cold. The information is useful. My luggage is heavy."
   },
   {
-   "t0": 383.65,
-   "t1": 392.25,
+   "t0": 384.5,
+   "t1": 393.11,
    "scene": "partners",
    "text": "And here's a trap. News ends in S, but it's uncountable, and it takes a singular verb. The news is good. Not the news are good."
   },
   {
-   "t0": 393.7,
-   "t1": 397.68,
+   "t0": 394.56,
+   "t1": 398.45,
    "scene": "quantity",
    "text": "Next, words for amounts. Here, the two groups really split."
   },
   {
-   "t0": 398.18,
-   "t1": 407.21,
+   "t0": 398.95,
+   "t1": 407.99,
    "scene": "quantity",
    "text": "With countable nouns, ask, how many? How many apples? How many students? Answer with many, or a few. Many books. A few friends."
   },
   {
-   "t0": 407.71,
-   "t1": 416.36,
+   "t0": 408.49,
+   "t1": 417.13,
    "scene": "quantity",
    "text": "With uncountable nouns, ask, how much? How much rice? How much time? Answer with much, or a little. Not much money. A little sugar."
   },
   {
-   "t0": 416.86,
-   "t1": 426.7,
+   "t0": 417.63,
+   "t1": 427.47,
    "scene": "quantity",
    "text": "In everyday speech, much is most common in questions, and in sentences with not. In positive sentences, we usually say, a lot of. We have a lot of rice."
   },
   {
-   "t0": 427.2,
-   "t1": 435.03,
+   "t0": 427.97,
+   "t1": 435.74,
    "scene": "quantity",
    "text": "Good news: a lot of, and some, work with both groups. A lot of apples. A lot of rice. Some eggs. Some milk."
   },
   {
-   "t0": 436.48,
-   "t1": 442.66,
+   "t0": 437.19,
+   "t1": 443.37,
    "scene": "units",
    "text": "So can we ever count uncountable things? Yes, we can. We count containers, or pieces, instead."
   },
   {
-   "t0": 443.16,
-   "t1": 450.01,
+   "t0": 443.87,
+   "t1": 450.72,
    "scene": "units",
    "text": "A glass of water. Two glasses of water. A cup of coffee. A bag of rice. A loaf of bread. A slice of cake."
   },
   {
-   "t0": 450.51,
-   "t1": 457.31,
+   "t0": 451.22,
+   "t1": 458.02,
    "scene": "units",
    "text": "For ideas and groups, use piece. A piece of advice. A piece of information. Two pieces of furniture."
   },
   {
-   "t0": 457.81,
-   "t1": 468.83,
+   "t0": 458.52,
+   "t1": 469.54,
    "scene": "units",
    "text": "Look closely at what changes. The unit word becomes plural: two glasses, three pieces. The uncountable noun stays the same. Two glasses of water, never two glasses of waters."
   },
   {
-   "t0": 470.28,
-   "t1": 475.54,
+   "t0": 470.99,
+   "t1": 476.25,
    "scene": "both",
    "text": "One more surprise. Some nouns can be countable or uncountable, and the meaning changes."
   },
   {
-   "t0": 476.04,
-   "t1": 483.23,
+   "t0": 476.75,
+   "t1": 484.25,
    "scene": "both",
    "text": "Coffee, uncountable, is the drink itself. I like coffee. But in a cafe, two coffees means two cups of coffee."
   },
   {
-   "t0": 483.73,
-   "t1": 489.4,
+   "t0": 484.75,
+   "t1": 490.43,
    "scene": "both",
    "text": "Chicken, uncountable, is the meat on your plate. A chicken, countable, is the living bird."
   },
   {
-   "t0": 489.9,
-   "t1": 500.45,
+   "t0": 490.93,
+   "t1": 501.48,
    "scene": "both",
    "text": "Paper is the material. A paper is a newspaper. Time is uncountable: I don't have much time. But three times means three occasions: I've been there three times."
   },
   {
-   "t0": 500.95,
-   "t1": 507.22,
+   "t0": 501.98,
+   "t1": 508.24,
    "scene": "both",
    "text": "So once again, look at the sentence. The job a word does, and the meaning it has, can change."
   },
   {
-   "t0": 508.67,
-   "t1": 511.95,
+   "t0": 509.69,
+   "t1": 512.98,
    "scene": "mistakes",
    "text": "Let's fix the most common mistakes learners make with these nouns."
   },
   {
-   "t0": 512.45,
-   "t1": 518.38,
+   "t0": 513.48,
+   "t1": 519.4,
    "scene": "mistakes",
    "text": "Can you give me some informations? Wrong. Information is uncountable. Say: some information."
   },
   {
-   "t0": 518.88,
-   "t1": 523.29,
+   "t0": 519.9,
+   "t1": 524.32,
    "scene": "mistakes",
    "text": "She gave me an advice. Wrong. Say: some advice, or a piece of advice."
   },
   {
-   "t0": 523.79,
-   "t1": 530.51,
+   "t0": 524.82,
+   "t1": 531.54,
    "scene": "mistakes",
    "text": "We bought new furnitures. Wrong. Say: new furniture. The same goes for luggage, homework and equipment."
   },
   {
-   "t0": 531.01,
-   "t1": 536.22,
+   "t0": 532.04,
+   "t1": 537.25,
    "scene": "mistakes",
    "text": "How much apples do you need? Wrong. Apples are countable, so say: how many apples?"
   },
   {
-   "t0": 537.67,
-   "t1": 541.82,
+   "t0": 538.7,
+   "t1": 542.85,
    "scene": "together",
    "text": "Let's put it all together. Here's the shopping list again, written correctly."
   },
   {
-   "t0": 542.32,
-   "t1": 547.01,
+   "t0": 543.35,
+   "t1": 548.03,
    "scene": "together",
    "text": "Three apples, and two bananas: countable, so we use numbers, and the plural."
   },
   {
-   "t0": 547.51,
-   "t1": 553.06,
+   "t0": 548.53,
+   "t1": 554.09,
    "scene": "together",
    "text": "Rice and milk are uncountable. So we count containers: two bags of rice, and a carton of milk."
   },
   {
-   "t0": 553.56,
-   "t1": 557.8,
+   "t0": 554.59,
+   "t1": 558.83,
    "scene": "together",
    "text": "And bread is uncountable too, so not a bread, but a loaf of bread."
   },
   {
-   "t0": 558.3,
-   "t1": 567.28,
+   "t0": 559.33,
+   "t1": 567.6,
    "scene": "together",
    "text": "Finally, the shopkeeper asks two questions. How many apples would you like? How much rice do you need? Many with apples. Much with rice."
   },
   {
-   "t0": 568.73,
-   "t1": 569.57,
+   "t0": 569.05,
+   "t1": 569.89,
    "scene": "summary",
    "text": "Let's recap."
   },
   {
-   "t0": 570.07,
-   "t1": 574.56,
+   "t0": 570.39,
+   "t1": 574.89,
    "scene": "summary",
    "text": "Countable nouns are separate things we can count. They have a singular and a plural."
   },
   {
-   "t0": 575.06,
-   "t1": 581.51,
+   "t0": 575.39,
+   "t1": 581.84,
    "scene": "summary",
    "text": "Uncountable nouns are treated as one mass. No plural, no a or an, and a singular verb."
   },
   {
-   "t0": 582.01,
-   "t1": 588.5,
+   "t0": 582.34,
+   "t1": 588.82,
    "scene": "summary",
    "text": "Most plurals add S or E S. Learn the irregular ones, like children, people, feet and teeth."
   },
   {
-   "t0": 589.0,
-   "t1": 594.44,
+   "t0": 589.32,
+   "t1": 594.77,
    "scene": "summary",
    "text": "Use many and a few with countable nouns. Use much and a little with uncountable nouns."
   },
   {
-   "t0": 594.94,
-   "t1": 600.23,
+   "t0": 595.27,
+   "t1": 600.55,
    "scene": "summary",
    "text": "To count uncountable things, count a unit: a glass of, a bag of, a piece of."
   },
   {
-   "t0": 601.68,
-   "t1": 604.4,
+   "t0": 602.0,
+   "t1": 604.73,
    "scene": "practice",
    "text": "Your turn. Pause the video whenever you need more time."
   },
   {
-   "t0": 604.9,
-   "t1": 609.14,
+   "t0": 605.23,
+   "t1": 609.47,
    "scene": "practice",
    "text": "Question one. Countable or uncountable? Bottle, and milk."
   },
   {
-   "t0": 615.64,
-   "t1": 623.4,
+   "t0": 615.97,
+   "t1": 623.73,
    "scene": "practice",
    "text": "Bottle is countable: one bottle, two bottles. Milk is uncountable: we say some milk, or a bottle of milk."
   },
   {
-   "t0": 623.9,
-   "t1": 628.34,
+   "t0": 624.23,
+   "t1": 628.66,
    "scene": "practice",
    "text": "Question two. What is the plural of box, city, and child?"
   },
   {
-   "t0": 635.84,
-   "t1": 645.97,
+   "t0": 636.16,
+   "t1": 646.3,
    "scene": "practice",
    "text": "Boxes, cities, and children. Box adds E S, city changes Y to I E S, and child is irregular."
   },
   {
-   "t0": 646.47,
-   "t1": 652.28,
+   "t0": 646.8,
+   "t1": 652.61,
    "scene": "practice",
    "text": "Question three. Complete the question with much or many. How, blank, money do you have?"
   },
   {
-   "t0": 658.78,
-   "t1": 663.61,
+   "t0": 659.11,
+   "t1": 663.93,
    "scene": "practice",
    "text": "How much money. Money is uncountable, even though coins and notes are countable."
   },
   {
-   "t0": 664.11,
-   "t1": 669.05,
+   "t0": 664.43,
+   "t1": 669.38,
    "scene": "practice",
    "text": "Question four. Find and correct the mistake. She gave me two good advices."
   },
   {
-   "t0": 676.55,
-   "t1": 684.36,
+   "t0": 676.88,
+   "t1": 684.69,
    "scene": "practice",
    "text": "Advice is uncountable, so it has no plural. Say: she gave me two good pieces of advice. Or simply: she gave me some good advice."
   },
   {
-   "t0": 685.81,
-   "t1": 692.13,
+   "t0": 686.14,
+   "t1": 692.45,
    "scene": "outro",
    "text": "Well done. You can now tell countable from uncountable nouns, make plurals, and choose the right partner words."
   },
   {
-   "t0": 692.63,
-   "t1": 697.78,
+   "t0": 692.95,
+   "t1": 698.1,
    "scene": "outro",
    "text": "Next in English Grammar Foundations: pronouns, the words that stand in for nouns."
   },
   {
-   "t0": 698.28,
-   "t1": 703.82,
+   "t0": 698.6,
+   "t1": 703.58,
    "scene": "outro",
    "text": "For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy."
   },
   {
-   "t0": 704.32,
-   "t1": 707.3,
+   "t0": 704.08,
+   "t1": 707.05,
    "scene": "outro",
    "text": "This is K-Neuron. Knowledge without limits."
   }
@@ -742,77 +742,77 @@
    "id": "video:plurals",
    "kind": "video",
    "title": "Video, Making plurals (4:23)",
-   "t0": 263.097,
+   "t0": 263.95,
    "text": "Now let's make plurals. Remember, only countable nouns have them. For most nouns, just add the letter S. Book, books. Car, cars. Apple, apples. When a noun ends in S, S H, C H, or X, add E S. Bus, buses. Dish, dishes. Watch, watches. Box, boxes. The extra E S adds a small extra sound, so it's easier to say. When a noun ends in a consonant plus Y, change the Y to I, and add E S. City, cities. Baby, babies. But after a vowel, just add S. Boy, boys. Day, days. Many nouns ending in F or F E change to V E S. Knife, knives. Leaf, leaves. Wife, wives. But not all of them: roof, roofs."
   },
   {
    "id": "video:irregular",
    "kind": "video",
-   "title": "Video, Irregular plurals (5:17)",
-   "t0": 317.179,
+   "title": "Video, Irregular plurals (5:18)",
+   "t0": 318.032,
    "text": "Some very common nouns break the rules. They're called irregular plurals, and you simply need to learn them. Child, children. Man, men. Woman, women. Person, people. Foot, feet. Tooth, teeth. Mouse, mice. And a few nouns stay the same in the plural: one sheep, two sheep. One fish, three fish. Here's a common mistake. People is already plural. So we say, the people are friendly, not the people is friendly."
   },
   {
    "id": "video:partners",
    "kind": "video",
-   "title": "Video, a / an and the verb (5:48)",
-   "t0": 348.231,
+   "title": "Video, a / an and the verb (5:49)",
+   "t0": 349.084,
    "text": "Now the most useful part. Countable and uncountable nouns go with different partner words. Let's start with a, an and verbs. A and an mean one. So we use them only with singular countable nouns. A chair. An egg. An idea. Never a rice, or an advice. Use an before a vowel sound: an apple, an hour. Use a before a consonant sound: a book, a university. Uncountable nouns take a singular verb. Say, the water is cold. The information is useful. My luggage is heavy. And here's a trap. News ends in S, but it's uncountable, and it takes a singular verb. The news is good. Not the news are good."
   },
   {
    "id": "video:quantity",
    "kind": "video",
-   "title": "Video, many, much, a few, a little (6:33)",
-   "t0": 393.352,
+   "title": "Video, many, much, a few, a little (6:34)",
+   "t0": 394.205,
    "text": "Next, words for amounts. Here, the two groups really split. With countable nouns, ask, how many? How many apples? How many students? Answer with many, or a few. Many books. A few friends. With uncountable nouns, ask, how much? How much rice? How much time? Answer with much, or a little. Not much money. A little sugar. In everyday speech, much is most common in questions, and in sentences with not. In positive sentences, we usually say, a lot of. We have a lot of rice. Good news: a lot of, and some, work with both groups. A lot of apples. A lot of rice. Some eggs. Some milk."
   },
   {
    "id": "video:units",
    "kind": "video",
    "title": "Video, Counting the uncountable (7:16)",
-   "t0": 436.128,
+   "t0": 436.838,
    "text": "So can we ever count uncountable things? Yes, we can. We count containers, or pieces, instead. A glass of water. Two glasses of water. A cup of coffee. A bag of rice. A loaf of bread. A slice of cake. For ideas and groups, use piece. A piece of advice. A piece of information. Two pieces of furniture. Look closely at what changes. The unit word becomes plural: two glasses, three pieces. The uncountable noun stays the same. Two glasses of water, never two glasses of waters."
   },
   {
    "id": "video:both",
    "kind": "video",
-   "title": "Video, Nouns that can be both (7:49)",
-   "t0": 469.933,
+   "title": "Video, Nouns that can be both (7:50)",
+   "t0": 470.643,
    "text": "One more surprise. Some nouns can be countable or uncountable, and the meaning changes. Coffee, uncountable, is the drink itself. I like coffee. But in a cafe, two coffees means two cups of coffee. Chicken, uncountable, is the meat on your plate. A chicken, countable, is the living bird. Paper is the material. A paper is a newspaper. Time is uncountable: I don't have much time. But three times means three occasions: I've been there three times. So once again, look at the sentence. The job a word does, and the meaning it has, can change."
   },
   {
    "id": "video:mistakes",
    "kind": "video",
-   "title": "Video, Common mistakes (8:28)",
-   "t0": 508.316,
+   "title": "Video, Common mistakes (8:29)",
+   "t0": 509.344,
    "text": "Let's fix the most common mistakes learners make with these nouns. Can you give me some informations? Wrong. Information is uncountable. Say: some information. She gave me an advice. Wrong. Say: some advice, or a piece of advice. We bought new furnitures. Wrong. Say: new furniture. The same goes for luggage, homework and equipment. How much apples do you need? Wrong. Apples are countable, so say: how many apples?"
   },
   {
    "id": "video:together",
    "kind": "video",
-   "title": "Video, Putting it together (8:57)",
-   "t0": 537.322,
+   "title": "Video, Putting it together (8:58)",
+   "t0": 538.35,
    "text": "Let's put it all together. Here's the shopping list again, written correctly. Three apples, and two bananas: countable, so we use numbers, and the plural. Rice and milk are uncountable. So we count containers: two bags of rice, and a carton of milk. And bread is uncountable too, so not a bread, but a loaf of bread. Finally, the shopkeeper asks two questions. How many apples would you like? How much rice do you need? Many with apples. Much with rice."
   },
   {
    "id": "video:summary",
    "kind": "video",
    "title": "Video, Summary (9:28)",
-   "t0": 568.376,
+   "t0": 568.703,
    "text": "Let's recap. Countable nouns are separate things we can count. They have a singular and a plural. Uncountable nouns are treated as one mass. No plural, no a or an, and a singular verb. Most plurals add S or E S. Learn the irregular ones, like children, people, feet and teeth. Use many and a few with countable nouns. Use much and a little with uncountable nouns. To count uncountable things, count a unit: a glass of, a bag of, a piece of."
   },
   {
    "id": "video:practice",
    "kind": "video",
    "title": "Video, Check your understanding (10:01)",
-   "t0": 601.326,
+   "t0": 601.654,
    "text": "Your turn. Pause the video whenever you need more time. Question one. Countable or uncountable? Bottle, and milk. Bottle is countable: one bottle, two bottles. Milk is uncountable: we say some milk, or a bottle of milk. Question two. What is the plural of box, city, and child? Boxes, cities, and children. Box adds E S, city changes Y to I E S, and child is irregular. Question three. Complete the question with much or many. How, blank, money do you have? How much money. Money is uncountable, even though coins and notes are countable. Question four. Find and correct the mistake. She gave me two good advices. Advice is uncountable, so it has no plural. Say: she gave me two good pieces of advice. Or simply: she gave me some good advice."
   },
   {
    "id": "video:outro",
    "kind": "video",
    "title": "Video, Outro (11:25)",
-   "t0": 685.463,
+   "t0": 685.79,
    "text": "Well done. You can now tell countable from uncountable nouns, make plurals, and choose the right partner words. Next in English Grammar Foundations: pronouns, the words that stand in for nouns. For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy. This is K-Neuron. Knowledge without limits."
   },
   {
