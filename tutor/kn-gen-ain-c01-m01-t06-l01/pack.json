@@ -1,0 +1,1291 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T16:27:30",
+ "code": "KN-GEN-AIN-C01-M01-T06-L01",
+ "title": "Module 1 Review: How AI Works, and How to Question It",
+ "video_title": "Should You Trust This AI? 5 Questions to Ask | AI for Beginners, Module 1 Review",
+ "summary": "An advert promises an AI hiring bot that thinks like a human expert, is 98% accurate, writes a personal letter to every applicant and learned from ten years of hiring decisions. This review uses all five lessons of AI Foundations for Everyone Module 1 to test each claim: what AI, machine learning, neural networks and chatbots are and how they fit together; why 98% accuracy can mean finding none of the people you want (recall); why a fluent letter can be wrong; how to check a shortlist for bias group by group; and what never to paste into an AI tool. Ends with five questions for any AI system and a mixed test.",
+ "course": "AI Foundations for Everyone",
+ "module": "What AI is",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how AI, machine learning, neural networks and chatbots fit together, and the learning loop they share (predict, measure the error, adjust, repeat)."
+  },
+  {
+   "id": "O2",
+   "text": "Judge a claim about how well an AI system works: sealed test data, overfitting, and accuracy compared with recall and precision."
+  },
+  {
+   "id": "O3",
+   "text": "Explain what happens inside a neural network (weighted sums, bias, learned weights) and a chatbot (next-token prediction), and why both can be confidently wrong."
+  },
+  {
+   "id": "O4",
+   "text": "Check an AI system for bias (selection rates by group, proxies), privacy (the traffic light) and made-up answers, and say who is responsible for its use."
+  }
+ ],
+ "prerequisites": "All of Module 1: KN-GEN-AIN-C01-M01-T01-L01 to T05-L01 (what AI is; training, testing and errors; neural networks; how chatbots generate text; using AI responsibly).",
+ "next_lesson": "Module 2 of KN-GEN-AIN-C01 (not yet mapped).",
+ "misconceptions": [
+  "a high accuracy figure proves a system works",
+  "an AI 'thinks like a human expert'",
+  "a fluent letter is a true letter",
+  "deleting the group column removes bias",
+  "whatever the advert says to paste is safe to paste"
+ ],
+ "references": "<!-- curated -->\nModule 1 review: the lesson recalls Lessons 1-5 and adds no new external facts. Curated by authoring session B on 30 Nov 2026 from the sources named in lesson.py and in verification.md (the deliver step would otherwise have written only the short header list). Internal record: learner PDFs print no references section.\n- OECD (2024). *Explanatory memorandum on the updated OECD definition of an AI system*. OECD Artificial Intelligence Papers, No. 8. OECD Publishing, Paris. https://www.oecd.org/en/publications/explanatory-memorandum-on-the-updated-oecd-definition-of-an-ai-system_623da898-en.html (input -> works out -> output; simplified in narration, as in Lesson 1).\n- Russell, S. and Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Ch. 1 (what AI is), ch. 19 (learning from examples; training and test data; overfitting), ch. 21 (deep learning), ch. 27 (ethics and safety of AI). https://aima.cs.berkeley.edu/\n- Goodfellow, I., Bengio, Y. and Courville, A. (2016). *Deep Learning*. MIT Press. Ch. 1 (AI > machine learning > representation learning > deep learning), sec. 5.2 (capacity, overfitting), ch. 6 (units as weighted sums plus a bias; back-propagation). https://www.deeplearningbook.org\n- Google for Developers. Machine Learning Crash Course: \"Classification: Accuracy, recall, precision, and related metrics\" (accuracy misleads on imbalanced data; recall). https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall\n- Uniform Guidelines on Employee Selection Procedures (1978), 29 CFR 1607.4(D): a selection rate below four-fifths (80%) of the highest group's rate is generally regarded as evidence of adverse impact (United States; a practical rule of thumb, not a legal definition). https://www.law.cornell.edu/cfr/text/29/1607.4\n- Ji, Z. et al. (2023). Survey of hallucination in natural language generation. *ACM Computing Surveys* 55(12), article 248. doi:10.1145/3571730 (fluent but unsupported content; recalls Lessons 4 and 5).\n- National Institute of Standards and Technology (2023). *Artificial Intelligence Risk Management Framework (AI RMF 1.0)*, NIST AI 100-1. https://doi.org/10.6028/NIST.AI.100-1 (the \"questions for any AI\" checklist echoes its govern / map / measure / manage ideas, simplified).\n- Information Commissioner's Office (UK). Guidance on AI and data protection. https://ico.org.uk (privacy traffic light: share only what is needed; recalls Lesson 5).\n- Lessons 1-5 of this module: see their references.md (OECD; AIMA; Goodfellow et al.; Google MLCC; Rosenblatt 1958; Rumelhart et al. 1986; LeCun et al. 1998; Vaswani et al. 2017; Radford et al. 2019; Brown et al. 2020; Ouyang et al. 2022; Dastin 2018; Buolamwini and Gebru 2018; Mata v. Avianca 2023; OECD AI Principles).\nILLUSTRATIVE (said in the narration and badged on screen): the hiring-bot advert and its five claims; 1,000 applicants with 20 suitable and the lazy bot's 980/1,000 = 98% with recall 0; the",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.684
+  },
+  {
+   "name": "hook",
+   "title": "The advert",
+   "start": 6.684,
+   "end": 38.828
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 38.828,
+   "end": 65.753
+  },
+  {
+   "name": "bigpicture",
+   "title": "The big picture",
+   "start": 65.753,
+   "end": 103.066
+  },
+  {
+   "name": "loop",
+   "title": "One learning loop",
+   "start": 103.066,
+   "end": 133.301
+  },
+  {
+   "name": "expert",
+   "title": "Claim 1: thinks like an expert?",
+   "start": 133.301,
+   "end": 173.069
+  },
+  {
+   "name": "accuracy",
+   "title": "Claim 2: 98% accurate?",
+   "start": 173.069,
+   "end": 220.113
+  },
+  {
+   "name": "letter",
+   "title": "Claim 3: personal letters",
+   "start": 220.113,
+   "end": 256.581
+  },
+  {
+   "name": "fair",
+   "title": "Claim 4: is it fair?",
+   "start": 256.581,
+   "end": 305.423
+  },
+  {
+   "name": "privacy",
+   "title": "Claim 5: what to paste",
+   "start": 305.423,
+   "end": 330.373
+  },
+  {
+   "name": "verdict",
+   "title": "The verdict",
+   "start": 330.373,
+   "end": 356.082
+  },
+  {
+   "name": "questions",
+   "title": "Five questions for any AI",
+   "start": 356.082,
+   "end": 394.846
+  },
+  {
+   "name": "summary",
+   "title": "Module summary",
+   "start": 394.846,
+   "end": 428.91
+  },
+  {
+   "name": "practice",
+   "title": "Mixed test",
+   "start": 428.91,
+   "end": 557.836
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 557.836,
+   "end": 581.015
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.98,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a review of module one."
+  },
+  {
+   "t0": 7.03,
+   "t1": 10.48,
+   "scene": "hook",
+   "text": "Imagine you run a small company, and someone sends you this advert."
+  },
+  {
+   "t0": 10.98,
+   "t1": 16.6,
+   "scene": "hook",
+   "text": "A new AI hiring bot. It thinks like a human expert. It's ninety eight percent accurate."
+  },
+  {
+   "t0": 17.1,
+   "t1": 22.62,
+   "scene": "hook",
+   "text": "It learned from ten years of hiring decisions. And it writes a personal letter to every applicant."
+  },
+  {
+   "t0": 23.12,
+   "t1": 26.73,
+   "scene": "hook",
+   "text": "Applicants just paste in their whole CV, with their ID number."
+  },
+  {
+   "t0": 28.03,
+   "t1": 32.01,
+   "scene": "hook",
+   "text": "Should you buy it? The advert is made up, but claims like these are real."
+  },
+  {
+   "t0": 32.51,
+   "t1": 37.73,
+   "scene": "hook",
+   "text": "Every lesson in module one gave you a question to ask. Today, we'll use all five."
+  },
+  {
+   "t0": 39.18,
+   "t1": 42.11,
+   "scene": "objectives",
+   "text": "By the end of this review, you will be able to:"
+  },
+  {
+   "t0": 42.61,
+   "t1": 47.37,
+   "scene": "objectives",
+   "text": "explain how AI, machine learning, neural networks and chatbots fit together;"
+  },
+  {
+   "t0": 47.87,
+   "t1": 50.75,
+   "scene": "objectives",
+   "text": "judge a claim about how well an AI works;"
+  },
+  {
+   "t0": 51.25,
+   "t1": 57.48,
+   "scene": "objectives",
+   "text": "explain what happens inside a neural network and a chatbot, and why they can be confidently wrong;"
+  },
+  {
+   "t0": 57.98,
+   "t1": 64.65,
+   "scene": "objectives",
+   "text": "and check an AI system for bias, privacy and made-up answers. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 66.1,
+   "t1": 70.31,
+   "scene": "bigpicture",
+   "text": "First, the big picture. How do the pieces of module one fit together?"
+  },
+  {
+   "t0": 70.81,
+   "t1": 77.93,
+   "scene": "bigpicture",
+   "text": "Artificial intelligence is the big circle. Any system that takes an input, works something out, and produces an output."
+  },
+  {
+   "t0": 78.43,
+   "t1": 85.25,
+   "scene": "bigpicture",
+   "text": "Inside it is machine learning. Systems that learn patterns from examples, instead of following rules written by hand."
+  },
+  {
+   "t0": 85.75,
+   "t1": 93.81,
+   "scene": "bigpicture",
+   "text": "Inside that are neural networks. Layers of simple neurons, with weights learned from data. Many layers is called deep learning."
+  },
+  {
+   "t0": 94.31,
+   "t1": 101.97,
+   "scene": "bigpicture",
+   "text": "And inside those are chatbots. Very large neural networks, trained to predict the next token: a word, or a piece of a word."
+  },
+  {
+   "t0": 103.42,
+   "t1": 109.38,
+   "scene": "loop",
+   "text": "One loop runs through all of them. Predict. Measure the error. Adjust. Repeat."
+  },
+  {
+   "t0": 109.88,
+   "t1": 115.07,
+   "scene": "loop",
+   "text": "In lesson one, the fruit model went from eleven mistakes, to seven, to three, to none."
+  },
+  {
+   "t0": 115.57,
+   "t1": 120.48,
+   "scene": "loop",
+   "text": "In lesson two, gradient descent made the loss smaller, one step at a time."
+  },
+  {
+   "t0": 120.98,
+   "t1": 125.41,
+   "scene": "loop",
+   "text": "In lesson three, back-propagation worked out how to adjust every weight."
+  },
+  {
+   "t0": 125.91,
+   "t1": 132.2,
+   "scene": "loop",
+   "text": "And in lesson four, a chatbot learned with the same loop, by guessing the next word, billions of times."
+  },
+  {
+   "t0": 133.65,
+   "t1": 137.81,
+   "scene": "expert",
+   "text": "Back to the advert. Claim one: it thinks like a human expert."
+  },
+  {
+   "t0": 138.31,
+   "t1": 146.6,
+   "scene": "expert",
+   "text": "Ask lesson one's question. What goes in, and what comes out? In goes a CV. Out comes a score: shortlist, or not."
+  },
+  {
+   "t0": 147.1,
+   "t1": 155.87,
+   "scene": "expert",
+   "text": "And in between? Lesson three. A neural network. Each neuron multiplies its inputs by weights, adds them up, and adds a bias."
+  },
+  {
+   "t0": 156.37,
+   "t1": 163.42,
+   "scene": "expert",
+   "text": "Nobody typed those weights in. They were learned from examples. The network finds patterns. It doesn't understand people."
+  },
+  {
+   "t0": 163.92,
+   "t1": 171.97,
+   "scene": "expert",
+   "text": "And neural networks are only loosely inspired by the brain. So, a human expert? No. A pattern-finder, made of numbers."
+  },
+  {
+   "t0": 173.42,
+   "t1": 179.99,
+   "scene": "accuracy",
+   "text": "Claim two: ninety eight percent accurate. Lesson two's question: accurate at what, and tested on what?"
+  },
+  {
+   "t0": 180.49,
+   "t1": 185.45,
+   "scene": "accuracy",
+   "text": "Picture a test with a thousand applicants. Only twenty of them are really suitable for the job."
+  },
+  {
+   "t0": 185.95,
+   "t1": 192.59,
+   "scene": "accuracy",
+   "text": "Now take a lazy bot that rejects everyone. It's right about all nine hundred and eighty unsuitable people."
+  },
+  {
+   "t0": 193.09,
+   "t1": 199.6,
+   "scene": "accuracy",
+   "text": "Nine hundred and eighty out of a thousand is ninety eight percent accurate. And it finds none of the twenty people you want."
+  },
+  {
+   "t0": 200.1,
+   "t1": 206.86,
+   "scene": "accuracy",
+   "text": "So ask for the recall. Of the suitable people, how many does it find? The lazy bot's recall is zero."
+  },
+  {
+   "t0": 207.36,
+   "t1": 212.68,
+   "scene": "accuracy",
+   "text": "And ask how it was tested. On sealed test data, that it never saw while it was learning?"
+  },
+  {
+   "t0": 213.18,
+   "t1": 219.01,
+   "scene": "accuracy",
+   "text": "A high score on its own training data can just mean it memorised the answers. That's overfitting."
+  },
+  {
+   "t0": 220.46,
+   "t1": 228.1,
+   "scene": "letter",
+   "text": "Claim three: it writes a personal letter to every applicant. Lesson four's question: is it just predicting likely text?"
+  },
+  {
+   "t0": 228.6,
+   "t1": 231.73,
+   "scene": "letter",
+   "text": "Here's a made-up letter, next to the CV it was written from."
+  },
+  {
+   "t0": 232.23,
+   "t1": 241.16,
+   "scene": "letter",
+   "text": "The letter says five years at Northbank. The CV says three. The letter says a degree in chemistry. The CV says biology."
+  },
+  {
+   "t0": 241.66,
+   "t1": 249.06,
+   "scene": "letter",
+   "text": "A chatbot writes one likely token at a time. Likely-sounding details can be wrong, and it states them just as confidently."
+  },
+  {
+   "t0": 249.56,
+   "t1": 255.48,
+   "scene": "letter",
+   "text": "That's a hallucination. So every letter needs checking against the facts, before anyone sends it."
+  },
+  {
+   "t0": 256.93,
+   "t1": 262.67,
+   "scene": "fair",
+   "text": "Claim four: it learned from ten years of hiring decisions. Lesson five's question: is it fair?"
+  },
+  {
+   "t0": 263.17,
+   "t1": 268.24,
+   "scene": "fair",
+   "text": "If those past decisions were unfair, the bot learns to copy the unfairness, automatically."
+  },
+  {
+   "t0": 268.74,
+   "t1": 273.9,
+   "scene": "fair",
+   "text": "So compare the results for each group. Here's last year's shortlist. The numbers are made up."
+  },
+  {
+   "t0": 274.4,
+   "t1": 279.71,
+   "scene": "fair",
+   "text": "Group A: one hundred and twenty shortlisted, out of four hundred. That's a selection rate of point three."
+  },
+  {
+   "t0": 280.21,
+   "t1": 283.87,
+   "scene": "fair",
+   "text": "Group B: fifteen out of a hundred. That's point one five."
+  },
+  {
+   "t0": 284.37,
+   "t1": 289.76,
+   "scene": "fair",
+   "text": "Smaller divided by bigger. Point one five divided by point three is point five."
+  },
+  {
+   "t0": 290.26,
+   "t1": 297.02,
+   "scene": "fair",
+   "text": "That's far below the rule of thumb of point eight. A warning sign. Look into it before anyone trusts this bot."
+  },
+  {
+   "t0": 297.52,
+   "t1": 304.32,
+   "scene": "fair",
+   "text": "And deleting the group column isn't enough. Proxies, like a postcode or a club, can still carry the bias."
+  },
+  {
+   "t0": 305.77,
+   "t1": 309.79,
+   "scene": "privacy",
+   "text": "Claim five: applicants paste in their whole CV, with their ID number."
+  },
+  {
+   "t0": 310.29,
+   "t1": 314.89,
+   "scene": "privacy",
+   "text": "Use the traffic light from lesson five. An ID number is red. Don't paste it."
+  },
+  {
+   "t0": 315.39,
+   "t1": 321.95,
+   "scene": "privacy",
+   "text": "References often include other people's phone numbers and emails. They can't agree to that. So that's a red light too."
+  },
+  {
+   "t0": 322.45,
+   "t1": 329.27,
+   "scene": "privacy",
+   "text": "The rest of the CV is amber: share only what's needed. And ask where the data goes, and whether it's used for training."
+  },
+  {
+   "t0": 330.72,
+   "t1": 333.71,
+   "scene": "verdict",
+   "text": "So, should you buy the hiring bot? Let's add it up."
+  },
+  {
+   "t0": 334.21,
+   "t1": 341.16,
+   "scene": "verdict",
+   "text": "A human expert? No, a pattern-finder. Ninety eight percent? Meaningless without the recall and a sealed test."
+  },
+  {
+   "t0": 341.66,
+   "t1": 348.06,
+   "scene": "verdict",
+   "text": "The letters need checking. The shortlist needs testing, group by group. And the privacy needs fixing first."
+  },
+  {
+   "t0": 348.56,
+   "t1": 354.98,
+   "scene": "verdict",
+   "text": "Not one claim holds up without checks. And if you use it anyway, people stay responsible for its decisions."
+  },
+  {
+   "t0": 356.43,
+   "t1": 361.66,
+   "scene": "questions",
+   "text": "Here are five questions you can ask about any AI system. One from each lesson."
+  },
+  {
+   "t0": 362.16,
+   "t1": 367.23,
+   "scene": "questions",
+   "text": "One. What goes in, what comes out, and did it learn from examples, or follow rules?"
+  },
+  {
+   "t0": 367.73,
+   "t1": 374.81,
+   "scene": "questions",
+   "text": "Two. How was it tested? On sealed test data? And does it find what matters, or just score well on accuracy?"
+  },
+  {
+   "t0": 375.31,
+   "t1": 380.67,
+   "scene": "questions",
+   "text": "Three. What patterns could it have learned from its data? And who might be missing from that data?"
+  },
+  {
+   "t0": 381.17,
+   "t1": 387.51,
+   "scene": "questions",
+   "text": "Four. Could it be predicting likely-sounding answers? Then check the claims, the numbers and the sources."
+  },
+  {
+   "t0": 388.01,
+   "t1": 393.75,
+   "scene": "questions",
+   "text": "Five. Is it fair to every group? What happens to the data? And who's responsible?"
+  },
+  {
+   "t0": 395.2,
+   "t1": 396.89,
+   "scene": "summary",
+   "text": "Let's recap the whole module."
+  },
+  {
+   "t0": 397.39,
+   "t1": 404.2,
+   "scene": "summary",
+   "text": "An AI system takes an input, works something out, and gives an output. Machine learning learns how from examples."
+  },
+  {
+   "t0": 404.7,
+   "t1": 410.38,
+   "scene": "summary",
+   "text": "Keep the test data sealed. Accuracy can hide what matters, so check recall and precision too."
+  },
+  {
+   "t0": 410.88,
+   "t1": 416.63,
+   "scene": "summary",
+   "text": "A neural network is layers of neurons. Its weights are learned with back-propagation and gradient descent."
+  },
+  {
+   "t0": 417.13,
+   "t1": 421.35,
+   "scene": "summary",
+   "text": "A chatbot predicts the next token. Fluent is not the same as true."
+  },
+  {
+   "t0": 421.85,
+   "t1": 427.81,
+   "scene": "summary",
+   "text": "Check for bias group by group, protect private data, check the answers, and stay responsible."
+  },
+  {
+   "t0": 429.26,
+   "t1": 437.98,
+   "scene": "practice",
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook."
+  },
+  {
+   "t0": 438.48,
+   "t1": 444.6,
+   "scene": "practice",
+   "text": "Question one. Rules, or learning? A calculator adding numbers. A phone recognising your face."
+  },
+  {
+   "t0": 452.1,
+   "t1": 457.53,
+   "scene": "practice",
+   "text": "The calculator follows rules written by hand. Recognising faces is learned from examples."
+  },
+  {
+   "t0": 458.03,
+   "t1": 465.96,
+   "scene": "practice",
+   "text": "Question two. A model scores ninety nine percent on its training data, but only seventy percent on new test data. What's the problem?"
+  },
+  {
+   "t0": 473.46,
+   "t1": 479.56,
+   "scene": "practice",
+   "text": "Overfitting. It memorised its training examples, instead of learning patterns that work on new data."
+  },
+  {
+   "t0": 480.06,
+   "t1": 491.2,
+   "scene": "practice",
+   "text": "Question three. A neuron has two inputs, one and zero. Their weights are two and three. The bias is minus one. What's the total, and does a switch neuron fire?"
+  },
+  {
+   "t0": 499.7,
+   "t1": 506.22,
+   "scene": "practice",
+   "text": "Two times one, plus three times zero, is two. Minus one gives one. That's above zero, so it fires."
+  },
+  {
+   "t0": 506.72,
+   "t1": 516.16,
+   "scene": "practice",
+   "text": "Question four. A chatbot's only next-word options are: sunny, point five. Rainy, point three. And snowy. What's the probability of snowy?"
+  },
+  {
+   "t0": 523.66,
+   "t1": 530.82,
+   "scene": "practice",
+   "text": "Point two. The probabilities always add up to one. One, minus point five, minus point three, is point two."
+  },
+  {
+   "t0": 531.32,
+   "t1": 539.38,
+   "scene": "practice",
+   "text": "Question five. A tool selects fifty out of a hundred people from one group, and thirty five out of a hundred from another. Is that a warning sign?"
+  },
+  {
+   "t0": 547.88,
+   "t1": 556.74,
+   "scene": "practice",
+   "text": "The rates are point five and point three five. Point three five divided by point five is point seven. That's below point eight, so yes, look into it."
+  },
+  {
+   "t0": 558.19,
+   "t1": 565.03,
+   "scene": "outro",
+   "text": "Congratulations. You've finished module one. You can now explain how AI works, and question any claim about it."
+  },
+  {
+   "t0": 565.53,
+   "t1": 568.71,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: module two."
+  },
+  {
+   "t0": 569.21,
+   "t1": 574.83,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 575.33,
+   "t1": 578.12,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a review of module one."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, The advert (0:06)",
+   "t0": 6.684,
+   "text": "Imagine you run a small company, and someone sends you this advert. A new AI hiring bot. It thinks like a human expert. It's ninety eight percent accurate. It learned from ten years of hiring decisions. And it writes a personal letter to every applicant. Applicants just paste in their whole CV, with their ID number. Should you buy it? The advert is made up, but claims like these are real. Every lesson in module one gave you a question to ask. Today, we'll use all five."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:38)",
+   "t0": 38.828,
+   "text": "By the end of this review, you will be able to: explain how AI, machine learning, neural networks and chatbots fit together; judge a claim about how well an AI works; explain what happens inside a neural network and a chatbot, and why they can be confidently wrong; and check an AI system for bias, privacy and made-up answers. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:bigpicture",
+   "kind": "video",
+   "title": "Video, The big picture (1:05)",
+   "t0": 65.753,
+   "text": "First, the big picture. How do the pieces of module one fit together? Artificial intelligence is the big circle. Any system that takes an input, works something out, and produces an output. Inside it is machine learning. Systems that learn patterns from examples, instead of following rules written by hand. Inside that are neural networks. Layers of simple neurons, with weights learned from data. Many layers is called deep learning. And inside those are chatbots. Very large neural networks, trained to predict the next token: a word, or a piece of a word."
+  },
+  {
+   "id": "video:loop",
+   "kind": "video",
+   "title": "Video, One learning loop (1:43)",
+   "t0": 103.066,
+   "text": "One loop runs through all of them. Predict. Measure the error. Adjust. Repeat. In lesson one, the fruit model went from eleven mistakes, to seven, to three, to none. In lesson two, gradient descent made the loss smaller, one step at a time. In lesson three, back-propagation worked out how to adjust every weight. And in lesson four, a chatbot learned with the same loop, by guessing the next word, billions of times."
+  },
+  {
+   "id": "video:expert",
+   "kind": "video",
+   "title": "Video, Claim 1: thinks like an expert? (2:13)",
+   "t0": 133.301,
+   "text": "Back to the advert. Claim one: it thinks like a human expert. Ask lesson one's question. What goes in, and what comes out? In goes a CV. Out comes a score: shortlist, or not. And in between? Lesson three. A neural network. Each neuron multiplies its inputs by weights, adds them up, and adds a bias. Nobody typed those weights in. They were learned from examples. The network finds patterns. It doesn't understand people. And neural networks are only loosely inspired by the brain. So, a human expert? No. A pattern-finder, made of numbers."
+  },
+  {
+   "id": "video:accuracy",
+   "kind": "video",
+   "title": "Video, Claim 2: 98% accurate? (2:53)",
+   "t0": 173.069,
+   "text": "Claim two: ninety eight percent accurate. Lesson two's question: accurate at what, and tested on what? Picture a test with a thousand applicants. Only twenty of them are really suitable for the job. Now take a lazy bot that rejects everyone. It's right about all nine hundred and eighty unsuitable people. Nine hundred and eighty out of a thousand is ninety eight percent accurate. And it finds none of the twenty people you want. So ask for the recall. Of the suitable people, how many does it find? The lazy bot's recall is zero. And ask how it was tested. On sealed test data, that it never saw while it was learning? A high score on its own training data can just mean it memorised the answers. That's overfitting."
+  },
+  {
+   "id": "video:letter",
+   "kind": "video",
+   "title": "Video, Claim 3: personal letters (3:40)",
+   "t0": 220.113,
+   "text": "Claim three: it writes a personal letter to every applicant. Lesson four's question: is it just predicting likely text? Here's a made-up letter, next to the CV it was written from. The letter says five years at Northbank. The CV says three. The letter says a degree in chemistry. The CV says biology. A chatbot writes one likely token at a time. Likely-sounding details can be wrong, and it states them just as confidently. That's a hallucination. So every letter needs checking against the facts, before anyone sends it."
+  },
+  {
+   "id": "video:fair",
+   "kind": "video",
+   "title": "Video, Claim 4: is it fair? (4:16)",
+   "t0": 256.581,
+   "text": "Claim four: it learned from ten years of hiring decisions. Lesson five's question: is it fair? If those past decisions were unfair, the bot learns to copy the unfairness, automatically. So compare the results for each group. Here's last year's shortlist. The numbers are made up. Group A: one hundred and twenty shortlisted, out of four hundred. That's a selection rate of point three. Group B: fifteen out of a hundred. That's point one five. Smaller divided by bigger. Point one five divided by point three is point five. That's far below the rule of thumb of point eight. A warning sign. Look into it before anyone trusts this bot. And deleting the group column isn't enough. Proxies, like a postcode or a club, can still carry the bias."
+  },
+  {
+   "id": "video:privacy",
+   "kind": "video",
+   "title": "Video, Claim 5: what to paste (5:05)",
+   "t0": 305.423,
+   "text": "Claim five: applicants paste in their whole CV, with their ID number. Use the traffic light from lesson five. An ID number is red. Don't paste it. References often include other people's phone numbers and emails. They can't agree to that. So that's a red light too. The rest of the CV is amber: share only what's needed. And ask where the data goes, and whether it's used for training."
+  },
+  {
+   "id": "video:verdict",
+   "kind": "video",
+   "title": "Video, The verdict (5:30)",
+   "t0": 330.373,
+   "text": "So, should you buy the hiring bot? Let's add it up. A human expert? No, a pattern-finder. Ninety eight percent? Meaningless without the recall and a sealed test. The letters need checking. The shortlist needs testing, group by group. And the privacy needs fixing first. Not one claim holds up without checks. And if you use it anyway, people stay responsible for its decisions."
+  },
+  {
+   "id": "video:questions",
+   "kind": "video",
+   "title": "Video, Five questions for any AI (5:56)",
+   "t0": 356.082,
+   "text": "Here are five questions you can ask about any AI system. One from each lesson. One. What goes in, what comes out, and did it learn from examples, or follow rules? Two. How was it tested? On sealed test data? And does it find what matters, or just score well on accuracy? Three. What patterns could it have learned from its data? And who might be missing from that data? Four. Could it be predicting likely-sounding answers? Then check the claims, the numbers and the sources. Five. Is it fair to every group? What happens to the data? And who's responsible?"
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Module summary (6:34)",
+   "t0": 394.846,
+   "text": "Let's recap the whole module. An AI system takes an input, works something out, and gives an output. Machine learning learns how from examples. Keep the test data sealed. Accuracy can hide what matters, so check recall and precision too. A neural network is layers of neurons. Its weights are learned with back-propagation and gradient descent. A chatbot predicts the next token. Fluent is not the same as true. Check for bias group by group, protect private data, check the answers, and stay responsible."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Mixed test (7:08)",
+   "t0": 428.91,
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook. Question one. Rules, or learning? A calculator adding numbers. A phone recognising your face. The calculator follows rules written by hand. Recognising faces is learned from examples. Question two. A model scores ninety nine percent on its training data, but only seventy percent on new test data. What's the problem? Overfitting. It memorised its training examples, instead of learning patterns that work on new data. Question three. A neuron has two inputs, one and zero. Their weights are two and three. The bias is minus one. What's the total, and does a switch neuron fire? Two times one, plus three times zero, is two. Minus one gives one. That's above zero, so it fires. Question four. A chatbot's only next-word options are: sunny, point five. Rainy, point three. And snowy. What's the probability of snowy? Point two. The probabilities always add up to one. One, minus point five, minus point three, is point two. Question five. A tool selects fifty out of a hundred people from one group, and thirty five out of a hundred from another. Is that a warning sign? The rates are point five and point three five. Point three five divided by point five is point seven. That's below point eight, so yes, look into it."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (9:17)",
+   "t0": 557.836,
+   "text": "Congratulations. You've finished module one. You can now explain how AI works, and question any claim about it. Next in AI Foundations for Everyone: module two. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. The big picture (Lessons 1-4)",
+   "text": "An AI system takes an input, works something out, and produces an output: a prediction, a decision, a recommendation or some content (a simplified form of the OECD definition used in Lesson 1). AI is not the same as robots; most AI is software. Machine learning is the part of AI that learns patterns from examples (features and labels) instead of following rules written by hand. Neural networks are one family of machine-learning models: layers of simple neurons with learned weights. Many layers is called deep learning. Chatbots (large language models) are very large neural networks trained to predict the next token. One loop runs through all of them: predict, measure the error, adjust, repeat. Lesson 1's fruit model went 11 -> 7 -> 3 -> 0 mistakes; Lesson 2 named the error the loss and the adjustment gradient descent; Lesson 3 showed back-propagation working out how to adjust every weight; Lesson 4 used the same loop on next-word prediction, billions of times. Simplification: the nested circles are a teaching picture. Real chatbots also use other techniques (for example fine-tuning with human feedback, Lesson 4), and some AI systems are not machine learning at all (for example rule-based expert systems)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Judging a performance claim (Lesson 2)",
+   "text": "Keep three sets of data apart: training data (the textbook), validation data (practice exams, used to choose settings) and test data (the sealed final exam, used once at the end). A score on data the model has already seen can simply mean it memorised the answers: overfitting. Accuracy is the share of all answers that are right. When the cases you care about are rare, accuracy can mislead. In the video's made-up test, 20 of 1,000 applicants are suitable. A lazy bot that rejects everyone is right about all 980 unsuitable people: 98% accurate, and it finds none of the people you want. Recall = suitable people found / all suitable people (how many of the important cases it catches). Precision = suitable people found / everyone it shortlisted (how many of its picks are right). Ask for both, measured on sealed test data. A better bot (illustrative) finds 16 of the 20 suitable people and shortlists 24 in total: recall 0.8, precision 0.67, accuracy 98.8%. Its accuracy is only 0.8 percentage points higher than the lazy bot's, but its recall goes from 0 to 0.8."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Inside a neural network (Lesson 3)",
+   "text": "Each neuron multiplies each input by a weight, adds them up, adds a bias and passes the total through an activation (a switch that fires above 0, or a dimmer such as the sigmoid). Weights say how much each input matters (and in which direction); the bias says how easily the neuron fires. Lesson 3's spam neuron (weights 3, 2 and 0.5, bias -4) on an email with 'winner', an unknown sender and no links: 3 x 1 + 2 x 1 + 0.5 x 0 - 4 = 1, above 0, so it fires. Layers of neurons (input, hidden, output) can draw more complicated boundaries than one neuron. Nobody types the weights in: training starts from random or zero weights and uses the loop (forward pass, loss, back-propagation, gradient-descent step) to improve them. Limits: networks need lots of data and computing power, are hard to explain (the knowledge is spread across thousands or billions of weights), can be confidently wrong on unfamiliar inputs, and learn any unfair patterns in their data. Neural networks are only loosely inspired by the brain."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. How chatbots write (Lesson 4)",
+   "text": "A chatbot turns text into tokens (words or pieces of words), predicts a probability for every possible next token, picks one, adds it, and repeats until it produces a stop token. The probabilities of all the options add up to 1. It learned this from huge amounts of text by hiding the next token and predicting it (the text labels itself), then was fine-tuned with human feedback to follow instructions. The context window limits how much of the conversation it can use at once; the temperature controls how adventurous its choices are. Because it produces likely-sounding text, it can state wrong details fluently: a hallucination. In the video's made-up letter the bot wrote 5 years and a degree in chemistry, while the CV said 3 years and biology: 2 wrong details. Rare facts, numbers, quotations and references are the riskiest."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Using AI responsibly (Lesson 5)",
+   "text": "Bias means a system treats some groups unfairly, again and again. It can come from unfair history in the data, from people missing from the data, and through proxies (clues such as a postcode, a club or a school that stand in for a group). Deleting the group column is not enough. Check results group by group. Selection rate = selected / applicants. In the video's made-up shortlist: group A 120 / 400 = 0.3, group B 15 / 100 = 0.15; smaller / bigger = 0.5, below the four-fifths rule of thumb (0.8), so it is a warning sign to investigate (not proof on its own). Privacy traffic light: green (general questions, public information), amber (work or school documents, CVs: share only what's needed, remove personal details), red (passwords, bank and card numbers, ID numbers, other people's private information). Ask where the data goes and whether it is used for training. Check answers in four steps (pull out the claims, check each elsewhere, check the numbers, check the sources), match the checking to the stakes, and remember that people stay responsible for what they do with AI."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. The review case: the hiring bot",
+   "text": "Claim 1, 'thinks like a human expert' (Lessons 1 and 3): in goes a CV, out comes a score; in between is a neural network of learned weights. A pattern-finder made of numbers, not an expert. Claim 2, '98% accurate' (Lesson 2): meaningless without recall and precision on sealed test data; a lazy bot can reach 98% with recall 0. Claim 3, 'a personal letter for every applicant' (Lesson 4): likely-sounding details can be wrong; check every letter against the CV. Claim 4, 'learned from 10 years of our hiring decisions' (Lesson 5): it may copy past unfairness; the shortlist ratio of 0.5 is a warning sign. Claim 5, 'paste your whole CV, with your ID number' (Lesson 5): ID numbers and referees' contact details are red; fix the privacy first. Verdict: no claim holds up without checks, and people stay responsible."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Accuracy, recall and precision side by side",
+   "text": "Lazy bot (rejects everyone): found 0, shortlisted 0 -> recall 0, precision undefined (no picks; written as 0 here), accuracy 980 / 1,000 = 98%. Better bot: found 16, shortlisted 24 -> false alarms 8, missed 4, correct rejections 972; recall 16 / 20 = 0.8, precision 16 / 24 = 0.667, accuracy (16 + 972) / 1,000 = 98.8%. Lesson: when one outcome is rare, accuracy barely moves while recall changes completely. Always ask which mistake matters more (missing a good applicant, or shortlisting an unsuitable one) and choose the threshold on validation data."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, The five lessons as one pipeline",
+   "text": "Data (Lessons 1, 2, 5: who is in it, who is missing, how it is split) -> training loop (Lessons 1-4: predict, loss, adjust) -> model (Lessons 3-4: layers of weights; next-token prediction) -> output (Lessons 2, 4: a score, a decision or text, with errors) -> people (Lesson 5: fairness checks, privacy, responsibility). Most problems can be traced to one stage: biased or missing data, a leaky test, overfitting, a model that cannot explain itself, or people who trust the output without checking."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, The ten most common Module 1 misconceptions, with a quick test",
+   "text": "1. 'AI means robots.' Test: is there an input, a calculation and an output? Most AI is software. 2. 'A high accuracy proves it works.' Test: how rare is the thing you care about? Ask for recall. 3. 'Its score on its own training data shows how good it is.' Test: was it measured on sealed test data? 4. 'Programmers write the weights.' Test: were they learned from examples? (In modern networks, yes.) 5. 'A neural network thinks like a brain.' Test: weighted sums and learned numbers; only loosely inspired. 6. 'Chatbots look answers up in a database.' Test: it predicts likely next tokens; fluent is not the same as true. 7. 'Asking it whether it's sure checks the answer.' Test: check claims, numbers and sources elsewhere. 8. 'Computers are neutral.' Test: compare results group by group. 9. 'Deleting the group column removes bias.' Test: look for proxies, then test results by group. 10. 'If the AI did it, it's not my responsibility.' Test: who chose to use it? People stay responsible."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Reading AI claims in adverts and the news",
+   "text": "Find the number and ask what it measures: accuracy, recall, precision, error rate, or user satisfaction? On which data, how much of it, and who collected it? Look for words that suggest understanding ('thinks', 'knows', 'understands') and translate them into what the system actually does (finds patterns, predicts likely text). Ask what happens when it is wrong, who checks, and whether results were compared across groups. A claim without a test set, a comparison and a named source is a marketing claim, not evidence."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Workplace application: questions to put to a vendor before buying an AI tool",
+   "text": "What exactly goes in and comes out? Is it learned, rule-based, or both? Which test data was used, was it kept separate from training, and what are the recall and precision for the cases we care about? How were results compared across groups (for hiring, at least the selection rates), and how often will this be repeated after launch? Where is our data stored, who can see it, is it used for training, and how can it be deleted? Who in our organisation is responsible for decisions made with the tool, and how can people question them?"
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A revision plan for the module test",
+   "text": "O1 -> Lessons 1 and 3 (definitions, rules versus learning, the loop). O2 -> Lesson 2 (data splits, overfitting, accuracy, precision, recall). O3 -> Lessons 3 and 4 (neurons, layers, next-token prediction, hallucinations). O4 -> Lesson 5 (bias, proxies, privacy, checking, responsibility). For each item you get wrong in the module test, note the lesson printed next to it, rewatch that lesson's worked example, and redo two questions of the same objective from that lesson's workbook."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: accuracy versus recall",
+   "text": "Problem: On a test of 1,000 applicants with 20 suitable, compare the lazy bot (rejects everyone) with a better bot that shortlists 24 people, 16 of them suitable. Solution: Lazy bot: correct = 980 unsuitable rejected -> accuracy 980 / 1,000 = 98%; found 0 of 20 -> recall 0. Better bot: false alarms = 24 - 16 = 8; correct rejections = 980 - 8 = 972. Accuracy = (16 + 972) / 1,000 = 98.8%; recall = 16 / 20 = 0.8; precision = 16 / 24 = 0.67. Conclusion: the accuracies are almost the same; recall shows which bot is useful."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: one neuron by hand",
+   "text": "Problem: Lesson 3's spam neuron has weights 3 (winner?), 2 (unknown sender?) and 0.5 (per link), bias -4. An email says 'winner', comes from an unknown sender and has no links. Does a switch neuron fire? Solution: Multiply each input by its weight: 3 x 1 = 3, 2 x 1 = 2, 0.5 x 0 = 0. Add them and the bias: 3 + 2 + 0 - 4 = 1. The total is above 0, so the switch fires: the neuron says spam. The weights were learned from labelled emails; a different training set would give different weights."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: next-token probabilities",
+   "text": "Problem: A model's only options for the next word are 'cat' (0.45), 'dog' (0.35) and 'bird'. Find the probability of 'bird' and the word a greedy model picks. Solution: The probabilities add up to 1: 1 - 0.45 - 0.35 = 0.2. Greedy decoding picks the most likely option: 'cat'. With a higher temperature the model would pick 'dog' or 'bird' more often; none of these choices is checked against facts."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: a shortlist bias check",
+   "text": "Problem: Group A: 90 shortlisted out of 300; group B: 20 out of 100. Is there a warning sign? Solution: Rates: A = 90 / 300 = 0.3; B = 20 / 100 = 0.2. Smaller / bigger = 0.2 / 0.3 = 0.67. 0.67 < 0.8: a warning sign. Next steps: look for proxies, check the qualified applicants in each group, and keep a person in charge."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: testing an advert with the five questions",
+   "text": "Problem: An advert says: 'StudyPal AI marks essays like an experienced teacher, 97% accurate, and learned from 50,000 essays. Upload your essay with your student number.' Apply the five questions. Solution: 1 (Lesson 1): in goes an essay, out comes a mark; it learned patterns from marked essays; 'like an experienced teacher' is a claim about understanding it cannot have. 2 (Lesson 2): 97% of what? Marks within one grade? On which sealed test essays? How does it do on the rare very strong or very weak essays? 3 (Lesson 3): which essays did it learn from? Were some groups (second-language writers, some schools) missing? 4 (Lesson 4): if it writes feedback, could the feedback invent details? Check it against the essay. 5 (Lesson 5): compare marks across groups; a student number is personal data (amber or red); the school stays responsible for the marks."
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a high accuracy figure proves a system works"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "an AI 'thinks like a human expert'"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a fluent letter is a true letter"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "deleting the group column removes bias"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "whatever the advert says to paste is safe to paste"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "How do AI, machine learning, neural networks and chatbots fit together?",
+   "text": "Picture circles inside circles. Artificial intelligence is the biggest circle: any system that takes an input, works something out, and gives an output. Inside it is machine learning: systems that learn patterns from examples instead of following rules written by hand. Inside machine learning are neural networks: layers of simple neurons whose weights are learned from data; many layers is called deep learning. Inside those are chatbots: very large neural networks trained to predict the next token, a word or a piece of a word. The picture is simplified, because real chatbots also use other techniques, but it shows how each lesson of Module 1 builds on the one before."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is the one loop that runs through Module 1?",
+   "text": "Predict, measure the error, adjust, and repeat. In Lesson 1 the fruit model went from 11 mistakes to 7, to 3, to none (11, 7, 3, 0) by repeating that loop. In Lesson 2, gradient descent made the loss smaller one step at a time. In Lesson 3, back-propagation worked out how much to adjust every weight in a neural network. In Lesson 4, a chatbot learned with the same loop, by guessing the next word of real text, billions of times. Different sizes, same idea: the model starts out bad and improves by correcting its own errors on examples."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How can a bot be 98% accurate and still be useless?",
+   "text": "Accuracy only counts how many answers are right overall. In the lesson's made-up test there are 1,000 applicants and only 20 are suitable. A lazy bot that rejects everyone is right about all 980 unsuitable people, so it scores 980 out of 1,000, which is 98% accurate. But it finds none of the 20 people you actually want to hire. When the thing you care about is rare, a high accuracy can hide a complete failure. That is why you also ask for recall."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is recall, and why should I ask for it?",
+   "text": "Recall answers the question: of all the cases that really matter, how many did the system find? For the hiring bot it is suitable people found divided by all suitable people. The lazy bot finds 0 of the 20 suitable applicants, so its recall is 0 divided by 20, which is 0, even though its accuracy is 98%. Lesson 2 also introduced precision: of the people the system picked, how many were really suitable? Asking for both tells you far more than accuracy alone."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why does it matter what data a system was tested on?",
+   "text": "A model can do very well on examples it has already seen simply by memorising them, like a student who memorises last year's exam answers. That is overfitting. The only fair test is on sealed test data that the model never saw while it was learning, used once at the very end. So if a company quotes a score, ask: was it measured on separate test data, and how much data was there? A score on the training data says little about how the system will do on new people."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Does an AI really think like a human expert?",
+   "text": "No. Inside a neural network, each neuron multiplies its inputs by weights, adds them up, adds a bias, and passes the total on. Nobody typed those weights in; they were learned from examples, so the network finds patterns in its data. It does not understand people, jobs or fairness the way an expert recruiter does, and neural networks are only loosely inspired by the brain. A better description is a pattern-finder made of numbers. That can be very useful, but it is not the same as expert judgement."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why did the letter say five years when the CV said three?",
+   "text": "A chatbot writes one likely token at a time. It is very good at producing text that sounds right, but likely-sounding is not the same as true. In the lesson's made-up letter, the bot wrote five years at Northbank when the CV said three years, and a degree in chemistry when the CV said biology: two wrong details, stated just as confidently as the correct ones. This is called a hallucination. That is why every letter must be checked against the facts before anyone sends it."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How do I check a shortlist for bias?",
+   "text": "Compare the results for each group separately. Work out each group's selection rate: shortlisted divided by applicants. In the lesson's made-up shortlist, group A had 120 shortlisted out of 400, a rate of 0.3, and group B had 15 out of 100, a rate of 0.15. Then divide the smaller rate by the bigger one: 0.15 divided by 0.3 is 0.5. A rule of thumb used in US hiring guidance says to look into anything below 0.8, so 0.5 is a warning sign. It does not prove unfairness on its own, but it tells you to investigate."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "If we delete the group column, is the bias gone?",
+   "text": "Usually not. The system can still find clues that stand in for the group, called proxies: a postcode where many people from one group live, a club, a school, or a gap in someone's work history. In the true story from Lesson 5, the word women's acted as a proxy. So hiding the group is not enough. You still need to test the results, group by group, before and after the system is used, and keep a person responsible for important decisions."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What should I never paste into an AI tool?",
+   "text": "Use the traffic light from Lesson 5. Red means don't share: passwords, bank and card numbers, ID numbers, and private information about other people, such as the phone numbers and emails of your references, because they cannot agree to it. Amber means think first: work documents or a CV, so share only what's needed and remove personal details. Green means fine: general questions and public information. Also ask where the data goes, who can see it, and whether it is used to train future models."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What are the five questions to ask about any AI system?",
+   "text": "One for each lesson. One: what goes in, what comes out, and did it learn from examples or follow rules? Two: how was it tested, on sealed test data, and does it find what matters, not just score well on accuracy? Three: what patterns could it have learned from its data, and who might be missing from that data? Four: could it be predicting likely-sounding answers, so you need to check the claims, numbers and sources? Five: is it fair to every group, what happens to the data, and who is responsible?"
+  },
+  {
+   "id": "faq:11",
+   "kind": "faq",
+   "title": "If a company uses the hiring bot and it makes a bad decision, who is responsible?",
+   "text": "People are. An AI system is a tool; the company that chooses to use it, and the people who act on its output, stay responsible for the decisions. Lesson 5 showed a real court case in which lawyers were fined for filing papers with cases a chatbot had invented; the court held the lawyers responsible, not the chatbot. For high-stakes decisions such as hiring, keep a person in charge, give applicants a way to question a decision, and check the system's results regularly. This is general education, not legal advice."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is the biggest circle in the big picture? (a) chatbots (b) neural networks (c) artificial intelligence (d) machine learning",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Order from the biggest idea to the smallest: neural networks; artificial intelligence; chatbots; machine learning.",
+   "answer": "artificial intelligence; machine learning; neural networks; chatbots",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Rules or learned? (a) a tax calculator using fixed rates (b) a photo app grouping faces (c) a spam filter trained on labelled emails (d) a heater that switches on below 18 degrees",
+   "answer": "(a) rules (b) learned (c) learned (d) rules",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A fruit model makes 11, then 7, then 3, then 0 mistakes after each training round. By how many mistakes does it improve in each round, and overall?",
+   "answer": "4, 4, 3; 11 overall",
+   "steps": [
+    "11 - 7 = 4",
+    "7 - 3 = 4",
+    "3 - 0 = 3"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Describe the learning loop (predict, measure the error, adjust) using the words loss, gradient descent and back-propagation.",
+   "answer": "The model predicts; the loss measures how wrong the predictions are; back-propagation works out how each weight affected the loss; gradient descent changes every weight a small step in the direction that lowers the loss; repeat.",
+   "steps": [
+    "Loss (1); back-propagation (1); gradient descent (1); repetition (1)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why a chatbot is an example of machine learning and also of a neural network.",
+   "answer": "It learns patterns from examples (huge amounts of text, by predicting the next token) rather than hand-written rules, so it is machine learning; the model doing this is a very large neural network with learned weights.",
+   "steps": [
+    "Machine learning reason (2); neural network reason (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend how AI, machine learning, neural networks and chatbots fit together, with one everyday example of each.",
+   "answer": "Model: AI is any system that takes an input, works something out and gives an output (a sat-nav planning a route). Machine learning is AI that learns from examples (a spam filter). Neural networks are machine-learning models made of layers of neurons with learned weights (face unlock on a phone). Chatbots are very large neural networks trained to predict the next token (a chat assistant). Each sits inside the one before.",
+   "steps": [
+    "Four correct definitions (4); four suitable examples (2); clear nesting (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a system that is 98% accurate must be good at finding the rare cases you care about.",
+   "answer": "False: a lazy system that always says 'no' can be 98% accurate when only 2% are positive, and find none of them.",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A test has 500 applicants and 10 are suitable. A bot rejects everyone. What are its accuracy and recall?",
+   "answer": "accuracy 98%, recall 0",
+   "steps": [
+    "(500 - 10) / 500 = 0.98",
+    "found 0 of 10"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "On the video's test (1,000 applicants, 20 suitable) a bot shortlists 24 people, 16 of them suitable. Find recall, precision and accuracy.",
+   "answer": "recall 0.8, precision 0.67, accuracy 98.8%",
+   "steps": [
+    "recall 16 / 20",
+    "precision 16 / 24",
+    "accuracy (16 + 972) / 1,000"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which data should be used only once, at the very end, to report a score? (a) training (b) validation (c) test",
+   "answer": "(c) test",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A vendor reports 99% on its training data and will not give a test score. What could be going on, and what should you ask for?",
+   "answer": "The model may have memorised its training examples (overfitting), so the 99% says little about new data. Ask for results on separate, sealed test data that it never saw, including recall and precision for the cases that matter.",
+   "steps": [
+    "Overfitting identified (2); sealed test data (1); recall / precision (1)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A bot is tested on 2,000 applicants, 40 of them suitable. It shortlists 50, of whom 30 are suitable. Find recall, precision and accuracy. Is accuracy a good summary here?",
+   "answer": "recall 0.75, precision 0.6, accuracy 98.5%; no: accuracy is high mainly because most applicants are unsuitable",
+   "steps": [
+    "recall 30 / 40",
+    "precision 30 / 50",
+    "false alarms 20; correct rejections 1940",
+    "Three values (3); judgement (1)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A school is offered an AI that predicts which students may drop out, described as '95% accurate'. Write a short memo (about 150 words) explaining what this number may hide and what the school should ask before using it.",
+   "answer": "Model: if only about 5% of students drop out, predicting 'stays' for everyone is already about 95% accurate, so the figure may hide a recall near 0. Ask: on which sealed test data? what recall and precision for students who did drop out? how was it compared across groups? what happens to a student who is flagged, and who decides? where does student data go?",
+   "steps": [
+    "Explains how accuracy can mislead with a rare outcome (2); asks for recall and precision (2); sealed test data (1); group comparison (1); privacy and responsibility (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does a single neuron do? (a) looks up an answer (b) multiplies inputs by weights, adds them and a bias, then applies an activation (c) stores a photo",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Lesson 3's spam neuron has weights 3, 2 and 0.5 and bias -4. Inputs: winner 1, unknown sender 1, links 0. Find the total. Does a switch neuron fire?",
+   "answer": "total 1; fires",
+   "steps": [
+    "3 x 1 + 2 x 1 + 0.5 x 0 - 4"
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The only next-word options are cat 0.45, dog 0.35 and bird. What is the probability of bird, and which word does a greedy model pick?",
+   "answer": "bird 0.2; cat",
+   "steps": [
+    "1 - 0.45 - 0.35"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: the weights of a trained neural network are typed in by its programmers.",
+   "answer": "False: they are learned from examples by the training loop.",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can a chatbot write a letter whose details sound right but are wrong?",
+   "answer": "It writes one likely token at a time from patterns in its training text; it does not look the facts up, so a likely-sounding detail (such as a number of years) can be wrong and is stated just as confidently: a hallucination.",
+   "steps": [
+    "Next-token prediction (2); no fact look-up / confidence (2)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is it hard to explain why a neural network rejected a particular CV?",
+   "answer": "Its decision comes from thousands or more learned weights spread across layers; no single weight or neuron holds a readable reason, so the 'why' is not written down anywhere.",
+   "steps": [
+    "Spread across many weights (2); no readable rule (2)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Compare how a neural network that sorts CVs and a chatbot that writes feedback letters can each be confidently wrong. Give one safeguard for each (about 150 words).",
+   "answer": "Model: the CV network outputs a confident score from patterns in past decisions, which may be unfair or not fit new applicants; safeguard: test results group by group and keep a person deciding. The chatbot produces fluent, likely-sounding text that can contain invented details; safeguard: check every letter against the CV before sending.",
+   "steps": [
+    "Network explanation (2); chatbot explanation (2); safeguard for each (2); comparison and clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is RED on the privacy traffic light? (a) a question about how rainbows form (b) your ID number (c) a public news article",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Group A: 90 shortlisted of 300; group B: 20 of 100. Find both rates and the ratio. Warning sign?",
+   "answer": "A 0.3, B 0.2, ratio 0.67; yes (below 0.8)",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Group A: 60 shortlisted of 200; group B: 27 of 100. Find both rates and the ratio. Warning sign?",
+   "answer": "A 0.3, B 0.27, ratio 0.9; not by the rule of thumb, but keep checking",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "practical",
+   "question": "Rewrite safely before pasting into a chatbot: 'Write feedback for Ama Mensah, ID number 0000-1111, phone 000 000 0000, who scored 62 in the test.' How many personal details did you remove?",
+   "answer": "'Write feedback for a candidate who scored 62 in the test.' Three personal details removed (name, ID number, phone number).",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "The bot's letter tells an applicant she 'led a team of 12', but her CV says she was a team member. What should you do, and what does this show?",
+   "answer": "Correct the letter against the CV before sending, and check the other details too; it shows the bot can hallucinate likely-sounding details, so every letter needs a human check.",
+   "steps": [
+    "Correct and check all details (2); hallucination explained (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is deleting the group column from the data not enough to make a hiring bot fair?",
+   "answer": "Other features can act as proxies for the group (postcode, club, school, gaps in work history), so the bot can still learn the old pattern; you must test the results group by group.",
+   "steps": [
+    "Proxy idea with example (2); test by group (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Advise a small company (about 150 words) on whether and how it could use the hiring bot from the video, using ideas from all five lessons.",
+   "answer": "Model: treat it as a pattern-finder, not an expert (L1, L3); ask for recall and precision on sealed test data, not a 98% accuracy figure (L2); check every letter for invented details (L4); compare shortlist rates by group and look for proxies, keep a person deciding and let applicants question decisions (L5); never collect ID numbers or referees' details through it, and find out where data goes (L5). Use it only after these checks; the company stays responsible.",
+   "steps": [
+    "Uses at least four lessons correctly (4); concrete checks (2); responsibility and privacy (1); clear recommendation (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do AI, machine learning, neural networks and chatbots fit together?",
+   "a": "Picture circles inside circles. Artificial intelligence is the biggest circle: any system that takes an input, works something out, and gives an output. Inside it is machine learning: systems that learn patterns from examples instead of following rules written by hand. Inside machine learning are neural networks: layers of simple neurons whose weights are learned from data; many layers is called deep learning. Inside those are chatbots: very large neural networks trained to predict the next token, a word or a piece of a word. The picture is simplified, because real chatbots also use other techniques, but it shows how each lesson of Module 1 builds on the one before."
+  },
+  {
+   "q": "What is the one loop that runs through Module 1?",
+   "a": "Predict, measure the error, adjust, and repeat. In Lesson 1 the fruit model went from 11 mistakes to 7, to 3, to none (11, 7, 3, 0) by repeating that loop. In Lesson 2, gradient descent made the loss smaller one step at a time. In Lesson 3, back-propagation worked out how much to adjust every weight in a neural network. In Lesson 4, a chatbot learned with the same loop, by guessing the next word of real text, billions of times. Different sizes, same idea: the model starts out bad and improves by correcting its own errors on examples."
+  },
+  {
+   "q": "How can a bot be 98% accurate and still be useless?",
+   "a": "Accuracy only counts how many answers are right overall. In the lesson's made-up test there are 1,000 applicants and only 20 are suitable. A lazy bot that rejects everyone is right about all 980 unsuitable people, so it scores 980 out of 1,000, which is 98% accurate. But it finds none of the 20 people you actually want to hire. When the thing you care about is rare, a high accuracy can hide a complete failure. That is why you also ask for recall."
+  },
+  {
+   "q": "What is recall, and why should I ask for it?",
+   "a": "Recall answers the question: of all the cases that really matter, how many did the system find? For the hiring bot it is suitable people found divided by all suitable people. The lazy bot finds 0 of the 20 suitable applicants, so its recall is 0 divided by 20, which is 0, even though its accuracy is 98%. Lesson 2 also introduced precision: of the people the system picked, how many were really suitable? Asking for both tells you far more than accuracy alone."
+  },
+  {
+   "q": "Why does it matter what data a system was tested on?",
+   "a": "A model can do very well on examples it has already seen simply by memorising them, like a student who memorises last year's exam answers. That is overfitting. The only fair test is on sealed test data that the model never saw while it was learning, used once at the very end. So if a company quotes a score, ask: was it measured on separate test data, and how much data was there? A score on the training data says little about how the system will do on new people."
+  },
+  {
+   "q": "Does an AI really think like a human expert?",
+   "a": "No. Inside a neural network, each neuron multiplies its inputs by weights, adds them up, adds a bias, and passes the total on. Nobody typed those weights in; they were learned from examples, so the network finds patterns in its data. It does not understand people, jobs or fairness the way an expert recruiter does, and neural networks are only loosely inspired by the brain. A better description is a pattern-finder made of numbers. That can be very useful, but it is not the same as expert judgement."
+  },
+  {
+   "q": "Why did the letter say five years when the CV said three?",
+   "a": "A chatbot writes one likely token at a time. It is very good at producing text that sounds right, but likely-sounding is not the same as true. In the lesson's made-up letter, the bot wrote five years at Northbank when the CV said three years, and a degree in chemistry when the CV said biology: two wrong details, stated just as confidently as the correct ones. This is called a hallucination. That is why every letter must be checked against the facts before anyone sends it."
+  },
+  {
+   "q": "How do I check a shortlist for bias?",
+   "a": "Compare the results for each group separately. Work out each group's selection rate: shortlisted divided by applicants. In the lesson's made-up shortlist, group A had 120 shortlisted out of 400, a rate of 0.3, and group B had 15 out of 100, a rate of 0.15. Then divide the smaller rate by the bigger one: 0.15 divided by 0.3 is 0.5. A rule of thumb used in US hiring guidance says to look into anything below 0.8, so 0.5 is a warning sign. It does not prove unfairness on its own, but it tells you to investigate."
+  },
+  {
+   "q": "If we delete the group column, is the bias gone?",
+   "a": "Usually not. The system can still find clues that stand in for the group, called proxies: a postcode where many people from one group live, a club, a school, or a gap in someone's work history. In the true story from Lesson 5, the word women's acted as a proxy. So hiding the group is not enough. You still need to test the results, group by group, before and after the system is used, and keep a person responsible for important decisions."
+  },
+  {
+   "q": "What should I never paste into an AI tool?",
+   "a": "Use the traffic light from Lesson 5. Red means don't share: passwords, bank and card numbers, ID numbers, and private information about other people, such as the phone numbers and emails of your references, because they cannot agree to it. Amber means think first: work documents or a CV, so share only what's needed and remove personal details. Green means fine: general questions and public information. Also ask where the data goes, who can see it, and whether it is used to train future models."
+  },
+  {
+   "q": "What are the five questions to ask about any AI system?",
+   "a": "One for each lesson. One: what goes in, what comes out, and did it learn from examples or follow rules? Two: how was it tested, on sealed test data, and does it find what matters, not just score well on accuracy? Three: what patterns could it have learned from its data, and who might be missing from that data? Four: could it be predicting likely-sounding answers, so you need to check the claims, numbers and sources? Five: is it fair to every group, what happens to the data, and who is responsible?"
+  },
+  {
+   "q": "If a company uses the hiring bot and it makes a bad decision, who is responsible?",
+   "a": "People are. An AI system is a tool; the company that chooses to use it, and the people who act on its output, stay responsible for the decisions. Lesson 5 showed a real court case in which lawyers were fined for filing papers with cases a chatbot had invented; the court held the lawyers responsible, not the chatbot. For high-stakes decisions such as hiring, keep a person in charge, give applicants a way to question a decision, and check the system's results regularly. This is general education, not legal advice."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Module 1 Review: How AI Works, and How to Question It! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
