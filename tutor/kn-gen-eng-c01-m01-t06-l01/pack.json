@@ -1,0 +1,1001 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T06:27:58",
+ "code": "KN-GEN-ENG-C01-M01-T06-L01",
+ "title": "Module 1 Review (Words and Sentences)",
+ "video_title": "Find and Fix 8 Grammar Mistakes | English Grammar Module 1 Review for Beginners",
+ "summary": "Kofi wrote three sentences about his Saturday and made eight mistakes. This review uses all five lessons of English Grammar Foundations Module 1 to find and fix every one: label the job of every word (the eight parts of speech), countable and uncountable nouns (two loaves of bread, some information), subject and object pronouns (my brother and I), verb agreement (he goes, we go, she speaks), and adjectives, adverbs and comparison (friendlier, very politely). Then a five-question checklist you can use on any sentence, and a short mixed test. The full module test is in the workbook.",
+ "course": "English Grammar Foundations",
+ "module": "Words and sentences",
+ "division": "Language",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "beginners (CEFR A1-A2 grammar); also native speakers revising grammar terms."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Name the part of speech of every word in a sentence, using the tests from Module 1 (change the time; what does it describe?; what does it replace?)."
+  },
+  {
+   "id": "O2",
+   "text": "Use nouns and pronouns correctly: countable and uncountable nouns, plurals, a / an, much / many, unit words; subject, object and possessive pronouns; its / it's."
+  },
+  {
+   "id": "O3",
+   "text": "Make verbs agree with their subjects in the present simple (he / she / it + -s; does / doesn't) and use helping and modal verbs correctly."
+  },
+  {
+   "id": "O4",
+   "text": "Use adjectives, adverbs and comparisons correctly, and proofread a short text for the Module 1 mistakes."
+  }
+ ],
+ "prerequisites": "All of Module 1: KN-GEN-ENG-C01-M01-T01-L01 to T05-L01 (parts of speech; nouns; pronouns; verbs; adjectives and adverbs).",
+ "next_lesson": "Module 2 of KN-GEN-ENG-C01 (not yet mapped).",
+ "misconceptions": [
+  "'Me and my brother goes', 'We buys', 'two breads', 'some informations', 'more friendlier', 'she speak', 'very polite' (for an adverb), and its / it's, she don't, much / many in the practice. Every mistake, correction and per-lesson count on screen comes from the data in scenes.py and is checked in facts.py"
+ ],
+ "references": "<!-- curated -->\n- Swan, M. (2016). *Practical English Usage*, 4th ed. Oxford University Press.\n- Cambridge Dictionary. *English Grammar Today*. https://dictionary.cambridge.org/grammar/british-grammar/\n- Council of Europe (2020). *Common European Framework of Reference for Languages. Companion Volume*. Council of Europe Publishing, Strasbourg. Grammatical accuracy descriptors A1-A2.\nAll example sentences are original. SIMPLIFIED (stated in the notes): 'friendly' can also take 'more friendly'; the lesson teaches 'friendlier' and the rule that the two forms are never combined.\nAll sources were consulted for accuracy only; no text or figures are reproduced in the video. Rebuilt on 30 Nov 2026 by authoring session A from the sources named in lesson.py after the old kn_deliver.py parser had left this file empty; bibliographic details as cited in the lesson. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.341
+  },
+  {
+   "name": "hook",
+   "title": "Kofi's note",
+   "start": 6.341,
+   "end": 30.562
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 30.562,
+   "end": 52.456
+  },
+  {
+   "name": "toolkit",
+   "title": "Your toolkit",
+   "start": 52.456,
+   "end": 77.45
+  },
+  {
+   "name": "label",
+   "title": "Step 1: label every word",
+   "start": 77.45,
+   "end": 124.465
+  },
+  {
+   "name": "nouns",
+   "title": "Nouns (Lesson 2)",
+   "start": 124.465,
+   "end": 149.23
+  },
+  {
+   "name": "pronouns",
+   "title": "Pronouns (Lesson 3)",
+   "start": 149.23,
+   "end": 165.817
+  },
+  {
+   "name": "verbs",
+   "title": "Verbs (Lesson 4)",
+   "start": 165.817,
+   "end": 190.724
+  },
+  {
+   "name": "describe",
+   "title": "Adjectives and adverbs (Lesson 5)",
+   "start": 190.724,
+   "end": 212.015
+  },
+  {
+   "name": "together",
+   "title": "All eight fixed",
+   "start": 212.015,
+   "end": 239.452
+  },
+  {
+   "name": "checklist",
+   "title": "A checklist for any sentence",
+   "start": 239.452,
+   "end": 267.117
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 267.117,
+   "end": 299.014
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 299.014,
+   "end": 402.845
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 402.845,
+   "end": 427.577
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.64,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a review of module one."
+  },
+  {
+   "t0": 6.69,
+   "t1": 11.51,
+   "scene": "hook",
+   "text": "Kofi is learning English. He writes a short note about his Saturday, and he's quite proud of it."
+  },
+  {
+   "t0": 12.01,
+   "t1": 16.4,
+   "scene": "hook",
+   "text": "But his teacher finds eight mistakes in just three sentences. Can you see them?"
+  },
+  {
+   "t0": 17.9,
+   "t1": 23.64,
+   "scene": "hook",
+   "text": "Here's the good news. Every one of these mistakes is something you've already learned to fix in module one."
+  },
+  {
+   "t0": 24.14,
+   "t1": 29.46,
+   "scene": "hook",
+   "text": "In this review, we'll use the five lessons, one after the other, to find all eight, and correct them."
+  },
+  {
+   "t0": 30.91,
+   "t1": 33.67,
+   "scene": "objectives",
+   "text": "By the end of this review, you will be able to:"
+  },
+  {
+   "t0": 34.17,
+   "t1": 37.15,
+   "scene": "objectives",
+   "text": "name the part of speech of every word in a sentence;"
+  },
+  {
+   "t0": 37.65,
+   "t1": 39.76,
+   "scene": "objectives",
+   "text": "use nouns and pronouns correctly;"
+  },
+  {
+   "t0": 40.26,
+   "t1": 42.39,
+   "scene": "objectives",
+   "text": "make verbs agree with their subjects;"
+  },
+  {
+   "t0": 42.89,
+   "t1": 51.35,
+   "scene": "objectives",
+   "text": "and use adjectives, adverbs and comparisons correctly, so you can check any sentence yourself. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 52.81,
+   "t1": 56.87,
+   "scene": "toolkit",
+   "text": "Here's your toolkit. Each lesson gave you one question to ask."
+  },
+  {
+   "t0": 57.37,
+   "t1": 59.96,
+   "scene": "toolkit",
+   "text": "Lesson one: what job does this word do?"
+  },
+  {
+   "t0": 60.46,
+   "t1": 62.72,
+   "scene": "toolkit",
+   "text": "Lesson two: can I count this noun?"
+  },
+  {
+   "t0": 63.22,
+   "t1": 67.08,
+   "scene": "toolkit",
+   "text": "Lesson three: is this pronoun the subject, or the object?"
+  },
+  {
+   "t0": 67.58,
+   "t1": 71.13,
+   "scene": "toolkit",
+   "text": "Lesson four: what's the verb, and does it agree with its subject?"
+  },
+  {
+   "t0": 71.63,
+   "t1": 76.35,
+   "scene": "toolkit",
+   "text": "And lesson five: what does this word describe? A noun, or a verb?"
+  },
+  {
+   "t0": 77.8,
+   "t1": 85.84,
+   "scene": "label",
+   "text": "Step one is always the same. Before you fix a sentence, find out what each word is doing. Let's practise on a correct sentence."
+  },
+  {
+   "t0": 86.34,
+   "t1": 89.67,
+   "scene": "label",
+   "text": "Oh, my brother and I walked slowly to the busy market."
+  },
+  {
+   "t0": 90.17,
+   "t1": 96.2,
+   "scene": "label",
+   "text": "Start with the verb. Change the time, and see which word changes. Walked. That's the verb."
+  },
+  {
+   "t0": 96.7,
+   "t1": 104.77,
+   "scene": "label",
+   "text": "Who walked? My brother and I. Brother is a noun. I is a pronoun. And joins them, so it's a conjunction."
+  },
+  {
+   "t0": 105.27,
+   "t1": 113.22,
+   "scene": "label",
+   "text": "How did they walk? Slowly. It describes the verb, so it's an adverb. Busy describes the noun market, so it's an adjective."
+  },
+  {
+   "t0": 113.72,
+   "t1": 123.36,
+   "scene": "label",
+   "text": "To is a preposition: it links the market to the rest of the sentence. And oh is an interjection. That's all eight parts of speech, in one sentence."
+  },
+  {
+   "t0": 124.81,
+   "t1": 127.73,
+   "scene": "nouns",
+   "text": "Now, back to Kofi's note. Let's start with the nouns."
+  },
+  {
+   "t0": 128.23,
+   "t1": 135.04,
+   "scene": "nouns",
+   "text": "We buys two breads. Can you count bread? Not in English. Bread is uncountable, so it has no plural."
+  },
+  {
+   "t0": 135.54,
+   "t1": 139.2,
+   "scene": "nouns",
+   "text": "To give a number, use a unit word: two loaves of bread."
+  },
+  {
+   "t0": 139.7,
+   "t1": 148.13,
+   "scene": "nouns",
+   "text": "Next: some informations. Information is uncountable too. So we say, some information. Never informations."
+  },
+  {
+   "t0": 149.58,
+   "t1": 152.78,
+   "scene": "pronouns",
+   "text": "Now the pronouns. Me and my brother goes to the market."
+  },
+  {
+   "t0": 153.28,
+   "t1": 161.59,
+   "scene": "pronouns",
+   "text": "Use the test from lesson three. Take away the other person. Me go to the market? No. I go. So the subject form is I."
+  },
+  {
+   "t0": 162.09,
+   "t1": 164.72,
+   "scene": "pronouns",
+   "text": "And it's polite to put yourself last: my brother and I."
+  },
+  {
+   "t0": 166.17,
+   "t1": 170.58,
+   "scene": "verbs",
+   "text": "Three mistakes are about verbs. Find the verb, then find its subject."
+  },
+  {
+   "t0": 171.08,
+   "t1": 179.04,
+   "scene": "verbs",
+   "text": "My brother and I goes. Two people are the subject, so it's plural: we. So no S. My brother and I go."
+  },
+  {
+   "t0": 179.54,
+   "t1": 183.06,
+   "scene": "verbs",
+   "text": "We buys. Again, we is plural, so: we buy."
+  },
+  {
+   "t0": 183.56,
+   "t1": 189.62,
+   "scene": "verbs",
+   "text": "And she speak. With he, she or it, the present simple adds an S. She speaks."
+  },
+  {
+   "t0": 191.07,
+   "t1": 193.59,
+   "scene": "describe",
+   "text": "The last two mistakes are about describing words."
+  },
+  {
+   "t0": 194.09,
+   "t1": 202.18,
+   "scene": "describe",
+   "text": "The seller is more friendlier than her husband. Friendly ends in Y, so its comparative is friendlier. Never more and E R together."
+  },
+  {
+   "t0": 202.68,
+   "t1": 210.91,
+   "scene": "describe",
+   "text": "And she speaks very polite. What does the word describe? How she speaks, a verb. So we need the adverb: very politely."
+  },
+  {
+   "t0": 212.37,
+   "t1": 216.71,
+   "scene": "together",
+   "text": "Let's put it all together. Here's Kofi's note again, with all eight mistakes fixed."
+  },
+  {
+   "t0": 217.21,
+   "t1": 223.98,
+   "scene": "together",
+   "text": "My brother and I go to the market every Saturday. We buy two loaves of bread, and ask for some information about rice."
+  },
+  {
+   "t0": 224.48,
+   "t1": 228.35,
+   "scene": "together",
+   "text": "The seller is friendlier than her husband, and she speaks very politely."
+  },
+  {
+   "t0": 228.85,
+   "t1": 238.35,
+   "scene": "together",
+   "text": "Look where the mistakes came from. Two from nouns, one from pronouns, three from verbs, and two from adjectives and adverbs. Verbs caused the most."
+  },
+  {
+   "t0": 239.8,
+   "t1": 243.03,
+   "scene": "checklist",
+   "text": "So here's a checklist you can use on any sentence you write."
+  },
+  {
+   "t0": 243.53,
+   "t1": 246.88,
+   "scene": "checklist",
+   "text": "One. Find the verb. Does it agree with its subject?"
+  },
+  {
+   "t0": 247.38,
+   "t1": 250.62,
+   "scene": "checklist",
+   "text": "Two. Is each pronoun a subject, or an object?"
+  },
+  {
+   "t0": 251.12,
+   "t1": 254.44,
+   "scene": "checklist",
+   "text": "Three. Is each noun countable, or uncountable?"
+  },
+  {
+   "t0": 254.94,
+   "t1": 258.93,
+   "scene": "checklist",
+   "text": "Four. Does each describing word describe a noun, or a verb?"
+  },
+  {
+   "t0": 259.43,
+   "t1": 266.02,
+   "scene": "checklist",
+   "text": "And five. When you compare, use only one form: taller, or more expensive. Never both."
+  },
+  {
+   "t0": 267.47,
+   "t1": 269.19,
+   "scene": "summary",
+   "text": "Let's recap the whole module."
+  },
+  {
+   "t0": 269.69,
+   "t1": 273.47,
+   "scene": "summary",
+   "text": "Every word in a sentence has a job. There are eight parts of speech."
+  },
+  {
+   "t0": 273.97,
+   "t1": 279.91,
+   "scene": "summary",
+   "text": "Nouns are countable or uncountable. That decides a or an, the plural, and much or many."
+  },
+  {
+   "t0": 280.41,
+   "t1": 285.55,
+   "scene": "summary",
+   "text": "Pronouns change form for their job: I and me, she and her, my and mine."
+  },
+  {
+   "t0": 286.05,
+   "t1": 290.58,
+   "scene": "summary",
+   "text": "Every sentence needs a verb, and in the present simple, he, she and it add an S."
+  },
+  {
+   "t0": 291.08,
+   "t1": 297.91,
+   "scene": "summary",
+   "text": "Adjectives describe nouns, adverbs describe verbs, and we compare with E R, or more, but never both."
+  },
+  {
+   "t0": 299.36,
+   "t1": 307.24,
+   "scene": "practice",
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook."
+  },
+  {
+   "t0": 307.74,
+   "t1": 314.18,
+   "scene": "practice",
+   "text": "Question one. What part of speech is fast in each sentence? She runs fast. It's a fast car."
+  },
+  {
+   "t0": 321.68,
+   "t1": 329.83,
+   "scene": "practice",
+   "text": "In she runs fast, it's an adverb: it describes runs. In a fast car, it's an adjective: it describes car."
+  },
+  {
+   "t0": 330.33,
+   "t1": 336.6,
+   "scene": "practice",
+   "text": "Question two. Much or many? How, blank, water? How, blank, bottles?"
+  },
+  {
+   "t0": 343.1,
+   "t1": 348.88,
+   "scene": "practice",
+   "text": "How much water: water is uncountable. How many bottles: bottles are countable."
+  },
+  {
+   "t0": 349.38,
+   "t1": 353.86,
+   "scene": "practice",
+   "text": "Question three. Its, or it's? The dog wagged, blank, tail."
+  },
+  {
+   "t0": 360.36,
+   "t1": 365.54,
+   "scene": "practice",
+   "text": "Its, with no apostrophe. It's, with an apostrophe, always means it is."
+  },
+  {
+   "t0": 366.04,
+   "t1": 370.24,
+   "scene": "practice",
+   "text": "Question four. Find and correct the mistake. She don't like coffee."
+  },
+  {
+   "t0": 376.74,
+   "t1": 381.94,
+   "scene": "practice",
+   "text": "She doesn't like coffee. With she, the helping verb do becomes does."
+  },
+  {
+   "t0": 382.44,
+   "t1": 389.1,
+   "scene": "practice",
+   "text": "Question five. Give the superlative of bad. This is the, blank, day of my week."
+  },
+  {
+   "t0": 395.6,
+   "t1": 401.75,
+   "scene": "practice",
+   "text": "The worst. Bad is irregular: bad, worse, the worst."
+  },
+  {
+   "t0": 403.19,
+   "t1": 411.42,
+   "scene": "outro",
+   "text": "Congratulations. You've completed module one. You can now find the job of every word, and fix the most common mistakes, in any sentence."
+  },
+  {
+   "t0": 411.92,
+   "t1": 414.92,
+   "scene": "outro",
+   "text": "Next in English Grammar Foundations: module two."
+  },
+  {
+   "t0": 415.42,
+   "t1": 420.81,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 421.31,
+   "t1": 424.68,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a review of module one."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Kofi's note (0:06)",
+   "t0": 6.341,
+   "text": "Kofi is learning English. He writes a short note about his Saturday, and he's quite proud of it. But his teacher finds eight mistakes in just three sentences. Can you see them? Here's the good news. Every one of these mistakes is something you've already learned to fix in module one. In this review, we'll use the five lessons, one after the other, to find all eight, and correct them."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:30)",
+   "t0": 30.562,
+   "text": "By the end of this review, you will be able to: name the part of speech of every word in a sentence; use nouns and pronouns correctly; make verbs agree with their subjects; and use adjectives, adverbs and comparisons correctly, so you can check any sentence yourself. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:toolkit",
+   "kind": "video",
+   "title": "Video, Your toolkit (0:52)",
+   "t0": 52.456,
+   "text": "Here's your toolkit. Each lesson gave you one question to ask. Lesson one: what job does this word do? Lesson two: can I count this noun? Lesson three: is this pronoun the subject, or the object? Lesson four: what's the verb, and does it agree with its subject? And lesson five: what does this word describe? A noun, or a verb?"
+  },
+  {
+   "id": "video:label",
+   "kind": "video",
+   "title": "Video, Step 1: label every word (1:17)",
+   "t0": 77.45,
+   "text": "Step one is always the same. Before you fix a sentence, find out what each word is doing. Let's practise on a correct sentence. Oh, my brother and I walked slowly to the busy market. Start with the verb. Change the time, and see which word changes. Walked. That's the verb. Who walked? My brother and I. Brother is a noun. I is a pronoun. And joins them, so it's a conjunction. How did they walk? Slowly. It describes the verb, so it's an adverb. Busy describes the noun market, so it's an adjective. To is a preposition: it links the market to the rest of the sentence. And oh is an interjection. That's all eight parts of speech, in one sentence."
+  },
+  {
+   "id": "video:nouns",
+   "kind": "video",
+   "title": "Video, Nouns (Lesson 2) (2:04)",
+   "t0": 124.465,
+   "text": "Now, back to Kofi's note. Let's start with the nouns. We buys two breads. Can you count bread? Not in English. Bread is uncountable, so it has no plural. To give a number, use a unit word: two loaves of bread. Next: some informations. Information is uncountable too. So we say, some information. Never informations."
+  },
+  {
+   "id": "video:pronouns",
+   "kind": "video",
+   "title": "Video, Pronouns (Lesson 3) (2:29)",
+   "t0": 149.23,
+   "text": "Now the pronouns. Me and my brother goes to the market. Use the test from lesson three. Take away the other person. Me go to the market? No. I go. So the subject form is I. And it's polite to put yourself last: my brother and I."
+  },
+  {
+   "id": "video:verbs",
+   "kind": "video",
+   "title": "Video, Verbs (Lesson 4) (2:45)",
+   "t0": 165.817,
+   "text": "Three mistakes are about verbs. Find the verb, then find its subject. My brother and I goes. Two people are the subject, so it's plural: we. So no S. My brother and I go. We buys. Again, we is plural, so: we buy. And she speak. With he, she or it, the present simple adds an S. She speaks."
+  },
+  {
+   "id": "video:describe",
+   "kind": "video",
+   "title": "Video, Adjectives and adverbs (Lesson 5) (3:10)",
+   "t0": 190.724,
+   "text": "The last two mistakes are about describing words. The seller is more friendlier than her husband. Friendly ends in Y, so its comparative is friendlier. Never more and E R together. And she speaks very polite. What does the word describe? How she speaks, a verb. So we need the adverb: very politely."
+  },
+  {
+   "id": "video:together",
+   "kind": "video",
+   "title": "Video, All eight fixed (3:32)",
+   "t0": 212.015,
+   "text": "Let's put it all together. Here's Kofi's note again, with all eight mistakes fixed. My brother and I go to the market every Saturday. We buy two loaves of bread, and ask for some information about rice. The seller is friendlier than her husband, and she speaks very politely. Look where the mistakes came from. Two from nouns, one from pronouns, three from verbs, and two from adjectives and adverbs. Verbs caused the most."
+  },
+  {
+   "id": "video:checklist",
+   "kind": "video",
+   "title": "Video, A checklist for any sentence (3:59)",
+   "t0": 239.452,
+   "text": "So here's a checklist you can use on any sentence you write. One. Find the verb. Does it agree with its subject? Two. Is each pronoun a subject, or an object? Three. Is each noun countable, or uncountable? Four. Does each describing word describe a noun, or a verb? And five. When you compare, use only one form: taller, or more expensive. Never both."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (4:27)",
+   "t0": 267.117,
+   "text": "Let's recap the whole module. Every word in a sentence has a job. There are eight parts of speech. Nouns are countable or uncountable. That decides a or an, the plural, and much or many. Pronouns change form for their job: I and me, she and her, my and mine. Every sentence needs a verb, and in the present simple, he, she and it add an S. Adjectives describe nouns, adverbs describe verbs, and we compare with E R, or more, but never both."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (4:59)",
+   "t0": 299.014,
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook. Question one. What part of speech is fast in each sentence? She runs fast. It's a fast car. In she runs fast, it's an adverb: it describes runs. In a fast car, it's an adjective: it describes car. Question two. Much or many? How, blank, water? How, blank, bottles? How much water: water is uncountable. How many bottles: bottles are countable. Question three. Its, or it's? The dog wagged, blank, tail. Its, with no apostrophe. It's, with an apostrophe, always means it is. Question four. Find and correct the mistake. She don't like coffee. She doesn't like coffee. With she, the helping verb do becomes does. Question five. Give the superlative of bad. This is the, blank, day of my week. The worst. Bad is irregular: bad, worse, the worst."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (6:42)",
+   "t0": 402.845,
+   "text": "Congratulations. You've completed module one. You can now find the job of every word, and fix the most common mistakes, in any sentence. Next in English Grammar Foundations: module two. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Every word has a job (Lesson 1)",
+   "text": "English words belong to eight traditional parts of speech: noun, pronoun, verb, adjective, adverb, preposition, conjunction and interjection. Modern grammars add determiners (the, a, my, this, some). Find the job with a test, not by the look of the word. Verb: change the time and see which word changes (walk -> walked). Adjective: it describes a noun. Adverb: it describes a verb (how, when, where). Pronoun: it replaces a noun. Preposition: it links a noun to the rest of the sentence (to the market). Conjunction: it joins words or clauses (and, but, because). The same word can do different jobs: 'She runs fast' (adverb) / 'a fast car' (adjective); 'I like rice' (verb) / 'It sounds like rain' (preposition). Model: 'Oh, my brother and I walked slowly to the busy market.' = Oh (interjection), my (determiner), brother (noun), and (conjunction), I (pronoun), walked (verb), slowly (adverb), to (preposition), the (determiner), busy (adjective), market (noun)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Nouns (Lesson 2)",
+   "text": "Countable nouns have a plural and take a / an (a chair, two chairs). Uncountable nouns have no plural and no a / an (water, information, advice, furniture, bread, money, news). Plural spelling: add -s; -es after s, sh, ch, x; consonant + y -> -ies (party -> parties); many -f / -fe -> -ves (wife -> wives); irregular: children, men, women, people, feet, teeth, mice; sheep and fish stay the same. Partner words: many / a few / how many + countable; much / a little / how much + uncountable; a lot of and some go with both. An uncountable noun takes a singular verb: 'The news is good.' To count an uncountable noun, use a unit word: two loaves of bread, a glass of water, a piece of advice."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Pronouns (Lesson 3)",
+   "text": "Subject pronouns (I, you, he, she, it, we, they) come before the verb; object pronouns (me, you, him, her, it, us, them) come after a verb or a preposition. Test for pairs: take away the other person. 'Me and my brother go' -> 'Me go'? No -> 'I go' -> 'My brother and I go.' Put yourself last. Possessive adjectives (my, your, his, her, its, our, their) go before a noun; possessive pronouns (mine, yours, his, hers, ours, theirs) stand alone. Neither ever takes an apostrophe. its = belonging to it; it's = it is / it has. Also your / you're and their / they're / there."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Verbs (Lesson 4)",
+   "text": "Every complete sentence needs a verb. Action verbs (run, write, think), linking verbs (be, become, seem, look, feel) and helping verbs (be, have, do and the modals can, will, must, should). Present simple agreement: he / she / it (or one person or thing) + -s: she speaks, he goes, it works. I / you / we / they (and two or more people: 'my brother and I') take no -s: we buy, they go. Spelling of -s: -es after s, sh, ch, x, o (teaches, goes); consonant + y -> -ies (worries); vowel + y -> -s (pays). Irregular: have -> has, do -> does, be -> am / is / are. Questions and negatives use do / does + the base form: 'Does she like coffee?' 'She doesn't like coffee.' After a modal, use the base form: 'She can swim' (not 'can swims')."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Adjectives and adverbs (Lesson 5)",
+   "text": "Adjectives describe nouns and go before a noun or after a linking verb ('a polite seller', 'She is polite'). They never take a plural -s. Adverbs describe verbs: adjective + -ly (polite -> politely, careful -> carefully; happy -> happily). Irregular: good -> well; fast, hard, late do not change. Compare two things with -er + than (taller than; friendly -> friendlier) or more + long adjective (more expensive than). The top one of a group: the -est / the most. Irregular: good-better-best, bad-worse-worst, far-further-furthest. Never combine the two forms: not 'more friendlier', not 'the most biggest'. as ... as = equal."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. The review case: Kofi's note",
+   "text": "Original: Me and my brother goes to the market every Saturday. We buys two breads and ask for some informations about rice. The seller is more friendlier than her husband, and she speak very polite. Corrected: My brother and I go to the market every Saturday. We buy two loaves of bread and ask for some information about rice. The seller is friendlier than her husband, and she speaks very politely. Mistakes and their lessons: 'Me and my brother' -> 'My brother and I' (Lesson 3, pronouns); 'goes' -> 'go' (Lesson 4, verbs); 'buys' -> 'buy' (Lesson 4, verbs); 'two breads' -> 'two loaves of bread' (Lesson 2, nouns); 'informations' -> 'information' (Lesson 2, nouns); 'more friendlier' -> 'friendlier' (Lesson 5, adjectives and adverbs); 'speak' -> 'speaks' (Lesson 4, verbs); 'polite' -> 'politely' (Lesson 5, adjectives and adverbs). Tally: Lesson 2, nouns: 2, Lesson 3, pronouns: 1, Lesson 4, verbs: 3, Lesson 5, adjectives and adverbs: 2. Verb agreement caused the most mistakes, which is typical for learners."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, How the five lessons fit together: the basic sentence",
+   "text": "Most English sentences follow the pattern SUBJECT + VERB (+ OBJECT or COMPLEMENT). The subject is a noun or a subject pronoun; the verb must agree with it; the object is a noun or an object pronoun; a complement after a linking verb is often an adjective. Example: 'My sister (subject: possessive adjective + noun) | bakes (verb, -s for she) | fresh bread (object: adjective + uncountable noun) | every morning.' 'The bread (subject) | smells (linking verb) | delicious (adjective complement).' Adverbs add how, when or where and can move: 'She bakes quickly.' 'Every morning, she bakes.' Prepositions and conjunctions connect the pieces."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, One spelling rule, three uses",
+   "text": "The same -s / -es / -ies rule works for plural nouns (box -> boxes, city -> cities), for he / she / it verbs (fix -> fixes, cry -> cries) and, with -er / -est, for adjectives ending in consonant + y (busy -> busier, the busiest). After a vowel + y, just add -s: day -> days, play -> plays, key -> keys. Learn it once, use it three times."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, The ten most common Module 1 mistakes, with a quick test",
+   "text": "1. he go / she speak -> he goes / she speaks (test: is the subject he, she, it or one thing?). 2. we buys / my brother and I goes -> we buy / my brother and I go (test: replace the subject with we or they). 3. she don't / does he plays -> she doesn't / does he play (test: does already carries the -s). 4. me and him went -> he and I went (test: take away the other person). 5. informations, advices, furnitures -> information, advice, furniture (test: look for [U] in a learner's dictionary). 6. a bread / two breads -> some bread / two loaves of bread (test: can you put a number in front?). 7. it's tail -> its tail (test: can you say 'it is'? If not, no apostrophe). 8. more friendlier, the most biggest -> friendlier, the biggest (test: one comparison form only). 9. she sings good / speaks polite -> she sings well / speaks politely (test: does it describe the verb?). 10. I am agree -> I agree (test: agree is already a verb; do not add be)."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, A proofreading routine",
+   "text": "Read the text once for meaning. Then read it again, one sentence at a time, and ask the five checklist questions: verb agreement; subject or object pronoun; countable or uncountable noun; adjective or adverb; one comparison form. Read it a third time aloud or backwards, sentence by sentence; slow reading catches small words (a / an, its / it's) that fast reading skips. Keep a personal list of the mistakes you make most often and check for those first."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Real-world application: checking a message before you send it",
+   "text": "Emails, job applications and messages to customers are judged quickly. A two-minute check with the checklist removes most beginner errors. Example: 'Dear Sir, I has two years experience and I can works with customers very good.' -> 'Dear Sir, I have two years of experience, and I can work with customers very well.' (verb agreement; modal + base form; adverb.)"
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: label every word",
+   "text": "Problem: Label each word with its part of speech: 'Wow, our teacher explained the new rules clearly.' Solution: Find the verb first (change the time: explains -> explained): explained = verb. Who explained? our teacher: our = possessive adjective (determiner), teacher = noun. What did she explain? the new rules: the = determiner (article), new = adjective (describes rules), rules = noun. How? clearly = adverb (describes explained). Wow = interjection. Result: Wow (interjection), our (determiner), teacher (noun), explained (verb), the (determiner), new (adjective), rules (noun), clearly (adverb)."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: nouns and pronouns",
+   "text": "Problem: Correct: 'Him and me bought some furnitures and three breads, and the shop gave we a good advice.' Solution: 'Him and me bought': subject position -> 'He and I bought' (test: 'Me bought'? No). 'furnitures' -> 'furniture' (uncountable, no plural). 'three breads' -> 'three loaves of bread' (unit word). 'gave we' -> 'gave us' (object after the verb). 'a good advice' -> 'a good piece of advice' or 'good advice'. Corrected: 'He and I bought some furniture and three loaves of bread, and the shop gave us a good piece of advice.'"
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: verb agreement",
+   "text": "Problem: Choose and explain: (a) My parents (live / lives) in Kumasi. (b) Everyone (know / knows) the answer. (c) (Do / Does) your sister work here? (d) The news (is / are) good. Solution: (a) My parents = they -> live. (b) Everyone is grammatically singular -> knows. (c) your sister = she -> Does (+ base form work). (d) news is uncountable -> is."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: proofread Kofi's note",
+   "text": "Problem: Find and correct the eight mistakes: 'Me and my brother goes to the market every Saturday. We buys two breads and ask for some informations about rice. The seller is more friendlier than her husband, and she speak very polite.' Solution: 1. 'Me and my brother' -> 'My brother and I': subject form: I go (not me go); yourself last (Lesson 3, pronouns). 2. 'goes' -> 'go': my brother and I = we: plural, no -s (Lesson 4, verbs). 3. 'buys' -> 'buy': we is plural: no -s (Lesson 4, verbs). 4. 'two breads' -> 'two loaves of bread': bread is uncountable: use a unit word (Lesson 2, nouns). 5. 'informations' -> 'information': information is uncountable: no plural (Lesson 2, nouns). 6. 'more friendlier' -> 'friendlier': friendly ends in -y: friendlier (never more + -er) (Lesson 5, adjectives and adverbs). 7. 'speak' -> 'speaks': he / she / it + -s (Lesson 4, verbs). 8. 'polite' -> 'politely': describes how she speaks (a verb): adverb (Lesson 5, adjectives and adverbs). Corrected: 'My brother and I go to the market every Saturday. We buy two loaves of bread and ask for some information about rice. The seller is friendlier than her husband, and she speaks very politely.'"
+  },
+  {
+   "id": "misc:29",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'Me and my brother goes', 'We buys', 'two breads', 'some informations', 'more friendlier', 'she speak', 'very polite' (for an adverb), and its / it's, she don't, much / many in the practice. Every mistake, correction and per-lesson count on screen comes from the data in scenes.py and is checked in facts.py"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "identification",
+   "question": "Find the verb with the 'yesterday' test: 'Every morning my uncle drives to work.'",
+   "answer": "drives (yesterday my uncle drove to work).",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In 'She answered quickly', what is 'quickly'? (a) adjective (b) adverb (c) noun (d) preposition",
+   "answer": "(b) adverb: it describes how she answered.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Write the part of speech of each underlined word in 'They walked to the river, but it was cold': They, to, but, cold.",
+   "answer": "They (pronoun), to (preposition), but (conjunction), cold (adjective).",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "two uses",
+   "question": "Say what 'hard' is in each sentence: (a) This chair is hard. (b) She works hard.",
+   "answer": "(a) adjective (after the linking verb is, describes the chair) (b) adverb (describes how she works).",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "analysis",
+   "question": "Label every word: 'Hey, my cousin and I cooked a big dinner yesterday.'",
+   "answer": "Hey (interjection), my (determiner), cousin (noun), and (conjunction), I (pronoun), cooked (verb), a (determiner), big (adjective), dinner (noun), yesterday (adverb).",
+   "steps": [
+    "1 mark per 2 correct labels (5)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A learner says 'lovely' must be an adverb because it ends in -ly. Is that right? Explain with an example.",
+   "answer": "No. 'lovely' is an adjective: 'a lovely day' (it describes a noun). The job, not the ending, decides; friendly and lonely are also adjectives.",
+   "steps": []
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "writing",
+   "question": "Write your own sentence that contains all eight parts of speech and label each word.",
+   "answer": "Model: 'Oh, my sister and I sang happily at the big party.' Oh (interjection), sister (noun), and (conjunction), I (pronoun), sang (verb), happily (adverb), at (preposition), big (adjective); my, the = determiners.",
+   "steps": [
+    "All eight present and correctly labelled (8)."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "gap fill",
+   "question": "much or many? (a) How ___ chairs? (b) How ___ sugar? (c) not ___ news (d) too ___ cars",
+   "answer": "(a) many (b) much (c) much (d) many",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "Choose: (a) (She / Her) lives near (I / me). (b) Is this pen (your / yours)?",
+   "answer": "(a) She, me (b) yours",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "correction",
+   "question": "Correct: 'Can you give me some advices about which furnitures to buy?'",
+   "answer": "Can you give me some advice about which furniture to buy?",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "choice",
+   "question": "its or it's? (a) ___ raining. (b) The school changed ___ uniform. (c) ___ been a long day.",
+   "answer": "(a) It's (it is) (b) its (c) It's (it has)",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Rewrite with a unit word and a number: 'I drank water twice and ate bread three times today.'",
+   "answer": "Example: 'I drank two glasses of water and ate three slices of bread today.'",
+   "steps": []
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "correction",
+   "question": "Correct the pronouns: 'Me and Ama finished our project, and the teacher gave Ama and I a prize. The prize is our's now.'",
+   "answer": "Ama and I finished our project, and the teacher gave Ama and me a prize. The prize is ours now.",
+   "steps": [
+    "1 mark per correction (3)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "writing",
+   "question": "Write a 60-word shopping list story about a market trip using four uncountable nouns with unit words, two plural nouns with different spelling rules, and three different pronouns.",
+   "answer": "Model: 'My mother and I went to the market. We bought two kilos of rice, a bottle of oil, a loaf of bread and a bag of sugar. She also chose three boxes of tomatoes and two bunches of bananas. The seller gave us a piece of advice: buy early!'",
+   "steps": [
+    "Four unit words (4); two plural rules (2); three pronouns (2)."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "gap fill",
+   "question": "Write the he / she / it form: go, fix, study, play, have, do.",
+   "answer": "goes, fixes, studies, plays, has, does.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "choice",
+   "question": "Choose: (a) My friends (play / plays) football. (b) The bus (leave / leaves) at six. (c) My brother and I (walk / walks) to school.",
+   "answer": "(a) play (b) leaves (c) walk",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "transformation",
+   "question": "Make negatives and questions: (a) Kemi speaks French. (b) They live here.",
+   "answer": "(a) Kemi doesn't speak French. Does Kemi speak French? (b) They don't live here. Do they live here?",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "correction",
+   "question": "Correct: (a) He can drives. (b) She don't know. (c) Does he works here?",
+   "answer": "(a) He can drive. (b) She doesn't know. (c) Does he work here?",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "classification",
+   "question": "Find each verb and say whether it is an action, linking or helping verb: 'The soup smells good, so we are eating it now.'",
+   "answer": "smells (linking: the soup is good), are (helping), eating (action, main verb).",
+   "steps": []
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Rewrite about Sara (she): 'I get up at six, I wash, I have breakfast, and I don't watch TV before school.'",
+   "answer": "Sara gets up at six, washes, has breakfast, and doesn't watch TV before school.",
+   "steps": [
+    "1 mark per verb (4)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 80 words, explain why 'My brother and I goes' is wrong, and give a rule and three examples that a classmate could use.",
+   "answer": "Model: 'My brother and I' is two people, so the subject is plural, like we. In the present simple only he, she, it or one person or thing takes -s. So we say 'My brother and I go'. Examples: 'Ama and Kofi live in Accra.' 'My parents work hard.' 'She works hard.' Test: replace the subject with we, they, he or she.",
+   "steps": [
+    "Correct reason (2); rule (2); three correct examples (3); clarity (1)."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "formation",
+   "question": "Make adverbs: polite, quiet, happy, good, careful.",
+   "answer": "politely, quietly, happily, well, carefully.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "formation",
+   "question": "Write the comparative and superlative: friendly, big, expensive, bad.",
+   "answer": "friendlier / the friendliest; bigger / the biggest; more expensive / the most expensive; worse / the worst.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "choice",
+   "question": "Choose: (a) She speaks very (polite / politely). (b) The seller is (polite / politely). (c) He is (more friendlier / friendlier) than me.",
+   "answer": "(a) politely (b) polite (linking verb is) (c) friendlier",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "correction",
+   "question": "Correct: 'This is the most cheapest shop and the staff work very quick.'",
+   "answer": "This is the cheapest shop and the staff work very quickly.",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "proofreading",
+   "question": "Find and correct six mistakes: 'My sister work in a bank. She have many informations about money and she explain it very clear. She is more busier than me.'",
+   "answer": "My sister works in a bank. She has a lot of information about money, and she explains it very clearly. She is busier than me.",
+   "steps": [
+    "1 mark each: works, has, a lot of information, explains, clearly, busier (6)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Using the five-question checklist, explain how you would check the sentence 'Him speak English good.'",
+   "answer": "1 Verb: speak -> speaks (he). 2 Pronoun: Him is the subject -> He. 3 Nouns: English is fine. 4 good describes how he speaks (a verb) -> well. 5 No comparison. -> 'He speaks English well.'",
+   "steps": []
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "proofreading",
+   "question": "Write a short message (50-70 words) to a friend about your weekend with five deliberate Module 1 mistakes. Swap with a partner, who finds and corrects them, naming the lesson for each.",
+   "answer": "Model answer depends on the text. A good answer: five clear mistakes from at least three different lessons; the partner corrects all five and names the right lesson (for example 'she go' -> 'she goes', Lesson 4).",
+   "steps": [
+    "Five mistakes from three lessons (5); partner's corrections and lesson names (5)."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Module 1 Review (Words and Sentences)! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
