@@ -1,0 +1,1409 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T04:27:55",
+ "code": "KN-GEN-AIN-C01-M02-T05-L01",
+ "title": "Lab: Build a Simple Classifier with a Spreadsheet",
+ "video_title": "Build a Spam Filter in a Spreadsheet: Naive Bayes Lab, No Code | AI for Beginners, Module 2",
+ "summary": "Build a working spam filter with nothing but a spreadsheet. Twenty labelled messages, four words, and the counting method of naive Bayes: turn words into ones and zeros, count them per group, fix the zero problem with the add-one rule, score new messages and decide with a threshold. Then open ten sealed test messages, sort the results into the four boxes, and work out accuracy (80%), precision and recall. Read the two mistakes, and see what moving the threshold does. Workbook for Excel, Google Sheets or LibreOffice; no programming.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Turn labelled messages into a table of features and labels, with a 1 or a 0 for each chosen word, by hand or with a spreadsheet formula, and keep training and test messages separate."
+  },
+  {
+   "id": "O2",
+   "text": "Count how often each word appears in each group (training = counting) and turn the counts into fractions with the add-one rule (count + 1) / (total + 2), explaining why a zero count is a problem."
+  },
+  {
+   "id": "O3",
+   "text": "Score a new message with naive Bayes (group size x the fraction for each word present), turn the two scores into a probability and decide with a threshold, by hand and with spreadsheet formulas."
+  },
+  {
+   "id": "O4",
+   "text": "Test the classifier on held-out messages: fill in the four boxes, compute accuracy, precision and recall, compare with a lazy baseline, read the mistakes and explain the threshold trade-off without tuning on the test set."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T04-L01 (naive Bayes by counting); M02-T01-L01 (tables of features and labels); M02-T02-L02 (leakage, skewed labels); M01-T02-L01 (training and test data, threshold, confusion matrix, accuracy, precision, recall). Arithmetic: fractions, decimals, percentages. Software: any spreadsheet (Excel, Google Sheets or LibreOffice Calc).",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T06-L01 \"Module 2 Review: Data You Can Trust\". Blueprint note (objectives CO2, CO3, CO5; kind lab; est 30 min): no programming: learners count words in 20 labelled messages, build naive-Bayes style scores, test on 10 held-out messages, compute accuracy, precision, recall; downloadable workbook. Running example (ILLUSTRATIVE, invented for teaching): 20 training messages (8 spam, 12 normal) and 10 sealed test messages (4 spam, 6 normal); four word features free / winner / click / meeting as 0 or 1. Counts: spam 6 / 4 / 4 / 0 of 8, normal 3 / 0 / 3 / 6 of 12. Add-one rule (add 1 to the count, 2 to the total): spam 0.7 / 0.5 / 0.5 / 0.1, normal 4/14 / 1/14 / 4/14 / 7/14. Score = number of messages in the class x the fraction for every word present (SIMPLIFIED: absent words ignored, as in M02-T04). Threshold 50%.",
+ "misconceptions": [
+  "you need code to build a classifier",
+  "a score of 0 (a word never seen in spam) is fine",
+  "testing on the training messages is fair",
+  "one accuracy number tells the whole story",
+  "the threshold is fixed by the method. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Manning, C. D., Raghavan, P. and Schuetze, H. (2008). Introduction to Information Retrieval. Cambridge University Press, ch. 13 \"Text classification and Naive Bayes\" (13.3 the Bernoulli model; add-one / Laplace smoothing). https://nlp.stanford.edu/IR-book/html/htmledition/the-bernoulli-model-1.html\n- Jurafsky, D. and Martin, J. H. Speech and Language Processing, 3rd edition draft. Stanford University: \"Naive Bayes, Text Classification, and Sentiment\" (Laplace smoothing; precision, recall, F-measure; train / dev / test sets). https://web.stanford.edu/~jurafsky/slp3/\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 12 (naive Bayes models) and ch. 19-20 (learning from examples; evaluation on held-out data). https://aima.cs.berkeley.edu/\n- Sahami, M., Dumais, S., Heckerman, D. and Horvitz, E. (1998). A Bayesian Approach to Filtering Junk E-Mail. AAAI-98 Workshop on Learning for Text Categorization. https://www.microsoft.com/en-us/research/publication/a-bayesian-approach-to-filtering-junk-e-mail/\n- Google for Developers. Machine Learning Crash Course: \"Classification: Accuracy, recall, precision, and related metrics\". https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall\n- Microsoft Support. SEARCH, SEARCHB functions. https://support.microsoft.com/office/search-searchb-functions-9ab04538-0e55-4719-a72e-b6f54513b495 ; COUNTIFS function. https://support.microsoft.com/office/countifs-function-dda3dc6e-f74e-4aee-88bc-aa8c2a866842 (the same functions exist in Google Sheets and LibreOffice Calc).\nIllustrative material (the 30 messages, their labels, the counts, the practice-question numbers and the 100-message worked example) was invented for teaching. The workbook formulas were recalculated with LibreOffice and checked against scenes.py (workbook.check_recalc).\nNo medical, legal or financial case is used.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.803
+  },
+  {
+   "name": "hook",
+   "title": "The lab",
+   "start": 9.803,
+   "end": 32.012
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 32.012,
+   "end": 54.259
+  },
+  {
+   "name": "kit",
+   "title": "What you need",
+   "start": 54.259,
+   "end": 94.239
+  },
+  {
+   "name": "data",
+   "title": "Step 1: training data",
+   "start": 94.239,
+   "end": 123.261
+  },
+  {
+   "name": "features",
+   "title": "Step 2: words become numbers",
+   "start": 123.261,
+   "end": 160.278
+  },
+  {
+   "name": "counts",
+   "title": "Step 3: training = counting",
+   "start": 160.278,
+   "end": 197.595
+  },
+  {
+   "name": "zero",
+   "title": "The add-one rule",
+   "start": 197.595,
+   "end": 255.736
+  },
+  {
+   "name": "score",
+   "title": "Step 4: scoring a message",
+   "start": 255.736,
+   "end": 308.559
+  },
+  {
+   "name": "formulas",
+   "title": "The spreadsheet formulas",
+   "start": 308.559,
+   "end": 343.651
+  },
+  {
+   "name": "predict",
+   "title": "Step 5: the sealed test",
+   "start": 343.651,
+   "end": 377.396
+  },
+  {
+   "name": "results",
+   "title": "Step 6: the four boxes",
+   "start": 377.396,
+   "end": 400.637
+  },
+  {
+   "name": "measures",
+   "title": "Accuracy, precision, recall",
+   "start": 400.637,
+   "end": 442.609
+  },
+  {
+   "name": "errors",
+   "title": "Reading the mistakes",
+   "start": 442.609,
+   "end": 481.201
+  },
+  {
+   "name": "threshold",
+   "title": "Experiment: the threshold",
+   "start": 481.201,
+   "end": 517.584
+  },
+  {
+   "name": "improve",
+   "title": "Making it better",
+   "start": 517.584,
+   "end": 553.804
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 553.804,
+   "end": 671.384
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 671.384,
+   "end": 706.169
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 706.169,
+   "end": 731.629
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 8.1,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a hands-on lab. You'll build a working spam filter in a spreadsheet, with no programming."
+  },
+  {
+   "t0": 10.15,
+   "t1": 16.09,
+   "scene": "hook",
+   "text": "Real spam filters are trained on millions of messages. Ours will learn from just twenty."
+  },
+  {
+   "t0": 16.59,
+   "t1": 20.87,
+   "scene": "hook",
+   "text": "It'll look for four words, count them, and score new messages it has never seen."
+  },
+  {
+   "t0": 21.37,
+   "t1": 26.58,
+   "scene": "hook",
+   "text": "Then we'll test it honestly, on ten sealed messages. It gets eight of them right."
+  },
+  {
+   "t0": 27.08,
+   "t1": 30.91,
+   "scene": "hook",
+   "text": "And the two it gets wrong will teach us more than the eight it gets right."
+  },
+  {
+   "t0": 32.36,
+   "t1": 34.44,
+   "scene": "objectives",
+   "text": "By the end of this lab, you'll be able to:"
+  },
+  {
+   "t0": 34.94,
+   "t1": 38.0,
+   "scene": "objectives",
+   "text": "turn labelled messages into a table of word features;"
+  },
+  {
+   "t0": 38.5,
+   "t1": 42.72,
+   "scene": "objectives",
+   "text": "count words in each group, and turn the counts into fractions with the add-one rule;"
+  },
+  {
+   "t0": 43.22,
+   "t1": 47.19,
+   "scene": "objectives",
+   "text": "score new messages with naive Bayes, and decide with a threshold;"
+  },
+  {
+   "t0": 47.69,
+   "t1": 53.16,
+   "scene": "objectives",
+   "text": "and test your classifier on held-out messages, working out accuracy, precision and recall."
+  },
+  {
+   "t0": 54.61,
+   "t1": 61.24,
+   "scene": "kit",
+   "text": "Here's what you need. Any spreadsheet will do: Excel, Google Sheets or LibreOffice. All three are fine."
+  },
+  {
+   "t0": 61.74,
+   "t1": 68.47,
+   "scene": "kit",
+   "text": "Download the lab workbook through the link in the description. It has a starter version to fill in, and a finished version to check against."
+  },
+  {
+   "t0": 68.97,
+   "t1": 79.0,
+   "scene": "kit",
+   "text": "The workbook has two sets of messages. Twenty training messages, which the filter learns from. And ten test messages, which we keep sealed until the very end."
+  },
+  {
+   "t0": 79.5,
+   "t1": 87.38,
+   "scene": "kit",
+   "text": "Remember the sealed final exam from module one? Same idea. If the filter peeks at the test messages, its score means nothing."
+  },
+  {
+   "t0": 87.88,
+   "t1": 93.14,
+   "scene": "kit",
+   "text": "Pause the video at each step and build along. Or just watch first, and build afterwards."
+  },
+  {
+   "t0": 94.59,
+   "t1": 101.7,
+   "scene": "data",
+   "text": "Step one: the training data. Each row is one message, and a label that a person gave it: spam, or normal."
+  },
+  {
+   "t0": 102.2,
+   "t1": 109.48,
+   "scene": "data",
+   "text": "Eight messages are spam. Free prize, click here now. You are a winner, claim your free gift. That sort of thing."
+  },
+  {
+   "t0": 109.98,
+   "t1": 115.06,
+   "scene": "data",
+   "text": "Twelve are normal. Team meeting moved to three p m. Are you free for lunch on Friday?"
+  },
+  {
+   "t0": 115.56,
+   "t1": 122.16,
+   "scene": "data",
+   "text": "All the messages are made up for teaching. In a real project, you'd use many more, with private details removed."
+  },
+  {
+   "t0": 123.61,
+   "t1": 130.01,
+   "scene": "features",
+   "text": "Step two: turn words into numbers. A spreadsheet can't read, but it can check whether a word appears."
+  },
+  {
+   "t0": 130.51,
+   "t1": 135.31,
+   "scene": "features",
+   "text": "We'll use four words: free, winner, click and meeting. Each gets its own column."
+  },
+  {
+   "t0": 135.81,
+   "t1": 141.27,
+   "scene": "features",
+   "text": "In each cell, a one means the message contains the word. A zero means it doesn't."
+  },
+  {
+   "t0": 141.77,
+   "t1": 150.7,
+   "scene": "features",
+   "text": "You can type the ones and zeros by hand. Or let a formula do it: search for the word in the message; if it's found, write one, otherwise zero."
+  },
+  {
+   "t0": 151.2,
+   "t1": 159.18,
+   "scene": "features",
+   "text": "Now every message is a row of four numbers, plus its label. That's exactly the table of features and labels from the start of this module."
+  },
+  {
+   "t0": 160.63,
+   "t1": 165.16,
+   "scene": "counts",
+   "text": "Step three: training. And here, training just means counting."
+  },
+  {
+   "t0": 165.66,
+   "t1": 173.37,
+   "scene": "counts",
+   "text": "For each word, count how many spam messages contain it, and how many normal ones do. A counting formula does it in one go."
+  },
+  {
+   "t0": 173.87,
+   "t1": 180.78,
+   "scene": "counts",
+   "text": "Free appears in six of the eight spam messages. Winner in four. Click in four. Meeting in none."
+  },
+  {
+   "t0": 181.28,
+   "t1": 189.81,
+   "scene": "counts",
+   "text": "In the twelve normal messages: free appears three times. Winner, not once. Click, three times. And meeting, six times."
+  },
+  {
+   "t0": 190.31,
+   "t1": 196.5,
+   "scene": "counts",
+   "text": "Already you can see a pattern. Winner only shows up in spam. Meeting mostly shows up in normal messages."
+  },
+  {
+   "t0": 197.94,
+   "t1": 201.99,
+   "scene": "zero",
+   "text": "But look at that zero. Meeting appears in none of the spam messages."
+  },
+  {
+   "t0": 202.49,
+   "t1": 210.86,
+   "scene": "zero",
+   "text": "If we use zero out of eight, then any message containing meeting gets a spam score of zero. Not unlikely: impossible."
+  },
+  {
+   "t0": 211.36,
+   "t1": 217.54,
+   "scene": "zero",
+   "text": "That's far too strong. We've only seen eight spam messages. The next one might well mention a meeting."
+  },
+  {
+   "t0": 218.04,
+   "t1": 224.12,
+   "scene": "zero",
+   "text": "So we use a small safety rule, called the add-one rule. Add one to every count, and add two to every total."
+  },
+  {
+   "t0": 224.62,
+   "t1": 231.49,
+   "scene": "zero",
+   "text": "Why two? Because each message either has the word, or doesn't: two possibilities, and we've added one to each."
+  },
+  {
+   "t0": 231.99,
+   "t1": 244.18,
+   "scene": "zero",
+   "text": "For spam, the totals become ten. Free is seven out of ten, zero point seven. Winner and click, zero point five each. And meeting, one out of ten. Small, but not zero."
+  },
+  {
+   "t0": 244.68,
+   "t1": 254.64,
+   "scene": "zero",
+   "text": "For normal messages, the totals become fourteen. Free and click are four out of fourteen each. Winner, one out of fourteen. And meeting, seven out of fourteen: one half."
+  },
+  {
+   "t0": 256.09,
+   "t1": 262.97,
+   "scene": "score",
+   "text": "Step four: scoring a new message. Here's the first test message. Winner! Free tickets, click now."
+  },
+  {
+   "t0": 263.47,
+   "t1": 266.86,
+   "scene": "score",
+   "text": "It contains winner, free and click. No meeting."
+  },
+  {
+   "t0": 267.36,
+   "t1": 275.56,
+   "scene": "score",
+   "text": "We use the counting method from the last lesson. Start with how many training messages are in each group, then multiply by the fraction for each word that's present."
+  },
+  {
+   "t0": 276.06,
+   "t1": 285.85,
+   "scene": "score",
+   "text": "Spam: start with eight. Times zero point seven for free, times zero point five for winner, times zero point five for click. That's one point four."
+  },
+  {
+   "t0": 286.35,
+   "t1": 295.04,
+   "scene": "score",
+   "text": "Normal: start with twelve. Times four fourteenths, times one fourteenth, times four fourteenths. That's only about zero point zero seven."
+  },
+  {
+   "t0": 295.54,
+   "t1": 304.63,
+   "scene": "score",
+   "text": "To turn the two scores into a probability, divide the spam score by the two scores added together. One point four, out of about one point four seven."
+  },
+  {
+   "t0": 305.13,
+   "t1": 307.46,
+   "scene": "score",
+   "text": "That's about ninety five percent spam."
+  },
+  {
+   "t0": 308.91,
+   "t1": 313.41,
+   "scene": "formulas",
+   "text": "In the spreadsheet, one formula per column does this for every message at once."
+  },
+  {
+   "t0": 313.91,
+   "t1": 324.67,
+   "scene": "formulas",
+   "text": "The spam score multiplies the fractions. For each word, if the message has it, multiply by that word's fraction. If not, multiply by one, which changes nothing."
+  },
+  {
+   "t0": 325.17,
+   "t1": 331.86,
+   "scene": "formulas",
+   "text": "That's a simplification: a fuller version also uses the words that are missing. Our simple version still works well."
+  },
+  {
+   "t0": 332.36,
+   "t1": 342.55,
+   "scene": "formulas",
+   "text": "Then the probability column divides the spam score by both scores together. And the last column applies a threshold: fifty percent or more, and the message goes to junk."
+  },
+  {
+   "t0": 344.0,
+   "t1": 349.71,
+   "scene": "predict",
+   "text": "Step five: open the sealed test messages, and let the filter decide. Here are all ten."
+  },
+  {
+   "t0": 350.21,
+   "t1": 356.31,
+   "scene": "predict",
+   "text": "Four of them are really spam, and six are normal. The filter never saw any of them while counting."
+  },
+  {
+   "t0": 356.81,
+   "t1": 363.98,
+   "scene": "predict",
+   "text": "Look at dinner at seven. It has none of our four words, so the scores are just eight and twelve. Forty percent spam: normal."
+  },
+  {
+   "t0": 364.48,
+   "t1": 369.94,
+   "scene": "predict",
+   "text": "When there's no evidence, the filter falls back on the prior: in training, most messages were normal."
+  },
+  {
+   "t0": 370.44,
+   "t1": 376.3,
+   "scene": "predict",
+   "text": "Now compare each decision with the true label. Green means right. Red means wrong."
+  },
+  {
+   "t0": 377.75,
+   "t1": 383.7,
+   "scene": "results",
+   "text": "Step six: the results. Let's sort the ten decisions into the four boxes you met in module one."
+  },
+  {
+   "t0": 384.2,
+   "t1": 387.14,
+   "scene": "results",
+   "text": "Spam caught: three. Spam missed: one."
+  },
+  {
+   "t0": 387.64,
+   "t1": 394.8,
+   "scene": "results",
+   "text": "Normal messages wrongly sent to junk, the false alarms: one. And normal messages correctly let through: five."
+  },
+  {
+   "t0": 395.3,
+   "t1": 399.54,
+   "scene": "results",
+   "text": "Three, one, one and five. Ten messages altogether."
+  },
+  {
+   "t0": 400.99,
+   "t1": 406.89,
+   "scene": "measures",
+   "text": "Accuracy: how many decisions were right? Three plus five is eight, out of ten. Eighty percent."
+  },
+  {
+   "t0": 407.39,
+   "t1": 413.85,
+   "scene": "measures",
+   "text": "Precision: of the messages sent to junk, how many really were spam? Three of the four. Seventy five percent."
+  },
+  {
+   "t0": 414.35,
+   "t1": 420.8,
+   "scene": "measures",
+   "text": "Recall: of the real spam, how much did we catch? Three of the four. Also seventy five percent."
+  },
+  {
+   "t0": 421.3,
+   "t1": 431.26,
+   "scene": "measures",
+   "text": "Is eighty percent good? Compare it with a lazy filter that calls everything normal. It would get six out of ten right, sixty percent, and catch no spam at all."
+  },
+  {
+   "t0": 431.76,
+   "t1": 441.51,
+   "scene": "measures",
+   "text": "So our tiny filter beats the lazy one. But with only ten test messages, every single message moves the score by ten points. Treat it as a rough first result."
+  },
+  {
+   "t0": 442.96,
+   "t1": 446.25,
+   "scene": "errors",
+   "text": "Now the most useful part of any test: look at the mistakes."
+  },
+  {
+   "t0": 446.75,
+   "t1": 456.32,
+   "scene": "errors",
+   "text": "The missed spam: free meeting room upgrade, click to claim. The word meeting, which we only saw in normal messages, dragged it down to thirty six percent."
+  },
+  {
+   "t0": 456.82,
+   "t1": 466.31,
+   "scene": "errors",
+   "text": "The false alarm: are you free to meet tomorrow? Here free means available, not costing nothing. But the filter only sees the letters. Sixty two percent spam."
+  },
+  {
+   "t0": 466.81,
+   "t1": 474.45,
+   "scene": "errors",
+   "text": "Both mistakes have the same root. The filter counts words. It doesn't understand them, and it has learned from very few examples."
+  },
+  {
+   "t0": 474.95,
+   "t1": 480.1,
+   "scene": "errors",
+   "text": "And notice: it didn't fail because of a bug. It did exactly what the data taught it."
+  },
+  {
+   "t0": 481.55,
+   "t1": 488.52,
+   "scene": "threshold",
+   "text": "Here's an experiment. Change the threshold cell from fifty percent to sixty five, and watch the results update."
+  },
+  {
+   "t0": 489.02,
+   "t1": 495.64,
+   "scene": "threshold",
+   "text": "The false alarm disappears. Precision rises to one hundred percent: every message sent to junk is spam."
+  },
+  {
+   "t0": 496.14,
+   "t1": 501.16,
+   "scene": "threshold",
+   "text": "But the free gift card spam now slips through too. Recall drops to fifty percent."
+  },
+  {
+   "t0": 501.66,
+   "t1": 506.54,
+   "scene": "threshold",
+   "text": "That's the trade-off from module one. Fewer false alarms means more missed spam."
+  },
+  {
+   "t0": 507.04,
+   "t1": 516.48,
+   "scene": "threshold",
+   "text": "One warning. In a real project, you'd choose the threshold on separate validation messages, and keep the test set sealed. Tuning on the test set is a form of leakage."
+  },
+  {
+   "t0": 517.93,
+   "t1": 521.82,
+   "scene": "improve",
+   "text": "How could you make the filter better? Four ideas to try in the workbook."
+  },
+  {
+   "t0": 522.32,
+   "t1": 527.73,
+   "scene": "improve",
+   "text": "One: more training messages. Twenty is tiny, and every count is shaky."
+  },
+  {
+   "t0": 528.23,
+   "t1": 533.11,
+   "scene": "improve",
+   "text": "Two: more words. Add a column for prize, or claim, and count again."
+  },
+  {
+   "t0": 533.61,
+   "t1": 538.82,
+   "scene": "improve",
+   "text": "Three: check the labels. One wrong label changes the counts for every word in that message."
+  },
+  {
+   "t0": 539.32,
+   "t1": 552.7,
+   "scene": "improve",
+   "text": "Four: after every change, re-test on fresh messages. Real filters use thousands of words, millions of messages, and many other clues, like who sent the message. But the core idea is the one you just built."
+  },
+  {
+   "t0": 554.15,
+   "t1": 556.47,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 556.97,
+   "t1": 566.41,
+   "scene": "practice",
+   "text": "Question one. In ten training spam messages, the word prize appears three times. Using the add-one rule, what fraction do you use for prize in spam?"
+  },
+  {
+   "t0": 572.91,
+   "t1": 579.92,
+   "scene": "practice",
+   "text": "Three plus one is four. Ten plus two is twelve. Four twelfths: one third, about zero point three three."
+  },
+  {
+   "t0": 580.42,
+   "t1": 590.01,
+   "scene": "practice",
+   "text": "Question two. A filter is trained on thirty spam and seventy normal messages. A new message contains none of its words. What's the chance it's spam?"
+  },
+  {
+   "t0": 596.51,
+   "t1": 604.05,
+   "scene": "practice",
+   "text": "With no evidence, the scores are just thirty and seventy. Thirty out of one hundred: thirty percent. So it's called normal."
+  },
+  {
+   "t0": 604.55,
+   "t1": 614.2,
+   "scene": "practice",
+   "text": "Question three. On one hundred test messages, a filter catches fifteen of twenty spam, and sends ten normal messages to junk. What are its precision and recall?"
+  },
+  {
+   "t0": 622.7,
+   "t1": 632.18,
+   "scene": "practice",
+   "text": "Twenty five messages went to junk, and fifteen were spam: precision sixty percent. It caught fifteen of twenty spam: recall seventy five percent."
+  },
+  {
+   "t0": 632.68,
+   "t1": 637.46,
+   "scene": "practice",
+   "text": "Question four. Why must the test messages never be used when counting the words?"
+  },
+  {
+   "t0": 643.96,
+   "t1": 650.42,
+   "scene": "practice",
+   "text": "Because then the filter has seen the exam. Its test score would look better than it really is. That's leakage."
+  },
+  {
+   "t0": 650.92,
+   "t1": 657.08,
+   "scene": "practice",
+   "text": "Question five. You raise the threshold. What usually happens to false alarms, and to missed spam?"
+  },
+  {
+   "t0": 663.58,
+   "t1": 670.28,
+   "scene": "practice",
+   "text": "Fewer false alarms, but more missed spam. Precision tends to go up, and recall tends to go down."
+  },
+  {
+   "t0": 671.73,
+   "t1": 672.96,
+   "scene": "summary",
+   "text": "Let's recap the lab."
+  },
+  {
+   "t0": 673.46,
+   "t1": 678.24,
+   "scene": "summary",
+   "text": "Words become numbers: one if the message contains the word, zero if it doesn't."
+  },
+  {
+   "t0": 678.74,
+   "t1": 684.6,
+   "scene": "summary",
+   "text": "Training is counting, per group. The add-one rule stops any word from making something impossible."
+  },
+  {
+   "t0": 685.1,
+   "t1": 693.72,
+   "scene": "summary",
+   "text": "Naive Bayes multiplies: the group size, times the fraction for each word present. Then divide to get a probability, and compare it with a threshold."
+  },
+  {
+   "t0": 694.22,
+   "t1": 700.62,
+   "scene": "summary",
+   "text": "Test only on sealed messages. Count the four boxes, and work out accuracy, precision and recall."
+  },
+  {
+   "t0": 701.12,
+   "t1": 705.07,
+   "scene": "summary",
+   "text": "And always read the mistakes. They show you what the data taught the filter."
+  },
+  {
+   "t0": 706.52,
+   "t1": 712.88,
+   "scene": "outro",
+   "text": "Well done. You've built, trained and tested a real classifier, with nothing but a spreadsheet."
+  },
+  {
+   "t0": 713.38,
+   "t1": 719.83,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: the module two review, where we bring everything about data together."
+  },
+  {
+   "t0": 720.33,
+   "t1": 725.36,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 725.86,
+   "t1": 728.73,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a hands-on lab. You'll build a working spam filter in a spreadsheet, with no programming."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, The lab (0:09)",
+   "t0": 9.803,
+   "text": "Real spam filters are trained on millions of messages. Ours will learn from just twenty. It'll look for four words, count them, and score new messages it has never seen. Then we'll test it honestly, on ten sealed messages. It gets eight of them right. And the two it gets wrong will teach us more than the eight it gets right."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:32)",
+   "t0": 32.012,
+   "text": "By the end of this lab, you'll be able to: turn labelled messages into a table of word features; count words in each group, and turn the counts into fractions with the add-one rule; score new messages with naive Bayes, and decide with a threshold; and test your classifier on held-out messages, working out accuracy, precision and recall."
+  },
+  {
+   "id": "video:kit",
+   "kind": "video",
+   "title": "Video, What you need (0:54)",
+   "t0": 54.259,
+   "text": "Here's what you need. Any spreadsheet will do: Excel, Google Sheets or LibreOffice. All three are fine. Download the lab workbook through the link in the description. It has a starter version to fill in, and a finished version to check against. The workbook has two sets of messages. Twenty training messages, which the filter learns from. And ten test messages, which we keep sealed until the very end. Remember the sealed final exam from module one? Same idea. If the filter peeks at the test messages, its score means nothing. Pause the video at each step and build along. Or just watch first, and build afterwards."
+  },
+  {
+   "id": "video:data",
+   "kind": "video",
+   "title": "Video, Step 1: training data (1:34)",
+   "t0": 94.239,
+   "text": "Step one: the training data. Each row is one message, and a label that a person gave it: spam, or normal. Eight messages are spam. Free prize, click here now. You are a winner, claim your free gift. That sort of thing. Twelve are normal. Team meeting moved to three p m. Are you free for lunch on Friday? All the messages are made up for teaching. In a real project, you'd use many more, with private details removed."
+  },
+  {
+   "id": "video:features",
+   "kind": "video",
+   "title": "Video, Step 2: words become numbers (2:03)",
+   "t0": 123.261,
+   "text": "Step two: turn words into numbers. A spreadsheet can't read, but it can check whether a word appears. We'll use four words: free, winner, click and meeting. Each gets its own column. In each cell, a one means the message contains the word. A zero means it doesn't. You can type the ones and zeros by hand. Or let a formula do it: search for the word in the message; if it's found, write one, otherwise zero. Now every message is a row of four numbers, plus its label. That's exactly the table of features and labels from the start of this module."
+  },
+  {
+   "id": "video:counts",
+   "kind": "video",
+   "title": "Video, Step 3: training = counting (2:40)",
+   "t0": 160.278,
+   "text": "Step three: training. And here, training just means counting. For each word, count how many spam messages contain it, and how many normal ones do. A counting formula does it in one go. Free appears in six of the eight spam messages. Winner in four. Click in four. Meeting in none. In the twelve normal messages: free appears three times. Winner, not once. Click, three times. And meeting, six times. Already you can see a pattern. Winner only shows up in spam. Meeting mostly shows up in normal messages."
+  },
+  {
+   "id": "video:zero",
+   "kind": "video",
+   "title": "Video, The add-one rule (3:17)",
+   "t0": 197.595,
+   "text": "But look at that zero. Meeting appears in none of the spam messages. If we use zero out of eight, then any message containing meeting gets a spam score of zero. Not unlikely: impossible. That's far too strong. We've only seen eight spam messages. The next one might well mention a meeting. So we use a small safety rule, called the add-one rule. Add one to every count, and add two to every total. Why two? Because each message either has the word, or doesn't: two possibilities, and we've added one to each. For spam, the totals become ten. Free is seven out of ten, zero point seven. Winner and click, zero point five each. And meeting, one out of ten. Small, but not zero. For normal messages, the totals become fourteen. Free and click are four out of fourteen each. Winner, one out of fourteen. And meeting, seven out of fourteen: one half."
+  },
+  {
+   "id": "video:score",
+   "kind": "video",
+   "title": "Video, Step 4: scoring a message (4:15)",
+   "t0": 255.736,
+   "text": "Step four: scoring a new message. Here's the first test message. Winner! Free tickets, click now. It contains winner, free and click. No meeting. We use the counting method from the last lesson. Start with how many training messages are in each group, then multiply by the fraction for each word that's present. Spam: start with eight. Times zero point seven for free, times zero point five for winner, times zero point five for click. That's one point four. Normal: start with twelve. Times four fourteenths, times one fourteenth, times four fourteenths. That's only about zero point zero seven. To turn the two scores into a probability, divide the spam score by the two scores added together. One point four, out of about one point four seven. That's about ninety five percent spam."
+  },
+  {
+   "id": "video:formulas",
+   "kind": "video",
+   "title": "Video, The spreadsheet formulas (5:08)",
+   "t0": 308.559,
+   "text": "In the spreadsheet, one formula per column does this for every message at once. The spam score multiplies the fractions. For each word, if the message has it, multiply by that word's fraction. If not, multiply by one, which changes nothing. That's a simplification: a fuller version also uses the words that are missing. Our simple version still works well. Then the probability column divides the spam score by both scores together. And the last column applies a threshold: fifty percent or more, and the message goes to junk."
+  },
+  {
+   "id": "video:predict",
+   "kind": "video",
+   "title": "Video, Step 5: the sealed test (5:43)",
+   "t0": 343.651,
+   "text": "Step five: open the sealed test messages, and let the filter decide. Here are all ten. Four of them are really spam, and six are normal. The filter never saw any of them while counting. Look at dinner at seven. It has none of our four words, so the scores are just eight and twelve. Forty percent spam: normal. When there's no evidence, the filter falls back on the prior: in training, most messages were normal. Now compare each decision with the true label. Green means right. Red means wrong."
+  },
+  {
+   "id": "video:results",
+   "kind": "video",
+   "title": "Video, Step 6: the four boxes (6:17)",
+   "t0": 377.396,
+   "text": "Step six: the results. Let's sort the ten decisions into the four boxes you met in module one. Spam caught: three. Spam missed: one. Normal messages wrongly sent to junk, the false alarms: one. And normal messages correctly let through: five. Three, one, one and five. Ten messages altogether."
+  },
+  {
+   "id": "video:measures",
+   "kind": "video",
+   "title": "Video, Accuracy, precision, recall (6:40)",
+   "t0": 400.637,
+   "text": "Accuracy: how many decisions were right? Three plus five is eight, out of ten. Eighty percent. Precision: of the messages sent to junk, how many really were spam? Three of the four. Seventy five percent. Recall: of the real spam, how much did we catch? Three of the four. Also seventy five percent. Is eighty percent good? Compare it with a lazy filter that calls everything normal. It would get six out of ten right, sixty percent, and catch no spam at all. So our tiny filter beats the lazy one. But with only ten test messages, every single message moves the score by ten points. Treat it as a rough first result."
+  },
+  {
+   "id": "video:errors",
+   "kind": "video",
+   "title": "Video, Reading the mistakes (7:22)",
+   "t0": 442.609,
+   "text": "Now the most useful part of any test: look at the mistakes. The missed spam: free meeting room upgrade, click to claim. The word meeting, which we only saw in normal messages, dragged it down to thirty six percent. The false alarm: are you free to meet tomorrow? Here free means available, not costing nothing. But the filter only sees the letters. Sixty two percent spam. Both mistakes have the same root. The filter counts words. It doesn't understand them, and it has learned from very few examples. And notice: it didn't fail because of a bug. It did exactly what the data taught it."
+  },
+  {
+   "id": "video:threshold",
+   "kind": "video",
+   "title": "Video, Experiment: the threshold (8:01)",
+   "t0": 481.201,
+   "text": "Here's an experiment. Change the threshold cell from fifty percent to sixty five, and watch the results update. The false alarm disappears. Precision rises to one hundred percent: every message sent to junk is spam. But the free gift card spam now slips through too. Recall drops to fifty percent. That's the trade-off from module one. Fewer false alarms means more missed spam. One warning. In a real project, you'd choose the threshold on separate validation messages, and keep the test set sealed. Tuning on the test set is a form of leakage."
+  },
+  {
+   "id": "video:improve",
+   "kind": "video",
+   "title": "Video, Making it better (8:37)",
+   "t0": 517.584,
+   "text": "How could you make the filter better? Four ideas to try in the workbook. One: more training messages. Twenty is tiny, and every count is shaky. Two: more words. Add a column for prize, or claim, and count again. Three: check the labels. One wrong label changes the counts for every word in that message. Four: after every change, re-test on fresh messages. Real filters use thousands of words, millions of messages, and many other clues, like who sent the message. But the core idea is the one you just built."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:13)",
+   "t0": 553.804,
+   "text": "Your turn. Pause whenever you need more time. Question one. In ten training spam messages, the word prize appears three times. Using the add-one rule, what fraction do you use for prize in spam? Three plus one is four. Ten plus two is twelve. Four twelfths: one third, about zero point three three. Question two. A filter is trained on thirty spam and seventy normal messages. A new message contains none of its words. What's the chance it's spam? With no evidence, the scores are just thirty and seventy. Thirty out of one hundred: thirty percent. So it's called normal. Question three. On one hundred test messages, a filter catches fifteen of twenty spam, and sends ten normal messages to junk. What are its precision and recall? Twenty five messages went to junk, and fifteen were spam: precision sixty percent. It caught fifteen of twenty spam: recall seventy five percent. Question four. Why must the test messages never be used when counting the words? Because then the filter has seen the exam. Its test score would look better than it really is. That's leakage. Question five. You raise the threshold. What usually happens to false alarms, and to missed spam? Fewer false alarms, but more missed spam. Precision tends to go up, and recall tends to go down."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:11)",
+   "t0": 671.384,
+   "text": "Let's recap the lab. Words become numbers: one if the message contains the word, zero if it doesn't. Training is counting, per group. The add-one rule stops any word from making something impossible. Naive Bayes multiplies: the group size, times the fraction for each word present. Then divide to get a probability, and compare it with a threshold. Test only on sealed messages. Count the four boxes, and work out accuracy, precision and recall. And always read the mistakes. They show you what the data taught the filter."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:46)",
+   "t0": 706.169,
+   "text": "Well done. You've built, trained and tested a real classifier, with nothing but a spreadsheet. Next in AI Foundations for Everyone: the module two review, where we bring everything about data together. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. What you are building, and what you need",
+   "text": "A spam filter is a classifier: it puts each message into one of two groups, spam or normal. You will build one with naive Bayes, the counting method from the previous lesson, using only a spreadsheet: Excel, Google Sheets or LibreOffice Calc all work, and no programming is needed. The lab workbook has a Training sheet (20 labelled messages: 8 spam, 12 normal), a Model sheet (counts and fractions), a Test sheet (10 sealed messages: 4 spam, 6 normal) and a Results sheet (the four boxes and the measures). A starter version has the formulas left blank for you; the finished version lets you check every cell. Keep the test messages sealed until the end, exactly like the sealed final exam of Module 1: if the filter, or you, use them while building, the test score no longer tells you how the filter will do on new messages."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Step 1-2: from words to numbers",
+   "text": "Each row is one message with a label given by a person. Choose some words that might separate the groups; the lab uses free, winner, click, meeting. For each word, make a column with 1 if the message contains the word and 0 if it does not. In cell C2 the formula =IF(ISNUMBER(SEARCH(\"free\",A2)),1,0) searches for 'free' in the message in A2: SEARCH gives a position if the word is found (so ISNUMBER is TRUE) and an error if not. Copy it across and down, changing the word in each column. Now every message is a row of numbers plus a label: the table of features and labels from M02-T01. Check a few rows by eye: the formula only sees letters, so 'freedom' would count as 'free' (see the extra section on pitfalls)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Step 3: training = counting, and the add-one rule",
+   "text": "On the Model sheet, count how many spam messages contain each word with =COUNTIFS(B2:B21,\"spam\",C2:C21,1) (label 'spam' and a 1 in the word's column). Results: spam (8) free 6, winner 4, click 4, meeting 0; normal (12) free 3, winner 0, click 3, meeting 6. A count of zero is a trap. 'Meeting' appears in 0 of 8 spam messages, so the raw fraction is 0 and any message containing 'meeting' would get a spam score of exactly 0: impossible, after only 8 examples. In the test set, 4 of the 10 messages contain 'meeting'. The add-one rule (Laplace smoothing): fraction = (count + 1) / (total + 2). We add 1 to the count of 'has the word' and 1 to 'doesn't have it', so the total grows by 2. Spam: free 7/10 = 0.7, winner 5/10 = 0.5, click 5/10 = 0.5, meeting 1/10 = 0.1. Normal: free 4/14 = 0.29, winner 1/14 = 0.07, click 4/14 = 0.29, meeting 7/14 = 0.50."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Step 4: scoring a message",
+   "text": "Score for a group = the number of training messages in that group x the fraction for every word the message contains. Words the message does not contain are left out (x 1). This is the 'expected messages' counting method of M02-T04, simplified; the extra section shows the fuller version. Test message 1, 'Winner! Free tickets, click now' (free, winner, click): spam 8 x 0.7 x 0.5 x 0.5 = 1.4; normal 12 x 4/14 x 1/14 x 4/14 = 0.07. P(spam) = 1.4 / (1.4 + 0.07) = about 95%. In the sheet: spam score =8*IF(C2=1,0.7,1)*IF(D2=1,0.5,1)*IF(E2=1,0.5,1)*IF(F2=1,0.1,1) (better: refer to the Model sheet's cells instead of typing the numbers), the same for normal with 12 and the normal fractions, P(spam) = spam score / (spam score + normal score), and the decision =IF(P>=threshold,\"spam\",\"normal\") with the threshold in one cell (50% to start). A message with none of the words gets just the group sizes: 8 / (8 + 12) = 40%, so it is called normal. With no evidence, the prior decides."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Steps 5-6: testing honestly",
+   "text": "P(spam) for the 10 test messages: 1 95%; 2 36%; 3 82%; 4 62%; 5 12%; 6 62%; 7 19%; 8 40%; 9 25%; 10 40%. With threshold 50%: spam caught 3, spam missed 1, false alarms 1, normal let through 5. Accuracy = right decisions / all = (3 + 5) / 10 = 80%. Precision = spam caught / all sent to junk = 3 / (3 + 1) = 75%. Recall = spam caught / all real spam = 3 / (3 + 1) = 75%. Baseline: a lazy filter that calls everything normal scores 60% accuracy with recall 0. Ours beats it, but with only 10 test messages each message moves accuracy by 10 percentage points: treat the result as rough. Read the mistakes. Missed: 'Free meeting room upgrade, click to claim' (36%): 'meeting', seen only in normal training messages, pulled it down. False alarm: 'Are you free to meet tomorrow?' (62%): 'free' here means available. The filter counts letters; it does not understand words, and it learned from very few examples. Threshold experiment: at 65% the false alarm goes (precision 100%) but 'Free gift card waiting for you' is now missed too (recall 50%). In a real project, choose the threshold on separate validation messages; tuning it on the test set is leakage."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, The fuller naive Bayes: missing words are evidence too",
+   "text": "The lab's score ignores words that are absent. The standard yes/no version (Bernoulli naive Bayes) multiplies by (1 - fraction) for each absent word, because 'this message does not say winner' is also evidence. Example: 'Dinner at seven?' has none of the four words: spam 8 x (1 - 0.7) x (1 - 0.5) x (1 - 0.5) x (1 - 0.1) versus the same for normal, giving P(spam) = 16% instead of 40%. On the 10 test messages the fuller version gives 97%, 24%, 71%, 53%, 2%, 53%, 5%, 16%, 11%, 16%. The decisions at 50% happen to be the same as the lab's (10 of 10 identical), but the probabilities move: absent spam words push normal messages further towards normal. Try it: add four columns 'not free', 'not winner' and so on to the Model sheet with 1 - fraction, and extend the score formula with IF(C2=1, fraction, 1 - fraction)."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why real filters add logarithms instead of multiplying",
+   "text": "Real filters use thousands of words. Multiplying thousands of small fractions gives numbers too small for a computer to store: 300 words with fraction 0.1 each multiply to 10^-300 = 1e-300, close to the smallest number a spreadsheet can hold, and more words would round to zero. So filters add the logarithms instead (log(a x b) = log a + log b) and compare the sums. For test message 1: log10(1.4) = 0.146 and log10(0.07) = -1.155; the bigger sum wins, exactly as the bigger product did."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Pitfalls of searching for words in a spreadsheet",
+   "text": "SEARCH finds letters anywhere and ignores capitals. That is handy ('Free' and 'free' both count) but it also matches inside other words: 'Freedom of speech' contains 'free' (gives 1); 'Clicked the wrong button' contains 'click' (gives 1); 'Our winners' list' contains 'winner' (gives 1). Fixes: search for the word with spaces around it (and add a space to both ends of the message), use a whole-word function such as REGEXMATCH in Google Sheets, or check the flags by eye. Real filters first split text into tokens (M01-T04), so words are matched whole. Also watch for spelling tricks spammers use ('fr ee', 'fr3e') and for other languages: a word list only catches what you thought of."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, One number for precision and recall: F1",
+   "text": "F1 is the harmonic mean of precision and recall: F1 = 2 x precision x recall / (precision + recall). For the lab filter at 50%: 2 x 0.75 x 0.75 / (0.75 + 0.75) = 0.75. At 65%: precision 1, recall 0.5, F1 = 0.67. F1 is high only when both are high. It ignores the normal messages let through, so it suits problems where the positive group (spam, fraud) is the one you care about; always report the four boxes alongside it."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Choosing the threshold properly: validation messages",
+   "text": "Split the labelled messages three ways (Module 1): training (count words), validation (try thresholds, words and other changes) and test (opened once, at the end). With very few messages, k-fold cross-validation reuses them: split into k parts, train on k - 1 and validate on the last, and rotate. Pick the threshold from the cost of each mistake: a missed spam costs a moment of annoyance, a real message hidden in junk can cost a job offer, so most email services prefer a high threshold (few false alarms)."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Extension tasks",
+   "text": "Add a fifth word column (for example 'prize' or 'claim'), recount on the Training sheet, update the scores, and say what changed on the Test sheet. Write 10 new messages of your own (no private details), label them, and use them as a fresh test set. Does accuracy hold up? Change one training label on purpose (a spam marked normal) and watch which fractions and test decisions move: this is why label quality matters (M02-T02)."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: the add-one fractions from counts",
+   "text": "Problem: From the counts spam (8) [6, 4, 4, 0] and normal (12) [3, 0, 3, 6] for free, winner, click, meeting, find every fraction with the add-one rule. Solution: Spam: totals become 8 + 2 = 10. free (6 + 1)/10 = 0.7, winner (4 + 1)/10 = 0.5, click (4 + 1)/10 = 0.5, meeting (0 + 1)/10 = 0.1. Normal: totals become 12 + 2 = 14. free (3 + 1)/14 = 0.29, winner (0 + 1)/14 = 0.07, click (3 + 1)/14 = 0.29, meeting (6 + 1)/14 = 0.50. Check: no fraction is 0 or 1, so no single word can make a message certainly spam or certainly normal."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: scoring another test message",
+   "text": "Problem: Score test message 3, 'You're a winner: claim your prize', and decide with threshold 50%. Solution: Words present: winner. Spam: 8 x 0.5 = 4. Normal: 12 x 1/14 = 0.86. P(spam) = 4 / (4 + 0.86) = 82% >= 50%, so spam. It is really spam: spam caught."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: the four boxes for a bigger test",
+   "text": "Problem: A filter is tested on 100 messages: it catches 18 spam, misses 6, sends 4 normal messages to junk and lets 72 through. Find accuracy, precision and recall, and compare with a lazy 'always normal' filter. Solution: Accuracy = (18 + 72) / 100 = 90%. Precision = 18 / (18 + 4) = 81.8%; recall = 18 / (18 + 6) = 75%. Lazy filter: (4 + 72) / 100 = 76% accuracy with recall 0. The real filter is only 14 points more accurate, but it catches 75% of the spam: accuracy alone hides the difference."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: reading a mistake",
+   "text": "Problem: Explain why 'Free meeting room upgrade, click to claim' was missed, using the fractions. Solution: Words: free, click, meeting. Spam: 8 x 0.7 x 0.5 x 0.1 = 0.28. Normal: 12 x 4/14 x 4/14 x 7/14 = 0.49. P(spam) = 36% < 50%: called normal. The word 'meeting' (spam 0.1, normal 0.5) is five times as common in normal messages, and outweighed free and click. Remedy: more spam examples that mention meetings, or more words (claim, upgrade). Without the add-one rule its spam score would have been exactly 0."
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "you need code to build a classifier"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a score of 0 (a word never seen in spam) is fine"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "testing on the training messages is fair"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "one accuracy number tells the whole story"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the threshold is fixed by the method. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Do I really not need any programming for this lab?",
+   "text": "No programming at all. Any spreadsheet works: Excel, Google Sheets or LibreOffice Calc. The lab uses a handful of ordinary formulas: SEARCH to find a word, IF to turn the answer into a 1 or a 0, COUNTIFS to count words per group, and plain multiplication and division for the scores. If you prefer, you can even type the ones and zeros by hand for the twenty training messages. The starter workbook has the cells to fill in marked in yellow, and the finished workbook lets you check every answer."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What does 'training' mean in this lab?",
+   "text": "Here, training simply means counting. For each of the four words, the spreadsheet counts how many of the 8 spam messages contain it and how many of the 12 normal ones do. For example, 'free' appears in 6 of the 8 spam messages and 3 of the 12 normal ones, and 'winner' appears in 4 spam messages but in no normal message at all. Those counts, turned into fractions, are the whole model. That's why good labels matter so much: a wrong label changes the counts."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why can't we just use zero when a word never appears in a group?",
+   "text": "Because a zero makes something impossible. 'Meeting' appears in none of the 8 spam messages, so its raw fraction is 0 out of 8. Multiplying by zero would give any message containing 'meeting' a spam score of exactly zero, whatever its other words, and the filter would be completely sure after seeing only 8 spam messages. The add-one rule fixes this: (0 + 1) / (8 + 2) = 1/10. Small, but not zero."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why do we add 2 to the total, but only 1 to the count?",
+   "text": "Each message either contains the word or it doesn't: two possibilities. The add-one rule pretends we saw one extra message of each kind, so the 'has it' count goes up by 1, and the total goes up by 2. That keeps the two fractions adding up to 1. For spam, the totals become 8 + 2 = 10, so 'free' becomes 7/10 = 0.7. For normal messages, the totals become 12 + 2 = 14, so 'meeting' becomes 7/14, one half."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How is a message's score worked out?",
+   "text": "Start with the number of training messages in the group, then multiply by the fraction for each word the message contains. For 'Winner! Free tickets, click now': spam is 8 x 0.7 x 0.5 x 0.5 = 1.4, and normal is 12 x 4/14 x 1/14 x 4/14, about 0.07. To turn the two scores into a probability, divide the spam score by both added together: 1.4 out of about 1.47, roughly 95% spam. Words the message doesn't contain are simply left out, which means multiplying by 1."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What happens to a message with none of the four words?",
+   "text": "Then there's no word evidence, so the scores are just the group sizes: 8 for spam and 12 for normal. The probability is 8 out of 20, which is 40%, below the 50% threshold, so it's called normal. That's what happened to 'Dinner at seven?'. The filter falls back on the prior: in the training messages, most were normal. The fuller version in the notes also uses missing words as evidence and gives about 16% instead."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why do the test messages have to stay sealed?",
+   "text": "Because the test is meant to tell you how the filter will do on messages it has never seen. If you count words in the test messages, or keep changing the filter after looking at them, the filter has effectively seen the exam, just like the sealed final exam in module one. Its score would look better than it really is. That's called leakage. In the lab, the 10 test messages are only opened after the counting is finished."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What are accuracy, precision and recall in this lab?",
+   "text": "On the 10 test messages the filter caught 3 spam, missed 1, raised 1 false alarm and let 5 normal messages through. Accuracy is the share of right decisions: 3 plus 5 is 8 out of 10, 80%. Precision asks: of the 4 messages sent to junk, how many were spam? 3 of 4, 75%. Recall asks: of the 4 real spam messages, how many were caught? Also 3 of 4, 75%. A lazy filter that calls everything normal would get 60% accuracy and catch no spam."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why did the filter get two messages wrong?",
+   "text": "It counts letters; it doesn't understand words. 'Free meeting room upgrade, click to claim' is spam, but 'meeting' had only appeared in normal training messages, so it pulled the probability down to 36%. 'Are you free to meet tomorrow?' is normal, but 'free' there means available, and the filter only sees the word, giving 62% spam. Both mistakes come from crude word features and very few training examples, not from a bug."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What does changing the threshold do?",
+   "text": "The threshold is the probability at which a message goes to junk. Raising it from 50% to 65% removes the false alarm, so precision rises to 100%: everything in junk is spam. But the free gift card spam, at 62%, now slips through too, so recall drops to 50%. Fewer false alarms means more missed spam. In a real project you'd pick the threshold on separate validation messages, because tuning it on the test set is a form of leakage."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "How do real spam filters differ from the one we built?",
+   "text": "The core idea is the same: count words in labelled messages and combine the evidence. But real filters use thousands of words instead of four, learn from millions of messages instead of twenty, add logarithms instead of multiplying so the numbers don't become too small, match whole words, and use many other clues, such as who sent the message. Many also use more advanced models. Still, naive Bayes filters like ours, first studied for junk mail in 1998, became a popular way to filter email."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In the lab's word columns, a 1 means: (a) the word appears once (b) the message contains the word (c) the message is spam",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the test messages should be used when counting words, so that the filter has more data.",
+   "answer": "False: they must stay sealed until the end, or the test score is too optimistic (leakage).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Write the four flags (free, winner, click, meeting) for the message 'Click to claim your free meeting pass'.",
+   "answer": "free 1, winner 0, click 1, meeting 1",
+   "steps": [
+    "one mark per pair of flags"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Explain in plain words what =IF(ISNUMBER(SEARCH(\"click\",A5)),1,0) does.",
+   "answer": "It looks for 'click' anywhere in the message in A5 (ignoring capitals); if it is found it writes 1, otherwise 0.",
+   "steps": [
+    "search (1); 1 / 0 result (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The message 'Freedom of speech' gets a 1 in the 'free' column. Is that right? What could you do about it?",
+   "answer": "Not what we meant: SEARCH matches letters inside 'Freedom'. Search for ' free ' with spaces (padding the message), use a whole-word function, or check by eye.",
+   "steps": [
+    "identifies substring match (2); one remedy (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A classmate labels 20 training messages but copies 3 of them into the test set as well. What goes wrong, and how would you notice?",
+   "answer": "The filter has already 'seen' those 3 test messages (leakage), so test accuracy is too high and doesn't predict performance on new messages. Check for duplicates between the sheets before testing (M02-T02).",
+   "steps": [
+    "names leakage (2); effect on score (1); detection (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a list of text messages becomes a table a spreadsheet can learn from, and why the training and test messages must be kept apart.",
+   "answer": "Model: each message is a row; a person's label (spam / normal) is the answer column; chosen words become columns of 1s and 0s (present / absent), by hand or with SEARCH; the result is a table of features and a label (M02-T01). Training messages are used to count; test messages are kept sealed and used once to estimate performance on new messages; mixing them is leakage and inflates the score.",
+   "steps": [
+    "Rows, labels, word columns (3); formula or hand method (1); purpose of the sealed test (2); leakage named (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In this lab, 'training' means: (a) adjusting weights by trial and error (b) counting words in each group of labelled messages (c) reading the test messages",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: with the add-one rule, a word never seen in spam gets a fraction of zero for spam.",
+   "answer": "False: it gets 1 / (total + 2), small but not zero.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A word appears in 5 of 12 normal training messages. What is its add-one fraction for normal?",
+   "answer": "(5 + 1) / (12 + 2) = 3/7 = 0.43",
+   "steps": [
+    "(count + 1) / (total + 2)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A word appears in 0 of 6 spam training messages. Give the raw fraction and the add-one fraction.",
+   "answer": "Raw 0/6 = 0; add-one (0 + 1)/(6 + 2) = 1/8 = 0.125",
+   "steps": [
+    "raw (1); add-one (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do we add 2 to the total, not 1?",
+   "answer": "Each message either has the word or doesn't: two possibilities. We add one imaginary message to each, so the count grows by 1 and the total by 2, and the 'has' and 'doesn't have' fractions still add up to 1.",
+   "steps": [
+    "two outcomes (2); fractions add to 1 (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Without the add-one rule, what spam score would 'Free meeting room upgrade, click to claim' get, and why is that a problem?",
+   "answer": "0, because 'meeting' appears in 0 of 8 training spam messages: the message would be judged impossible as spam whatever its other words, after only 8 examples.",
+   "steps": [
+    "score 0 (2); over-confident from little data (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend how the lab's spreadsheet 'learns', what the add-one rule is, and why it is needed.",
+   "answer": "Model: learning = counting how often each word appears among spam and among normal training messages; dividing gives fractions; a zero count would make a word veto a group completely; add-one: (count + 1) / (total + 2) keeps every fraction between 0 and 1; e.g. meeting 0/8 -> 1/10; more data makes the correction matter less.",
+   "steps": [
+    "Learning as counting (2); fractions (1); zero problem with example (2); rule stated correctly (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A word the message does NOT contain changes the lab's score by: (a) multiplying by 0 (b) multiplying by 1, so no change (c) adding 1",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a message with none of the chosen words is decided by the group sizes alone.",
+   "answer": "True: 8 vs 12, so 40% spam: normal.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Spam score 10 x 0.6 x 0.5; normal score 30 x 0.1 x 0.2. Find both scores and P(spam).",
+   "answer": "Spam 3; normal 0.6; P(spam) = 3 / 3.6 = 83%",
+   "steps": [
+    "each score (1 + 1); probability (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the lab's fractions, score 'Free gift card waiting for you' (contains free only) and decide at 50%.",
+   "answer": "Spam 8 x 0.7 = 5.6; normal 12 x 4/14 = 3.43; P = 62%: spam.",
+   "steps": [
+    "scores (2); decision (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is the method called naive, and why does it still work?",
+   "answer": "It multiplies the word fractions as if words appeared independently within each group; they don't (free and winner travel together). It still ranks messages well because each word pushes the score the right way, and it is very fast and needs only counts.",
+   "steps": [
+    "independence assumption (2); why it works (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Your filter's threshold cell says 0.5. A colleague types 50 instead. What happens to the decisions, and how would you spot it?",
+   "answer": "Every P(spam) is at most 1, so nothing reaches 50: every message is called normal (recall 0). Spot it by checking the threshold cell and the four boxes (no spam caught).",
+   "steps": [
+    "effect (2); detection (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, walk through how the lab's spreadsheet decides about one new message, from its text to the word 'spam' or 'normal'.",
+   "answer": "Model: flags from SEARCH; spam score = 8 x fractions of words present; normal score = 12 x normal fractions; P(spam) = spam / (spam + normal); compare with the threshold cell; e.g. message 1: 1.4 vs 0.07, 95%, spam.",
+   "steps": [
+    "Flags (1); both scores (2); probability (2); threshold decision (1); worked numbers (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Precision answers: (a) of all real spam, how much was caught? (b) of the messages sent to junk, how many were spam? (c) how many decisions were right?",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: raising the threshold usually means fewer false alarms but more missed spam.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Four boxes: caught 9, missed 1, false alarms 3, let through 37. Find accuracy, precision and recall.",
+   "answer": "Accuracy 46/50 = 92%; precision 9/12 = 75%; recall 9/10 = 90%",
+   "steps": [
+    "one mark each"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Five messages have P(spam) 0.9, 0.7, 0.55, 0.4, 0.2. How many go to junk at threshold 0.5, and at 0.6?",
+   "answer": "3 at 0.5; 2 at 0.6",
+   "steps": [
+    "one mark each"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The lab filter scores 80% on 10 test messages. Why should you be careful about this number?",
+   "answer": "Only 10 messages: each one moves accuracy by 10 points, so the estimate is rough; a lazy filter already gets 60%; look at precision, recall and the mistakes too.",
+   "steps": [
+    "small sample (2); baseline or other measures (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "After seeing the test results, a student changes the threshold to 65% and reports precision 100%. What is wrong with this report?",
+   "answer": "The threshold was tuned on the test set, so the test is no longer a fair, unseen check (leakage); the 100% comes from 2 messages; choose the threshold on validation messages and report recall too (it fell to 50%).",
+   "steps": [
+    "tuning on test = leakage (2); small numbers / missing recall (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, report the lab filter's test results: the four boxes, the three measures, a comparison with a baseline, one mistake explained, and one improvement.",
+   "answer": "Model: caught 3, missed 1, false alarm 1, let through 5; accuracy 80%, precision 75%, recall 75%; lazy filter 60%, recall 0; e.g. 'Are you free to meet tomorrow?' flagged because 'free' means available; improvement: more training messages, more words, validation data.",
+   "steps": [
+    "Four boxes (2); three measures (2); baseline (1); mistake explained (1); improvement (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do I really not need any programming for this lab?",
+   "a": "No programming at all. Any spreadsheet works: Excel, Google Sheets or LibreOffice Calc. The lab uses a handful of ordinary formulas: SEARCH to find a word, IF to turn the answer into a 1 or a 0, COUNTIFS to count words per group, and plain multiplication and division for the scores. If you prefer, you can even type the ones and zeros by hand for the twenty training messages. The starter workbook has the cells to fill in marked in yellow, and the finished workbook lets you check every answer."
+  },
+  {
+   "q": "What does 'training' mean in this lab?",
+   "a": "Here, training simply means counting. For each of the four words, the spreadsheet counts how many of the 8 spam messages contain it and how many of the 12 normal ones do. For example, 'free' appears in 6 of the 8 spam messages and 3 of the 12 normal ones, and 'winner' appears in 4 spam messages but in no normal message at all. Those counts, turned into fractions, are the whole model. That's why good labels matter so much: a wrong label changes the counts."
+  },
+  {
+   "q": "Why can't we just use zero when a word never appears in a group?",
+   "a": "Because a zero makes something impossible. 'Meeting' appears in none of the 8 spam messages, so its raw fraction is 0 out of 8. Multiplying by zero would give any message containing 'meeting' a spam score of exactly zero, whatever its other words, and the filter would be completely sure after seeing only 8 spam messages. The add-one rule fixes this: (0 + 1) / (8 + 2) = 1/10. Small, but not zero."
+  },
+  {
+   "q": "Why do we add 2 to the total, but only 1 to the count?",
+   "a": "Each message either contains the word or it doesn't: two possibilities. The add-one rule pretends we saw one extra message of each kind, so the 'has it' count goes up by 1, and the total goes up by 2. That keeps the two fractions adding up to 1. For spam, the totals become 8 + 2 = 10, so 'free' becomes 7/10 = 0.7. For normal messages, the totals become 12 + 2 = 14, so 'meeting' becomes 7/14, one half."
+  },
+  {
+   "q": "How is a message's score worked out?",
+   "a": "Start with the number of training messages in the group, then multiply by the fraction for each word the message contains. For 'Winner! Free tickets, click now': spam is 8 x 0.7 x 0.5 x 0.5 = 1.4, and normal is 12 x 4/14 x 1/14 x 4/14, about 0.07. To turn the two scores into a probability, divide the spam score by both added together: 1.4 out of about 1.47, roughly 95% spam. Words the message doesn't contain are simply left out, which means multiplying by 1."
+  },
+  {
+   "q": "What happens to a message with none of the four words?",
+   "a": "Then there's no word evidence, so the scores are just the group sizes: 8 for spam and 12 for normal. The probability is 8 out of 20, which is 40%, below the 50% threshold, so it's called normal. That's what happened to 'Dinner at seven?'. The filter falls back on the prior: in the training messages, most were normal. The fuller version in the notes also uses missing words as evidence and gives about 16% instead."
+  },
+  {
+   "q": "Why do the test messages have to stay sealed?",
+   "a": "Because the test is meant to tell you how the filter will do on messages it has never seen. If you count words in the test messages, or keep changing the filter after looking at them, the filter has effectively seen the exam, just like the sealed final exam in module one. Its score would look better than it really is. That's called leakage. In the lab, the 10 test messages are only opened after the counting is finished."
+  },
+  {
+   "q": "What are accuracy, precision and recall in this lab?",
+   "a": "On the 10 test messages the filter caught 3 spam, missed 1, raised 1 false alarm and let 5 normal messages through. Accuracy is the share of right decisions: 3 plus 5 is 8 out of 10, 80%. Precision asks: of the 4 messages sent to junk, how many were spam? 3 of 4, 75%. Recall asks: of the 4 real spam messages, how many were caught? Also 3 of 4, 75%. A lazy filter that calls everything normal would get 60% accuracy and catch no spam."
+  },
+  {
+   "q": "Why did the filter get two messages wrong?",
+   "a": "It counts letters; it doesn't understand words. 'Free meeting room upgrade, click to claim' is spam, but 'meeting' had only appeared in normal training messages, so it pulled the probability down to 36%. 'Are you free to meet tomorrow?' is normal, but 'free' there means available, and the filter only sees the word, giving 62% spam. Both mistakes come from crude word features and very few training examples, not from a bug."
+  },
+  {
+   "q": "What does changing the threshold do?",
+   "a": "The threshold is the probability at which a message goes to junk. Raising it from 50% to 65% removes the false alarm, so precision rises to 100%: everything in junk is spam. But the free gift card spam, at 62%, now slips through too, so recall drops to 50%. Fewer false alarms means more missed spam. In a real project you'd pick the threshold on separate validation messages, because tuning it on the test set is a form of leakage."
+  },
+  {
+   "q": "How do real spam filters differ from the one we built?",
+   "a": "The core idea is the same: count words in labelled messages and combine the evidence. But real filters use thousands of words instead of four, learn from millions of messages instead of twenty, add logarithms instead of multiplying so the numbers don't become too small, match whole words, and use many other clues, such as who sent the message. Many also use more advanced models. Still, naive Bayes filters like ours, first studied for junk mail in 1998, became a popular way to filter email."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Lab: Build a Simple Classifier with a Spreadsheet! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
