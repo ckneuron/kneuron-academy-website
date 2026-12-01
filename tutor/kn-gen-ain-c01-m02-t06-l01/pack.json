@@ -1,0 +1,1348 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T11:28:04",
+ "code": "KN-GEN-AIN-C01-M02-T06-L01",
+ "title": "Module 2 Review: Data You Can Trust",
+ "video_title": "Can You Trust This Data? 6 Checks Before You Believe an AI Report | AI for Beginners, Module 2",
+ "summary": "A delivery company's report on its new late-parcel AI makes six impressive claims. Test each one with a question from Module 2: what the numbers really mean (one-hot coding), who labelled the data and who is missing, what is missing or duplicated, which average and whether a link is a cause, what a flag really means (90% of late parcels flagged, yet only about 32% of flags are late), and what the four boxes say about '90% accurate' when a lazy model scores 95%. Then six questions for any dataset, a module summary and a mixed test. No programming needed.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how data becomes numbers (amounts, labels written as numbers, one-hot encoding), where it comes from, who labels it and who might be missing."
+  },
+  {
+   "id": "O2",
+   "text": "Spot data-quality problems (missing values, wrong labels, duplicates, skewed labels) and say how to fix them without leaking test data."
+  },
+  {
+   "id": "O3",
+   "text": "Read data with averages, spread, correlation and conditional probability (counting with a frequency tree) without being fooled."
+  },
+  {
+   "id": "O4",
+   "text": "Judge a data-driven AI claim with honest testing: the four boxes, accuracy, precision, recall, a lazy baseline and a sealed test."
+  }
+ ],
+ "prerequisites": "All of Module 2: KN-GEN-AIN-C01-M02-T01-L01 (everything is numbers), T02-L01 (collecting and labelling), T02-L02 (data quality), T03-L01 (averages, spread and correlation), T04-L01 (probability and Bayes' rule), T05-L01 (lab: a classifier in a spreadsheet).",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T01-L01 \"Nearest Neighbours: Learning by Similarity\" (Module 3: How Machines Learn: The Main Methods). Blueprint (objectives CO2, CO3; kind review; est 20 min). Purpose: one cumulative worked case (a made-up project report for an AI that predicts late parcels, with six claims, each tested with the question from one Module 2 lesson), a verdict, six questions to ask about any dataset, a module summary and a mixed test (one question per lesson). The full module test (19 items, 50 marks, drawn by item id from the six lesson banks) and a project are in the learning package (resources.py). Running case (ILLUSTRATIVE, said in narration and badged): 10,000 training parcels from city depots, depot codes North 1 / South 2 / East 3 (false order; one-hot fix), 200 village parcels = 2%, driver labels with 6 of 50 spot-checked labels wrong = 12%, 300 missing weights = 3%, 600 duplicates = 6%; a village week 20, 22, 25, 23, 60 min: mean 30, median 23; tracked 25 vs untracked 40 min (hidden factor: express service); 1,000 sealed test parcels, 50 late = 5%; the predictor catches 45 (recall 90%), false alarms 95 of 950 (10%), 140 flags, P(late | flag) = 45/140 = 32%; four boxes 45 / 5 / 95 / 855, accuracy 90% vs lazy 'never late' 95%; threshold picked on the test parcels = leakage. Sources (consulted, not reproduced): Russell & Norvig AIMA 4th ed. (2020) ch. 12, 19; Google Machine Learning Crash Course (data preparation; classification metrics); Gebru et al. (2021) Datasheets for Datasets; Northcutt et al. (2021) label errors; Spiegelhalter, The Art of Statistics (2019) (averages, correlation, base rates). Module 2 lessons' references.md. SIMPLIFIED (badged): one checklist of six questions; the frequency tree uses round numbers.",
+ "misconceptions": [
+  "numbers in a table always mean amounts",
+  "more data is always better data",
+  "an average describes a typical case",
+  "a link means a cause",
+  "'catches 90%' means 'a flag is 90% right'",
+  "a high accuracy proves a model works",
+  "tuning on the test is fine. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 12 (quantifying uncertainty, Bayes' rule) and ch. 19 (learning from examples; data preparation; evaluation on held-out data). https://aima.cs.berkeley.edu/\n- Google for Developers. Machine Learning Crash Course: \"Working with categorical data\" (one-hot encoding), \"Datasets, generalization, and overfitting\" (data quality, splitting) and \"Classification: Accuracy, recall, precision, and related metrics\". https://developers.google.com/machine-learning/crash-course\n- Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daume III, H. and Crawford, K. (2021). Datasheets for Datasets. Communications of the ACM 64(12), 86-92. https://doi.org/10.1145/3458723\n- Northcutt, C. G., Athalye, A. and Mueller, J. (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. NeurIPS 2021 Datasets and Benchmarks Track. https://arxiv.org/abs/2103.14749\n- Gigerenzer, G. and Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: frequency formats. Psychological Review 102(4), 684-704. https://doi.org/10.1037/0033-295X.102.4.684 (natural frequencies / frequency trees, as used in the claim 5 scene)\n- Spiegelhalter, D. (2019). The Art of Statistics: Learning from Data. Pelican Books (averages and spread, correlation and causation, conditional probability and base rates).\n- Module 2 lessons KN-GEN-AIN-C01-M02-T01-L01 to M02-T05-L01: their references.md (recalled methods and numbers).\nIllustrative material (the late-parcel report, every parcel count, time, label check and test result, and the practice-question numbers) was invented for teaching. No medical, legal or financial case is used.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.414
+  },
+  {
+   "name": "hook",
+   "title": "The report",
+   "start": 7.414,
+   "end": 36.002
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 36.002,
+   "end": 60.233
+  },
+  {
+   "name": "encode",
+   "title": "Claim 1: just four numbers",
+   "start": 60.233,
+   "end": 101.512
+  },
+  {
+   "name": "collect",
+   "title": "Claim 2: 10,000 labelled parcels",
+   "start": 101.512,
+   "end": 146.5
+  },
+  {
+   "name": "clean",
+   "title": "Claim 3: no cleaning needed",
+   "start": 146.5,
+   "end": 184.612
+  },
+  {
+   "name": "average",
+   "title": "Claim 4: the average delivery",
+   "start": 184.612,
+   "end": 220.379
+  },
+  {
+   "name": "cause",
+   "title": "Claim 4: does tracking cause speed?",
+   "start": 220.379,
+   "end": 248.714
+  },
+  {
+   "name": "chance",
+   "title": "Claim 5: flags 90% of late parcels",
+   "start": 248.714,
+   "end": 305.676
+  },
+  {
+   "name": "boxes",
+   "title": "Claim 6: 90% accurate",
+   "start": 305.676,
+   "end": 362.85
+  },
+  {
+   "name": "verdict",
+   "title": "The verdict",
+   "start": 362.85,
+   "end": 395.899
+  },
+  {
+   "name": "checklist",
+   "title": "Six questions for any data",
+   "start": 395.899,
+   "end": 429.28
+  },
+  {
+   "name": "summary",
+   "title": "Module summary",
+   "start": 429.28,
+   "end": 464.207
+  },
+  {
+   "name": "practice",
+   "title": "Mixed test",
+   "start": 464.207,
+   "end": 612.459
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 612.459,
+   "end": 637.548
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.71,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a review of module two, data you can trust."
+  },
+  {
+   "t0": 7.76,
+   "t1": 12.62,
+   "scene": "hook",
+   "text": "Imagine you manage a delivery company. Your team hands you a report on a new AI."
+  },
+  {
+   "t0": 13.12,
+   "t1": 17.14,
+   "scene": "hook",
+   "text": "It predicts which parcels will arrive late, so you can warn customers in time."
+  },
+  {
+   "t0": 17.64,
+   "t1": 22.62,
+   "scene": "hook",
+   "text": "The report makes six claims about the data and the results. They all sound impressive."
+  },
+  {
+   "t0": 23.92,
+   "t1": 28.45,
+   "scene": "hook",
+   "text": "Can you trust them? The report is made up, but every problem in it is real."
+  },
+  {
+   "t0": 28.95,
+   "t1": 34.9,
+   "scene": "hook",
+   "text": "Each lesson in module two gave you one question to ask. Today, we'll use all six."
+  },
+  {
+   "t0": 36.35,
+   "t1": 38.82,
+   "scene": "objectives",
+   "text": "By the end of this review, you'll be able to:"
+  },
+  {
+   "t0": 39.32,
+   "t1": 43.89,
+   "scene": "objectives",
+   "text": "explain how data becomes numbers, where it comes from, and who might be missing;"
+  },
+  {
+   "t0": 44.39,
+   "t1": 47.37,
+   "scene": "objectives",
+   "text": "spot data-quality problems, and say how to fix them;"
+  },
+  {
+   "t0": 47.87,
+   "t1": 53.07,
+   "scene": "objectives",
+   "text": "read data with averages, spread, correlation and probability, without being fooled;"
+  },
+  {
+   "t0": 53.57,
+   "t1": 59.13,
+   "scene": "objectives",
+   "text": "and judge an AI claim with honest testing. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 60.58,
+   "t1": 67.86,
+   "scene": "encode",
+   "text": "Claim one: every parcel is just four numbers. Distance, weight, a depot code, and whether it arrived late."
+  },
+  {
+   "t0": 68.36,
+   "t1": 71.59,
+   "scene": "encode",
+   "text": "Lesson one's question: what do the numbers really mean?"
+  },
+  {
+   "t0": 72.09,
+   "t1": 79.04,
+   "scene": "encode",
+   "text": "The depots are coded North one, South two, and East three. They're just labels, in the order someone typed them."
+  },
+  {
+   "t0": 80.14,
+   "t1": 88.51,
+   "scene": "encode",
+   "text": "But a model sees amounts. To it, East looks three times North, and South sits halfway between them. That order means nothing."
+  },
+  {
+   "t0": 89.01,
+   "t1": 95.46,
+   "scene": "encode",
+   "text": "The fix is one-hot encoding. One column per depot, with a one in the right column and zeros elsewhere."
+  },
+  {
+   "t0": 95.96,
+   "t1": 100.41,
+   "scene": "encode",
+   "text": "So check every column. Is it an amount, or just a label written as a number?"
+  },
+  {
+   "t0": 101.86,
+   "t1": 107.93,
+   "scene": "collect",
+   "text": "Claim two: ten thousand parcels from our city depots, each labelled late or on time by the driver."
+  },
+  {
+   "t0": 108.43,
+   "t1": 113.58,
+   "scene": "collect",
+   "text": "Lesson two's question: where did the data come from, who labelled it, and who's missing?"
+  },
+  {
+   "t0": 114.08,
+   "t1": 119.74,
+   "scene": "collect",
+   "text": "Only two hundred of the ten thousand parcels went to villages. That's two percent."
+  },
+  {
+   "t0": 120.24,
+   "t1": 128.51,
+   "scene": "collect",
+   "text": "Village routes are longer and slower. With so few examples, the model will do worst exactly there. So test each group separately."
+  },
+  {
+   "t0": 129.01,
+   "t1": 136.26,
+   "scene": "collect",
+   "text": "And the labels? A spot check of fifty driver labels against the delivery times found six that were wrong. That's twelve percent."
+  },
+  {
+   "t0": 136.76,
+   "t1": 145.4,
+   "scene": "collect",
+   "text": "Drivers may not like to call their own delivery late. Better: label each parcel from the promised time and the real arrival time, and keep spot-checking."
+  },
+  {
+   "t0": 146.85,
+   "t1": 150.17,
+   "scene": "clean",
+   "text": "Claim three: the data is clean. No cleaning needed."
+  },
+  {
+   "t0": 150.67,
+   "t1": 154.94,
+   "scene": "clean",
+   "text": "Lesson three's question: what's missing, what's wrong, and what's repeated?"
+  },
+  {
+   "t0": 155.44,
+   "t1": 163.71,
+   "scene": "clean",
+   "text": "Three hundred parcels have no weight. That's three percent. Drop them, or fill them in and flag them, but first ask why they're missing."
+  },
+  {
+   "t0": 164.21,
+   "t1": 174.3,
+   "scene": "clean",
+   "text": "Six hundred rows are exact copies. That's six percent. If copies end up in both training and test data, the test leaks, and the score looks better than it is."
+  },
+  {
+   "t0": 174.8,
+   "t1": 183.51,
+   "scene": "clean",
+   "text": "So remove duplicates before you split the data. And notice: only five percent of parcels are late. The labels are skewed. Remember that for claim six."
+  },
+  {
+   "t0": 184.96,
+   "t1": 191.96,
+   "scene": "average",
+   "text": "Claim four: the average delivery takes thirty minutes. And parcels with tracking arrive faster, so tracking speeds them up."
+  },
+  {
+   "t0": 192.46,
+   "t1": 198.38,
+   "scene": "average",
+   "text": "Lesson four's questions: which average, how spread out, and is a link really a cause?"
+  },
+  {
+   "t0": 198.88,
+   "t1": 205.55,
+   "scene": "average",
+   "text": "Here's one week on a village route: twenty, twenty two, twenty five, twenty three, and sixty minutes."
+  },
+  {
+   "t0": 206.05,
+   "t1": 213.16,
+   "scene": "average",
+   "text": "The mean is thirty. But four of the five deliveries took twenty five minutes or less. The median is twenty three."
+  },
+  {
+   "t0": 213.66,
+   "t1": 219.28,
+   "scene": "average",
+   "text": "One slow day drags the mean up. So ask for the median and the spread, not just one average."
+  },
+  {
+   "t0": 220.73,
+   "t1": 227.51,
+   "scene": "cause",
+   "text": "Now the tracking claim. Tracked parcels took twenty five minutes on average. Untracked ones took forty."
+  },
+  {
+   "t0": 228.01,
+   "t1": 233.14,
+   "scene": "cause",
+   "text": "That's a correlation. But does tracking cause speed? Look for a hidden third factor."
+  },
+  {
+   "t0": 233.64,
+   "t1": 240.4,
+   "scene": "cause",
+   "text": "Here, express parcels get tracking, and they also ride in the fastest vans. The express service explains both."
+  },
+  {
+   "t0": 240.9,
+   "t1": 247.61,
+   "scene": "cause",
+   "text": "Adding tracking to a slow parcel won't make it faster. A link is not a cause until you've ruled out the other explanations."
+  },
+  {
+   "t0": 249.06,
+   "t1": 257.04,
+   "scene": "chance",
+   "text": "Claim five: when a parcel will be late, the AI flags it ninety percent of the time. So a flag means ninety percent late, right?"
+  },
+  {
+   "t0": 258.34,
+   "t1": 263.2,
+   "scene": "chance",
+   "text": "Lesson five's question: given what? Let's count, with a thousand test parcels."
+  },
+  {
+   "t0": 263.7,
+   "t1": 271.23,
+   "scene": "chance",
+   "text": "Fifty of them are late. That's the base rate: five percent. The AI flags forty five of those fifty. That's the ninety percent."
+  },
+  {
+   "t0": 271.73,
+   "t1": 278.62,
+   "scene": "chance",
+   "text": "Nine hundred and fifty arrive on time. But the AI wrongly flags one in ten of them. That's ninety five false alarms."
+  },
+  {
+   "t0": 279.12,
+   "t1": 284.25,
+   "scene": "chance",
+   "text": "So there are a hundred and forty flags in total. Only forty five of them are really late."
+  },
+  {
+   "t0": 284.75,
+   "t1": 290.17,
+   "scene": "chance",
+   "text": "Forty five out of a hundred and forty is about thirty two percent. Roughly one in three."
+  },
+  {
+   "t0": 290.67,
+   "t1": 297.58,
+   "scene": "chance",
+   "text": "Late, given a flag, is thirty two percent. Flagged, given late, is ninety percent. Not the same thing."
+  },
+  {
+   "t0": 298.08,
+   "t1": 304.58,
+   "scene": "chance",
+   "text": "A flag is still useful. It raises the chance from five percent to about thirty two. But it isn't ninety."
+  },
+  {
+   "t0": 306.03,
+   "t1": 312.5,
+   "scene": "boxes",
+   "text": "Claim six: ninety percent accurate on our test. Lesson six's question: what's in the four boxes?"
+  },
+  {
+   "t0": 313.0,
+   "t1": 320.07,
+   "scene": "boxes",
+   "text": "Caught: forty five. Missed: five. False alarms: ninety five. Correctly let through: eight hundred and fifty five."
+  },
+  {
+   "t0": 320.57,
+   "t1": 327.78,
+   "scene": "boxes",
+   "text": "Right answers are forty five plus eight hundred and fifty five. That's nine hundred out of a thousand. Ninety percent. True."
+  },
+  {
+   "t0": 328.28,
+   "t1": 335.22,
+   "scene": "boxes",
+   "text": "But a lazy model that never says late is right about all nine hundred and fifty on-time parcels. That's ninety five percent."
+  },
+  {
+   "t0": 335.72,
+   "t1": 341.05,
+   "scene": "boxes",
+   "text": "The lazy model beats ours on accuracy, and it's useless. Its recall is zero."
+  },
+  {
+   "t0": 341.55,
+   "t1": 348.77,
+   "scene": "boxes",
+   "text": "Our model's recall is ninety percent. Its precision is about thirty two percent. Those two numbers tell the real story."
+  },
+  {
+   "t0": 349.27,
+   "t1": 354.52,
+   "scene": "boxes",
+   "text": "One more line in the report. We tried twenty thresholds on the test parcels, and kept the best one."
+  },
+  {
+   "t0": 355.02,
+   "t1": 361.75,
+   "scene": "boxes",
+   "text": "That's leakage. The test is no longer sealed. Choose the threshold on validation data, then test once."
+  },
+  {
+   "t0": 363.2,
+   "t1": 366.06,
+   "scene": "verdict",
+   "text": "So, can you trust the report? Let's add it up."
+  },
+  {
+   "t0": 366.56,
+   "t1": 373.19,
+   "scene": "verdict",
+   "text": "The depot codes need one-hot encoding. The village parcels are missing, and about one label in eight is wrong."
+  },
+  {
+   "t0": 373.69,
+   "t1": 378.86,
+   "scene": "verdict",
+   "text": "The data needs cleaning. The average hides the slow days, and tracking doesn't cause speed."
+  },
+  {
+   "t0": 379.36,
+   "t1": 387.58,
+   "scene": "verdict",
+   "text": "A flag means about one in three, not ninety percent. And the accuracy needs recall, precision and a sealed test."
+  },
+  {
+   "t0": 388.08,
+   "t1": 394.8,
+   "scene": "verdict",
+   "text": "Six claims, and not one holds up as written. The AI might still be useful, but only after these fixes."
+  },
+  {
+   "t0": 396.25,
+   "t1": 400.63,
+   "scene": "checklist",
+   "text": "Here are six questions you can ask about any data. One from each lesson."
+  },
+  {
+   "t0": 401.13,
+   "t1": 406.05,
+   "scene": "checklist",
+   "text": "One. What do the numbers mean? Amounts, or labels written as numbers?"
+  },
+  {
+   "t0": 406.55,
+   "t1": 410.58,
+   "scene": "checklist",
+   "text": "Two. Where did the data come from, who labelled it, and who's missing?"
+  },
+  {
+   "t0": 411.08,
+   "t1": 414.56,
+   "scene": "checklist",
+   "text": "Three. What's missing, wrong, repeated, or skewed?"
+  },
+  {
+   "t0": 415.06,
+   "t1": 419.73,
+   "scene": "checklist",
+   "text": "Four. Which average, how much spread, and is a link really a cause?"
+  },
+  {
+   "t0": 420.23,
+   "t1": 423.59,
+   "scene": "checklist",
+   "text": "Five. Given what? Start from the base rate, and count."
+  },
+  {
+   "t0": 424.09,
+   "t1": 428.18,
+   "scene": "checklist",
+   "text": "Six. Was it tested on sealed data? What's in the four boxes?"
+  },
+  {
+   "t0": 429.63,
+   "t1": 431.37,
+   "scene": "summary",
+   "text": "Let's recap the whole module."
+  },
+  {
+   "t0": 431.87,
+   "t1": 437.95,
+   "scene": "summary",
+   "text": "To a computer, everything is numbers. Make sure each number means what the model will think it means."
+  },
+  {
+   "t0": 438.45,
+   "t1": 444.08,
+   "scene": "summary",
+   "text": "Data comes from people and places. Check the permission, the labels, and who's missing."
+  },
+  {
+   "t0": 444.58,
+   "t1": 449.27,
+   "scene": "summary",
+   "text": "Clean before you train. Fix what's missing and wrong, and remove duplicates before splitting."
+  },
+  {
+   "t0": 449.77,
+   "t1": 454.95,
+   "scene": "summary",
+   "text": "Use the right average, look at the spread, and remember that correlation is not causation."
+  },
+  {
+   "t0": 455.45,
+   "t1": 463.11,
+   "scene": "summary",
+   "text": "Probability is counting cases. Always ask: given what? And test on sealed data, with all four boxes."
+  },
+  {
+   "t0": 464.56,
+   "t1": 472.87,
+   "scene": "practice",
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook."
+  },
+  {
+   "t0": 473.37,
+   "t1": 479.49,
+   "scene": "practice",
+   "text": "Question one. A colour image is ten pixels wide and ten pixels tall. How many numbers does it need?"
+  },
+  {
+   "t0": 486.99,
+   "t1": 493.52,
+   "scene": "practice",
+   "text": "Three hundred. Ten times ten is a hundred pixels, and each one needs three numbers: red, green and blue."
+  },
+  {
+   "t0": 494.02,
+   "t1": 500.94,
+   "scene": "practice",
+   "text": "Question two. Three people label ten photos. All three agree on eight of them. What's the agreement rate?"
+  },
+  {
+   "t0": 507.44,
+   "t1": 513.62,
+   "scene": "practice",
+   "text": "Eight out of ten. That's eighty percent. The other two photos need a majority vote, or an expert."
+  },
+  {
+   "t0": 514.12,
+   "t1": 521.6,
+   "scene": "practice",
+   "text": "Question three. Fifty of five hundred test examples are copies of training examples. What share has leaked, and what's the fix?"
+  },
+  {
+   "t0": 529.1,
+   "t1": 534.29,
+   "scene": "practice",
+   "text": "Fifty out of five hundred is ten percent. Remove duplicates before splitting the data."
+  },
+  {
+   "t0": 534.79,
+   "t1": 542.68,
+   "scene": "practice",
+   "text": "Question four. Five waiting times: four, six, seven, nine, and forty four minutes. Find the mean and the median."
+  },
+  {
+   "t0": 551.18,
+   "t1": 559.68,
+   "scene": "practice",
+   "text": "The total is seventy, so the mean is fourteen. The middle value, the median, is seven. The median describes a typical wait better."
+  },
+  {
+   "t0": 560.18,
+   "t1": 570.76,
+   "scene": "practice",
+   "text": "Question five. Of two hundred emails, forty are spam. The word prize appears in twenty spam emails and ten normal ones. What's the chance of spam, given prize?"
+  },
+  {
+   "t0": 579.26,
+   "t1": 587.83,
+   "scene": "practice",
+   "text": "Twenty plus ten is thirty emails with prize. Twenty of them are spam. Twenty out of thirty is two thirds, about sixty seven percent."
+  },
+  {
+   "t0": 588.33,
+   "t1": 596.57,
+   "scene": "practice",
+   "text": "Question six. A filter catches eight spam messages, misses two, and raises four false alarms. Find its recall and its precision."
+  },
+  {
+   "t0": 605.07,
+   "t1": 611.36,
+   "scene": "practice",
+   "text": "Recall is eight out of ten, eighty percent. Precision is eight out of twelve, about sixty seven percent."
+  },
+  {
+   "t0": 612.81,
+   "t1": 618.92,
+   "scene": "outro",
+   "text": "Congratulations. You've finished module two. You can now question any data, and the claims built on it."
+  },
+  {
+   "t0": 619.42,
+   "t1": 625.23,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: module three, how machines learn, starting with nearest neighbours."
+  },
+  {
+   "t0": 625.73,
+   "t1": 630.89,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 631.39,
+   "t1": 634.65,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a review of module two, data you can trust."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, The report (0:07)",
+   "t0": 7.414,
+   "text": "Imagine you manage a delivery company. Your team hands you a report on a new AI. It predicts which parcels will arrive late, so you can warn customers in time. The report makes six claims about the data and the results. They all sound impressive. Can you trust them? The report is made up, but every problem in it is real. Each lesson in module two gave you one question to ask. Today, we'll use all six."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:36)",
+   "t0": 36.002,
+   "text": "By the end of this review, you'll be able to: explain how data becomes numbers, where it comes from, and who might be missing; spot data-quality problems, and say how to fix them; read data with averages, spread, correlation and probability, without being fooled; and judge an AI claim with honest testing. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:encode",
+   "kind": "video",
+   "title": "Video, Claim 1: just four numbers (1:00)",
+   "t0": 60.233,
+   "text": "Claim one: every parcel is just four numbers. Distance, weight, a depot code, and whether it arrived late. Lesson one's question: what do the numbers really mean? The depots are coded North one, South two, and East three. They're just labels, in the order someone typed them. But a model sees amounts. To it, East looks three times North, and South sits halfway between them. That order means nothing. The fix is one-hot encoding. One column per depot, with a one in the right column and zeros elsewhere. So check every column. Is it an amount, or just a label written as a number?"
+  },
+  {
+   "id": "video:collect",
+   "kind": "video",
+   "title": "Video, Claim 2: 10,000 labelled parcels (1:41)",
+   "t0": 101.512,
+   "text": "Claim two: ten thousand parcels from our city depots, each labelled late or on time by the driver. Lesson two's question: where did the data come from, who labelled it, and who's missing? Only two hundred of the ten thousand parcels went to villages. That's two percent. Village routes are longer and slower. With so few examples, the model will do worst exactly there. So test each group separately. And the labels? A spot check of fifty driver labels against the delivery times found six that were wrong. That's twelve percent. Drivers may not like to call their own delivery late. Better: label each parcel from the promised time and the real arrival time, and keep spot-checking."
+  },
+  {
+   "id": "video:clean",
+   "kind": "video",
+   "title": "Video, Claim 3: no cleaning needed (2:26)",
+   "t0": 146.5,
+   "text": "Claim three: the data is clean. No cleaning needed. Lesson three's question: what's missing, what's wrong, and what's repeated? Three hundred parcels have no weight. That's three percent. Drop them, or fill them in and flag them, but first ask why they're missing. Six hundred rows are exact copies. That's six percent. If copies end up in both training and test data, the test leaks, and the score looks better than it is. So remove duplicates before you split the data. And notice: only five percent of parcels are late. The labels are skewed. Remember that for claim six."
+  },
+  {
+   "id": "video:average",
+   "kind": "video",
+   "title": "Video, Claim 4: the average delivery (3:04)",
+   "t0": 184.612,
+   "text": "Claim four: the average delivery takes thirty minutes. And parcels with tracking arrive faster, so tracking speeds them up. Lesson four's questions: which average, how spread out, and is a link really a cause? Here's one week on a village route: twenty, twenty two, twenty five, twenty three, and sixty minutes. The mean is thirty. But four of the five deliveries took twenty five minutes or less. The median is twenty three. One slow day drags the mean up. So ask for the median and the spread, not just one average."
+  },
+  {
+   "id": "video:cause",
+   "kind": "video",
+   "title": "Video, Claim 4: does tracking cause speed? (3:40)",
+   "t0": 220.379,
+   "text": "Now the tracking claim. Tracked parcels took twenty five minutes on average. Untracked ones took forty. That's a correlation. But does tracking cause speed? Look for a hidden third factor. Here, express parcels get tracking, and they also ride in the fastest vans. The express service explains both. Adding tracking to a slow parcel won't make it faster. A link is not a cause until you've ruled out the other explanations."
+  },
+  {
+   "id": "video:chance",
+   "kind": "video",
+   "title": "Video, Claim 5: flags 90% of late parcels (4:08)",
+   "t0": 248.714,
+   "text": "Claim five: when a parcel will be late, the AI flags it ninety percent of the time. So a flag means ninety percent late, right? Lesson five's question: given what? Let's count, with a thousand test parcels. Fifty of them are late. That's the base rate: five percent. The AI flags forty five of those fifty. That's the ninety percent. Nine hundred and fifty arrive on time. But the AI wrongly flags one in ten of them. That's ninety five false alarms. So there are a hundred and forty flags in total. Only forty five of them are really late. Forty five out of a hundred and forty is about thirty two percent. Roughly one in three. Late, given a flag, is thirty two percent. Flagged, given late, is ninety percent. Not the same thing. A flag is still useful. It raises the chance from five percent to about thirty two. But it isn't ninety."
+  },
+  {
+   "id": "video:boxes",
+   "kind": "video",
+   "title": "Video, Claim 6: 90% accurate (5:05)",
+   "t0": 305.676,
+   "text": "Claim six: ninety percent accurate on our test. Lesson six's question: what's in the four boxes? Caught: forty five. Missed: five. False alarms: ninety five. Correctly let through: eight hundred and fifty five. Right answers are forty five plus eight hundred and fifty five. That's nine hundred out of a thousand. Ninety percent. True. But a lazy model that never says late is right about all nine hundred and fifty on-time parcels. That's ninety five percent. The lazy model beats ours on accuracy, and it's useless. Its recall is zero. Our model's recall is ninety percent. Its precision is about thirty two percent. Those two numbers tell the real story. One more line in the report. We tried twenty thresholds on the test parcels, and kept the best one. That's leakage. The test is no longer sealed. Choose the threshold on validation data, then test once."
+  },
+  {
+   "id": "video:verdict",
+   "kind": "video",
+   "title": "Video, The verdict (6:02)",
+   "t0": 362.85,
+   "text": "So, can you trust the report? Let's add it up. The depot codes need one-hot encoding. The village parcels are missing, and about one label in eight is wrong. The data needs cleaning. The average hides the slow days, and tracking doesn't cause speed. A flag means about one in three, not ninety percent. And the accuracy needs recall, precision and a sealed test. Six claims, and not one holds up as written. The AI might still be useful, but only after these fixes."
+  },
+  {
+   "id": "video:checklist",
+   "kind": "video",
+   "title": "Video, Six questions for any data (6:35)",
+   "t0": 395.899,
+   "text": "Here are six questions you can ask about any data. One from each lesson. One. What do the numbers mean? Amounts, or labels written as numbers? Two. Where did the data come from, who labelled it, and who's missing? Three. What's missing, wrong, repeated, or skewed? Four. Which average, how much spread, and is a link really a cause? Five. Given what? Start from the base rate, and count. Six. Was it tested on sealed data? What's in the four boxes?"
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Module summary (7:09)",
+   "t0": 429.28,
+   "text": "Let's recap the whole module. To a computer, everything is numbers. Make sure each number means what the model will think it means. Data comes from people and places. Check the permission, the labels, and who's missing. Clean before you train. Fix what's missing and wrong, and remove duplicates before splitting. Use the right average, look at the spread, and remember that correlation is not causation. Probability is counting cases. Always ask: given what? And test on sealed data, with all four boxes."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Mixed test (7:44)",
+   "t0": 464.207,
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook. Question one. A colour image is ten pixels wide and ten pixels tall. How many numbers does it need? Three hundred. Ten times ten is a hundred pixels, and each one needs three numbers: red, green and blue. Question two. Three people label ten photos. All three agree on eight of them. What's the agreement rate? Eight out of ten. That's eighty percent. The other two photos need a majority vote, or an expert. Question three. Fifty of five hundred test examples are copies of training examples. What share has leaked, and what's the fix? Fifty out of five hundred is ten percent. Remove duplicates before splitting the data. Question four. Five waiting times: four, six, seven, nine, and forty four minutes. Find the mean and the median. The total is seventy, so the mean is fourteen. The middle value, the median, is seven. The median describes a typical wait better. Question five. Of two hundred emails, forty are spam. The word prize appears in twenty spam emails and ten normal ones. What's the chance of spam, given prize? Twenty plus ten is thirty emails with prize. Twenty of them are spam. Twenty out of thirty is two thirds, about sixty seven percent. Question six. A filter catches eight spam messages, misses two, and raises four false alarms. Find its recall and its precision. Recall is eight out of ten, eighty percent. Precision is eight out of twelve, about sixty seven percent."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:12)",
+   "t0": 612.459,
+   "text": "Congratulations. You've finished module two. You can now question any data, and the claims built on it. Next in AI Foundations for Everyone: module three, how machines learn, starting with nearest neighbours. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. The review case: a report on a late-parcel AI",
+   "text": "A delivery company's team reports on a new AI that predicts which parcels will arrive late, so customers can be warned in time. The report makes 6 claims about its data and results. Each one is tested with the question from one Module 2 lesson. The report, its data and results are made up for teaching; every problem in it is a real, common one. The habit to build: treat every number in a data report as a claim to check, not as a fact to accept. Ask what the number means, where it came from, how it was measured and compared with what."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Claims 1-2: numbers that mean something, and data that represents everyone (Lessons 1-2)",
+   "text": "Claim 1, 'every parcel is just four numbers': distance and weight are amounts, but the depot code (North 1, South 2, East 3) is a label written as a number. A model treats it as an amount, as if East were 3 times North and South halfway between. Fix: one-hot encoding, one 0/1 column per depot (North [1, 0, 0], South [0, 1, 0], East [0, 0, 1]). Lesson 1 used the same fix for fruit colours. Claim 2, '10,000 parcels labelled by our drivers': only 200 went to villages (2%), the slowest and hardest routes, so the model will be weakest exactly there and an overall average will hide it: test each group separately (Lesson 2's city / town / village sorter). The labels: a spot check of 50 driver labels against the delivery times found 6 wrong (12%, about 1 in 8). People who label their own work may lean one way. Better: define the label from data (late = arrived after the promised time), write a labelling guideline, and keep spot-checking a sample."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Claim 3: cleaning before training (Lesson 3)",
+   "text": "Missing values: 300 parcels (3%) have no weight. Drop those rows, or fill them (for example with the training data's median) and add a 'weight was missing' flag; first ask why they are missing, because the reason may itself predict lateness. Duplicates: 600 rows (6%) are exact copies. If a copy lands in the training data and its twin in the test data, the test leaks and the score looks better than it is. Remove duplicates before splitting. Skewed labels: only 5% of parcels are late. A model can score high accuracy by never predicting 'late' (claim 6). Report recall and precision, collect more real late examples, and rebalance only the training data."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Claim 4: averages, spread and correlation (Lesson 4)",
+   "text": "A week on a village route: 20, 22, 25, 23, 60 minutes. Mean = 150 / 5 = 30; median (middle value of 20, 22, 23, 25, 60) = 23; 4 of 5 deliveries took 25 minutes or less. One slow day (60 minutes) drags the mean up; the median describes a typical delivery better. Range = 60 - 20 = 40. Tracked parcels averaged 25 minutes and untracked ones 40: a correlation. A hidden third factor explains both: express parcels get tracking and also ride in the fastest vans. Adding tracking to a slow parcel would not speed it up. Before believing that a link is a cause, look for third factors, reverse causation and chance."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Claim 5: a flag is not a 90% chance (Lesson 5)",
+   "text": "Count with a frequency tree on 1,000 sealed test parcels: 50 late (base rate 5%), 950 on time. The AI flags 90% of the late ones (45) and wrongly flags 10% of the on-time ones (95). Flags in total: 45 + 95 = 140. P(late | flag) = 45 / 140 = 32.1%, about 1 in 3. P(flag | late) = 90%. The bar '|' reads 'given'; swapping the two sides changes the answer. The flag still helps: it raises the chance of lateness from 5% to about 32%."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Claim 6: the four boxes behind '90% accurate' (Lesson 6)",
+   "text": "Caught 45, missed 5, false alarms 95, correctly let through 855. Accuracy = (45 + 855) / 1,000 = 90%: true, but a lazy model that never says 'late' scores 950 / 1,000 = 95% with recall 0. Recall = 45 / 50 = 90%; precision = 45 / 140 = 32.1% (the same number as claim 5: precision is P(really late | flagged)). 'We tried 20 thresholds on the test parcels and kept the best one' is leakage: the test parcels helped choose the model, so they no longer give an honest estimate. Choose the threshold on validation data, then test once on sealed data. Verdict: none of the six claims holds up as written. The AI may still be useful after the fixes: one-hot depot codes, more village data, timestamp labels, cleaning and de-duplication before the split, medians and spreads, flags explained as about 1 in 3, and recall and precision on a sealed test."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Claim 5 with the formula: Bayes' rule",
+   "text": "Bayes' rule: P(late | flag) = P(flag | late) x P(late) / P(flag). P(flag | late) = 90%, P(late) = 5%, P(flag) = 140 / 1,000 = 0.14. So P(late | flag) = 0.9 x 0.05 / 0.14 = 0.32, exactly the 45 / 140 you get by counting. When in doubt, count: the tree shows where every parcel goes, the formula only gives the answer."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Moving the threshold: a trade-off you choose on validation data",
+   "text": "A stricter threshold flags fewer parcels. On the same 1,000 test parcels (illustrative) it catches 40 late parcels and raises 38 false alarms: recall 40 / 50 = 80%, precision 40 / 78 = 51.3%, accuracy (40 + 912) / 1,000 = 95.2%. F1 (the 'harmonic mean' of precision and recall, 2 x P x R / (P + R)) combines both: original threshold 0.474, stricter threshold 0.625. The stricter threshold also edges past the lazy model's 95% accuracy (95.2%), while still finding 80% of the late parcels. Which is better depends on costs: a missed warning (an angry customer) against a needless warning (customers who stop reading warnings). Whatever you choose, choose it on validation data and report the final numbers once, on the sealed test."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, The spread of the village week as a standard deviation",
+   "text": "Distances from the mean 30: -10, -8, -5, -7, 30. Squares: 100, 64, 25, 49, 900; their average is 1138 / 5 = 227.6; the square root is about 15.1 minutes (the population standard deviation of Lesson 4's notes). Without Friday the mean of the other four days is 22.5 minutes. One extreme value moves the mean by 7.5 minutes and blows up the standard deviation; the median moves much less. That is why medians and quartiles are preferred for skewed data such as delivery times, incomes and house prices."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, A datasheet for any dataset: the six questions as a document",
+   "text": "Gebru et al. (2021) proposed 'datasheets for datasets': a short document that travels with a dataset. A beginner's version, one heading per lesson: 1. Representation: every column, its unit, and whether it is an amount or a code (and how codes are turned into numbers). 2. Origin and labels: who collected it, when, with what permission and licence; who labelled it, with which guideline; label checks and their error rate; which groups are under-represented. 3. Quality: missing values and how they were handled; known errors and range checks; duplicates removed before splitting; the balance of labels. 4. Summaries: medians and spreads of key columns, not just means; known correlations, with a warning that they are not causes. 5. Base rates: how common each label is, so users can interpret flags and probabilities. 6. Testing: how training, validation and test sets were made; the four boxes and recall and precision on the sealed test, also per group."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, The ten most common Module 2 misconceptions, with a quick test",
+   "text": "1. 'A number in a table is always an amount.' Test: would 'twice the code' mean anything? If not, it is a label: use one-hot encoding. 2. 'More data is always better data.' Test: who is missing, and are the labels right? 3. 'Free to look at means free to use.' Test: what do the licence, consent and privacy rules allow? 4. 'Cleaning can wait until after splitting.' Test: could a duplicate sit on both sides of the split? 5. 'Missing values can simply be ignored.' Test: why are they missing, and does the reason relate to the label? 6. 'The average describes a typical case.' Test: is there an extreme value? Compare mean and median. 7. 'A link means a cause.' Test: what third factor could drive both? 8. 'P(A | B) is the same as P(B | A).' Test: draw the frequency tree and count both ways. 9. 'High accuracy means a good model.' Test: what does a lazy model score? Ask for recall and precision. 10. 'Tuning on the test set is fine if you only peek once.' Test: did the test data influence any choice? Then it is no longer sealed."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Revision plan",
+   "text": "O1 (numbers, sources, labels, who is missing): re-watch Lessons 1 and 2; redo their worked examples on pixels, one-hot encoding and labeller agreement. O2 (data quality): Lesson 3's cleaning checklist on the delivery table; practise spotting leakage from duplicates. O3 (averages, correlation, probability): Lesson 4's mean / median / spread examples and Lesson 5's frequency trees; draw a tree for every conditional probability question. O4 (honest testing): Lesson 6's lab workbook; for any claim, fill in the four boxes and compare with a lazy model. Then take the module test in the workbook without notes, mark it with the solutions manual and revise the lessons named on the items you missed."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: what a flag means, by counting",
+   "text": "Problem: A different predictor is tested on 2,000 parcels; 4% are late. It flags 75% of the late parcels and 5% of the on-time ones. If a parcel is flagged, how likely is it to be late? Solution: Late parcels: 2,000 x 4% = 80; on time: 2,000 - 80 = 1,920. Flagged and late: 80 x 75% = 60. Flagged but on time: 1,920 x 5% = 96. Flags in total: 60 + 96 = 156. P(late | flag) = 60 / 156 = 38.5%. Conclusion: a '75% catch rate' still means that fewer than half of the flags are right, because late parcels are rare."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the four boxes and a lazy baseline",
+   "text": "Problem: On the review's sealed test: caught 45, missed 5, false alarms 95, let through 855. Find accuracy, recall and precision, and compare with a model that never says 'late'. Solution: Accuracy = (45 + 855) / 1,000 = 90%. Recall = 45 / (45 + 5) = 90%; precision = 45 / (45 + 95) = 32.1%. Lazy model: right about all 950 on-time parcels, so accuracy 95%, recall 0. Conclusion: accuracy alone ranks the useless model first; recall and precision show what each model actually does."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: one-hot encoding a colour column",
+   "text": "Problem: A fruit table codes colour as red = 1, green = 2, blue = 3. Explain the problem and rewrite the column. Solution: The codes are labels in an arbitrary order, but a model reads them as amounts: blue would be 'three times' red and green 'halfway' between. One-hot coding: one column per colour with 1 for the fruit's colour and 0 elsewhere: red [1, 0, 0]; green [0, 1, 0]; blue [0, 0, 1]. Each row now has exactly one 1, and no colour is 'bigger' than another. Keep codes as amounts only when the order and the gaps mean something (for example sizes in centimetres)."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: mean, median and a hidden factor",
+   "text": "Problem: A café's waiting times on five days: 12, 14, 15, 13, 46 minutes. Customers who order online wait less. Describe a typical wait and judge the claim 'ordering online makes the kitchen faster'. Solution: Mean = 100 / 5 = 20; median = 14 (middle of 12, 13, 14, 15, 46). The 46-minute day drags the mean up; the median 14 describes a typical wait better. Online orders are linked with shorter waits, but a hidden factor may explain both: online ordering may be used mostly for simple items, or at quiet times. Compare like with like (same items, same times) before claiming a cause."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: the six questions on a new report",
+   "text": "Problem: A school reports: 'Our dropout-warning AI uses 12 numbers per student, learned from 5,000 student records labelled by teachers, is 94% accurate and flags 80% of students who later drop out.' What do you ask? Solution: 1: which of the 12 numbers are codes (school, course, postcode) rather than amounts, and how were they coded? 2: who is in the 5,000 records and who is missing (part-time students, new courses)? How did teachers decide the label, and was it checked? 3: missing values, duplicates (students who re-enrolled) and how rare dropping out is. 4: are the summaries medians and spreads, and are any links presented as causes? 5: given a flag, what is the chance a student really drops out? Count with the base rate. 6: what are the four boxes on a sealed test, also per group, and what does a lazy 'nobody drops out' model score? Student data is personal: privacy rules apply (Module 1, Lesson 5)."
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "numbers in a table always mean amounts"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "more data is always better data"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "an average describes a typical case"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a link means a cause"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "'catches 90%' means 'a flag is 90% right'"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a high accuracy proves a model works"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "tuning on the test is fine. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is this review lesson about?",
+   "text": "It pulls the whole of Module 2 together with one made-up case: a delivery company's report on an AI that predicts late parcels. The report makes six claims, and each one is tested with the question from one Module 2 lesson: what the numbers mean, where the data came from, whether it is clean, which average and whether a link is a cause, what a flag really means, and what the four boxes say about accuracy. None of the six claims holds up as written, but each has a fix. The workbook adds the full module test."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why is a depot code of 1, 2 or 3 a problem?",
+   "text": "Because those numbers are labels, not amounts. The report coded North as 1, South as 2 and East as 3, simply in the order someone typed them. A model, though, treats numbers as amounts, so East looks three times North and South looks halfway between them. That order means nothing and can mislead the model. The fix is one-hot encoding: one column per depot, with a 1 in the right column and 0 elsewhere, so North is 1, 0, 0. Always ask of each column: is it an amount, or a label written as a number?"
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "If there are 10,000 parcels, why worry about who is missing?",
+   "text": "Because size is not the same as coverage. Only 200 of the 10,000 parcels, that is 2%, went to villages, and village routes are the longest and slowest. With so few examples the model will be weakest exactly where lateness matters most, and an overall score barely notices, because village parcels are such a small share. So you test each group separately. More data helps only if it includes the people and places the system will really serve."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What was wrong with the drivers' labels?",
+   "text": "A spot check of 50 driver labels against the real delivery times found 6 of 50 wrong: 12%, about one label in eight. People who label their own work may lean one way; a driver may not like to record a delivery as late. A model trained on wrong labels learns wrong patterns. A better label comes from the data itself: late means the parcel arrived after the promised time. Write that rule down, apply it to every parcel, and keep spot-checking a sample."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why must duplicates be removed before splitting the data?",
+   "text": "The report had 600 exact copies among 10,000 rows, which is 6%. If you split first, a parcel can land in the training data while its copy lands in the test data. The model has then effectively seen that test parcel already, so the test score looks better than it really is. That is leakage. Remove duplicates first, then split. The same goes for the 300 rows with a missing weight, 3%: decide how to handle them, using training data only."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "The mean was 30 minutes. Why isn't that the typical delivery?",
+   "text": "Look at the week: 20, 22, 25, 23 and 60 minutes. They add up to 150, so the mean 30 is correct. But four of the five deliveries took 25 minutes or less, and the middle value, the median 23, describes a typical delivery much better. One slow day of 60 minutes drags the mean up. That's why you ask for the median and the spread, here a range of 40 minutes, and not just one average."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Tracked parcels were faster. Why doesn't tracking cause the speed?",
+   "text": "Tracked parcels took 25 minutes on average and untracked ones 40 minutes. That's a correlation, a link. But a hidden third factor explains both: express parcels get tracking, and they also ride in the fastest vans. The express service causes the speed; tracking just comes along with it. Adding tracking to a slow parcel wouldn't make it faster. Before you believe a link is a cause, look for a hidden factor, a reversed direction, or plain chance."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "If the AI flags 90% of late parcels, isn't a flag 90% right?",
+   "text": "No, and counting shows why. Take 1,000 test parcels: 50 are late, the base rate of 5%. The AI flags 45 of those 50, which is the 90%. But it also wrongly flags one in ten of the 950 on-time parcels: 95 false alarms. So there are 140 flags, and only 45 are really late. 45 out of 140 is about 32%, roughly one in three. Flagged given late is 90%; late given a flag is 32%. Always ask: given what?"
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How can 90% accuracy be worse than a lazy model?",
+   "text": "Fill in the four boxes: caught 45, missed 5, false alarms 95, correctly let through 855. Right answers are 45 plus 855, which is 900 out of 1,000: 90% accuracy. But a lazy model that never says late is right about all 950 on-time parcels: 95% accuracy, while finding none of the late ones, so its recall is 0. When the thing you care about is rare, accuracy misleads. Our model's recall is 90% and its precision about 32%; those two numbers tell the real story."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What's wrong with trying 20 thresholds on the test parcels?",
+   "text": "The test set is meant to be sealed: an honest check on data the model has never influenced. If you try 20 thresholds on the test parcels and keep the best one, the test data has helped choose the model, so its score is too optimistic. That is leakage, just like duplicates across the split. Instead, choose the threshold on separate validation data, then run the sealed test once and report recall and precision, ideally also for each group, such as village parcels."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What are the six questions to ask about any data?",
+   "text": "One from each Module 2 lesson. One: what do the numbers mean, amounts or labels written as numbers? Two: where did the data come from, who labelled it, and who's missing? Three: what's missing, wrong, repeated or skewed? Four: which average, how much spread, and is a link really a cause? Five: given what? Start from the base rate and count. Six: was it tested on sealed data, and what's in the four boxes? It's a checklist, not a guarantee, but it catches most problems."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which column is a label written as a number, not an amount? (a) distance in km (b) weight in kg (c) depot code 1, 2, 3 (d) time in minutes",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if a dataset is large, it represents everyone fairly.",
+   "answer": "False: a large dataset can still miss groups (in the review, villages were only 2% of 10,000 parcels).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many numbers does each image need? (a) 8 x 8 grey (b) 20 x 10 colour",
+   "answer": "(a) 64 (b) 600",
+   "steps": [
+    "8 x 8 x 1 = 64",
+    "20 x 10 x 3 = 600"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A dataset has 5,000 rows; 150 come from rural areas. What percentage is rural? Another has 1,500 rows with 45 rural. Which represents rural areas better?",
+   "answer": "3% and 3%: the same share, so neither is better by share; the second has fewer rural rows in absolute terms.",
+   "steps": [
+    "150 / 5,000 = 3%",
+    "45 / 1,500 = 3%"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A spot check of 50 labels finds 6 wrong. What is the error rate, and roughly how many wrong labels would you expect in 10,000 rows?",
+   "answer": "12%; about 1,200",
+   "steps": [
+    "6 / 50 = 12%",
+    "10,000 x 12% = 1,200 (an estimate from a small sample)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why letting drivers label their own deliveries as late or on time can give biased labels, and suggest a better way to label.",
+   "answer": "Drivers may prefer not to record their own delivery as late, so labels lean towards 'on time'; label from data instead (arrival time after the promised time), with a written guideline and regular spot checks by someone else.",
+   "steps": [
+    "Bias explained (2); data-based label and checks (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a manager how a data table can mislead a model before any training starts, using codes, sources and labels.",
+   "answer": "Model: codes written as numbers (depot 1, 2, 3) are read as amounts, so the model invents an order; use one-hot encoding. Sources decide who is represented: if villages are 2% of the rows, the model will be weakest there, and an overall score hides it; test each group. Labels are only as good as the people and rules that make them: a 12% label error rate teaches wrong patterns and caps any score; define labels from data and spot-check them. Permission, licence and privacy must also be checked before using data.",
+   "steps": [
+    "Codes and one-hot (2); representation and per-group testing (2); label quality and checks (2); permission or privacy (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "When should duplicates be removed? (a) after training (b) after splitting into training and test data (c) before splitting (d) never",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if 3% of weights are missing, it is always safe to fill them with zero.",
+   "answer": "False: zero is not a real weight; drop the rows or fill with a typical value (for example the training median) and flag them, after asking why they are missing.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "600 of 10,000 rows are copies, and 300 have a missing weight. What percentage is each?",
+   "answer": "6% and 3%",
+   "steps": [
+    "600 / 10,000 = 6%",
+    "300 / 10,000 = 3%"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Only 5% of 1,000 test parcels are late. What accuracy does a model that never says 'late' get, and what is its recall?",
+   "answer": "95%; recall 0",
+   "steps": [
+    "950 / 1,000 = 95%",
+    "0 / 50 = 0"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain how duplicate rows can make a model's test score look better than it really is.",
+   "answer": "If a row and its copy are split into training and test data, the model has effectively seen that test example while learning; it can score well on it by memory, so the test no longer measures performance on new data (leakage). Remove duplicates before splitting.",
+   "steps": [
+    "Copy on both sides (2); leakage and fix (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A team fills missing weights with the average of the whole dataset, including the test rows. What is wrong, and what should they do?",
+   "answer": "Using test rows to compute the fill value lets test information leak into training; compute fill values from the training data only, apply the same value to the test data, and add a 'was missing' flag.",
+   "steps": [
+    "Leakage identified (2); training-only fill and flag (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a six-step cleaning plan (about 150 words) for the late-parcel data before any model is trained.",
+   "answer": "Model: 1 check every column's meaning and unit, and one-hot code depot labels; 2 range-check values (typos such as 3,500 km for 3.5 km) and fix real errors while keeping real rare cases; 3 handle the 3% missing weights (drop or fill from training data and flag; ask why); 4 remove the 6% duplicates; 5 replace driver labels with timestamp labels and spot-check a sample; 6 split into training, validation and test data (keeping villages in each), check the 5% late balance and rebalance only the training data.",
+   "steps": [
+    "Covers codes, ranges, missing, duplicates, labels and splitting (6); correct order with de-duplication before the split (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which average is least affected by one extreme value? (a) mean (b) median (c) total",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Waiting times: 12, 14, 15, 13, 46 minutes. Find the mean and the median.",
+   "answer": "mean 20; median 14",
+   "steps": [
+    "100 / 5 = 20",
+    "sorted 12, 13, 14, 15, 46: middle 14"
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "500 parcels, 10% late. A model flags 80% of late parcels and 10% of on-time ones. Find P(late | flag).",
+   "answer": "40 / 85 = 47.1%",
+   "steps": [
+    "late 50, on time 450",
+    "flagged late 40, flagged on time 45",
+    "40 / 85 = 47.1%"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "1,000 payments, 2% fraud. A detector catches 90% of fraud and wrongly flags 5% of normal payments. Draw the frequency tree and find P(fraud | flag).",
+   "answer": "18 / 67 = 26.9%",
+   "steps": [
+    "fraud 20, normal 980 (1 mark)",
+    "flagged fraud 18, flagged normal 49 (2 marks)",
+    "18 / 67 = 26.9% (1 mark)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Tracked parcels average 25 minutes and untracked parcels 40. Give two explanations other than 'tracking makes parcels faster'.",
+   "answer": "A hidden third factor (express parcels get tracking and the fastest vans); selection (tracking may be offered mainly on short, easy routes, which are quick anyway); chance in a small sample.",
+   "steps": [
+    "Any two valid alternative explanations (2 each)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain the difference between P(flag | late) and P(late | flag), using the review's numbers.",
+   "answer": "P(flag | late) = 45/50 = 90%: of late parcels, how many are flagged. P(late | flag) = 45/140 = 32%: of flagged parcels, how many are late. They differ because on-time parcels are far more common, so even a 10% false-alarm rate adds 95 wrong flags.",
+   "steps": [
+    "Both meanings (2); numbers and base-rate reason (2)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a customer-service team what a 'late' warning from the AI really means and how they should talk about it.",
+   "answer": "Model: late parcels are rare (5%). The AI catches 90% of them but also flags 10% of on-time parcels, so of 140 flags only 45 are really late: about 1 in 3 (32%). A warning means 'higher risk' (from 5% to about 32%), not 'will be late'. Say 'may be delayed', offer tracking, and avoid promising refunds on a flag alone. Check the numbers again if the base rate changes (holidays, bad weather).",
+   "steps": [
+    "Base rate and tree numbers (3); correct interpretation (2); practical wording (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which data should be used to choose a threshold? (a) the test data (b) validation data (c) any data that gives the best score",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Four boxes: caught 30, missed 10, false alarms 20, let through 940. Find accuracy, recall and precision.",
+   "answer": "accuracy 97%; recall 75%; precision 60%",
+   "steps": [
+    "(30 + 940) / 1,000 = 97%",
+    "30 / 40 = 75%",
+    "30 / 50 = 60%"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "For the same 1,000 cases, what accuracy would a model that never raises an alarm get?",
+   "answer": "96%",
+   "steps": [
+    "it is right on all 960 negatives: 960 / 1,000 = 96%"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A stricter threshold on the review's test catches 40 of 50 late parcels with 38 false alarms. Find recall, precision and accuracy, and compare with the original (90%, 32%, 90%).",
+   "answer": "recall 80%, precision 51.3%, accuracy 95.2%: fewer late parcels found, but flags are right more often",
+   "steps": [
+    "40 / 50 = 80%",
+    "40 / 78 = 51.3%",
+    "(40 + 912) / 1,000 = 95.2%",
+    "comparison (1 mark)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The report says: 'We tried 20 thresholds on the test parcels and kept the best one.' Why is the reported score too optimistic, and what should the team do?",
+   "answer": "The test data was used to make a choice, so the chosen threshold is partly fitted to those particular parcels (leakage); its score overstates performance on new parcels. Choose the threshold on validation data, then evaluate once on a sealed test set (or use cross-validation).",
+   "steps": [
+    "Leakage explained (2); correct procedure (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why should the late-parcel model also be tested separately on village parcels?",
+   "answer": "Villages are only 2% of the data, so poor results there barely change the overall score; a per-group test shows whether village customers get useful warnings.",
+   "steps": [
+    "Small share hides errors (2); per-group test (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Advise the delivery company (about 150 words) on whether to launch the late-parcel AI, using ideas from all six lessons.",
+   "answer": "Model: not yet. First one-hot code the depots (L1); add village data and replace driver labels with timestamp labels, checked by spot checks (L2); handle the 3% missing weights and remove the 6% duplicates before splitting (L3); report medians and spreads and drop the tracking claim (L4); explain flags as about 1 in 3 (L5); choose the threshold on validation data and report recall, precision and per-group results on a sealed test against the lazy baseline of 95% (L6). Then pilot it with careful wording and monitor it.",
+   "steps": [
+    "Uses at least five lessons correctly (5); clear recommendation (1); monitoring or pilot (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is this review lesson about?",
+   "a": "It pulls the whole of Module 2 together with one made-up case: a delivery company's report on an AI that predicts late parcels. The report makes six claims, and each one is tested with the question from one Module 2 lesson: what the numbers mean, where the data came from, whether it is clean, which average and whether a link is a cause, what a flag really means, and what the four boxes say about accuracy. None of the six claims holds up as written, but each has a fix. The workbook adds the full module test."
+  },
+  {
+   "q": "Why is a depot code of 1, 2 or 3 a problem?",
+   "a": "Because those numbers are labels, not amounts. The report coded North as 1, South as 2 and East as 3, simply in the order someone typed them. A model, though, treats numbers as amounts, so East looks three times North and South looks halfway between them. That order means nothing and can mislead the model. The fix is one-hot encoding: one column per depot, with a 1 in the right column and 0 elsewhere, so North is 1, 0, 0. Always ask of each column: is it an amount, or a label written as a number?"
+  },
+  {
+   "q": "If there are 10,000 parcels, why worry about who is missing?",
+   "a": "Because size is not the same as coverage. Only 200 of the 10,000 parcels, that is 2%, went to villages, and village routes are the longest and slowest. With so few examples the model will be weakest exactly where lateness matters most, and an overall score barely notices, because village parcels are such a small share. So you test each group separately. More data helps only if it includes the people and places the system will really serve."
+  },
+  {
+   "q": "What was wrong with the drivers' labels?",
+   "a": "A spot check of 50 driver labels against the real delivery times found 6 of 50 wrong: 12%, about one label in eight. People who label their own work may lean one way; a driver may not like to record a delivery as late. A model trained on wrong labels learns wrong patterns. A better label comes from the data itself: late means the parcel arrived after the promised time. Write that rule down, apply it to every parcel, and keep spot-checking a sample."
+  },
+  {
+   "q": "Why must duplicates be removed before splitting the data?",
+   "a": "The report had 600 exact copies among 10,000 rows, which is 6%. If you split first, a parcel can land in the training data while its copy lands in the test data. The model has then effectively seen that test parcel already, so the test score looks better than it really is. That is leakage. Remove duplicates first, then split. The same goes for the 300 rows with a missing weight, 3%: decide how to handle them, using training data only."
+  },
+  {
+   "q": "The mean was 30 minutes. Why isn't that the typical delivery?",
+   "a": "Look at the week: 20, 22, 25, 23 and 60 minutes. They add up to 150, so the mean 30 is correct. But four of the five deliveries took 25 minutes or less, and the middle value, the median 23, describes a typical delivery much better. One slow day of 60 minutes drags the mean up. That's why you ask for the median and the spread, here a range of 40 minutes, and not just one average."
+  },
+  {
+   "q": "Tracked parcels were faster. Why doesn't tracking cause the speed?",
+   "a": "Tracked parcels took 25 minutes on average and untracked ones 40 minutes. That's a correlation, a link. But a hidden third factor explains both: express parcels get tracking, and they also ride in the fastest vans. The express service causes the speed; tracking just comes along with it. Adding tracking to a slow parcel wouldn't make it faster. Before you believe a link is a cause, look for a hidden factor, a reversed direction, or plain chance."
+  },
+  {
+   "q": "If the AI flags 90% of late parcels, isn't a flag 90% right?",
+   "a": "No, and counting shows why. Take 1,000 test parcels: 50 are late, the base rate of 5%. The AI flags 45 of those 50, which is the 90%. But it also wrongly flags one in ten of the 950 on-time parcels: 95 false alarms. So there are 140 flags, and only 45 are really late. 45 out of 140 is about 32%, roughly one in three. Flagged given late is 90%; late given a flag is 32%. Always ask: given what?"
+  },
+  {
+   "q": "How can 90% accuracy be worse than a lazy model?",
+   "a": "Fill in the four boxes: caught 45, missed 5, false alarms 95, correctly let through 855. Right answers are 45 plus 855, which is 900 out of 1,000: 90% accuracy. But a lazy model that never says late is right about all 950 on-time parcels: 95% accuracy, while finding none of the late ones, so its recall is 0. When the thing you care about is rare, accuracy misleads. Our model's recall is 90% and its precision about 32%; those two numbers tell the real story."
+  },
+  {
+   "q": "What's wrong with trying 20 thresholds on the test parcels?",
+   "a": "The test set is meant to be sealed: an honest check on data the model has never influenced. If you try 20 thresholds on the test parcels and keep the best one, the test data has helped choose the model, so its score is too optimistic. That is leakage, just like duplicates across the split. Instead, choose the threshold on separate validation data, then run the sealed test once and report recall and precision, ideally also for each group, such as village parcels."
+  },
+  {
+   "q": "What are the six questions to ask about any data?",
+   "a": "One from each Module 2 lesson. One: what do the numbers mean, amounts or labels written as numbers? Two: where did the data come from, who labelled it, and who's missing? Three: what's missing, wrong, repeated or skewed? Four: which average, how much spread, and is a link really a cause? Five: given what? Start from the base rate and count. Six: was it tested on sealed data, and what's in the four boxes? It's a checklist, not a guarantee, but it catches most problems."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Module 2 Review: Data You Can Trust. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
