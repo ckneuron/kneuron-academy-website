@@ -1,0 +1,1353 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T18:27:34",
+ "code": "KN-GEN-AIN-C01-M02-T02-L01",
+ "title": "Collecting and Labelling Data: Where Training Data Comes From",
+ "video_title": "Where AI Training Data Comes From: Collecting and Labelling Data | AI for Beginners, Module 2",
+ "summary": "Every AI system learns from examples that somebody collected and labelled. This lesson follows a made-up recycling sorter from the start: four sources of data (what you have, what you collect, public datasets, the web), three permission questions (consent, privacy, licences; general education, not legal advice), who writes labels (experts, crowd workers, users, the data itself), what happens when labellers disagree (majority votes, gold questions), how much work labelling takes (10,000 photos x 3 labellers x 6 s = 50 hours), and why it matters who is missing from the data. Real figures: ImageNet (over 14 million photos, about 49,000 labellers in 167 countries), label errors in famous test sets (at least 3.3% on average) and Gender Shades.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Name the main sources of training data (data you have, new data you collect, public datasets, the web, synthetic data) and explain what makes each useful or risky, including whether it matches the situations the system will meet."
+  },
+  {
+   "id": "O2",
+   "text": "Explain, in general terms, the three permission questions to ask before using data (consent, privacy, licence), and recognise personal information."
+  },
+  {
+   "id": "O3",
+   "text": "Explain who labels data and why guidelines matter; calculate agreement, majority-vote labels and gold-question scores; and explain why labels are human judgements that can be wrong."
+  },
+  {
+   "id": "O4",
+   "text": "Estimate the human work that labelling takes, and check who is missing from a dataset by counting groups and comparing them with the people the system will serve."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T01-L01 (data as a table of features and labels); M01-T02-L01 (training, validation and test data); M01-T04-L01 (text labels itself); M01-T05-L01 (bias, Gender Shades, the privacy traffic light). Arithmetic: multiplying, dividing, percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T02-L02 \"Data Quality: Missing, Noisy and Skewed Data\". Blueprint note (objectives CO2, CO9): sources, consent and licences in general terms, labelling by people, label disagreement, cost; who is missing (callback Gender Shades). Running example (ILLUSTRATIVE): a made-up recycling sorter that must tell plastic, paper, glass and metal apart from photos. Sources (consulted, not reproduced): Deng et al. (2009) ImageNet, CVPR, and the ImageNet statistics page (14,197,122 images, 21,841 categories; Amazon Mechanical Turk; labelling July 2008 to April 2010 by about 49,000 workers from 167 countries); Russakovsky et al. (2015) ILSVRC, IJCV (an image is accepted only with a convincing majority of votes); Northcutt, Athalye & Mueller (2021) NeurIPS Datasets and Benchmarks (at least 3.3% label errors on average across 10 popular test sets; at least 6% of the ImageNet validation set); Buolamwini & Gebru (2018) Gender Shades (IJB-A 79.6% and Adience 86.2% lighter-skinned subjects); Gebru et al. (2021) Datasheets for Datasets, CACM; Creative Commons licences; NIST AI RMF 1.0 (2023) on data provenance; Russell & Norvig AIMA 4th ed. ch. 19. ILLUSTRATIVE (badged): the recycling sorter, the six photos and three labellers, the gold-question score, the labelling-time sums, the city / town / village photo counts. Real (stated): ImageNet, Northcutt et al., Gender Shades figures. SIMPLIFIED (badged): four sources; a labelling project shown as one queue; consent and licences in general terms (not legal advice).",
+ "misconceptions": [
+  "if it's online, it's free to use for AI",
+  "labels are simply the truth",
+  "more data always fixes a model. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Deng, J., Dong, W., Socher, R., Li, L.-J., Li, K. and Fei-Fei, L. (2009). ImageNet: A large-scale hierarchical image database. Proceedings of IEEE CVPR 2009, 248-255. https://ieeexplore.ieee.org/document/5206848 (ImageNet statistics, April 2010: 14,197,122 images, 21,841 categories; labelling on Amazon Mechanical Turk, July 2008 to April 2010, by about 49,000 workers from 167 countries, as summarised at https://en.wikipedia.org/wiki/ImageNet).\n- Russakovsky, O. et al. (2015). ImageNet Large Scale Visual Recognition Challenge. International Journal of Computer Vision 115, 211-252. https://arxiv.org/abs/1409.0575 (an image is accepted only with a convincing majority of votes; votes collected until a confidence threshold is reached).\n- Northcutt, C. G., Athalye, A. and Mueller, J. (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. NeurIPS 2021 Track on Datasets and Benchmarks. https://arxiv.org/abs/2103.14749 (at least 3.3% label errors on average across 10 datasets; at least 6% of the ImageNet validation set).\n- Buolamwini, J. and Gebru, T. (2018). Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. Proceedings of Machine Learning Research 81, 77-91. https://www.media.mit.edu/projects/gender-shades/faq/ (IJB-A 79.6% and Adience 86.2% lighter-skinned subjects).\n- Gebru, T., Morgenstern, J., Vecchione, B., Wortman Vaughan, J., Wallach, H., Daumé III, H. and Crawford, K. (2021). Datasheets for Datasets. Communications of the ACM 64(12), 86-92. https://arxiv.org/abs/1803.09010\n- Creative Commons. About CC licenses. https://creativecommons.org/share-your-work/cclicenses/\n- National Institute of Standards and Technology (2023). Artificial Intelligence Risk Management Framework (AI RMF 1.0), NIST AI 100-1 (data provenance, representativeness). https://www.nist.gov/itl/ai-risk-management-framework\n- Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement 20(1), 37-46 (agreement beyond chance; lecture notes only).\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 19 (learning from examples). https://aima.cs.berkeley.edu/\n- Google for Developers (2024). Machine Learning Crash Course: datasets, labels and data quality. https://developers.google.com/machine-learning/crash-course\nIllustrative material (the recycling sorter, the six photos and their labels, the gold-question score, the labelling-time estimate, the city / town / village counts) was invented for teaching. Consent, privacy and licences are described in general terms only; this is general education, not legal advice.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.663
+  },
+  {
+   "name": "hook",
+   "title": "Who fills the table?",
+   "start": 7.663,
+   "end": 45.731
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 45.731,
+   "end": 70.908
+  },
+  {
+   "name": "project",
+   "title": "Start with the job",
+   "start": 70.908,
+   "end": 118.615
+  },
+  {
+   "name": "sources",
+   "title": "Four sources of data",
+   "start": 118.615,
+   "end": 180.408
+  },
+  {
+   "name": "permission",
+   "title": "Three permission questions",
+   "start": 180.408,
+   "end": 238.93
+  },
+  {
+   "name": "labellers",
+   "title": "Who writes the labels?",
+   "start": 238.93,
+   "end": 284.83
+  },
+  {
+   "name": "disagree",
+   "title": "When labellers disagree",
+   "start": 284.83,
+   "end": 344.85
+  },
+  {
+   "name": "errors",
+   "title": "Wrong labels in famous data",
+   "start": 344.85,
+   "end": 378.453
+  },
+  {
+   "name": "checks",
+   "title": "Checking the labels",
+   "start": 378.453,
+   "end": 413.413
+  },
+  {
+   "name": "cost",
+   "title": "How much work is labelling?",
+   "start": 413.413,
+   "end": 461.259
+  },
+  {
+   "name": "missing",
+   "title": "Who is missing?",
+   "start": 461.259,
+   "end": 509.792
+  },
+  {
+   "name": "datasheet",
+   "title": "A datasheet for the data",
+   "start": 509.792,
+   "end": 537.889
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 537.889,
+   "end": 566.792
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 566.792,
+   "end": 663.844
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 663.844,
+   "end": 693.887
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 693.887,
+   "end": 718.312
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.96,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: where training data comes from, and who labels it."
+  },
+  {
+   "t0": 8.01,
+   "t1": 14.32,
+   "scene": "hook",
+   "text": "Last lesson ended with a table. Rows of examples, columns of features, and a label for each row."
+  },
+  {
+   "t0": 14.82,
+   "t1": 20.26,
+   "scene": "hook",
+   "text": "But somebody has to fill that table. Who finds the examples? And who writes the labels?"
+  },
+  {
+   "t0": 21.56,
+   "t1": 27.61,
+   "scene": "hook",
+   "text": "Here's a real answer. A famous collection of pictures called ImageNet holds more than fourteen million photos."
+  },
+  {
+   "t0": 28.11,
+   "t1": 36.71,
+   "scene": "hook",
+   "text": "Every one of them was labelled by people. About forty nine thousand workers, in one hundred and sixty seven countries, worked on it for almost two years."
+  },
+  {
+   "t0": 37.21,
+   "t1": 44.63,
+   "scene": "hook",
+   "text": "Behind almost every AI system, there's a story like this. Today, you'll learn how that story works, and where it can go wrong."
+  },
+  {
+   "t0": 46.08,
+   "t1": 48.45,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 48.95,
+   "t1": 53.35,
+   "scene": "objectives",
+   "text": "name the main sources of training data, and what makes each one useful or risky;"
+  },
+  {
+   "t0": 53.85,
+   "t1": 58.86,
+   "scene": "objectives",
+   "text": "explain three permission questions, about consent, privacy and licences;"
+  },
+  {
+   "t0": 59.36,
+   "t1": 64.31,
+   "scene": "objectives",
+   "text": "explain how people label data, why they disagree, and how the labels are checked;"
+  },
+  {
+   "t0": 64.81,
+   "t1": 69.81,
+   "scene": "objectives",
+   "text": "and estimate the work labelling takes, and explain why it matters who's missing from the data."
+  },
+  {
+   "t0": 71.26,
+   "t1": 75.31,
+   "scene": "project",
+   "text": "Let's follow one project from the start. It's made up, but it's realistic."
+  },
+  {
+   "t0": 75.81,
+   "t1": 84.4,
+   "scene": "project",
+   "text": "A town wants a machine that sorts rubbish for recycling. A camera looks at each item, and an AI decides: plastic, paper, glass, or metal."
+  },
+  {
+   "t0": 84.9,
+   "t1": 90.1,
+   "scene": "project",
+   "text": "In the language of lesson one, the input is a photo, and the label is one of those four words."
+  },
+  {
+   "t0": 90.6,
+   "t1": 97.79,
+   "scene": "project",
+   "text": "So the team needs thousands of photos of rubbish, each with the right label. Before they collect a single one, they ask a question."
+  },
+  {
+   "t0": 98.29,
+   "t1": 107.53,
+   "scene": "project",
+   "text": "Where will the machine actually be used? Dirty items, crushed items, bad lighting, packaging from other countries. The data has to look like that real world."
+  },
+  {
+   "t0": 108.03,
+   "t1": 117.52,
+   "scene": "project",
+   "text": "Here's the key idea. Training data should match the situations the system will meet. Otherwise, the test score can look great, and the real results can be poor."
+  },
+  {
+   "t0": 118.97,
+   "t1": 122.31,
+   "scene": "sources",
+   "text": "So where can data come from? There are four main sources."
+  },
+  {
+   "t0": 122.81,
+   "t1": 131.96,
+   "scene": "sources",
+   "text": "First, data you already have. A business keeps records: sales, emails, photos from earlier work. It's cheap, but it only shows what happened in the past."
+  },
+  {
+   "t0": 132.46,
+   "t1": 142.44,
+   "scene": "sources",
+   "text": "Second, new data you collect on purpose. The team could photograph real rubbish at the recycling centre. It fits the job well, but it takes time and money."
+  },
+  {
+   "t0": 142.94,
+   "t1": 153.34,
+   "scene": "sources",
+   "text": "Third, public datasets. Researchers often share collections, like ImageNet, so others can learn and compare. They're free to download, but they were built for someone else's purpose."
+  },
+  {
+   "t0": 153.84,
+   "t1": 165.56,
+   "scene": "sources",
+   "text": "Fourth, the web. Programs can copy text and pictures from millions of websites. That's how chatbots got so much text. It's huge, but messy, and it raises permission questions."
+  },
+  {
+   "t0": 166.06,
+   "t1": 174.45,
+   "scene": "sources",
+   "text": "Some teams also make synthetic data: examples generated by a computer. It can fill gaps, but it's only as realistic as the program that made it."
+  },
+  {
+   "t0": 174.95,
+   "t1": 179.31,
+   "scene": "sources",
+   "text": "The four sources are a simplification. Real projects usually mix them."
+  },
+  {
+   "t0": 180.76,
+   "t1": 184.15,
+   "scene": "permission",
+   "text": "Before using any data, ask three permission questions."
+  },
+  {
+   "t0": 184.65,
+   "t1": 193.25,
+   "scene": "permission",
+   "text": "Question one: consent. Did the people in the data agree to this use? A customer who shared a photo for a delivery didn't agree to train a face system."
+  },
+  {
+   "t0": 193.75,
+   "t1": 206.54,
+   "scene": "permission",
+   "text": "Question two: privacy. Does the data contain personal information, like names, faces, voices, or addresses? Remember the traffic light from module one. Red data needs special care, or shouldn't be used at all."
+  },
+  {
+   "t0": 207.04,
+   "t1": 218.02,
+   "scene": "permission",
+   "text": "Question three: licences. Who owns the data, and what does its licence allow? Some licences, like many Creative Commons ones, say what you may copy and how you must credit it."
+  },
+  {
+   "t0": 218.52,
+   "t1": 226.3,
+   "scene": "permission",
+   "text": "Notice a common trap. Free to look at doesn't mean free to use for anything. A photo on a website still belongs to someone."
+  },
+  {
+   "t0": 226.8,
+   "t1": 237.83,
+   "scene": "permission",
+   "text": "The rules differ from country to country, and some are still being argued in court. So this is general education, not legal advice. A real project should ask a qualified person."
+  },
+  {
+   "t0": 239.28,
+   "t1": 241.39,
+   "scene": "labellers",
+   "text": "Now, labels. Who writes them?"
+  },
+  {
+   "t0": 241.89,
+   "t1": 249.53,
+   "scene": "labellers",
+   "text": "Sometimes experts. Only a trained radiographer can label some medical scans, so those labels are slow and expensive."
+  },
+  {
+   "t0": 250.03,
+   "t1": 257.24,
+   "scene": "labellers",
+   "text": "Often, crowd workers. People are paid to label items online, one task at a time. That's how ImageNet was labelled."
+  },
+  {
+   "t0": 257.74,
+   "t1": 265.12,
+   "scene": "labellers",
+   "text": "Sometimes, the users themselves. When you click report spam, you're labelling an email for the spam filter from module one."
+  },
+  {
+   "t0": 265.62,
+   "t1": 273.57,
+   "scene": "labellers",
+   "text": "And sometimes the data labels itself. In lesson four, each next word in a text was the label for the words before it. No people needed."
+  },
+  {
+   "t0": 274.07,
+   "t1": 283.73,
+   "scene": "labellers",
+   "text": "Whoever labels, they need guidelines: written rules with examples, especially for the tricky cases. Is a greasy pizza box paper? The guidelines must say."
+  },
+  {
+   "t0": 285.18,
+   "t1": 290.57,
+   "scene": "disagree",
+   "text": "Let's watch three labellers at work on six photos. The answers are made up for teaching."
+  },
+  {
+   "t0": 291.07,
+   "t1": 299.14,
+   "scene": "disagree",
+   "text": "A drinks can: metal, metal, metal. A water bottle: plastic, three times. A newspaper: paper, three times. Easy."
+  },
+  {
+   "t0": 299.64,
+   "t1": 306.59,
+   "scene": "disagree",
+   "text": "Now a juice carton. Two people say paper, one says plastic. Cartons really are made of layers, so that's fair confusion."
+  },
+  {
+   "t0": 307.09,
+   "t1": 316.5,
+   "scene": "disagree",
+   "text": "A glass jar with a metal lid: glass, metal, glass. And a shiny crisp packet: plastic, metal, and paper. Three different answers."
+  },
+  {
+   "t0": 317.0,
+   "t1": 322.08,
+   "scene": "disagree",
+   "text": "So how often did all three agree? Three photos out of six. That's fifty percent."
+  },
+  {
+   "t0": 322.58,
+   "t1": 329.5,
+   "scene": "disagree",
+   "text": "A common fix is the majority vote: take the answer most people gave. The carton becomes paper, and the jar becomes glass."
+  },
+  {
+   "t0": 330.0,
+   "t1": 335.52,
+   "scene": "disagree",
+   "text": "But the crisp packet has no majority. It goes to an expert, and the guidelines get a new rule."
+  },
+  {
+   "t0": 336.02,
+   "t1": 343.75,
+   "scene": "disagree",
+   "text": "Here's the key idea. Disagreement isn't just noise. It tells you which items are hard, and where the instructions are unclear."
+  },
+  {
+   "t0": 345.2,
+   "t1": 351.15,
+   "scene": "errors",
+   "text": "Do labelling mistakes really matter? Researchers checked ten of the most popular test sets in machine learning."
+  },
+  {
+   "t0": 351.65,
+   "t1": 359.86,
+   "scene": "errors",
+   "text": "On average, at least three point three percent of the labels were wrong. In the ImageNet validation set, at least six percent."
+  },
+  {
+   "t0": 360.36,
+   "t1": 369.47,
+   "scene": "errors",
+   "text": "Think about what that means. In lesson two, the test set was the sealed final exam. If some answers on the answer sheet are wrong, the scores are wrong too."
+  },
+  {
+   "t0": 369.97,
+   "t1": 377.35,
+   "scene": "errors",
+   "text": "So a label isn't simply the truth. It's a human judgement, and humans make mistakes, get tired, and sometimes disagree."
+  },
+  {
+   "t0": 378.8,
+   "t1": 382.36,
+   "scene": "checks",
+   "text": "So how do good teams check their labels? Three habits help."
+  },
+  {
+   "t0": 382.86,
+   "t1": 391.45,
+   "scene": "checks",
+   "text": "First, ask more than one person per item, and use the majority vote. ImageNet kept collecting votes until a convincing majority agreed."
+  },
+  {
+   "t0": 391.95,
+   "t1": 397.48,
+   "scene": "checks",
+   "text": "Second, hide gold questions in the work. These are items where the right answer is already known."
+  },
+  {
+   "t0": 397.98,
+   "t1": 407.36,
+   "scene": "checks",
+   "text": "A labeller who gets eighteen of twenty gold questions right scores ninety percent. Someone who scores much lower may need more training, or clearer guidelines."
+  },
+  {
+   "t0": 407.86,
+   "t1": 412.31,
+   "scene": "checks",
+   "text": "Third, let an expert spot-check a random sample, and write down what they find."
+  },
+  {
+   "t0": 413.76,
+   "t1": 418.66,
+   "scene": "cost",
+   "text": "Labelling also takes a lot of work. Let's estimate it for the recycling sorter."
+  },
+  {
+   "t0": 419.16,
+   "t1": 426.04,
+   "scene": "cost",
+   "text": "The team has ten thousand photos. Each photo gets three labellers, and each label takes about six seconds."
+  },
+  {
+   "t0": 426.54,
+   "t1": 434.64,
+   "scene": "cost",
+   "text": "Ten thousand, times three, is thirty thousand labels. Times six seconds, that's one hundred and eighty thousand seconds."
+  },
+  {
+   "t0": 435.94,
+   "t1": 444.22,
+   "scene": "cost",
+   "text": "Divide by sixty, twice, and you get fifty hours of careful human work. And that's for one small project, with easy photos."
+  },
+  {
+   "t0": 444.72,
+   "t1": 452.04,
+   "scene": "cost",
+   "text": "If an expert needed a whole minute for each photo, the same ten thousand photos would take about one hundred and sixty seven hours."
+  },
+  {
+   "t0": 452.54,
+   "t1": 460.16,
+   "scene": "cost",
+   "text": "Labelling is real human work. The people who do it deserve fair pay and decent conditions, and their work deserves credit."
+  },
+  {
+   "t0": 461.61,
+   "t1": 466.85,
+   "scene": "missing",
+   "text": "There's one more question, and it's often forgotten. Who, or what, is missing from the data?"
+  },
+  {
+   "t0": 467.35,
+   "t1": 477.01,
+   "scene": "missing",
+   "text": "Imagine the sorter's photos came from three places. Seven thousand from a big city, two thousand five hundred from a town, and only five hundred from villages."
+  },
+  {
+   "t0": 477.51,
+   "t1": 485.76,
+   "scene": "missing",
+   "text": "Villages give just five percent of the photos. If village rubbish looks different, the sorter will make more mistakes there, and the average score will hide it."
+  },
+  {
+   "t0": 486.26,
+   "t1": 492.67,
+   "scene": "missing",
+   "text": "You've seen this happen for real. In module one, face systems made the most mistakes for darker-skinned women."
+  },
+  {
+   "t0": 493.17,
+   "t1": 501.54,
+   "scene": "missing",
+   "text": "The same study looked at two well-known face collections. About eighty percent of the faces in one, and eighty six percent in the other, were lighter-skinned."
+  },
+  {
+   "t0": 502.04,
+   "t1": 508.69,
+   "scene": "missing",
+   "text": "So the habit is simple. Count who's in the data, compare it with who will use the system, and test each group separately."
+  },
+  {
+   "t0": 510.14,
+   "t1": 517.01,
+   "scene": "datasheet",
+   "text": "Good teams write all of this down, in a short document that travels with the data. Some researchers call it a datasheet for the dataset."
+  },
+  {
+   "t0": 517.51,
+   "t1": 524.25,
+   "scene": "datasheet",
+   "text": "It answers plain questions. Why was the data collected, and by whom? Where did it come from, and did people agree?"
+  },
+  {
+   "t0": 524.75,
+   "t1": 531.0,
+   "scene": "datasheet",
+   "text": "Who labelled it, with what guidelines, and how well did they agree? Who's missing? And what may it be used for?"
+  },
+  {
+   "t0": 531.5,
+   "t1": 536.79,
+   "scene": "datasheet",
+   "text": "It's like a food label, but for data. And like a food label, it only helps if it's honest."
+  },
+  {
+   "t0": 538.24,
+   "t1": 539.74,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 540.24,
+   "t1": 549.08,
+   "scene": "myths",
+   "text": "Myth one: if it's online, it's free to use for AI. Not necessarily. Consent, privacy and licences still apply."
+  },
+  {
+   "t0": 549.58,
+   "t1": 556.62,
+   "scene": "myths",
+   "text": "Myth two: labels are the truth. They're human judgements. Even famous test sets have wrong labels."
+  },
+  {
+   "t0": 557.12,
+   "t1": 565.69,
+   "scene": "myths",
+   "text": "Myth three: more data always fixes the problem. More of the same data repeats the same gaps. Better data often beats bigger data."
+  },
+  {
+   "t0": 567.14,
+   "t1": 569.67,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 570.17,
+   "t1": 576.17,
+   "scene": "practice",
+   "text": "Question one. Three labellers say paper, paper and plastic. What's the majority label?"
+  },
+  {
+   "t0": 581.67,
+   "t1": 584.13,
+   "scene": "practice",
+   "text": "Paper. Two of the three people chose it."
+  },
+  {
+   "t0": 584.63,
+   "t1": 590.71,
+   "scene": "practice",
+   "text": "Question two. A labeller answers forty five of fifty gold questions correctly. What's their score?"
+  },
+  {
+   "t0": 597.21,
+   "t1": 601.03,
+   "scene": "practice",
+   "text": "Ninety percent. Forty five divided by fifty is zero point nine."
+  },
+  {
+   "t0": 601.53,
+   "t1": 608.42,
+   "scene": "practice",
+   "text": "Question three. Four thousand photos, two labellers each, five seconds per label. How many seconds is that?"
+  },
+  {
+   "t0": 615.92,
+   "t1": 621.66,
+   "scene": "practice",
+   "text": "Forty thousand seconds. Four thousand, times two, times five. That's about eleven hours."
+  },
+  {
+   "t0": 622.16,
+   "t1": 628.95,
+   "scene": "practice",
+   "text": "Question four. A team downloads photos from a website because anyone can view them. Which permission question did they skip?"
+  },
+  {
+   "t0": 635.45,
+   "t1": 641.1,
+   "scene": "practice",
+   "text": "The licence question, and maybe consent and privacy too. Free to look at isn't free to use."
+  },
+  {
+   "t0": 641.6,
+   "t1": 648.52,
+   "scene": "practice",
+   "text": "Question five. A voice assistant was trained almost only on adult voices. Who might it fail, and how would you check?"
+  },
+  {
+   "t0": 656.02,
+   "t1": 662.74,
+   "scene": "practice",
+   "text": "Children, and anyone whose voice is rare in the data. Test each group separately, before and after launch."
+  },
+  {
+   "t0": 664.19,
+   "t1": 665.08,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 665.58,
+   "t1": 671.27,
+   "scene": "summary",
+   "text": "Data comes from four main sources: what you have, what you collect, public datasets, and the web."
+  },
+  {
+   "t0": 671.77,
+   "t1": 675.65,
+   "scene": "summary",
+   "text": "Before using it, ask about consent, privacy and licences."
+  },
+  {
+   "t0": 676.15,
+   "t1": 681.83,
+   "scene": "summary",
+   "text": "Labels come from experts, crowd workers, users, or the data itself, guided by clear rules."
+  },
+  {
+   "t0": 682.33,
+   "t1": 687.36,
+   "scene": "summary",
+   "text": "People disagree. Majority votes, gold questions and expert checks keep labels honest."
+  },
+  {
+   "t0": 687.86,
+   "t1": 692.79,
+   "scene": "summary",
+   "text": "Labelling takes real work, so estimate it. And always ask who's missing."
+  },
+  {
+   "t0": 694.24,
+   "t1": 698.87,
+   "scene": "outro",
+   "text": "Well done. You now know where training data comes from, and what to ask about it."
+  },
+  {
+   "t0": 699.37,
+   "t1": 706.45,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: data quality, and what to do with missing, noisy and skewed data."
+  },
+  {
+   "t0": 706.95,
+   "t1": 712.0,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 712.5,
+   "t1": 715.41,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: where training data comes from, and who labels it."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Who fills the table? (0:07)",
+   "t0": 7.663,
+   "text": "Last lesson ended with a table. Rows of examples, columns of features, and a label for each row. But somebody has to fill that table. Who finds the examples? And who writes the labels? Here's a real answer. A famous collection of pictures called ImageNet holds more than fourteen million photos. Every one of them was labelled by people. About forty nine thousand workers, in one hundred and sixty seven countries, worked on it for almost two years. Behind almost every AI system, there's a story like this. Today, you'll learn how that story works, and where it can go wrong."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:45)",
+   "t0": 45.731,
+   "text": "By the end of this lesson, you'll be able to: name the main sources of training data, and what makes each one useful or risky; explain three permission questions, about consent, privacy and licences; explain how people label data, why they disagree, and how the labels are checked; and estimate the work labelling takes, and explain why it matters who's missing from the data."
+  },
+  {
+   "id": "video:project",
+   "kind": "video",
+   "title": "Video, Start with the job (1:10)",
+   "t0": 70.908,
+   "text": "Let's follow one project from the start. It's made up, but it's realistic. A town wants a machine that sorts rubbish for recycling. A camera looks at each item, and an AI decides: plastic, paper, glass, or metal. In the language of lesson one, the input is a photo, and the label is one of those four words. So the team needs thousands of photos of rubbish, each with the right label. Before they collect a single one, they ask a question. Where will the machine actually be used? Dirty items, crushed items, bad lighting, packaging from other countries. The data has to look like that real world. Here's the key idea. Training data should match the situations the system will meet. Otherwise, the test score can look great, and the real results can be poor."
+  },
+  {
+   "id": "video:sources",
+   "kind": "video",
+   "title": "Video, Four sources of data (1:58)",
+   "t0": 118.615,
+   "text": "So where can data come from? There are four main sources. First, data you already have. A business keeps records: sales, emails, photos from earlier work. It's cheap, but it only shows what happened in the past. Second, new data you collect on purpose. The team could photograph real rubbish at the recycling centre. It fits the job well, but it takes time and money. Third, public datasets. Researchers often share collections, like ImageNet, so others can learn and compare. They're free to download, but they were built for someone else's purpose. Fourth, the web. Programs can copy text and pictures from millions of websites. That's how chatbots got so much text. It's huge, but messy, and it raises permission questions. Some teams also make synthetic data: examples generated by a computer. It can fill gaps, but it's only as realistic as the program that made it. The four sources are a simplification. Real projects usually mix them."
+  },
+  {
+   "id": "video:permission",
+   "kind": "video",
+   "title": "Video, Three permission questions (3:00)",
+   "t0": 180.408,
+   "text": "Before using any data, ask three permission questions. Question one: consent. Did the people in the data agree to this use? A customer who shared a photo for a delivery didn't agree to train a face system. Question two: privacy. Does the data contain personal information, like names, faces, voices, or addresses? Remember the traffic light from module one. Red data needs special care, or shouldn't be used at all. Question three: licences. Who owns the data, and what does its licence allow? Some licences, like many Creative Commons ones, say what you may copy and how you must credit it. Notice a common trap. Free to look at doesn't mean free to use for anything. A photo on a website still belongs to someone. The rules differ from country to country, and some are still being argued in court. So this is general education, not legal advice. A real project should ask a qualified person."
+  },
+  {
+   "id": "video:labellers",
+   "kind": "video",
+   "title": "Video, Who writes the labels? (3:58)",
+   "t0": 238.93,
+   "text": "Now, labels. Who writes them? Sometimes experts. Only a trained radiographer can label some medical scans, so those labels are slow and expensive. Often, crowd workers. People are paid to label items online, one task at a time. That's how ImageNet was labelled. Sometimes, the users themselves. When you click report spam, you're labelling an email for the spam filter from module one. And sometimes the data labels itself. In lesson four, each next word in a text was the label for the words before it. No people needed. Whoever labels, they need guidelines: written rules with examples, especially for the tricky cases. Is a greasy pizza box paper? The guidelines must say."
+  },
+  {
+   "id": "video:disagree",
+   "kind": "video",
+   "title": "Video, When labellers disagree (4:44)",
+   "t0": 284.83,
+   "text": "Let's watch three labellers at work on six photos. The answers are made up for teaching. A drinks can: metal, metal, metal. A water bottle: plastic, three times. A newspaper: paper, three times. Easy. Now a juice carton. Two people say paper, one says plastic. Cartons really are made of layers, so that's fair confusion. A glass jar with a metal lid: glass, metal, glass. And a shiny crisp packet: plastic, metal, and paper. Three different answers. So how often did all three agree? Three photos out of six. That's fifty percent. A common fix is the majority vote: take the answer most people gave. The carton becomes paper, and the jar becomes glass. But the crisp packet has no majority. It goes to an expert, and the guidelines get a new rule. Here's the key idea. Disagreement isn't just noise. It tells you which items are hard, and where the instructions are unclear."
+  },
+  {
+   "id": "video:errors",
+   "kind": "video",
+   "title": "Video, Wrong labels in famous data (5:44)",
+   "t0": 344.85,
+   "text": "Do labelling mistakes really matter? Researchers checked ten of the most popular test sets in machine learning. On average, at least three point three percent of the labels were wrong. In the ImageNet validation set, at least six percent. Think about what that means. In lesson two, the test set was the sealed final exam. If some answers on the answer sheet are wrong, the scores are wrong too. So a label isn't simply the truth. It's a human judgement, and humans make mistakes, get tired, and sometimes disagree."
+  },
+  {
+   "id": "video:checks",
+   "kind": "video",
+   "title": "Video, Checking the labels (6:18)",
+   "t0": 378.453,
+   "text": "So how do good teams check their labels? Three habits help. First, ask more than one person per item, and use the majority vote. ImageNet kept collecting votes until a convincing majority agreed. Second, hide gold questions in the work. These are items where the right answer is already known. A labeller who gets eighteen of twenty gold questions right scores ninety percent. Someone who scores much lower may need more training, or clearer guidelines. Third, let an expert spot-check a random sample, and write down what they find."
+  },
+  {
+   "id": "video:cost",
+   "kind": "video",
+   "title": "Video, How much work is labelling? (6:53)",
+   "t0": 413.413,
+   "text": "Labelling also takes a lot of work. Let's estimate it for the recycling sorter. The team has ten thousand photos. Each photo gets three labellers, and each label takes about six seconds. Ten thousand, times three, is thirty thousand labels. Times six seconds, that's one hundred and eighty thousand seconds. Divide by sixty, twice, and you get fifty hours of careful human work. And that's for one small project, with easy photos. If an expert needed a whole minute for each photo, the same ten thousand photos would take about one hundred and sixty seven hours. Labelling is real human work. The people who do it deserve fair pay and decent conditions, and their work deserves credit."
+  },
+  {
+   "id": "video:missing",
+   "kind": "video",
+   "title": "Video, Who is missing? (7:41)",
+   "t0": 461.259,
+   "text": "There's one more question, and it's often forgotten. Who, or what, is missing from the data? Imagine the sorter's photos came from three places. Seven thousand from a big city, two thousand five hundred from a town, and only five hundred from villages. Villages give just five percent of the photos. If village rubbish looks different, the sorter will make more mistakes there, and the average score will hide it. You've seen this happen for real. In module one, face systems made the most mistakes for darker-skinned women. The same study looked at two well-known face collections. About eighty percent of the faces in one, and eighty six percent in the other, were lighter-skinned. So the habit is simple. Count who's in the data, compare it with who will use the system, and test each group separately."
+  },
+  {
+   "id": "video:datasheet",
+   "kind": "video",
+   "title": "Video, A datasheet for the data (8:29)",
+   "t0": 509.792,
+   "text": "Good teams write all of this down, in a short document that travels with the data. Some researchers call it a datasheet for the dataset. It answers plain questions. Why was the data collected, and by whom? Where did it come from, and did people agree? Who labelled it, with what guidelines, and how well did they agree? Who's missing? And what may it be used for? It's like a food label, but for data. And like a food label, it only helps if it's honest."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:57)",
+   "t0": 537.889,
+   "text": "Let's clear up three myths. Myth one: if it's online, it's free to use for AI. Not necessarily. Consent, privacy and licences still apply. Myth two: labels are the truth. They're human judgements. Even famous test sets have wrong labels. Myth three: more data always fixes the problem. More of the same data repeats the same gaps. Better data often beats bigger data."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:26)",
+   "t0": 566.792,
+   "text": "Your turn. Pause whenever you need more time. Question one. Three labellers say paper, paper and plastic. What's the majority label? Paper. Two of the three people chose it. Question two. A labeller answers forty five of fifty gold questions correctly. What's their score? Ninety percent. Forty five divided by fifty is zero point nine. Question three. Four thousand photos, two labellers each, five seconds per label. How many seconds is that? Forty thousand seconds. Four thousand, times two, times five. That's about eleven hours. Question four. A team downloads photos from a website because anyone can view them. Which permission question did they skip? The licence question, and maybe consent and privacy too. Free to look at isn't free to use. Question five. A voice assistant was trained almost only on adult voices. Who might it fail, and how would you check? Children, and anyone whose voice is rare in the data. Test each group separately, before and after launch."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:03)",
+   "t0": 663.844,
+   "text": "Let's recap. Data comes from four main sources: what you have, what you collect, public datasets, and the web. Before using it, ask about consent, privacy and licences. Labels come from experts, crowd workers, users, or the data itself, guided by clear rules. People disagree. Majority votes, gold questions and expert checks keep labels honest. Labelling takes real work, so estimate it. And always ask who's missing."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:33)",
+   "t0": 693.887,
+   "text": "Well done. You now know where training data comes from, and what to ask about it. Next in AI Foundations for Everyone: data quality, and what to do with missing, noisy and skewed data. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Start with the job, then find the data",
+   "text": "Every project starts by stating the job: the input (here, a photo of one item of rubbish) and the label (plastic, paper, glass or metal). Then ask where the system will really be used: dirty, crushed or foreign items in poor light. Training data should look like that real world; otherwise the test score can look good while real results are poor. Four main sources (a simplification; real projects mix them): data you already have (cheap, but it only shows the past); new data collected on purpose (fits the job, costs time and money); public datasets (free, built for someone else's purpose); the web (huge, messy, raises permission questions). Synthetic data, generated by a computer, can fill gaps but is only as realistic as the program that made it. Real scale: ImageNet holds 14,197,122 photos in 21,841 categories, labelled on a crowd-work website from July 2008 to April 2010 (21 months) by about 49,000 workers in 167 countries."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Three permission questions",
+   "text": "Consent: did the people in the data agree to this use? Agreeing to one use (a delivery photo) is not agreeing to another (training a face system). Privacy: does the data contain personal information such as names, faces, voices, addresses or ID numbers? Module 1's traffic light applies: red data needs special care or should not be used. Licence: who owns the data and what does its licence allow? Many datasets and pictures carry licences, such as Creative Commons licences, that say what may be copied and how to credit it. Free to look at is not the same as free to use for anything. Rules differ between countries and some questions about training AI on copied material are still being argued in court. This lesson is general education, not legal advice; a real project should ask a qualified person."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Labels and labellers",
+   "text": "Labels come from experts (accurate but slow and costly), crowd workers (paid per task online; ImageNet was labelled this way), users (clicking 'report spam') or the data itself (in next-word prediction each next word is the label). Clear guidelines with examples of tricky cases are essential. People disagree. In the illustrative six photos, all three labellers agreed on 3 of 6 (50%). A majority vote fixed two more (carton -> paper, jar -> glass); the crisp packet had no majority and went to an expert, and the guidelines gained a rule. Labels can be wrong even in famous data: a check of 10 popular test sets found at least 3.3% wrong labels on average, and at least 6% in the ImageNet validation set (Northcutt et al. 2021). A label is a human judgement. Three checks: several labellers per item with a majority vote (ImageNet kept collecting votes until a convincing majority agreed); hidden gold questions with known answers (18 of 20 right = 90%); and expert spot checks of a random sample, written down."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. The work, and who is missing",
+   "text": "Estimate the work as items x labellers x seconds per label. 10,000 photos x 3 x 6 s = 180,000 s = 50 hours. An expert at 60 s per photo would need about 167 hours. Labelling is real human work that deserves fair pay, decent conditions and credit. Count who is in the data. Illustrative: city 7,000, town 2,500, villages 500 photos: villages are only 5%, so mistakes there can hide inside a good average. Gender Shades found two well-known face collections were 79.6% (IJB-A) and 86.2% (Adience) lighter-skinned. Habit: count the groups, compare with the people who will use the system, and test each group separately before and after launch. Record all of this in a datasheet that travels with the data (Gebru et al.): why and by whom it was collected, where from and with what consent, who labelled it and how well they agreed, who is missing, and what it may be used for."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Measuring agreement: pairwise agreement and kappa",
+   "text": "'All three agreed' is strict. Another measure counts pairs: with three labellers there are 3 pairs per item. In the six photos, 11 of 18 pairs agree (61%). Some agreement happens by chance. Cohen's kappa corrects for it. Two labellers mark 20 emails: both 'spam' 6, both 'not spam' 10, they differ on 4. Observed agreement = 0.8. Each says 'spam' 40% of the time, so chance agreement = 0.4 x 0.4 + 0.6 x 0.6 = 0.52. Kappa = (0.8 - 0.52) / (1 - 0.52) = 0.58: moderate agreement beyond chance (1 = perfect, 0 = no better than chance)."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Creative Commons licences in plain words",
+   "text": "Creative Commons licences combine a few elements: BY = Attribution: credit the creator; SA = ShareAlike: share what you make under the same licence; NC = NonCommercial: no commercial use; ND = NoDerivatives: no changed versions may be shared. CC0 means the creator has given up these rights as far as the law allows. Read the actual licence of every dataset you use, keep a record of it, and remember that a licence covers copyright only: it does not settle consent or privacy for people shown in the data. General education, not legal advice."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Sampling on purpose",
+   "text": "A convenience sample takes whatever is easy to collect (photos from the one city where the team lives). A random sample gives every item the same chance of being picked. A stratified sample decides the groups first and collects enough from each. For the sorter, a stratified plan might collect at least 1,000 photos from each of the 3 places (3,000 in total) so that village rubbish is learned and tested properly, even though villages send less rubbish overall."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Wrong test labels cap the score",
+   "text": "If 6% of test labels are wrong, a model that is right about every item will still be marked wrong on those items: its measured accuracy can be as low as 94%. A model that copies the labellers' mistakes can score higher than a better model. So small differences between models (a fraction of a percent) on a noisy test set may mean nothing. Cleaning the test labels comes first."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Active learning",
+   "text": "Labelling everything is expensive. Active learning lets the model help: train on a small labelled set, ask the model which unlabelled items it is least sure about, label those first, retrain and repeat. It often reaches good accuracy with fewer labels, but it can also skip rare groups the model never sees, so the representation check still matters."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Synthetic data and data augmentation",
+   "text": "Data augmentation makes extra training examples by changing real ones slightly: flipping, rotating, cropping or darkening a photo of a can is still a photo of a can. Synthetic data goes further and generates whole examples with a program or a generative model. Both are cheap, but they only add variety the program knows about. Test sets should stay real, collected from the situations where the system will be used."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: majority votes and agreement",
+   "text": "Problem: Use the six photos from the lesson. (a) Find the majority label of each. (b) What share of photos had full agreement? (c) What share of labeller pairs agreed? Solution: (a) Majority labels: drinks can -> metal; water bottle -> plastic; newspaper -> paper; juice carton -> paper; jar with lid -> glass; crisp packet -> no majority (expert). (b) Full agreement on 3 of 6 = 50%. (c) Pairs: 3 per photo, 18 in all. Agreeing pairs: 3 + 3 + 3 + 1 + 1 + 0 = 11. 11 / 18 = 61%. The two measures answer different questions; report which one you used."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a labelling budget in hours",
+   "text": "Problem: 25,000 images, 2 crowd labellers each at 8 s per label, plus an expert who checks 10% of the images at 45 s each. How many hours of work? Solution: Crowd: 25,000 x 2 x 8 = 400,000 s = 111.1 hours. Expert: 10% of 25,000 = 2,500 images x 45 s = 112,500 s = 31.2 hours. Total = 142.4 hours. Add time for writing guidelines, training labellers and fixing disagreements."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: who is missing, and how many to add",
+   "text": "Problem: A voice dataset has 11,400 adult clips and 600 child clips. About 20% of the real users are children. (a) What share of the clips are children? (b) How many child clips must be added to reach 20%? Solution: (a) 600 / 12,000 = 5%: far below 20%. (b) Add x child clips: (600 + x) / (12,000 + x) = 0.2. So 600 + x = 2400 + 0.2x, 0.8x = 1800, x = 2,250. Then test the system separately on children's voices, not only on the average."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: kappa by hand",
+   "text": "Problem: Two labellers mark 20 emails: both spam 6, both not spam 10, A spam and B not 2, A not and B spam 2. Find the observed agreement and kappa. Solution: Observed agreement = (6 + 10) / 20 = 0.8. A says spam 8 / 20 = 0.4; B says spam 8 / 20 = 0.4. Chance agreement = 0.4 x 0.4 + 0.6 x 0.6 = 0.52. Kappa = (0.8 - 0.52) / (1 - 0.52) = 0.58. The raw 80% looks high, but part of it is chance."
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "if it's online, it's free to use for AI"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "labels are simply the truth"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "more data always fixes a model. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Where does the training data for an AI system come from?",
+   "text": "There are four main sources. First, data an organisation already has, such as old records, emails or photos: cheap, but it only shows the past. Second, new data collected on purpose, like the recycling team photographing real rubbish: it fits the job but costs time and money. Third, public datasets shared by researchers, such as ImageNet: free, but built for someone else's purpose. Fourth, the web: huge but messy, with permission questions. Some teams add synthetic data made by a computer. Real projects usually mix these sources."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How big is ImageNet, and who labelled it?",
+   "text": "ImageNet is a famous collection of more than 14 million photos (14,197,122 in its 2010 statistics) sorted into over 21,000 categories. People labelled every photo through a crowd-work website. About 49,000 workers in 167 countries worked on it from July 2008 to April 2010, almost two years. Each photo was accepted only when enough labellers agreed. It shows that behind a well-known AI dataset there is a very large amount of careful human work."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why does training data need to match where the system will be used?",
+   "text": "A model only learns the patterns in its examples. If the recycling sorter is trained on clean, well-lit photos, but in real use the items are dirty, crushed, in bad light or in packaging from other countries, it will make many more mistakes than its test score suggests. The test score can look great while real results are poor. So before collecting anything, ask where the system will really be used, and make the training and test data look like that real world."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What are the three permission questions?",
+   "text": "Before using data, ask: consent, did the people in the data agree to this use? Privacy, does it contain personal information such as names, faces, voices or addresses? Licence, who owns the data and what does its licence allow? A customer who shared a photo for a delivery didn't agree to train a face system, and free to look at doesn't mean free to use. Rules differ between countries, so this is general education, not legal advice; a real project should ask a qualified person."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "If a picture is on a public website, can I use it to train an AI?",
+   "text": "Not automatically. Being able to view a photo doesn't mean you may copy it or use it for anything. The photo still belongs to someone, and its licence, for example a Creative Commons licence, says what you may do and how to credit it. If people appear in it, consent and privacy matter too. Laws differ by country and some questions about AI training are still being decided in court, so for a real project, check the licence and ask a qualified person."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Who writes the labels?",
+   "text": "Four kinds of labeller appear in this lesson. Experts, such as a trained radiographer for medical scans, are accurate but slow and expensive. Crowd workers are paid to label items online, task by task; ImageNet was labelled this way. Users label data when they click report spam. And sometimes the data labels itself: in next-word prediction, each next word is the label for the words before it. Whoever labels needs guidelines with examples of tricky cases, like whether a greasy pizza box counts as paper."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What happens when labellers disagree?",
+   "text": "In the lesson's made-up example, three people labelled six photos. They all agreed on 3 of 6, which is 50%. For the juice carton two said paper and one plastic, so the majority vote makes it paper; the jar becomes glass. The crisp packet got three different answers, so there's no majority: it goes to an expert and the guidelines get a new rule. Disagreement is useful information: it shows which items are hard and where the instructions are unclear."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Are labels in famous datasets always correct?",
+   "text": "No. Researchers checked ten of the most popular test sets in machine learning and found that at least 3.3% of the labels were wrong on average, and at least 6% in the ImageNet validation set. That matters because the test set is like the sealed final exam from Module 1: if some answers on the answer sheet are wrong, the scores are wrong too. A label is a human judgement, and people make mistakes, get tired and sometimes disagree."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is a gold question?",
+   "text": "A gold question is an item whose right answer is already known, hidden among the real labelling tasks. Because the labeller can't tell which items are gold, their score on them shows how carefully they work. In the lesson, a labeller who gets 18 of 20 gold questions right scores 90%. Someone who scores much lower may need more training, or the guidelines may need to be clearer. Gold questions work together with majority votes and expert spot checks of a random sample."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How much work does labelling take?",
+   "text": "Multiply items by labellers by seconds per label. For the recycling sorter: 10,000 photos, three labellers each, about six seconds per label. That's 30,000 labels, and 30,000 times 6 seconds is 180,000 seconds. Divide by 60 and by 60 again: 50 hours of careful human work, for one small project with easy photos. An expert taking a whole minute per photo would need about 167 hours. Labelling is real work that deserves fair pay, decent conditions and credit."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What does 'who is missing from the data' mean?",
+   "text": "It means checking which groups of people or situations are rare in the data compared with real use. In the made-up example, the sorter's photos came from a city (7,000), a town (2,500) and villages (only 500), so villages are just 5% of the data. If village rubbish looks different, mistakes there hide inside a good average. Real example: in Gender Shades, two face collections were 79.6% and 86.2% lighter-skinned. So count the groups, compare with real users, and test each group separately."
+  },
+  {
+   "id": "faq:11",
+   "kind": "faq",
+   "title": "What is a datasheet for a dataset?",
+   "text": "A datasheet is a short document that travels with the data, like a food label. It answers plain questions: why was the data collected, and by whom? Where did it come from, and did people agree? Who labelled it, with what guidelines, and how well did they agree? Who is missing? What may it be used for? The idea comes from researchers who proposed 'datasheets for datasets'. Like a food label, it only helps if it's honest and kept up to date."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A team photographs real rubbish at a recycling centre for its project. Which source is this? (a) data you already have (b) new data collected on purpose (c) a public dataset (d) the web",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a public dataset was built for your exact purpose, so it always fits your job.",
+   "answer": "False: it was built for someone else's purpose; check that it matches your situations.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Name the source: (a) a shop's last five years of sales records; (b) a collection of labelled photos shared by a university; (c) text copied automatically from many websites; (d) pictures generated by a computer program.",
+   "answer": "(a) data you already have; (b) public dataset; (c) the web; (d) synthetic data",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Give one advantage and one risk of collecting training data from the web.",
+   "answer": "Advantage: huge amounts of varied data. Risks: messy and unchecked; consent, privacy and licence questions; may not match your situations.",
+   "steps": [
+    "advantage (1); risk (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A bank trains a fraud detector only on its own records from the last three years. What could go wrong, and what would you add?",
+   "answer": "Records only show the past: new kinds of fraud and new customer groups are missing; labels depend on frauds that were caught. Add recent data, monitor after launch, and test on new cases.",
+   "steps": [
+    "past-only limitation (2); sensible addition (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why training data should match the situations where a system will be used. Use the recycling sorter as an example.",
+   "answer": "A model learns the patterns in its examples; if training photos are clean and well lit but real items are dirty, crushed or foreign, real accuracy falls even though the test score (on similar clean photos) looked high.",
+   "steps": [
+    "matching principle (2); example (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, plan the data sources for an app that recognises five kinds of fruit at market stalls in several countries. Name at least three sources, a strength and a risk of each, and how you would make the data match real use.",
+   "answer": "Model: own photos at real stalls in each country (fits, costly); a public fruit dataset (free, may be studio photos); web images (huge, licence and quality checks); synthetic or augmented photos for lighting (cheap, less realistic); real-use plan: many stalls, lighting, ripeness, packaging, test set from real stalls only.",
+   "steps": [
+    "Three sources named (2); strengths and risks (3); matching real use (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which three permission questions should you ask before using data? (a) size, speed, cost (b) consent, privacy, licence (c) accuracy, recall, precision",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if anyone can view a photo on a website, you may use it to train any AI system.",
+   "answer": "False: free to look at is not free to use; licence, consent and privacy still apply.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which of these contain personal information? (a) a clear photo of a person's face; (b) a photo of an empty bottle; (c) a voice recording of a customer; (d) a home address; (e) a weather reading.",
+   "answer": "(a), (c) and (d)",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "What does a data licence tell you? What does the 'BY' element of a Creative Commons licence ask?",
+   "answer": "Who owns the data and what you may do with it (copy, change, share, use commercially) and how to credit it; BY = you must credit (attribute) the creator.",
+   "steps": [
+    "purpose of a licence (1); BY (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A company wants to train a voice system on recorded customer-support calls. Apply the three permission questions.",
+   "answer": "Consent: were callers told and did they agree to this use? Privacy: calls contain voices, names, account details: red data needing removal or strong protection. Licence/ownership: the company may hold the recordings, but its own terms and the law limit use. Ask a qualified person.",
+   "steps": [
+    "consent (1); privacy (2); licence/ownership (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does this course say 'general education, not legal advice' about data permissions, and what should a real project do?",
+   "answer": "Rules differ between countries and some AI-training questions are still being argued in court; a real project should get advice from a qualified person and keep records.",
+   "steps": [
+    "variation and uncertainty (2); action (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A school wants to use students' essays to train a tool that gives writing feedback. In about 150 words, write a permission checklist covering consent, privacy and ownership, and one way to reduce the risk.",
+   "answer": "Model: consent from students (and parents or guardians where required) for this specific use, with a way to say no; privacy: remove names and identifying details, store securely, limit access, red items excluded; ownership: students own their writing, school terms and law apply; risk reduction: anonymise, use only consenting essays, keep a datasheet; ask a qualified person.",
+   "steps": [
+    "Consent (2); privacy (2); ownership/licence (2); risk reduction (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What is a gold question? (a) a very hard item (b) an item whose right answer is already known, hidden in the work (c) the first item in a task",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the majority label: glass, glass, glass; paper, plastic, plastic; metal, plastic, glass; paper, paper, metal.",
+   "answer": "glass; plastic; no majority; paper",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Three labellers fully agreed on 7 of 10 items. What is the full-agreement rate?",
+   "answer": "70%",
+   "steps": [
+    "7 / 10"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Two labellers score 38 of 40 and 30 of 40 on gold questions. Give each score as a percentage. Which one needs help?",
+   "answer": "95% and 75%; the second needs more training or clearer guidelines",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is disagreement between labellers useful information, not just noise?",
+   "answer": "It shows which items are genuinely hard or ambiguous and where the guidelines are unclear, so rules can be improved or experts consulted.",
+   "steps": [
+    "hard items (2); unclear guidelines (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "At least 6% of a test set's labels are wrong. What is the lowest score a model that is right about every item could be given? Why should a 0.2% difference between two models on this test set be treated with care?",
+   "answer": "About 94%; the label errors are much larger than the difference, so the ranking may reflect wrong labels rather than better models.",
+   "steps": [
+    "cap (2); reasoning (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, design a labelling process for sorting customer reviews into positive, negative or mixed: who labels, the guidelines, how many labellers per review, how disagreements are settled, and how quality is checked.",
+   "answer": "Model: trained crowd workers or staff; guidelines with definitions and examples of tricky cases (sarcasm, mixed reviews); three labellers per review; majority vote, no-majority to an expert and the guidelines updated; gold questions hidden (e.g. 1 in 20) with a pass mark; expert spot checks of a random sample; record agreement.",
+   "steps": [
+    "Labellers and guidelines (2); votes and disagreement rule (2); gold questions (2); spot checks or agreement measure (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Asking 'who is missing from the data?' means checking: (a) which files were deleted (b) which groups of people or situations are rare or absent compared with real users (c) which labellers were absent",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "6,000 items, 3 labellers each, 4 s per label. How many seconds and hours?",
+   "answer": "72,000 s = 20 hours",
+   "steps": [
+    "6,000 x 3 x 4",
+    "/ 3,600"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Photos come from north 8,000, centre 1,500, south 500. What share comes from each region?",
+   "answer": "north 80%, centre 15%, south 5%",
+   "steps": [
+    "divide by 10,000"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "For 2,000 items, compare one expert at 30 s per item with 3 crowd labellers at 5 s each. Which takes more hours in total, and why might you still choose it?",
+   "answer": "Expert 16.7 hours; crowd 8.3 hours of work in total; the expert takes more hours here, and may still be chosen when accuracy matters more than cost",
+   "steps": [
+    "2,000 x 30 / 3,600",
+    "2,000 x 3 x 5 / 3,600"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain how a high average accuracy can hide poor results for a small group. Use the city / town / village sorter.",
+   "answer": "Villages give only 5% of the photos (and of a similar test set), so even many mistakes there barely change the overall average; you must test each group separately.",
+   "steps": [
+    "small share (2); separate testing (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A dataset has 9,500 clips from one group and 500 from a second group. How many clips of the second group must be added so it makes up 25% of the data?",
+   "answer": "2,667",
+   "steps": [
+    "(500 + x) / (10,000 + x) = 0.25"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, write a short datasheet for the recycling-sorter dataset in this lesson. Use its numbers.",
+   "answer": "Model: purpose (sort items into four classes) and collector; sources (own photos at centres, plus any public data with licences); consent/privacy (no people in photos; faces and addresses removed); labelling (3 labellers per photo, guidelines, majority vote, gold questions, about 50 hours); agreement (50% full agreement in the sample); who is missing (villages 5%); allowed uses.",
+   "steps": [
+    "Purpose and sources (2); permissions (2); labelling process with numbers (2); who is missing (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where does the training data for an AI system come from?",
+   "a": "There are four main sources. First, data an organisation already has, such as old records, emails or photos: cheap, but it only shows the past. Second, new data collected on purpose, like the recycling team photographing real rubbish: it fits the job but costs time and money. Third, public datasets shared by researchers, such as ImageNet: free, but built for someone else's purpose. Fourth, the web: huge but messy, with permission questions. Some teams add synthetic data made by a computer. Real projects usually mix these sources."
+  },
+  {
+   "q": "How big is ImageNet, and who labelled it?",
+   "a": "ImageNet is a famous collection of more than 14 million photos (14,197,122 in its 2010 statistics) sorted into over 21,000 categories. People labelled every photo through a crowd-work website. About 49,000 workers in 167 countries worked on it from July 2008 to April 2010, almost two years. Each photo was accepted only when enough labellers agreed. It shows that behind a well-known AI dataset there is a very large amount of careful human work."
+  },
+  {
+   "q": "Why does training data need to match where the system will be used?",
+   "a": "A model only learns the patterns in its examples. If the recycling sorter is trained on clean, well-lit photos, but in real use the items are dirty, crushed, in bad light or in packaging from other countries, it will make many more mistakes than its test score suggests. The test score can look great while real results are poor. So before collecting anything, ask where the system will really be used, and make the training and test data look like that real world."
+  },
+  {
+   "q": "What are the three permission questions?",
+   "a": "Before using data, ask: consent, did the people in the data agree to this use? Privacy, does it contain personal information such as names, faces, voices or addresses? Licence, who owns the data and what does its licence allow? A customer who shared a photo for a delivery didn't agree to train a face system, and free to look at doesn't mean free to use. Rules differ between countries, so this is general education, not legal advice; a real project should ask a qualified person."
+  },
+  {
+   "q": "If a picture is on a public website, can I use it to train an AI?",
+   "a": "Not automatically. Being able to view a photo doesn't mean you may copy it or use it for anything. The photo still belongs to someone, and its licence, for example a Creative Commons licence, says what you may do and how to credit it. If people appear in it, consent and privacy matter too. Laws differ by country and some questions about AI training are still being decided in court, so for a real project, check the licence and ask a qualified person."
+  },
+  {
+   "q": "Who writes the labels?",
+   "a": "Four kinds of labeller appear in this lesson. Experts, such as a trained radiographer for medical scans, are accurate but slow and expensive. Crowd workers are paid to label items online, task by task; ImageNet was labelled this way. Users label data when they click report spam. And sometimes the data labels itself: in next-word prediction, each next word is the label for the words before it. Whoever labels needs guidelines with examples of tricky cases, like whether a greasy pizza box counts as paper."
+  },
+  {
+   "q": "What happens when labellers disagree?",
+   "a": "In the lesson's made-up example, three people labelled six photos. They all agreed on 3 of 6, which is 50%. For the juice carton two said paper and one plastic, so the majority vote makes it paper; the jar becomes glass. The crisp packet got three different answers, so there's no majority: it goes to an expert and the guidelines get a new rule. Disagreement is useful information: it shows which items are hard and where the instructions are unclear."
+  },
+  {
+   "q": "Are labels in famous datasets always correct?",
+   "a": "No. Researchers checked ten of the most popular test sets in machine learning and found that at least 3.3% of the labels were wrong on average, and at least 6% in the ImageNet validation set. That matters because the test set is like the sealed final exam from Module 1: if some answers on the answer sheet are wrong, the scores are wrong too. A label is a human judgement, and people make mistakes, get tired and sometimes disagree."
+  },
+  {
+   "q": "What is a gold question?",
+   "a": "A gold question is an item whose right answer is already known, hidden among the real labelling tasks. Because the labeller can't tell which items are gold, their score on them shows how carefully they work. In the lesson, a labeller who gets 18 of 20 gold questions right scores 90%. Someone who scores much lower may need more training, or the guidelines may need to be clearer. Gold questions work together with majority votes and expert spot checks of a random sample."
+  },
+  {
+   "q": "How much work does labelling take?",
+   "a": "Multiply items by labellers by seconds per label. For the recycling sorter: 10,000 photos, three labellers each, about six seconds per label. That's 30,000 labels, and 30,000 times 6 seconds is 180,000 seconds. Divide by 60 and by 60 again: 50 hours of careful human work, for one small project with easy photos. An expert taking a whole minute per photo would need about 167 hours. Labelling is real work that deserves fair pay, decent conditions and credit."
+  },
+  {
+   "q": "What does 'who is missing from the data' mean?",
+   "a": "It means checking which groups of people or situations are rare in the data compared with real use. In the made-up example, the sorter's photos came from a city (7,000), a town (2,500) and villages (only 500), so villages are just 5% of the data. If village rubbish looks different, mistakes there hide inside a good average. Real example: in Gender Shades, two face collections were 79.6% and 86.2% lighter-skinned. So count the groups, compare with real users, and test each group separately."
+  },
+  {
+   "q": "What is a datasheet for a dataset?",
+   "a": "A datasheet is a short document that travels with the data, like a food label. It answers plain questions: why was the data collected, and by whom? Where did it come from, and did people agree? Who labelled it, with what guidelines, and how well did they agree? Who is missing? What may it be used for? The idea comes from researchers who proposed 'datasheets for datasets'. Like a food label, it only helps if it's honest and kept up to date."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Collecting and Labelling Data: Where Training Data Comes From. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
