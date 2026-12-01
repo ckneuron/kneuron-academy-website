@@ -1,0 +1,1352 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T21:27:37",
+ "code": "KN-GEN-AIN-C01-M02-T02-L02",
+ "title": "Data Quality: Missing, Noisy and Skewed Data",
+ "video_title": "Data Quality for AI: Missing, Noisy and Skewed Data | AI for Beginners, Module 2",
+ "summary": "Garbage in, garbage out: a model can only be as good as its data. On a made-up table of ten parcel deliveries you'll find and fix a missing weight (drop, fill with the average 18 / 9 = 2 kg, or fill and flag), a typo that turns an average distance of 4.1 km into 353.75 km, and a duplicated row that leaks into the test set. Then: inconsistent units, dates and spellings; noise and overfitting; skewed labels (50 late deliveries in 1,000, where a lazy model scores 95% accuracy with zero recall) and how to rebalance them; and a six-step cleaning checklist.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain why the quality of training data limits what any model can learn (garbage in, garbage out), and why cleaning data often helps more than changing the model."
+  },
+  {
+   "id": "O2",
+   "text": "Find and handle missing values, duplicates, impossible or extreme values and inconsistent formats in a small table, and calculate the effect of each fix."
+  },
+  {
+   "id": "O3",
+   "text": "Explain noise in values and labels, why a model should not learn it (overfitting), and how to limit its effect."
+  },
+  {
+   "id": "O4",
+   "text": "Recognise skewed (imbalanced) labels, explain why accuracy then misleads, calculate recall, precision and rebalancing weights, and rebalance without leaking into the test data."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T02-L01 (collecting and labelling data; label errors); M02-T01-L01 (data as a table); M01-T02-L01 (training, validation and test data, data leakage, overfitting, accuracy, precision and recall). Arithmetic: averages, percentages, division.",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T03-L01 \"Reading Data: Averages, Spread and Correlation\". Blueprint note (objectives CO2, CO5): garbage in, garbage out; missing values, duplicates (leakage callback), outliers, class imbalance; a cleaning checklist on an ILLUSTRATIVE table. Running example (ILLUSTRATIVE): a made-up table of ten parcel deliveries (distance in km, weight in kg, time in minutes) with one missing weight, one typo (3,500 km for 3.5 km) and one duplicated row; then 1,000 deliveries of which 50 were late (class imbalance). Sources (consulted, not reproduced): Google for Developers, Machine Learning Crash Course (data quality, imbalanced datasets, 2024); Little & Rubin, Statistical Analysis with Missing Data, 3rd ed. (Wiley, 2019); Kaufman, Rosset, Perlich & Stitelman (2012) Leakage in data mining, ACM TKDD 6(4); He & Garcia (2009) Learning from imbalanced data, IEEE TKDE 21(9); Northcutt, Athalye & Mueller (2021) label errors (callback); Gebru et al. (2021) Datasheets for Datasets; Russell & Norvig AIMA 4th ed. ch. 19. ILLUSTRATIVE (badged): every table, count and percentage in the lesson. SIMPLIFIED (badged): filling with the average; outlier spotting by eye.",
+ "misconceptions": [
+  "cleaning means deleting every odd value",
+  "more data always beats cleaner data",
+  "95% accuracy means a good model. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Google for Developers (2024). Machine Learning Crash Course: numerical data, categorical data, datasets and generalisation (data quality, missing values, imbalanced datasets and downsampling / upweighting). https://developers.google.com/machine-learning/crash-course\n- Little, R. J. A. and Rubin, D. B. (2019). Statistical Analysis with Missing Data, 3rd edition. Wiley (why values are missing: completely at random, at random, not at random; simple versus principled filling).\n- Kaufman, S., Rosset, S., Perlich, C. and Stitelman, O. (2012). Leakage in data mining: formulation, detection, and avoidance. ACM Transactions on Knowledge Discovery from Data 6(4), article 15. https://doi.org/10.1145/2382577.2382579\n- He, H. and Garcia, E. A. (2009). Learning from imbalanced data. IEEE Transactions on Knowledge and Data Engineering 21(9), 1263-1284. https://doi.org/10.1109/TKDE.2008.239\n- Northcutt, C. G., Athalye, A. and Mueller, J. (2021). Pervasive Label Errors in Test Sets Destabilize Machine Learning Benchmarks. NeurIPS 2021 Track on Datasets and Benchmarks. https://arxiv.org/abs/2103.14749 (at least 3.3% label errors on average; callback from the previous lesson).\n- Gebru, T. et al. (2021). Datasheets for Datasets. Communications of the ACM 64(12), 86-92. https://arxiv.org/abs/1803.09010 (recording every cleaning step).\n- International Organization for Standardization (2019). ISO 8601-1:2019 Date and time: representations for information interchange (one unambiguous date format, YYYY-MM-DD).\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 19 (learning from examples; overfitting; data preparation). https://aima.cs.berkeley.edu/\nIllustrative material (the ten-delivery table, its missing weight, typo and duplicate, the 1,000 deliveries with 50 late, the unit, date and spelling examples, the noisy points) was invented for teaching.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.422
+  },
+  {
+   "name": "hook",
+   "title": "One typo",
+   "start": 7.422,
+   "end": 39.202
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 39.202,
+   "end": 62.435
+  },
+  {
+   "name": "gigo",
+   "title": "Garbage in, garbage out",
+   "start": 62.435,
+   "end": 89.759
+  },
+  {
+   "name": "table",
+   "title": "Be a data detective",
+   "start": 89.759,
+   "end": 123.622
+  },
+  {
+   "name": "missing",
+   "title": "Missing values",
+   "start": 123.622,
+   "end": 170.209
+  },
+  {
+   "name": "outliers",
+   "title": "Outliers",
+   "start": 170.209,
+   "end": 217.898
+  },
+  {
+   "name": "duplicates",
+   "title": "Duplicates and leakage",
+   "start": 217.898,
+   "end": 258.039
+  },
+  {
+   "name": "formats",
+   "title": "Inconsistent formats",
+   "start": 258.039,
+   "end": 297.128
+  },
+  {
+   "name": "noise",
+   "title": "Noise",
+   "start": 297.128,
+   "end": 340.959
+  },
+  {
+   "name": "imbalance",
+   "title": "Skewed labels",
+   "start": 340.959,
+   "end": 377.951
+  },
+  {
+   "name": "fixes",
+   "title": "Fixing skewed labels",
+   "start": 377.951,
+   "end": 423.051
+  },
+  {
+   "name": "checklist",
+   "title": "A cleaning checklist",
+   "start": 423.051,
+   "end": 465.428
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 465.428,
+   "end": 494.97
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 494.97,
+   "end": 605.886
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 605.886,
+   "end": 637.2
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 637.2,
+   "end": 659.02
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.72,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how to check whether your data can be trusted."
+  },
+  {
+   "t0": 7.77,
+   "t1": 13.36,
+   "scene": "hook",
+   "text": "Here's a table of ten parcel deliveries. The average distance is about four kilometres."
+  },
+  {
+   "t0": 13.86,
+   "t1": 20.0,
+   "scene": "hook",
+   "text": "Now somebody types one number wrong. Three point five kilometres becomes three thousand five hundred."
+  },
+  {
+   "t0": 20.5,
+   "t1": 25.77,
+   "scene": "hook",
+   "text": "And the average distance jumps to more than three hundred and fifty kilometres. From one typo."
+  },
+  {
+   "t0": 27.07,
+   "t1": 34.98,
+   "scene": "hook",
+   "text": "A model trained on that table would learn nonsense, and it would never tell you. Computer people have a saying for this: garbage in, garbage out."
+  },
+  {
+   "t0": 35.48,
+   "t1": 38.1,
+   "scene": "hook",
+   "text": "Today, you'll learn to find the garbage before it gets in."
+  },
+  {
+   "t0": 39.55,
+   "t1": 41.94,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 42.44,
+   "t1": 45.8,
+   "scene": "objectives",
+   "text": "explain why data quality limits what any model can learn;"
+  },
+  {
+   "t0": 46.3,
+   "t1": 51.76,
+   "scene": "objectives",
+   "text": "find and handle missing values, duplicates, and impossible or extreme values;"
+  },
+  {
+   "t0": 52.26,
+   "t1": 55.48,
+   "scene": "objectives",
+   "text": "explain noise, and why a model shouldn't learn it;"
+  },
+  {
+   "t0": 55.98,
+   "t1": 61.34,
+   "scene": "objectives",
+   "text": "and recognise skewed labels, explain why accuracy then misleads, and fix it."
+  },
+  {
+   "t0": 62.78,
+   "t1": 66.5,
+   "scene": "gigo",
+   "text": "Why does quality matter so much? Remember how a model learns."
+  },
+  {
+   "t0": 67.0,
+   "t1": 74.76,
+   "scene": "gigo",
+   "text": "In module one, it adjusted its numbers again and again, to match the examples it was shown. It has no other source of truth."
+  },
+  {
+   "t0": 75.26,
+   "t1": 80.78,
+   "scene": "gigo",
+   "text": "So if the examples are wrong, the model learns to be wrong. Carefully, and confidently."
+  },
+  {
+   "t0": 81.28,
+   "t1": 88.66,
+   "scene": "gigo",
+   "text": "Here's the key idea. A better learning method can't rescue bad data. Cleaning the data often helps more than changing the model."
+  },
+  {
+   "t0": 90.11,
+   "t1": 95.17,
+   "scene": "table",
+   "text": "Let's be data detectives. Here's our table. The numbers are made up for teaching."
+  },
+  {
+   "t0": 95.67,
+   "t1": 103.32,
+   "scene": "table",
+   "text": "Each row is one delivery. The columns are the distance in kilometres, the parcel's weight in kilograms, and the time it took in minutes."
+  },
+  {
+   "t0": 103.82,
+   "t1": 108.34,
+   "scene": "table",
+   "text": "A model could learn from rows like these to predict how long a new delivery will take."
+  },
+  {
+   "t0": 108.84,
+   "t1": 111.38,
+   "scene": "table",
+   "text": "Look closely. Can you spot three problems?"
+  },
+  {
+   "t0": 114.38,
+   "t1": 122.52,
+   "scene": "table",
+   "text": "There's a gap in row four. A strange distance in row seven. And row nine looks very familiar. Let's take them one by one."
+  },
+  {
+   "t0": 123.97,
+   "t1": 130.55,
+   "scene": "missing",
+   "text": "Problem one: a missing value. Row four has no weight. Maybe the scale was broken, or someone forgot."
+  },
+  {
+   "t0": 131.05,
+   "t1": 135.06,
+   "scene": "missing",
+   "text": "Many learning methods can't work with a gap at all. So you have three choices."
+  },
+  {
+   "t0": 135.56,
+   "t1": 140.08,
+   "scene": "missing",
+   "text": "First, drop the row. Simple, but you lose a tenth of this small table."
+  },
+  {
+   "t0": 140.58,
+   "t1": 151.3,
+   "scene": "missing",
+   "text": "Second, fill the gap with a sensible guess, like the average of the other weights. Here, the other nine weights add up to eighteen kilograms. Eighteen divided by nine is two."
+  },
+  {
+   "t0": 151.8,
+   "t1": 160.16,
+   "scene": "missing",
+   "text": "Third, fill the gap, and add a new column that says this value was missing. Then the model can learn if missing values mean something."
+  },
+  {
+   "t0": 160.66,
+   "t1": 169.11,
+   "scene": "missing",
+   "text": "Because sometimes they do. What if the scale failed only for very heavy parcels? Then the gaps aren't random, and a simple average would hide that."
+  },
+  {
+   "t0": 170.56,
+   "t1": 177.13,
+   "scene": "outliers",
+   "text": "Problem two: row seven. A distance of three thousand five hundred kilometres, delivered in twenty six minutes."
+  },
+  {
+   "t0": 177.63,
+   "t1": 181.65,
+   "scene": "outliers",
+   "text": "That's impossible. It's almost certainly a typo for three point five."
+  },
+  {
+   "t0": 182.15,
+   "t1": 193.87,
+   "scene": "outliers",
+   "text": "With the typo, the average distance is three hundred and fifty three point seven five kilometres. Corrected, it's four point one. One bad number made the average about eighty six times bigger."
+  },
+  {
+   "t0": 194.37,
+   "t1": 201.06,
+   "scene": "outliers",
+   "text": "A value far away from the others is called an outlier. Always check outliers. But don't delete them automatically."
+  },
+  {
+   "t0": 201.56,
+   "t1": 210.92,
+   "scene": "outliers",
+   "text": "Some are errors, like this one. Others are real but rare: a forty kilometre trip to a distant village. Deleting those teaches the model that villages don't exist."
+  },
+  {
+   "t0": 211.42,
+   "t1": 216.8,
+   "scene": "outliers",
+   "text": "So ask: is it possible? Are the units right? And if it's real, keep it."
+  },
+  {
+   "t0": 218.25,
+   "t1": 224.6,
+   "scene": "duplicates",
+   "text": "Problem three: row nine is an exact copy of row two. Same distance, same weight, same time."
+  },
+  {
+   "t0": 225.1,
+   "t1": 229.16,
+   "scene": "duplicates",
+   "text": "Copies make some examples count twice, so the model pays them too much attention."
+  },
+  {
+   "t0": 229.66,
+   "t1": 233.3,
+   "scene": "duplicates",
+   "text": "But there's a worse danger. Remember data leakage from module one?"
+  },
+  {
+   "t0": 233.8,
+   "t1": 240.91,
+   "scene": "duplicates",
+   "text": "If one copy lands in the training data, and the other lands in the test data, the model is tested on an example it has already seen."
+  },
+  {
+   "t0": 241.41,
+   "t1": 249.39,
+   "scene": "duplicates",
+   "text": "In that lesson, thirty of the two hundred test emails were copies. That's fifteen percent of the final exam, seen in advance."
+  },
+  {
+   "t0": 249.89,
+   "t1": 256.94,
+   "scene": "duplicates",
+   "text": "So remove duplicates first, and only then split the data into training, validation and test sets."
+  },
+  {
+   "t0": 258.39,
+   "t1": 262.54,
+   "scene": "formats",
+   "text": "One more problem hides in real data everywhere: inconsistent formats."
+  },
+  {
+   "t0": 263.04,
+   "t1": 272.19,
+   "scene": "formats",
+   "text": "One driver records a weight as two, in kilograms. Another writes two thousand, in grams. Same parcel, numbers a thousand times apart."
+  },
+  {
+   "t0": 272.69,
+   "t1": 281.05,
+   "scene": "formats",
+   "text": "Dates are worse. Written as zero three, slash, zero four, it's the third of April in some countries, and the fourth of March in others."
+  },
+  {
+   "t0": 281.55,
+   "t1": 290.05,
+   "scene": "formats",
+   "text": "And text is fussy. London, london in small letters, and L D N are three different categories to a computer, even though they mean one city."
+  },
+  {
+   "t0": 290.55,
+   "t1": 296.03,
+   "scene": "formats",
+   "text": "So pick one unit, one date format and one spelling, and convert everything to it before training."
+  },
+  {
+   "t0": 297.48,
+   "t1": 301.87,
+   "scene": "noise",
+   "text": "Not every problem is a clear mistake. Real data is also noisy."
+  },
+  {
+   "t0": 302.37,
+   "t1": 311.45,
+   "scene": "noise",
+   "text": "Noise means small, random errors. A driver taps finished a minute late. A cheap scale rounds the weight. Traffic varies from day to day."
+  },
+  {
+   "t0": 311.95,
+   "t1": 318.66,
+   "scene": "noise",
+   "text": "Labels can be noisy too. Last lesson, famous test sets had at least three point three percent wrong labels."
+  },
+  {
+   "t0": 319.16,
+   "t1": 323.21,
+   "scene": "noise",
+   "text": "You can't remove all noise. But you can stop the model from learning it."
+  },
+  {
+   "t0": 323.71,
+   "t1": 333.48,
+   "scene": "noise",
+   "text": "In module one, an over-complicated curve bent to pass through every noisy point. That was overfitting. It looked perfect on training data, and failed on new data."
+  },
+  {
+   "t0": 333.98,
+   "t1": 339.86,
+   "scene": "noise",
+   "text": "So prefer simpler models when data is noisy, measure carefully, and check on validation data."
+  },
+  {
+   "t0": 341.31,
+   "t1": 346.59,
+   "scene": "imbalance",
+   "text": "Now, skewed data. Imagine the company wants to predict which deliveries will be late."
+  },
+  {
+   "t0": 347.09,
+   "t1": 352.54,
+   "scene": "imbalance",
+   "text": "It has one thousand past deliveries. Only fifty were late. That's just five percent."
+  },
+  {
+   "t0": 353.04,
+   "t1": 358.55,
+   "scene": "imbalance",
+   "text": "When one label is much rarer than the other, we say the classes are imbalanced, or skewed."
+  },
+  {
+   "t0": 359.05,
+   "t1": 365.84,
+   "scene": "imbalance",
+   "text": "Here's the trap. A lazy model that always says on time is right nine hundred and fifty times out of a thousand."
+  },
+  {
+   "t0": 366.34,
+   "t1": 372.29,
+   "scene": "imbalance",
+   "text": "That's ninety five percent accuracy. And it never catches a single late delivery. Its recall is zero."
+  },
+  {
+   "t0": 372.79,
+   "t1": 376.85,
+   "scene": "imbalance",
+   "text": "Sound familiar? It's the lazy spam filter from module one, back again."
+  },
+  {
+   "t0": 378.3,
+   "t1": 382.14,
+   "scene": "fixes",
+   "text": "So what can you do about skewed labels? Three things help."
+  },
+  {
+   "t0": 382.64,
+   "t1": 388.84,
+   "scene": "fixes",
+   "text": "First, measure the right thing. Look at recall and precision for the rare class, not just accuracy."
+  },
+  {
+   "t0": 389.34,
+   "t1": 394.73,
+   "scene": "fixes",
+   "text": "Second, get more examples of the rare class, if you can. Real ones are best."
+  },
+  {
+   "t0": 395.23,
+   "t1": 405.45,
+   "scene": "fixes",
+   "text": "Third, rebalance. Count each late delivery more heavily in training. Nine hundred and fifty divided by fifty is nineteen, so each late example could count nineteen times."
+  },
+  {
+   "t0": 405.95,
+   "t1": 413.33,
+   "scene": "fixes",
+   "text": "Or copy the rare examples, but only inside the training data. Never in the test data, or you're back to leakage."
+  },
+  {
+   "t0": 413.83,
+   "t1": 421.95,
+   "scene": "fixes",
+   "text": "Skew isn't only about labels. Last lesson, villages were just five percent of the photos. Same problem, same habit: check each group."
+  },
+  {
+   "t0": 423.4,
+   "t1": 425.75,
+   "scene": "checklist",
+   "text": "Let's put it all together into a cleaning checklist."
+  },
+  {
+   "t0": 426.25,
+   "t1": 430.99,
+   "scene": "checklist",
+   "text": "One: look at the data. Count the rows and columns, and read a few rows yourself."
+  },
+  {
+   "t0": 431.49,
+   "t1": 437.02,
+   "scene": "checklist",
+   "text": "Two: find missing values, and decide whether to drop, fill, or fill and flag."
+  },
+  {
+   "t0": 437.52,
+   "t1": 440.62,
+   "scene": "checklist",
+   "text": "Three: remove duplicates, before you split the data."
+  },
+  {
+   "t0": 441.12,
+   "t1": 448.45,
+   "scene": "checklist",
+   "text": "Four: check impossible, extreme and inconsistent values. Fix errors, but keep real rare cases."
+  },
+  {
+   "t0": 448.95,
+   "t1": 451.95,
+   "scene": "checklist",
+   "text": "Five: check the balance of labels and groups."
+  },
+  {
+   "t0": 452.45,
+   "t1": 456.76,
+   "scene": "checklist",
+   "text": "Six: write down every change you made, so others can check it."
+  },
+  {
+   "t0": 457.26,
+   "t1": 464.33,
+   "scene": "checklist",
+   "text": "And one more rule. Work out any fill values from the training data only, then use the same values on the test data."
+  },
+  {
+   "t0": 465.78,
+   "t1": 467.55,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 468.05,
+   "t1": 476.53,
+   "scene": "myths",
+   "text": "Myth one: cleaning means deleting every odd value. No. Fix errors, but real rare cases are often the most important ones."
+  },
+  {
+   "t0": 477.03,
+   "t1": 484.65,
+   "scene": "myths",
+   "text": "Myth two: more data always beats cleaner data. Not when the extra data repeats the same errors. Quality first."
+  },
+  {
+   "t0": 485.15,
+   "t1": 493.87,
+   "scene": "myths",
+   "text": "Myth three: ninety five percent accuracy means a good model. Not when ninety five percent of the labels are the same. Check the rare class."
+  },
+  {
+   "t0": 495.32,
+   "t1": 498.26,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 498.76,
+   "t1": 506.96,
+   "scene": "practice",
+   "text": "Question one. Three known weights are two, four and six kilograms. A fourth is missing. What's the average you could fill in?"
+  },
+  {
+   "t0": 513.47,
+   "t1": 519.21,
+   "scene": "practice",
+   "text": "Four kilograms. Two plus four plus six is twelve, and twelve divided by three is four."
+  },
+  {
+   "t0": 519.71,
+   "t1": 529.83,
+   "scene": "practice",
+   "text": "Question two. Three deliveries: two kilometres in fifteen minutes, three kilometres in twenty, and three hundred kilometres in twenty two. Which looks wrong?"
+  },
+  {
+   "t0": 536.33,
+   "t1": 544.43,
+   "scene": "practice",
+   "text": "Three hundred kilometres in twenty two minutes. That's impossible by road, so check it. It's probably a typo for three."
+  },
+  {
+   "t0": 544.93,
+   "t1": 553.28,
+   "scene": "practice",
+   "text": "Question three. One thousand payments, ten of them fraud. A lazy model always says not fraud. What's its accuracy, and its recall?"
+  },
+  {
+   "t0": 560.78,
+   "t1": 566.13,
+   "scene": "practice",
+   "text": "Ninety nine percent accuracy, but a recall of zero. It catches none of the ten frauds."
+  },
+  {
+   "t0": 566.63,
+   "t1": 573.54,
+   "scene": "practice",
+   "text": "Question four. Twenty of two hundred test examples are copies of training examples. What percentage is that?"
+  },
+  {
+   "t0": 580.04,
+   "t1": 585.0,
+   "scene": "practice",
+   "text": "Ten percent. Twenty divided by two hundred. Remove the copies before splitting."
+  },
+  {
+   "t0": 585.5,
+   "t1": 594.21,
+   "scene": "practice",
+   "text": "Question five. Nine hundred on-time deliveries and one hundred late ones. How many times should each late example count, to balance them?"
+  },
+  {
+   "t0": 600.71,
+   "t1": 604.79,
+   "scene": "practice",
+   "text": "Nine times. Nine hundred divided by one hundred is nine."
+  },
+  {
+   "t0": 606.24,
+   "t1": 607.17,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 607.67,
+   "t1": 612.25,
+   "scene": "summary",
+   "text": "Garbage in, garbage out. A model can only be as good as its data."
+  },
+  {
+   "t0": 612.75,
+   "t1": 618.48,
+   "scene": "summary",
+   "text": "Missing values: drop the row, fill the gap, or fill and flag it. Ask why it's missing."
+  },
+  {
+   "t0": 618.98,
+   "t1": 622.9,
+   "scene": "summary",
+   "text": "Outliers: check them. Fix errors, keep real rare cases."
+  },
+  {
+   "t0": 623.4,
+   "t1": 626.5,
+   "scene": "summary",
+   "text": "Duplicates: remove them before splitting, to avoid leakage."
+  },
+  {
+   "t0": 627.0,
+   "t1": 630.53,
+   "scene": "summary",
+   "text": "Noise: you can't remove it all, so don't let the model memorise it."
+  },
+  {
+   "t0": 631.03,
+   "t1": 636.1,
+   "scene": "summary",
+   "text": "Skewed labels: don't trust accuracy alone. Check the rare class, and rebalance."
+  },
+  {
+   "t0": 637.55,
+   "t1": 641.21,
+   "scene": "outro",
+   "text": "Well done. You can now check whether data deserves to be trusted."
+  },
+  {
+   "t0": 641.71,
+   "t1": 647.48,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: reading data, with averages, spread and correlation."
+  },
+  {
+   "t0": 647.98,
+   "t1": 652.73,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 653.23,
+   "t1": 656.12,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how to check whether your data can be trusted."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, One typo (0:07)",
+   "t0": 7.422,
+   "text": "Here's a table of ten parcel deliveries. The average distance is about four kilometres. Now somebody types one number wrong. Three point five kilometres becomes three thousand five hundred. And the average distance jumps to more than three hundred and fifty kilometres. From one typo. A model trained on that table would learn nonsense, and it would never tell you. Computer people have a saying for this: garbage in, garbage out. Today, you'll learn to find the garbage before it gets in."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:39)",
+   "t0": 39.202,
+   "text": "By the end of this lesson, you'll be able to: explain why data quality limits what any model can learn; find and handle missing values, duplicates, and impossible or extreme values; explain noise, and why a model shouldn't learn it; and recognise skewed labels, explain why accuracy then misleads, and fix it."
+  },
+  {
+   "id": "video:gigo",
+   "kind": "video",
+   "title": "Video, Garbage in, garbage out (1:02)",
+   "t0": 62.435,
+   "text": "Why does quality matter so much? Remember how a model learns. In module one, it adjusted its numbers again and again, to match the examples it was shown. It has no other source of truth. So if the examples are wrong, the model learns to be wrong. Carefully, and confidently. Here's the key idea. A better learning method can't rescue bad data. Cleaning the data often helps more than changing the model."
+  },
+  {
+   "id": "video:table",
+   "kind": "video",
+   "title": "Video, Be a data detective (1:29)",
+   "t0": 89.759,
+   "text": "Let's be data detectives. Here's our table. The numbers are made up for teaching. Each row is one delivery. The columns are the distance in kilometres, the parcel's weight in kilograms, and the time it took in minutes. A model could learn from rows like these to predict how long a new delivery will take. Look closely. Can you spot three problems? There's a gap in row four. A strange distance in row seven. And row nine looks very familiar. Let's take them one by one."
+  },
+  {
+   "id": "video:missing",
+   "kind": "video",
+   "title": "Video, Missing values (2:03)",
+   "t0": 123.622,
+   "text": "Problem one: a missing value. Row four has no weight. Maybe the scale was broken, or someone forgot. Many learning methods can't work with a gap at all. So you have three choices. First, drop the row. Simple, but you lose a tenth of this small table. Second, fill the gap with a sensible guess, like the average of the other weights. Here, the other nine weights add up to eighteen kilograms. Eighteen divided by nine is two. Third, fill the gap, and add a new column that says this value was missing. Then the model can learn if missing values mean something. Because sometimes they do. What if the scale failed only for very heavy parcels? Then the gaps aren't random, and a simple average would hide that."
+  },
+  {
+   "id": "video:outliers",
+   "kind": "video",
+   "title": "Video, Outliers (2:50)",
+   "t0": 170.209,
+   "text": "Problem two: row seven. A distance of three thousand five hundred kilometres, delivered in twenty six minutes. That's impossible. It's almost certainly a typo for three point five. With the typo, the average distance is three hundred and fifty three point seven five kilometres. Corrected, it's four point one. One bad number made the average about eighty six times bigger. A value far away from the others is called an outlier. Always check outliers. But don't delete them automatically. Some are errors, like this one. Others are real but rare: a forty kilometre trip to a distant village. Deleting those teaches the model that villages don't exist. So ask: is it possible? Are the units right? And if it's real, keep it."
+  },
+  {
+   "id": "video:duplicates",
+   "kind": "video",
+   "title": "Video, Duplicates and leakage (3:37)",
+   "t0": 217.898,
+   "text": "Problem three: row nine is an exact copy of row two. Same distance, same weight, same time. Copies make some examples count twice, so the model pays them too much attention. But there's a worse danger. Remember data leakage from module one? If one copy lands in the training data, and the other lands in the test data, the model is tested on an example it has already seen. In that lesson, thirty of the two hundred test emails were copies. That's fifteen percent of the final exam, seen in advance. So remove duplicates first, and only then split the data into training, validation and test sets."
+  },
+  {
+   "id": "video:formats",
+   "kind": "video",
+   "title": "Video, Inconsistent formats (4:18)",
+   "t0": 258.039,
+   "text": "One more problem hides in real data everywhere: inconsistent formats. One driver records a weight as two, in kilograms. Another writes two thousand, in grams. Same parcel, numbers a thousand times apart. Dates are worse. Written as zero three, slash, zero four, it's the third of April in some countries, and the fourth of March in others. And text is fussy. London, london in small letters, and L D N are three different categories to a computer, even though they mean one city. So pick one unit, one date format and one spelling, and convert everything to it before training."
+  },
+  {
+   "id": "video:noise",
+   "kind": "video",
+   "title": "Video, Noise (4:57)",
+   "t0": 297.128,
+   "text": "Not every problem is a clear mistake. Real data is also noisy. Noise means small, random errors. A driver taps finished a minute late. A cheap scale rounds the weight. Traffic varies from day to day. Labels can be noisy too. Last lesson, famous test sets had at least three point three percent wrong labels. You can't remove all noise. But you can stop the model from learning it. In module one, an over-complicated curve bent to pass through every noisy point. That was overfitting. It looked perfect on training data, and failed on new data. So prefer simpler models when data is noisy, measure carefully, and check on validation data."
+  },
+  {
+   "id": "video:imbalance",
+   "kind": "video",
+   "title": "Video, Skewed labels (5:40)",
+   "t0": 340.959,
+   "text": "Now, skewed data. Imagine the company wants to predict which deliveries will be late. It has one thousand past deliveries. Only fifty were late. That's just five percent. When one label is much rarer than the other, we say the classes are imbalanced, or skewed. Here's the trap. A lazy model that always says on time is right nine hundred and fifty times out of a thousand. That's ninety five percent accuracy. And it never catches a single late delivery. Its recall is zero. Sound familiar? It's the lazy spam filter from module one, back again."
+  },
+  {
+   "id": "video:fixes",
+   "kind": "video",
+   "title": "Video, Fixing skewed labels (6:17)",
+   "t0": 377.951,
+   "text": "So what can you do about skewed labels? Three things help. First, measure the right thing. Look at recall and precision for the rare class, not just accuracy. Second, get more examples of the rare class, if you can. Real ones are best. Third, rebalance. Count each late delivery more heavily in training. Nine hundred and fifty divided by fifty is nineteen, so each late example could count nineteen times. Or copy the rare examples, but only inside the training data. Never in the test data, or you're back to leakage. Skew isn't only about labels. Last lesson, villages were just five percent of the photos. Same problem, same habit: check each group."
+  },
+  {
+   "id": "video:checklist",
+   "kind": "video",
+   "title": "Video, A cleaning checklist (7:03)",
+   "t0": 423.051,
+   "text": "Let's put it all together into a cleaning checklist. One: look at the data. Count the rows and columns, and read a few rows yourself. Two: find missing values, and decide whether to drop, fill, or fill and flag. Three: remove duplicates, before you split the data. Four: check impossible, extreme and inconsistent values. Fix errors, but keep real rare cases. Five: check the balance of labels and groups. Six: write down every change you made, so others can check it. And one more rule. Work out any fill values from the training data only, then use the same values on the test data."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (7:45)",
+   "t0": 465.428,
+   "text": "Let's clear up three myths. Myth one: cleaning means deleting every odd value. No. Fix errors, but real rare cases are often the most important ones. Myth two: more data always beats cleaner data. Not when the extra data repeats the same errors. Quality first. Myth three: ninety five percent accuracy means a good model. Not when ninety five percent of the labels are the same. Check the rare class."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (8:14)",
+   "t0": 494.97,
+   "text": "Your turn. Pause whenever you need more time. Question one. Three known weights are two, four and six kilograms. A fourth is missing. What's the average you could fill in? Four kilograms. Two plus four plus six is twelve, and twelve divided by three is four. Question two. Three deliveries: two kilometres in fifteen minutes, three kilometres in twenty, and three hundred kilometres in twenty two. Which looks wrong? Three hundred kilometres in twenty two minutes. That's impossible by road, so check it. It's probably a typo for three. Question three. One thousand payments, ten of them fraud. A lazy model always says not fraud. What's its accuracy, and its recall? Ninety nine percent accuracy, but a recall of zero. It catches none of the ten frauds. Question four. Twenty of two hundred test examples are copies of training examples. What percentage is that? Ten percent. Twenty divided by two hundred. Remove the copies before splitting. Question five. Nine hundred on-time deliveries and one hundred late ones. How many times should each late example count, to balance them? Nine times. Nine hundred divided by one hundred is nine."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:05)",
+   "t0": 605.886,
+   "text": "Let's recap. Garbage in, garbage out. A model can only be as good as its data. Missing values: drop the row, fill the gap, or fill and flag it. Ask why it's missing. Outliers: check them. Fix errors, keep real rare cases. Duplicates: remove them before splitting, to avoid leakage. Noise: you can't remove it all, so don't let the model memorise it. Skewed labels: don't trust accuracy alone. Check the rare class, and rebalance."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:37)",
+   "t0": 637.2,
+   "text": "Well done. You can now check whether data deserves to be trusted. Next in AI Foundations for Everyone: reading data, with averages, spread and correlation. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Garbage in, garbage out",
+   "text": "A model learns by adjusting its numbers to match its examples (Module 1); the examples are its only source of truth. Wrong examples teach wrong patterns, and the model repeats them confidently. One typo is enough: in the illustrative table of ten deliveries, a distance of 3.5 km typed as 3,500 km moves the average distance from 4.1 km to 353.75 km, about 86 times bigger. A better learning method cannot rescue bad data. Checking and cleaning the data often helps more than changing the model."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Missing values, outliers, duplicates and formats",
+   "text": "Missing values: drop the row (here 10% of the table), fill the gap with a sensible value such as the average of the known values (18 / 9 = 2 kg), or fill and add a 'was missing' column. Ask why it is missing: if the scale failed only for heavy parcels, the gaps are not random and a plain average hides that. Outliers are values far from the others. Check every one: is it possible, are the units right? Fix errors (3,500 km in 26 minutes -> 3.5 km) but keep real rare cases (a 40 km trip to a village); deleting those teaches the model that such cases do not exist. Duplicates count twice and, worse, can land in both the training and the test data: the model is then tested on examples it has already seen (data leakage; Module 1 had 30 of 200 test emails copied = 15%). Remove duplicates first, then split. Inconsistent formats: 2 kg and 2,000 g are the same weight; 03/04 is 3 April in some countries and 4 March in others; 'London', 'london' and 'LDN' are 3 categories for one city. Pick one unit, one date format (for example YYYY-MM-DD) and one spelling, and convert everything before training."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Noise",
+   "text": "Noise is small random error in values (a finish time tapped late, a rounding scale, day-to-day traffic) or in labels (famous test sets have at least 3.3% wrong labels on average). Noise cannot be removed completely, but the model must not learn it. An over-complicated model bends to pass through every noisy point (overfitting): perfect on training data, poor on new data. With noisy data prefer simpler models, measure carefully and check on validation data."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Skewed labels",
+   "text": "When one label is much rarer than the other the classes are imbalanced (skewed): 50 late deliveries in 1,000 = 5%. A lazy model that always says 'on time' is right 950 times in 1,000: 95% accuracy, recall 0. Fixes: measure recall and precision for the rare class; collect more real rare examples; rebalance in training by giving each rare example a weight of 950 / 50 = 19, or by copying rare examples inside the training data only (never in the test data). Skew also affects groups (villages 5% of the photos in the previous lesson): check each group. Six-step checklist: look at the data; missing values; duplicates (before splitting); impossible, extreme and inconsistent values; balance of labels and groups; write every change down. Fill values come from the training data only and are reused on the test data."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, The median: an average that resists typos",
+   "text": "The median is the middle value when the values are sorted (for an even count, halfway between the two middle values). Distances with the typo: mean 353.75 km, median 4.75 km. Corrected: mean 4.1 km, median 3.75 km. The typo moved the mean by 349.65 km but the median by only 1 km, so the median is often a safer value for filling gaps when outliers may be present. (Lesson M02-T03 treats averages in depth.)"
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why values go missing",
+   "text": "Statisticians distinguish three cases. Missing completely at random: a value is lost by pure chance (a form was smudged); dropping or simple filling is reasonably safe. Missing at random: whether it is missing depends on something else you have recorded (night shifts skip the weighing); fill using that information. Missing not at random: whether it is missing depends on the missing value itself (the scale fails only for heavy parcels); simple filling hides a real pattern, so flag it and investigate. A 'was missing' column lets the model use the pattern, and keeps the information honest."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Range checks for impossible values",
+   "text": "Write down the allowed range of every column before you look for outliers. For a city courier, distance might be allowed from 0 to 100 km: 3,500 km fails at once, while 40 km passes and is kept. Also compare columns: a long distance with a very short time, or a weight of zero for a parcel, is suspicious even if each value is in range on its own."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Near-duplicates",
+   "text": "Exact copies are easy to find. Near-duplicates are harder: the same email with one word changed, the same photo slightly cropped, the same customer typed with different capital letters. They leak just as badly. Normalise before comparing (same capital letters, spaces removed, photos resized) and treat very similar items as possible copies; keep all copies of an item on the same side of the training / test split."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Downsampling and upweighting",
+   "text": "Another way to rebalance: downsample the common class (keep, say, 50 of the 950 on-time deliveries so both classes have 50) and then upweight the kept on-time examples by 19 so the model still learns how common they really are. This trains faster on very large tables. Upweighting the rare class instead: 50 late x 19 = 950, the same total weight as the 950 on-time examples. Whatever you do, the test data keeps its real balance, so the measured results reflect real use."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Fill values from the training data only",
+   "text": "If you work out the fill value from the whole table, information from the test rows leaks into training. Example: the training rows' known weights are 1.2, 3, 0.5, 2.5, 1 kg, average 1.64 kg; that value (not the whole-table average 2 kg) fills gaps in both training and test data. The same rule applies to every cleaning step that learns something from the data: scaling, typical ranges, spelling lists."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: clean the delivery table",
+   "text": "Problem: Apply the checklist to the ten-row table from the lesson and find the new average distance. Solution: Missing: row 4 weight -> fill 2 kg (average of the 9 known weights, 18 / 9) and add 'weight was missing' = 1 for that row. Impossible: row 7 distance 3,500 km in 26 min -> 3.5 km (confirmed with the driver's record). Duplicate: row 9 = row 2 -> remove row 9, leaving 9 rows. New distances sum to 35.5 km over 9 rows: average 3.94 km. Write every change into the datasheet."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a better model on skewed labels",
+   "text": "Problem: A model flags 70 of the 1,000 deliveries as late and catches 40 of the 50 late ones. Compare it with the lazy model. Solution: Counts: caught 40, false alarms 30, missed 10, correctly 'on time' 920. Accuracy = (40 + 920) / 1,000 = 96%; recall = 40 / 50 = 0.8; precision = 40 / 70 = 0.57. Lazy model: accuracy 95%, recall 0. Accuracy improved by only 1 point, yet recall went from 0 to 0.8: accuracy alone hides the difference."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: rebalancing weights",
+   "text": "Problem: 950 on-time and 50 late deliveries. What weight balances them, and what is each class's total weight? Solution: Weight for each late example = 950 / 50 = 19. Total weights: on time 950 x 1 = 950; late 50 x 19 = 950. Balanced. Apply the weights in training only; the validation and test data keep their real balance."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: mean or median?",
+   "text": "Problem: Find the mean and median distance before and after fixing the typo. Solution: With the typo, sorted: 1, 2, 2.5, 3, 4, 5.5, 5.5, 6, 8, 3500. Mean 353.75; median (4 + 5.5) / 2 = 4.75. Corrected, sorted: 1, 2, 2.5, 3, 3.5, 4, 5.5, 5.5, 6, 8. Mean 4.1; median (3.5 + 4) / 2 = 3.75. The median barely moved; the mean was ruined. Still fix the typo: a model sees every value, not just the median."
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "cleaning means deleting every odd value"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "more data always beats cleaner data"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "95% accuracy means a good model. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does 'garbage in, garbage out' mean?",
+   "text": "It means a model can only be as good as the data it learns from. A model adjusts its numbers to match its examples; it has no other source of truth. If the examples contain mistakes, it learns the mistakes, and repeats them confidently. In the lesson's made-up table of ten deliveries, one typo, 3.5 km typed as 3,500 km, moved the average distance from 4.1 km to 353.75 km. A more powerful learning method can't rescue data like that; checking and cleaning the data comes first."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What should I do about a missing value?",
+   "text": "You have three main choices. Drop the row: simple, but in a small table you lose a lot (one row of ten is 10%). Fill the gap with a sensible value, such as the average of the known values: in the lesson, the nine known weights add up to 18 kg, and 18 divided by 9 gives 2 kg. Or fill the gap and add a column saying the value was missing, so the model can learn if missing values mean something. Always ask why it's missing; gaps are not always random."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why does it matter why a value is missing?",
+   "text": "Because the reason can carry information. If a value was lost purely by chance, filling it with an average is reasonably safe. But imagine the scale only failed for very heavy parcels. Then every gap belongs to a heavy parcel, and filling it with the average weight of 2 kg hides exactly the pattern you needed. That's why a 'was missing' flag is useful: it keeps the information that the value was absent, and lets you and the model notice if the gaps follow a pattern."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is an outlier, and should I delete it?",
+   "text": "An outlier is a value far away from the others. Always check it, but don't delete it automatically. Some outliers are errors: 3,500 km for a 26-minute delivery is impossible, almost certainly a typo for 3.5 km, so you fix it. Others are real but rare, like a 40 km trip to a distant village. If you delete real rare cases, the model learns that they don't exist and fails when they happen. Ask: is it possible, are the units right, and if it's real, keep it."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why are duplicate rows a problem?",
+   "text": "Copies make some examples count twice, so the model pays them too much attention. Worse, if one copy ends up in the training data and the other in the test data, the model is tested on an example it has already seen. That's data leakage, and it makes the test score look better than real use. In Module 1, 30 of 200 test emails were copies, which is 15% of the final exam seen in advance. So remove duplicates first, and only then split the data."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What are inconsistent formats?",
+   "text": "They're the same information written in different ways. One driver records a weight as 2 in kilograms, another as 2,000 in grams: numbers a thousand times apart for the same parcel. A date written 03/04 means the third of April in some countries and the fourth of March in others. And London, london and LDN are three separate categories to a computer, though they're one city. Choose one unit, one date format and one spelling, and convert everything before training."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is noise in data?",
+   "text": "Noise means small, random errors that real data always contains. A driver taps 'finished' a minute late, a cheap scale rounds the weight, traffic varies from day to day. Labels can be noisy too: researchers found at least 3.3% wrong labels on average in ten famous test sets. You can't remove all noise, but you can stop the model from learning it. Prefer simpler models when data is noisy, measure carefully, and check the model on validation data."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How does noise connect to overfitting?",
+   "text": "An over-complicated model can bend itself to pass through every training point, including the random errors. That's overfitting, which you met in Module 1. It looks perfect on the training data, because it has memorised the noise, but new data has different noise, so its predictions are poor. A simpler model that follows the overall trend usually does better. The warning sign is a big gap between training accuracy and validation accuracy."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What are skewed or imbalanced labels?",
+   "text": "Labels are imbalanced, or skewed, when one class is much rarer than another. In the lesson's example, only 50 of 1,000 deliveries were late, which is 5%. That creates a trap: a lazy model that always says 'on time' is right 950 times out of 1,000, so it scores 95% accuracy, yet it never catches a single late delivery. Its recall is zero. It's the same trap as the lazy spam filter from Module 1."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How can I fix skewed labels?",
+   "text": "Three things help. First, measure the right thing: look at recall and precision for the rare class, not just accuracy. Second, collect more real examples of the rare class if you can. Third, rebalance during training: give each rare example more weight. With 950 on-time and 50 late deliveries, 950 divided by 50 is 19, so each late example could count 19 times. You can also copy rare examples, but only inside the training data, never in the test data, or you create leakage."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What is the cleaning checklist?",
+   "text": "Six steps. One: look at the data, count rows and columns, and read a few rows yourself. Two: find missing values and decide to drop, fill, or fill and flag. Three: remove duplicates before you split the data. Four: check impossible, extreme and inconsistent values; fix errors but keep real rare cases. Five: check the balance of labels and groups. Six: write down every change. And work out fill values from the training data only, then reuse them on the test data."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does 'garbage in, garbage out' mean? (a) delete old data (b) a model trained on bad data gives bad results (c) models produce waste",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a more advanced learning method can always rescue badly recorded data.",
+   "answer": "False",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Distances 3, 4, 5, 6 km and a typo 400 (should be 4). Find the mean with the typo and after fixing it.",
+   "answer": "83.6 km; 4.4 km",
+   "steps": [
+    "sum / 5"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why does a model 'learn to be wrong' from wrong examples?",
+   "answer": "It adjusts its numbers to match the examples it is shown; it has no other source of truth, so it copies their errors.",
+   "steps": [
+    "learning from examples (1); no other truth (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why might cleaning the data improve results more than switching to a bigger model?",
+   "answer": "A bigger model fits the same flawed examples more closely (it may even learn the errors better); fixing errors, duplicates and imbalance changes what is learned.",
+   "steps": [
+    "same flawed examples (2); cleaning changes the lesson (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A shop's sales model suddenly predicts huge demand for one product. What data problem would you check first, and how?",
+   "answer": "An outlier or unit/format error (e.g. a typo in quantity, or grams vs kilograms); look at the extreme values and their source records.",
+   "steps": [
+    "outlier/format (2); check the source (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain 'garbage in, garbage out' to a manager who wants to buy a more powerful AI tool. Use a numerical example.",
+   "answer": "Model: the model learns only from its examples; one typo can move an average from 4.1 to 353.75 km; duplicates leak test answers; skewed labels make 95% accuracy meaningless; a bigger tool repeats the same errors; recommend data checks and the checklist first.",
+   "steps": [
+    "Core idea (2); numerical example (2); why a bigger tool does not fix it (2); recommendation (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is NOT a way to handle a missing value? (a) drop the row (b) fill with the average (c) fill and flag it (d) copy the row into the test data",
+   "answer": "(d)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Known values 10, 14, 12, 16; one is missing. Fill it with the average.",
+   "answer": "13",
+   "steps": [
+    "52 / 4"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "60 of 500 test examples are copies of training examples. What share is leaked?",
+   "answer": "12%",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Convert to kilograms: 2 kg, 1500 g, 0.75 kg, 300 g.",
+   "answer": "2, 1.5, 0.75, 0.3",
+   "steps": [
+    "g / 1,000"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "How many categories does a computer see in: 'Lagos', 'lagos', 'LAGOS', 'Lagos ', 'Accra', 'accra'? How many after making letters small and removing spaces?",
+   "answer": "6; 2",
+   "steps": [
+    "exact strings differ",
+    "normalised"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A delivery of 40 km appears once among trips of 1-8 km. Should you delete it? Explain.",
+   "answer": "Not automatically: check it; if it is real (a distant village), keep it, otherwise the model learns that such trips do not exist and fails on them.",
+   "steps": [
+    "check (2); keep if real, reason (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, describe how you would clean a table of 5,000 customer records with missing ages, repeated customers, ages of 250, and countries spelled in several ways. Put the steps in order.",
+   "answer": "Model: look at the data; count missing ages, decide drop/fill (median) and flag, ask why missing; remove duplicates (including near-duplicates) before splitting; range-check ages (e.g. 0-110) and fix/flag 250; normalise country spellings to one list; check balance of groups; record every change; fill values from training data only.",
+   "steps": [
+    "Order of steps with duplicates before splitting (2); missing values handled with reason (2); outliers and formats (2); recording and training-only fills (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Noise in data is: (a) loud sounds (b) small random errors in values or labels (c) missing rows",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: with enough cleaning, all noise can be removed from real data.",
+   "answer": "False",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Noise or a clear error? (a) a finish time recorded a minute late; (b) a distance of 3,500 km for a 26-minute trip; (c) a scale that rounds to the nearest 100 g; (d) a weight of -2 kg.",
+   "answer": "(a) noise; (b) error; (c) noise; (d) error",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A test set of 2,000 items has about 3.3% wrong labels. About how many labels is that?",
+   "answer": "about 66",
+   "steps": [
+    "2,000 x 0.033"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does an over-complicated model do badly on noisy data, even if it is perfect on the training data?",
+   "answer": "It bends to fit every noisy point (overfitting), learning the random errors as if they were patterns; new data has different noise, so its predictions are wrong.",
+   "steps": [
+    "fits noise (2); new data differs (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Training accuracy is 99% but validation accuracy is 78% on a noisy dataset. What is happening and what would you try?",
+   "answer": "Overfitting to noise; try a simpler model, more data, less training time (early stopping), and cleaner labels for the worst items.",
+   "steps": [
+    "diagnosis (2); two sensible actions (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain the difference between noise and errors in data, with two examples of each, and say how you would handle each kind.",
+   "answer": "Model: noise = small random variation that cannot be fully removed (rounding, timing, traffic; some label disagreement); errors = clear mistakes (typos, wrong units, impossible values, duplicates). Handle noise with simpler models, more data, validation; handle errors by checking, fixing or removing and recording.",
+   "steps": [
+    "Definitions (2); examples of each (2); handling noise (2); handling errors (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Imbalanced (skewed) classes means: (a) one label is much rarer than another (b) the table has missing values (c) the data is noisy",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "2,000 emails, 40 are spam. A lazy model says 'never spam'. Accuracy and recall?",
+   "answer": "98%; recall 0",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "For the data in Q23, what weight balances each spam example?",
+   "answer": "49",
+   "steps": [
+    "1,960 / 40"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A model on 1,000 items: caught 30, false alarms 20, missed 10, correct negatives 940. Find accuracy, recall and precision.",
+   "answer": "97%; 0.75; 0.6",
+   "steps": [
+    "(caught + correct negatives) / total",
+    "caught / (caught + missed)",
+    "caught / (caught + false alarms)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why must copies of rare examples be made only inside the training data?",
+   "answer": "Copies in the test data would be examples the model has already seen (leakage) and would distort the real balance, making results look better than real use.",
+   "steps": [
+    "leakage (2); real balance (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A late-delivery model reports 95% accuracy. What two numbers would you ask for before trusting it, and why?",
+   "answer": "Recall (how many of the late deliveries it catches) and precision (how many of its alarms are right), because 95% is what a model that never predicts 'late' scores.",
+   "steps": [
+    "recall (2); precision with reason (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, plan how to build a fair test of a fraud detector when 1 in 200 payments is fraud. Include the measures, rebalancing and how to keep the test honest.",
+   "answer": "Model: base rate 0.5%, so a lazy model scores 99.5% accuracy; report recall and precision for fraud (and per group); collect more real fraud cases; rebalance in training only (weight 199, or downsample normal payments); remove duplicates before splitting; keep the test set at the real balance; choose a threshold on validation data.",
+   "steps": [
+    "Accuracy trap with numbers (2); right measures (2); rebalancing in training only (2); honest test (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does 'garbage in, garbage out' mean?",
+   "a": "It means a model can only be as good as the data it learns from. A model adjusts its numbers to match its examples; it has no other source of truth. If the examples contain mistakes, it learns the mistakes, and repeats them confidently. In the lesson's made-up table of ten deliveries, one typo, 3.5 km typed as 3,500 km, moved the average distance from 4.1 km to 353.75 km. A more powerful learning method can't rescue data like that; checking and cleaning the data comes first."
+  },
+  {
+   "q": "What should I do about a missing value?",
+   "a": "You have three main choices. Drop the row: simple, but in a small table you lose a lot (one row of ten is 10%). Fill the gap with a sensible value, such as the average of the known values: in the lesson, the nine known weights add up to 18 kg, and 18 divided by 9 gives 2 kg. Or fill the gap and add a column saying the value was missing, so the model can learn if missing values mean something. Always ask why it's missing; gaps are not always random."
+  },
+  {
+   "q": "Why does it matter why a value is missing?",
+   "a": "Because the reason can carry information. If a value was lost purely by chance, filling it with an average is reasonably safe. But imagine the scale only failed for very heavy parcels. Then every gap belongs to a heavy parcel, and filling it with the average weight of 2 kg hides exactly the pattern you needed. That's why a 'was missing' flag is useful: it keeps the information that the value was absent, and lets you and the model notice if the gaps follow a pattern."
+  },
+  {
+   "q": "What is an outlier, and should I delete it?",
+   "a": "An outlier is a value far away from the others. Always check it, but don't delete it automatically. Some outliers are errors: 3,500 km for a 26-minute delivery is impossible, almost certainly a typo for 3.5 km, so you fix it. Others are real but rare, like a 40 km trip to a distant village. If you delete real rare cases, the model learns that they don't exist and fails when they happen. Ask: is it possible, are the units right, and if it's real, keep it."
+  },
+  {
+   "q": "Why are duplicate rows a problem?",
+   "a": "Copies make some examples count twice, so the model pays them too much attention. Worse, if one copy ends up in the training data and the other in the test data, the model is tested on an example it has already seen. That's data leakage, and it makes the test score look better than real use. In Module 1, 30 of 200 test emails were copies, which is 15% of the final exam seen in advance. So remove duplicates first, and only then split the data."
+  },
+  {
+   "q": "What are inconsistent formats?",
+   "a": "They're the same information written in different ways. One driver records a weight as 2 in kilograms, another as 2,000 in grams: numbers a thousand times apart for the same parcel. A date written 03/04 means the third of April in some countries and the fourth of March in others. And London, london and LDN are three separate categories to a computer, though they're one city. Choose one unit, one date format and one spelling, and convert everything before training."
+  },
+  {
+   "q": "What is noise in data?",
+   "a": "Noise means small, random errors that real data always contains. A driver taps 'finished' a minute late, a cheap scale rounds the weight, traffic varies from day to day. Labels can be noisy too: researchers found at least 3.3% wrong labels on average in ten famous test sets. You can't remove all noise, but you can stop the model from learning it. Prefer simpler models when data is noisy, measure carefully, and check the model on validation data."
+  },
+  {
+   "q": "How does noise connect to overfitting?",
+   "a": "An over-complicated model can bend itself to pass through every training point, including the random errors. That's overfitting, which you met in Module 1. It looks perfect on the training data, because it has memorised the noise, but new data has different noise, so its predictions are poor. A simpler model that follows the overall trend usually does better. The warning sign is a big gap between training accuracy and validation accuracy."
+  },
+  {
+   "q": "What are skewed or imbalanced labels?",
+   "a": "Labels are imbalanced, or skewed, when one class is much rarer than another. In the lesson's example, only 50 of 1,000 deliveries were late, which is 5%. That creates a trap: a lazy model that always says 'on time' is right 950 times out of 1,000, so it scores 95% accuracy, yet it never catches a single late delivery. Its recall is zero. It's the same trap as the lazy spam filter from Module 1."
+  },
+  {
+   "q": "How can I fix skewed labels?",
+   "a": "Three things help. First, measure the right thing: look at recall and precision for the rare class, not just accuracy. Second, collect more real examples of the rare class if you can. Third, rebalance during training: give each rare example more weight. With 950 on-time and 50 late deliveries, 950 divided by 50 is 19, so each late example could count 19 times. You can also copy rare examples, but only inside the training data, never in the test data, or you create leakage."
+  },
+  {
+   "q": "What is the cleaning checklist?",
+   "a": "Six steps. One: look at the data, count rows and columns, and read a few rows yourself. Two: find missing values and decide to drop, fill, or fill and flag. Three: remove duplicates before you split the data. Four: check impossible, extreme and inconsistent values; fix errors but keep real rare cases. Five: check the balance of labels and groups. Six: write down every change. And work out fill values from the training data only, then reuse them on the test data."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Data Quality: Missing, Noisy and Skewed Data. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
