@@ -1,6 +1,6 @@
 {
  "pack_version": 1,
- "built": "2026-11-30T17:27:33",
+ "built": "2026-11-30T18:27:34",
  "code": "KN-GEN-ENG-C01-M01-T02-L01",
  "title": "Nouns in Depth (Countable and Uncountable Nouns)",
  "video_title": "Countable and Uncountable Nouns Explained Simply | many or much? | English Grammar for Beginners",
@@ -124,37 +124,37 @@
    "name": "both",
    "title": "Nouns that can be both",
    "start": 470.643,
-   "end": 509.344
+   "end": 510.19
   },
   {
    "name": "mistakes",
    "title": "Common mistakes",
-   "start": 509.344,
-   "end": 538.35
+   "start": 510.19,
+   "end": 539.196
   },
   {
    "name": "together",
    "title": "Putting it together",
-   "start": 538.35,
-   "end": 568.703
+   "start": 539.196,
+   "end": 569.549
   },
   {
    "name": "summary",
    "title": "Summary",
-   "start": 568.703,
-   "end": 601.654
+   "start": 569.549,
+   "end": 602.499
   },
   {
    "name": "practice",
    "title": "Check your understanding",
-   "start": 601.654,
-   "end": 685.79
+   "start": 602.499,
+   "end": 686.635
   },
   {
    "name": "outro",
    "title": "Outro",
-   "start": 685.79,
-   "end": 709.954
+   "start": 686.635,
+   "end": 710.8
   }
  ],
  "transcript": [
@@ -484,199 +484,199 @@
   },
   {
    "t0": 476.75,
-   "t1": 484.25,
+   "t1": 485.1,
    "scene": "both",
    "text": "Coffee, uncountable, is the drink itself. I like coffee. But in a cafe, two coffees means two cups of coffee."
   },
   {
-   "t0": 484.75,
-   "t1": 490.43,
+   "t0": 485.6,
+   "t1": 491.28,
    "scene": "both",
    "text": "Chicken, uncountable, is the meat on your plate. A chicken, countable, is the living bird."
   },
   {
-   "t0": 490.93,
-   "t1": 501.48,
+   "t0": 491.78,
+   "t1": 502.33,
    "scene": "both",
    "text": "Paper is the material. A paper is a newspaper. Time is uncountable: I don't have much time. But three times means three occasions: I've been there three times."
   },
   {
-   "t0": 501.98,
-   "t1": 508.24,
+   "t0": 502.83,
+   "t1": 509.09,
    "scene": "both",
    "text": "So once again, look at the sentence. The job a word does, and the meaning it has, can change."
   },
   {
-   "t0": 509.69,
-   "t1": 512.98,
+   "t0": 510.54,
+   "t1": 513.83,
    "scene": "mistakes",
    "text": "Let's fix the most common mistakes learners make with these nouns."
   },
   {
-   "t0": 513.48,
-   "t1": 519.4,
+   "t0": 514.33,
+   "t1": 520.25,
    "scene": "mistakes",
    "text": "Can you give me some informations? Wrong. Information is uncountable. Say: some information."
   },
   {
-   "t0": 519.9,
-   "t1": 524.32,
+   "t0": 520.75,
+   "t1": 525.17,
    "scene": "mistakes",
    "text": "She gave me an advice. Wrong. Say: some advice, or a piece of advice."
   },
   {
-   "t0": 524.82,
-   "t1": 531.54,
+   "t0": 525.67,
+   "t1": 532.39,
    "scene": "mistakes",
    "text": "We bought new furnitures. Wrong. Say: new furniture. The same goes for luggage, homework and equipment."
   },
   {
-   "t0": 532.04,
-   "t1": 537.25,
+   "t0": 532.89,
+   "t1": 538.1,
    "scene": "mistakes",
    "text": "How much apples do you need? Wrong. Apples are countable, so say: how many apples?"
   },
   {
-   "t0": 538.7,
-   "t1": 542.85,
+   "t0": 539.55,
+   "t1": 543.69,
    "scene": "together",
    "text": "Let's put it all together. Here's the shopping list again, written correctly."
   },
   {
-   "t0": 543.35,
-   "t1": 548.03,
+   "t0": 544.19,
+   "t1": 548.88,
    "scene": "together",
    "text": "Three apples, and two bananas: countable, so we use numbers, and the plural."
   },
   {
-   "t0": 548.53,
-   "t1": 554.09,
+   "t0": 549.38,
+   "t1": 554.94,
    "scene": "together",
    "text": "Rice and milk are uncountable. So we count containers: two bags of rice, and a carton of milk."
   },
   {
-   "t0": 554.59,
-   "t1": 558.83,
+   "t0": 555.44,
+   "t1": 559.68,
    "scene": "together",
    "text": "And bread is uncountable too, so not a bread, but a loaf of bread."
   },
   {
-   "t0": 559.33,
-   "t1": 567.6,
+   "t0": 560.18,
+   "t1": 568.45,
    "scene": "together",
    "text": "Finally, the shopkeeper asks two questions. How many apples would you like? How much rice do you need? Many with apples. Much with rice."
   },
   {
-   "t0": 569.05,
-   "t1": 569.89,
+   "t0": 569.9,
+   "t1": 570.74,
    "scene": "summary",
    "text": "Let's recap."
   },
   {
-   "t0": 570.39,
-   "t1": 574.89,
+   "t0": 571.24,
+   "t1": 575.73,
    "scene": "summary",
    "text": "Countable nouns are separate things we can count. They have a singular and a plural."
   },
   {
-   "t0": 575.39,
-   "t1": 581.84,
+   "t0": 576.23,
+   "t1": 582.68,
    "scene": "summary",
    "text": "Uncountable nouns are treated as one mass. No plural, no a or an, and a singular verb."
   },
   {
-   "t0": 582.34,
-   "t1": 588.82,
+   "t0": 583.18,
+   "t1": 589.67,
    "scene": "summary",
    "text": "Most plurals add S or E S. Learn the irregular ones, like children, people, feet and teeth."
   },
   {
-   "t0": 589.32,
-   "t1": 594.77,
+   "t0": 590.17,
+   "t1": 595.62,
    "scene": "summary",
    "text": "Use many and a few with countable nouns. Use much and a little with uncountable nouns."
   },
   {
-   "t0": 595.27,
-   "t1": 600.55,
+   "t0": 596.12,
+   "t1": 601.4,
    "scene": "summary",
    "text": "To count uncountable things, count a unit: a glass of, a bag of, a piece of."
   },
   {
-   "t0": 602.0,
-   "t1": 604.73,
+   "t0": 602.85,
+   "t1": 605.57,
    "scene": "practice",
    "text": "Your turn. Pause the video whenever you need more time."
   },
   {
-   "t0": 605.23,
-   "t1": 609.47,
+   "t0": 606.07,
+   "t1": 610.31,
    "scene": "practice",
    "text": "Question one. Countable or uncountable? Bottle, and milk."
   },
   {
-   "t0": 615.97,
-   "t1": 623.73,
+   "t0": 616.81,
+   "t1": 624.57,
    "scene": "practice",
    "text": "Bottle is countable: one bottle, two bottles. Milk is uncountable: we say some milk, or a bottle of milk."
   },
   {
-   "t0": 624.23,
-   "t1": 628.66,
+   "t0": 625.07,
+   "t1": 629.51,
    "scene": "practice",
    "text": "Question two. What is the plural of box, city, and child?"
   },
   {
-   "t0": 636.16,
-   "t1": 646.3,
+   "t0": 637.01,
+   "t1": 647.15,
    "scene": "practice",
    "text": "Boxes, cities, and children. Box adds E S, city changes Y to I E S, and child is irregular."
   },
   {
-   "t0": 646.8,
-   "t1": 652.61,
+   "t0": 647.65,
+   "t1": 653.46,
    "scene": "practice",
    "text": "Question three. Complete the question with much or many. How, blank, money do you have?"
   },
   {
-   "t0": 659.11,
-   "t1": 663.93,
+   "t0": 659.96,
+   "t1": 664.78,
    "scene": "practice",
    "text": "How much money. Money is uncountable, even though coins and notes are countable."
   },
   {
-   "t0": 664.43,
-   "t1": 669.38,
+   "t0": 665.28,
+   "t1": 670.22,
    "scene": "practice",
    "text": "Question four. Find and correct the mistake. She gave me two good advices."
   },
   {
-   "t0": 676.88,
-   "t1": 684.69,
+   "t0": 677.72,
+   "t1": 685.53,
    "scene": "practice",
    "text": "Advice is uncountable, so it has no plural. Say: she gave me two good pieces of advice. Or simply: she gave me some good advice."
   },
   {
-   "t0": 686.14,
-   "t1": 692.45,
+   "t0": 686.99,
+   "t1": 693.3,
    "scene": "outro",
    "text": "Well done. You can now tell countable from uncountable nouns, make plurals, and choose the right partner words."
   },
   {
-   "t0": 692.95,
-   "t1": 698.1,
+   "t0": 693.8,
+   "t1": 698.95,
    "scene": "outro",
    "text": "Next in English Grammar Foundations: pronouns, the words that stand in for nouns."
   },
   {
-   "t0": 698.6,
-   "t1": 703.58,
+   "t0": 699.45,
+   "t1": 704.42,
    "scene": "outro",
    "text": "For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy."
   },
   {
-   "t0": 704.08,
-   "t1": 707.05,
+   "t0": 704.92,
+   "t1": 707.9,
    "scene": "outro",
    "text": "This is K-Neuron. Knowledge without limits."
   }
@@ -783,36 +783,36 @@
   {
    "id": "video:mistakes",
    "kind": "video",
-   "title": "Video, Common mistakes (8:29)",
-   "t0": 509.344,
+   "title": "Video, Common mistakes (8:30)",
+   "t0": 510.19,
    "text": "Let's fix the most common mistakes learners make with these nouns. Can you give me some informations? Wrong. Information is uncountable. Say: some information. She gave me an advice. Wrong. Say: some advice, or a piece of advice. We bought new furnitures. Wrong. Say: new furniture. The same goes for luggage, homework and equipment. How much apples do you need? Wrong. Apples are countable, so say: how many apples?"
   },
   {
    "id": "video:together",
    "kind": "video",
-   "title": "Video, Putting it together (8:58)",
-   "t0": 538.35,
+   "title": "Video, Putting it together (8:59)",
+   "t0": 539.196,
    "text": "Let's put it all together. Here's the shopping list again, written correctly. Three apples, and two bananas: countable, so we use numbers, and the plural. Rice and milk are uncountable. So we count containers: two bags of rice, and a carton of milk. And bread is uncountable too, so not a bread, but a loaf of bread. Finally, the shopkeeper asks two questions. How many apples would you like? How much rice do you need? Many with apples. Much with rice."
   },
   {
    "id": "video:summary",
    "kind": "video",
-   "title": "Video, Summary (9:28)",
-   "t0": 568.703,
+   "title": "Video, Summary (9:29)",
+   "t0": 569.549,
    "text": "Let's recap. Countable nouns are separate things we can count. They have a singular and a plural. Uncountable nouns are treated as one mass. No plural, no a or an, and a singular verb. Most plurals add S or E S. Learn the irregular ones, like children, people, feet and teeth. Use many and a few with countable nouns. Use much and a little with uncountable nouns. To count uncountable things, count a unit: a glass of, a bag of, a piece of."
   },
   {
    "id": "video:practice",
    "kind": "video",
-   "title": "Video, Check your understanding (10:01)",
-   "t0": 601.654,
+   "title": "Video, Check your understanding (10:02)",
+   "t0": 602.499,
    "text": "Your turn. Pause the video whenever you need more time. Question one. Countable or uncountable? Bottle, and milk. Bottle is countable: one bottle, two bottles. Milk is uncountable: we say some milk, or a bottle of milk. Question two. What is the plural of box, city, and child? Boxes, cities, and children. Box adds E S, city changes Y to I E S, and child is irregular. Question three. Complete the question with much or many. How, blank, money do you have? How much money. Money is uncountable, even though coins and notes are countable. Question four. Find and correct the mistake. She gave me two good advices. Advice is uncountable, so it has no plural. Say: she gave me two good pieces of advice. Or simply: she gave me some good advice."
   },
   {
    "id": "video:outro",
    "kind": "video",
-   "title": "Video, Outro (11:25)",
-   "t0": 685.79,
+   "title": "Video, Outro (11:26)",
+   "t0": 686.635,
    "text": "Well done. You can now tell countable from uncountable nouns, make plurals, and choose the right partner words. Next in English Grammar Foundations: pronouns, the words that stand in for nouns. For the complete course, with textbooks, workbooks and assessments, visit NIPES Academy. This is K-Neuron. Knowledge without limits."
   },
   {
