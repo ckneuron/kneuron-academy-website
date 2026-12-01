@@ -1,0 +1,1494 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T19:27:35",
+ "code": "KN-GEN-AIN-C01-M02-T01-L01",
+ "title": "Everything Is Numbers: How Computers Store Text, Images and Sound",
+ "video_title": "How Computers Turn Text, Images and Sound into Numbers | AI for Beginners, Module 2",
+ "summary": "An AI system can only multiply and add, so everything it learns from has to be numbers. This lesson shows how: bits and bytes (why a byte has 256 patterns), counting in binary (1011 = 11), text as agreed codes (ASCII 'A' = 65, Unicode, UTF-8), pictures as pixels and red-green-blue channels (16,777,216 colours; a full-HD picture is 6,220,800 bytes), sound as samples (44,100 a second on a CD), and how it all becomes a table of features and labels, including one-hot encoding for categories.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what bits and bytes are, count the patterns a number of bits can make, and convert small numbers between binary and ordinary (decimal) form."
+  },
+  {
+   "id": "O2",
+   "text": "Explain how text is stored as numbers with an agreed code (ASCII, Unicode, UTF-8), and why a code number or token ID is a label, not an amount."
+  },
+  {
+   "id": "O3",
+   "text": "Explain how images are stored as pixels and colour channels, and calculate how many numbers (and bytes) an image needs."
+  },
+  {
+   "id": "O4",
+   "text": "Explain how sound is stored as samples (sample rate, bits per sample, channels), and how data of every kind becomes a table of features and labels, including one-hot encoding."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T01-L01 (features, labels, training data); M01-T03-L01 (a network with 784 inputs for a 28 x 28 digit); M01-T04-L01 (tokens and ID numbers). Arithmetic: multiplying and adding whole numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T02-L01 \"Collecting and Labelling Data: Where Training Data Comes From\". Blueprint note (objective CO2): bits and bytes as counting; text codes; pixels and colour channels (a 3 x 3 image by hand); sound as samples; tables of features and labels (callback M01-T01). Sources (consulted, not reproduced): ASCII (ANSI X3.4-1986 / ISO 646; 'A' = 65, 'a' = 97, 128 codes); The Unicode Standard and UTF-8 (RFC 3629: one to four bytes per character); Red Book CD-DA (IEC 60908: 44,100 samples per second, 16 bits, two channels); Nyquist-Shannon sampling theorem (sample faster than twice the highest frequency; human hearing up to about 20,000 Hz); ITU-T G.711 (telephone speech at 8,000 samples per second); LeCun et al. (1998) MNIST 28 x 28 grey-scale digits; Russell & Norvig AIMA 4th ed. (2020) ch. 19 and 27 on representing data; Goodfellow, Bengio & Courville (2016) ch. 9 (images as grids of numbers, channels). ILLUSTRATIVE (badged): the 3 x 3 images, the fruit table and the tiny sound wave. Real (stated): ASCII codes, colour counts, full-HD and CD-audio arithmetic, telephone rate. SIMPLIFIED (badged): binary shown as switches; a sound wave drawn smoothly; uncompressed sizes (real files are usually compressed).",
+ "misconceptions": [
+  "a computer sees a picture the way we do",
+  "a bigger code number means 'more' (codes are labels)",
+  "a token's ID number carries its meaning",
+  "more detail (pixels, samples) is always better. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- American National Standards Institute (1986). ANSI X3.4-1986, Coded Character Set: 7-bit American Standard Code for Information Interchange (ASCII); equivalent to ISO/IEC 646. 128 codes; 'A' = 65, 'a' = 97, space = 32.\n- The Unicode Consortium. The Unicode Standard (current version). https://www.unicode.org/standard/standard.html\n- Yergeau, F. (2003). UTF-8, a transformation format of ISO 10646. IETF RFC 3629 (one to four bytes per character). https://www.rfc-editor.org/rfc/rfc3629\n- International Electrotechnical Commission (1999). IEC 60908, Audio recording - Compact disc digital audio system ('Red Book': 44,100 samples per second, 16 bits, two channels).\n- Shannon, C. E. (1949). Communication in the presence of noise. Proceedings of the IRE 37(1), 10-21 (the sampling theorem).\n- International Telecommunication Union (1988). ITU-T Recommendation G.711, Pulse code modulation of voice frequencies (8,000 samples per second). https://www.itu.int/rec/T-REC-G.711\n- LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE 86(11), 2278-2324 (28 x 28 grey-scale digit images).\n- Goodfellow, I., Bengio, Y. and Courville, A. (2016). Deep Learning. MIT Press, ch. 9 (images as grids with channels). https://www.deeplearningbook.org/\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson (representing examples as feature vectors; perception). https://aima.cs.berkeley.edu/\n- Google for Developers (2024). Machine Learning Crash Course: working with categorical data (one-hot encoding). https://developers.google.com/machine-learning/crash-course\nIllustrative material (the 3 x 3 pictures, the fruit table, the eight-sample wave, the token IDs and lists) was invented for teaching.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.128
+  },
+  {
+   "name": "hook",
+   "title": "Everything is numbers",
+   "start": 8.128,
+   "end": 43.763
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 43.763,
+   "end": 68.525
+  },
+  {
+   "name": "bits",
+   "title": "Bits and bytes",
+   "start": 68.525,
+   "end": 110.877
+  },
+  {
+   "name": "binary",
+   "title": "Counting in binary",
+   "start": 110.877,
+   "end": 153.715
+  },
+  {
+   "name": "text",
+   "title": "Text as numbers",
+   "start": 153.715,
+   "end": 192.434
+  },
+  {
+   "name": "unicode",
+   "title": "Unicode",
+   "start": 192.434,
+   "end": 226.918
+  },
+  {
+   "name": "tokens",
+   "title": "Tokens are labels",
+   "start": 226.918,
+   "end": 259.237
+  },
+  {
+   "name": "grey",
+   "title": "Pixels",
+   "start": 259.237,
+   "end": 323.714
+  },
+  {
+   "name": "colour",
+   "title": "Colour channels",
+   "start": 323.714,
+   "end": 370.968
+  },
+  {
+   "name": "size",
+   "title": "How big is a picture?",
+   "start": 370.968,
+   "end": 409.249
+  },
+  {
+   "name": "sound",
+   "title": "Sound as samples",
+   "start": 409.249,
+   "end": 458.281
+  },
+  {
+   "name": "audiosize",
+   "title": "How big is a sound?",
+   "start": 458.281,
+   "end": 492.793
+  },
+  {
+   "name": "table",
+   "title": "Features and labels",
+   "start": 492.793,
+   "end": 549.899
+  },
+  {
+   "name": "categories",
+   "title": "Categories as numbers",
+   "start": 549.899,
+   "end": 603.483
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 603.483,
+   "end": 633.043
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 633.043,
+   "end": 728.31
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 728.31,
+   "end": 769.079
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 769.079,
+   "end": 792.429
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 6.43,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how computers turn everything into numbers."
+  },
+  {
+   "t0": 8.48,
+   "t1": 12.82,
+   "scene": "hook",
+   "text": "In module one, you met a neural network that reads handwritten digits."
+  },
+  {
+   "t0": 13.32,
+   "t1": 17.34,
+   "scene": "hook",
+   "text": "It had seven hundred and eighty four inputs. And every input was a number."
+  },
+  {
+   "t0": 17.84,
+   "t1": 23.47,
+   "scene": "hook",
+   "text": "You also saw that a chatbot turns words into tokens, and every token into an ID number."
+  },
+  {
+   "t0": 23.97,
+   "t1": 30.39,
+   "scene": "hook",
+   "text": "That's no accident. An AI system can only multiply and add. It can only work with numbers."
+  },
+  {
+   "t0": 31.69,
+   "t1": 37.19,
+   "scene": "hook",
+   "text": "So how does a photo of a cat become numbers? Or the word hello? Or the sound of your voice?"
+  },
+  {
+   "t0": 37.69,
+   "t1": 42.66,
+   "scene": "hook",
+   "text": "That's today's question. And once you see the answer, data will never look the same again."
+  },
+  {
+   "t0": 44.11,
+   "t1": 46.48,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 46.98,
+   "t1": 51.4,
+   "scene": "objectives",
+   "text": "explain what bits and bytes are, and read a small binary number;"
+  },
+  {
+   "t0": 51.9,
+   "t1": 55.61,
+   "scene": "objectives",
+   "text": "explain how text is stored as numbers, using an agreed code;"
+  },
+  {
+   "t0": 56.11,
+   "t1": 61.46,
+   "scene": "objectives",
+   "text": "explain how a picture is stored as pixels and colours, and count the numbers it needs;"
+  },
+  {
+   "t0": 61.96,
+   "t1": 67.42,
+   "scene": "objectives",
+   "text": "and explain how sound is stored, and how all of it ends up in a table of features and labels."
+  },
+  {
+   "t0": 68.88,
+   "t1": 72.19,
+   "scene": "bits",
+   "text": "Let's start with the smallest piece of computer data: the bit."
+  },
+  {
+   "t0": 72.69,
+   "t1": 79.57,
+   "scene": "bits",
+   "text": "A bit has just two possible values. Zero, or one. Off, or on. Like a light switch."
+  },
+  {
+   "t0": 80.07,
+   "t1": 87.45,
+   "scene": "bits",
+   "text": "One switch gives you two patterns. Add a second switch, and you get four: off off, off on, on off, on on."
+  },
+  {
+   "t0": 87.95,
+   "t1": 94.32,
+   "scene": "bits",
+   "text": "Every extra switch doubles the number of patterns. Three switches give eight. Four give sixteen."
+  },
+  {
+   "t0": 94.82,
+   "t1": 100.69,
+   "scene": "bits",
+   "text": "Eight bits together are called a byte. And a byte can make two hundred and fifty six different patterns."
+  },
+  {
+   "t0": 101.19,
+   "t1": 109.78,
+   "scene": "bits",
+   "text": "The switch picture is a simplification. Inside a chip, a bit is a tiny electrical state. But the idea is the same: two choices."
+  },
+  {
+   "t0": 111.23,
+   "t1": 117.36,
+   "scene": "binary",
+   "text": "So how do patterns of zeros and ones make numbers? With place values, just like ordinary counting."
+  },
+  {
+   "t0": 117.86,
+   "t1": 124.18,
+   "scene": "binary",
+   "text": "In everyday numbers, each place is worth ten times the one to its right: ones, tens, hundreds."
+  },
+  {
+   "t0": 124.68,
+   "t1": 131.29,
+   "scene": "binary",
+   "text": "In binary, each place is worth twice the one to its right: one, two, four, eight, and so on."
+  },
+  {
+   "t0": 131.79,
+   "t1": 139.26,
+   "scene": "binary",
+   "text": "Take the pattern one, zero, one, one. Read it from the left: one eight, no fours, one two, and one one."
+  },
+  {
+   "t0": 139.76,
+   "t1": 145.78,
+   "scene": "binary",
+   "text": "Eight, plus two, plus one, makes eleven. So one zero one one is binary for eleven."
+  },
+  {
+   "t0": 146.28,
+   "t1": 152.62,
+   "scene": "binary",
+   "text": "Here's the key idea. Any whole number can be written with just zeros and ones. You only need enough bits."
+  },
+  {
+   "t0": 154.06,
+   "t1": 157.47,
+   "scene": "text",
+   "text": "Now, text. How do you store a letter with bits?"
+  },
+  {
+   "t0": 157.97,
+   "t1": 161.49,
+   "scene": "text",
+   "text": "People simply agreed on a code. Every character gets a number."
+  },
+  {
+   "t0": 161.99,
+   "t1": 169.9,
+   "scene": "text",
+   "text": "In the classic code called ASCII, capital A is sixty five, capital B is sixty six, and so on through the alphabet."
+  },
+  {
+   "t0": 170.4,
+   "t1": 174.99,
+   "scene": "text",
+   "text": "Small letters start at ninety seven. Even a space has a number: thirty two."
+  },
+  {
+   "t0": 175.49,
+   "t1": 181.96,
+   "scene": "text",
+   "text": "So the word Hi is stored as seventy two, then one hundred and five. In bits, that's two bytes."
+  },
+  {
+   "t0": 182.46,
+   "t1": 191.33,
+   "scene": "text",
+   "text": "Notice something important. Sixty six isn't more than sixty five in any useful way. B isn't bigger than A. The number is just a label."
+  },
+  {
+   "t0": 192.78,
+   "t1": 198.95,
+   "scene": "unicode",
+   "text": "ASCII has room for only one hundred and twenty eight characters. Enough for English, but not for the world."
+  },
+  {
+   "t0": 199.45,
+   "t1": 207.44,
+   "scene": "unicode",
+   "text": "So today, computers use Unicode. It gives a number to the characters of almost every writing system, and even to emoji."
+  },
+  {
+   "t0": 207.94,
+   "t1": 210.42,
+   "scene": "unicode",
+   "text": "That's well over a hundred thousand characters."
+  },
+  {
+   "t0": 210.92,
+   "t1": 218.16,
+   "scene": "unicode",
+   "text": "A common way to store them, called U T F eight, uses one byte for the basic English letters, and up to four bytes for the others."
+  },
+  {
+   "t0": 218.66,
+   "t1": 225.82,
+   "scene": "unicode",
+   "text": "Here's the key idea. The same bits could mean a number, a letter, or a colour. The agreed code tells the computer which."
+  },
+  {
+   "t0": 227.27,
+   "t1": 234.04,
+   "scene": "tokens",
+   "text": "What about AI? In lesson four, a chatbot split text into tokens, and gave each token an ID number."
+  },
+  {
+   "t0": 234.54,
+   "t1": 242.93,
+   "scene": "tokens",
+   "text": "But those ID numbers are labels too. Token number ten isn't twice token number five, and nearby numbers don't mean nearby meanings."
+  },
+  {
+   "t0": 243.43,
+   "t1": 250.78,
+   "scene": "tokens",
+   "text": "So modern AI turns every token into a long list of numbers, chosen so that similar words get similar lists."
+  },
+  {
+   "t0": 251.28,
+   "t1": 258.14,
+   "scene": "tokens",
+   "text": "Those lists are called embeddings, and module five shows how they're learned. For now, remember: text becomes numbers."
+  },
+  {
+   "t0": 259.59,
+   "t1": 267.12,
+   "scene": "grey",
+   "text": "Next, pictures. Zoom into any digital photo, and you'll find tiny squares of colour. Each one is called a pixel."
+  },
+  {
+   "t0": 267.62,
+   "t1": 272.73,
+   "scene": "grey",
+   "text": "Start with a black and white picture. Each pixel needs just one number: how bright it is."
+  },
+  {
+   "t0": 273.23,
+   "t1": 280.22,
+   "scene": "grey",
+   "text": "With one byte per pixel, zero means black, two hundred and fifty five means white, and everything in between is a shade of grey."
+  },
+  {
+   "t0": 280.72,
+   "t1": 290.61,
+   "scene": "grey",
+   "text": "Why stop at two fifty five? It's the biggest number one byte can hold: eight ones in binary. So zero to two fifty five gives two hundred and fifty six levels."
+  },
+  {
+   "t0": 291.11,
+   "t1": 297.99,
+   "scene": "grey",
+   "text": "Here's a tiny three by three picture. A white plus sign on a black background. The numbers are made up for teaching."
+  },
+  {
+   "t0": 298.49,
+   "t1": 308.12,
+   "scene": "grey",
+   "text": "Read it row by row. Zero, two fifty five, zero. Then two fifty five, three times. Then zero, two fifty five, zero."
+  },
+  {
+   "t0": 308.62,
+   "t1": 313.81,
+   "scene": "grey",
+   "text": "Nine pixels, so nine numbers. That's the whole picture, as far as the computer is concerned."
+  },
+  {
+   "t0": 314.31,
+   "t1": 322.61,
+   "scene": "grey",
+   "text": "Now you can see where the digit network's inputs came from. A digit image is twenty eight pixels by twenty eight. That's seven hundred and eighty four numbers."
+  },
+  {
+   "t0": 324.06,
+   "t1": 329.87,
+   "scene": "colour",
+   "text": "What about colour? Each pixel on your screen is really three tiny lights: red, green, and blue."
+  },
+  {
+   "t0": 330.37,
+   "t1": 336.16,
+   "scene": "colour",
+   "text": "So a colour pixel needs three numbers, one for each light. These are called the colour channels."
+  },
+  {
+   "t0": 336.66,
+   "t1": 344.58,
+   "scene": "colour",
+   "text": "Red at full, green and blue off, gives red. Red and green at full gives yellow. That's how light mixes, unlike paint."
+  },
+  {
+   "t0": 345.08,
+   "t1": 349.1,
+   "scene": "colour",
+   "text": "All three at full gives white. All three off gives black."
+  },
+  {
+   "t0": 349.6,
+   "t1": 353.8,
+   "scene": "colour",
+   "text": "With two hundred and fifty six levels for each light, how many colours is that?"
+  },
+  {
+   "t0": 355.3,
+   "t1": 362.49,
+   "scene": "colour",
+   "text": "Two hundred and fifty six, times two hundred and fifty six, times two hundred and fifty six. That's more than sixteen million colours."
+  },
+  {
+   "t0": 362.99,
+   "t1": 369.87,
+   "scene": "colour",
+   "text": "So the same three by three picture in colour needs three numbers per pixel. Nine pixels, twenty seven numbers."
+  },
+  {
+   "t0": 371.32,
+   "t1": 379.77,
+   "scene": "size",
+   "text": "Let's scale that up to a real screen. A full H D picture is one thousand nine hundred and twenty pixels wide, and one thousand and eighty high."
+  },
+  {
+   "t0": 380.27,
+   "t1": 383.9,
+   "scene": "size",
+   "text": "Multiply them, and you get about two point one million pixels."
+  },
+  {
+   "t0": 384.4,
+   "t1": 390.75,
+   "scene": "size",
+   "text": "Each pixel needs three bytes. So one picture is about six point two million bytes, before any compression."
+  },
+  {
+   "t0": 391.25,
+   "t1": 398.17,
+   "scene": "size",
+   "text": "Photo files are usually compressed to save space. But when an AI looks at a picture, it works on these pixel numbers."
+  },
+  {
+   "t0": 398.67,
+   "t1": 408.15,
+   "scene": "size",
+   "text": "And a video is just many of these pictures, often thirty every second. That's a lot of numbers, which is one reason image AI needs so much computing power."
+  },
+  {
+   "t0": 409.6,
+   "t1": 415.36,
+   "scene": "sound",
+   "text": "Now, sound. Sound is a wave: the air pressure going up and down, very quickly."
+  },
+  {
+   "t0": 415.86,
+   "t1": 423.08,
+   "scene": "sound",
+   "text": "A microphone turns that wave into an electrical signal. Then the computer measures the height of the wave, again and again."
+  },
+  {
+   "t0": 423.58,
+   "t1": 427.81,
+   "scene": "sound",
+   "text": "Each measurement is called a sample. How often you measure is the sample rate."
+  },
+  {
+   "t0": 428.31,
+   "t1": 434.0,
+   "scene": "sound",
+   "text": "Here's a tiny made-up wave, measured eight times. Eight samples, eight numbers."
+  },
+  {
+   "t0": 434.5,
+   "t1": 440.08,
+   "scene": "sound",
+   "text": "For music on a C D, the wave is measured forty four thousand one hundred times every second."
+  },
+  {
+   "t0": 440.58,
+   "t1": 450.87,
+   "scene": "sound",
+   "text": "Why so many? To capture a sound, you must measure more than twice as fast as its fastest vibration. And people can hear up to about twenty thousand vibrations a second."
+  },
+  {
+   "t0": 451.37,
+   "t1": 457.18,
+   "scene": "sound",
+   "text": "Old telephone lines used just eight thousand samples a second. That's why voices on them sound thin."
+  },
+  {
+   "t0": 458.63,
+   "t1": 466.65,
+   "scene": "audiosize",
+   "text": "Each C D sample is stored with sixteen bits. That's two bytes, enough for sixty five thousand five hundred and thirty six levels."
+  },
+  {
+   "t0": 467.15,
+   "t1": 469.93,
+   "scene": "audiosize",
+   "text": "And there are two channels, left and right, for stereo."
+  },
+  {
+   "t0": 470.43,
+   "t1": 476.67,
+   "scene": "audiosize",
+   "text": "So one second of C D sound is forty four thousand one hundred, times two bytes, times two channels."
+  },
+  {
+   "t0": 477.17,
+   "t1": 484.39,
+   "scene": "audiosize",
+   "text": "That's one hundred and seventy six thousand four hundred bytes, every second. About ten and a half million bytes a minute."
+  },
+  {
+   "t0": 484.89,
+   "t1": 491.69,
+   "scene": "audiosize",
+   "text": "Speech AI often uses less: one channel, and sixteen thousand samples a second, which is plenty for a voice."
+  },
+  {
+   "t0": 493.14,
+   "t1": 500.43,
+   "scene": "table",
+   "text": "So text, pictures and sound all become numbers. But machine learning needs one more step. It needs them organised."
+  },
+  {
+   "t0": 500.93,
+   "t1": 509.07,
+   "scene": "table",
+   "text": "Remember the fruit in lesson one? Each fruit was an example. We measured its features, like weight and colour, and wrote its label: apple or orange."
+  },
+  {
+   "t0": 509.57,
+   "t1": 516.37,
+   "scene": "table",
+   "text": "That's a table. Each row is one example. Each column is one feature. And one column holds the label."
+  },
+  {
+   "t0": 516.87,
+   "t1": 525.45,
+   "scene": "table",
+   "text": "A digit image fits the same shape. One row per image, seven hundred and eighty four pixel columns, and a label column: the digit it shows."
+  },
+  {
+   "t0": 525.95,
+   "t1": 535.16,
+   "scene": "table",
+   "text": "A short sound clip becomes a row of samples, with a label like yes, or no. An email becomes word counts, with a label: spam or not."
+  },
+  {
+   "t0": 535.66,
+   "t1": 541.81,
+   "scene": "table",
+   "text": "Here's the key idea. Once data is a table of numbers, the same learning methods can work on all of it."
+  },
+  {
+   "t0": 542.31,
+   "t1": 548.8,
+   "scene": "table",
+   "text": "But the table is only as good as what went into it. Where the examples come from, and who labelled them, is the next lesson."
+  },
+  {
+   "t0": 550.25,
+   "t1": 557.13,
+   "scene": "categories",
+   "text": "One more step. Look at the colour column in the fruit table. Red, orange, green. Those are words, not numbers."
+  },
+  {
+   "t0": 557.63,
+   "t1": 562.1,
+   "scene": "categories",
+   "text": "You might be tempted to number them. Red is one, orange is two, green is three."
+  },
+  {
+   "t0": 562.6,
+   "t1": 572.9,
+   "scene": "categories",
+   "text": "But then green would look three times as big as red, and orange would sit halfway between them. That's nonsense. Like letter codes, those numbers would only be labels."
+  },
+  {
+   "t0": 573.4,
+   "t1": 582.27,
+   "scene": "categories",
+   "text": "So instead, each category gets its own column. We write a one where it fits, and a zero where it doesn't. This is called one-hot encoding."
+  },
+  {
+   "t0": 582.77,
+   "t1": 595.41,
+   "scene": "categories",
+   "text": "A red fruit becomes one, zero, zero. An orange fruit becomes zero, one, zero. And green becomes zero, zero, one. Now no colour is bigger than another."
+  },
+  {
+   "t0": 595.91,
+   "t1": 602.38,
+   "scene": "categories",
+   "text": "The labels get the same treatment. Apple and orange become zeros and ones, and the table is ready for learning."
+  },
+  {
+   "t0": 603.83,
+   "t1": 605.57,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 606.07,
+   "t1": 613.67,
+   "scene": "myths",
+   "text": "Myth one: a computer sees a photo the way you do. It doesn't. It sees a grid of numbers, and has to learn what the patterns mean."
+  },
+  {
+   "t0": 614.17,
+   "t1": 621.21,
+   "scene": "myths",
+   "text": "Myth two: a bigger code number means more of something. Not for letters or tokens. Those numbers are just labels."
+  },
+  {
+   "t0": 621.71,
+   "t1": 631.94,
+   "scene": "myths",
+   "text": "Myth three: more detail is always better. More pixels and more samples cost storage and computing power. Often, a smaller version works just as well."
+  },
+  {
+   "t0": 633.39,
+   "t1": 636.22,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 636.72,
+   "t1": 641.43,
+   "scene": "practice",
+   "text": "Question one. What number is the binary pattern one, zero, one?"
+  },
+  {
+   "t0": 647.93,
+   "t1": 653.59,
+   "scene": "practice",
+   "text": "Five. One four, no twos, and one one. Four plus one is five."
+  },
+  {
+   "t0": 654.09,
+   "t1": 659.04,
+   "scene": "practice",
+   "text": "Question two. In ASCII, capital A is sixty five. What's capital D?"
+  },
+  {
+   "t0": 665.54,
+   "t1": 671.2,
+   "scene": "practice",
+   "text": "Sixty eight. A, B, C, D: sixty five, sixty six, sixty seven, sixty eight."
+  },
+  {
+   "t0": 671.7,
+   "t1": 677.68,
+   "scene": "practice",
+   "text": "Question three. A colour picture is ten pixels wide and ten pixels high. How many numbers does it need?"
+  },
+  {
+   "t0": 685.18,
+   "t1": 691.11,
+   "scene": "practice",
+   "text": "Three hundred. Ten times ten is one hundred pixels, and each pixel needs three numbers."
+  },
+  {
+   "t0": 691.61,
+   "t1": 698.12,
+   "scene": "practice",
+   "text": "Question four. A phone line takes eight thousand samples a second. How many samples are in a three second hello?"
+  },
+  {
+   "t0": 705.62,
+   "t1": 708.26,
+   "scene": "practice",
+   "text": "Twenty four thousand. Eight thousand, times three."
+  },
+  {
+   "t0": 708.76,
+   "t1": 715.58,
+   "scene": "practice",
+   "text": "Question five. The categories are red, orange and green, in that order. What's the one-hot code for green?"
+  },
+  {
+   "t0": 722.08,
+   "t1": 727.21,
+   "scene": "practice",
+   "text": "Zero, zero, one. A one in the green column, and zeros everywhere else."
+  },
+  {
+   "t0": 728.66,
+   "t1": 729.41,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 729.91,
+   "t1": 735.41,
+   "scene": "summary",
+   "text": "A bit is a zero or a one. Eight bits make a byte, with two hundred and fifty six patterns."
+  },
+  {
+   "t0": 735.91,
+   "t1": 741.85,
+   "scene": "summary",
+   "text": "Text is stored with an agreed code, like ASCII or Unicode. The numbers are labels, not amounts."
+  },
+  {
+   "t0": 742.35,
+   "t1": 749.78,
+   "scene": "summary",
+   "text": "A picture is a grid of pixels. Grey needs one number per pixel. Colour needs three: red, green and blue."
+  },
+  {
+   "t0": 750.28,
+   "t1": 755.11,
+   "scene": "summary",
+   "text": "Sound is stored as samples: measurements of the wave, thousands of times a second."
+  },
+  {
+   "t0": 755.61,
+   "t1": 762.19,
+   "scene": "summary",
+   "text": "For machine learning, it all becomes a table. Rows are examples, columns are features, plus a label."
+  },
+  {
+   "t0": 762.69,
+   "t1": 767.98,
+   "scene": "summary",
+   "text": "And categories, like colours, get one column each: one-hot encoding."
+  },
+  {
+   "t0": 769.43,
+   "t1": 773.66,
+   "scene": "outro",
+   "text": "Well done. You now know how a computer turns the world into numbers."
+  },
+  {
+   "t0": 774.16,
+   "t1": 779.98,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: collecting and labelling data, where training data comes from."
+  },
+  {
+   "t0": 780.48,
+   "t1": 785.99,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 786.49,
+   "t1": 789.53,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how computers turn everything into numbers."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Everything is numbers (0:08)",
+   "t0": 8.128,
+   "text": "In module one, you met a neural network that reads handwritten digits. It had seven hundred and eighty four inputs. And every input was a number. You also saw that a chatbot turns words into tokens, and every token into an ID number. That's no accident. An AI system can only multiply and add. It can only work with numbers. So how does a photo of a cat become numbers? Or the word hello? Or the sound of your voice? That's today's question. And once you see the answer, data will never look the same again."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:43)",
+   "t0": 43.763,
+   "text": "By the end of this lesson, you'll be able to: explain what bits and bytes are, and read a small binary number; explain how text is stored as numbers, using an agreed code; explain how a picture is stored as pixels and colours, and count the numbers it needs; and explain how sound is stored, and how all of it ends up in a table of features and labels."
+  },
+  {
+   "id": "video:bits",
+   "kind": "video",
+   "title": "Video, Bits and bytes (1:08)",
+   "t0": 68.525,
+   "text": "Let's start with the smallest piece of computer data: the bit. A bit has just two possible values. Zero, or one. Off, or on. Like a light switch. One switch gives you two patterns. Add a second switch, and you get four: off off, off on, on off, on on. Every extra switch doubles the number of patterns. Three switches give eight. Four give sixteen. Eight bits together are called a byte. And a byte can make two hundred and fifty six different patterns. The switch picture is a simplification. Inside a chip, a bit is a tiny electrical state. But the idea is the same: two choices."
+  },
+  {
+   "id": "video:binary",
+   "kind": "video",
+   "title": "Video, Counting in binary (1:50)",
+   "t0": 110.877,
+   "text": "So how do patterns of zeros and ones make numbers? With place values, just like ordinary counting. In everyday numbers, each place is worth ten times the one to its right: ones, tens, hundreds. In binary, each place is worth twice the one to its right: one, two, four, eight, and so on. Take the pattern one, zero, one, one. Read it from the left: one eight, no fours, one two, and one one. Eight, plus two, plus one, makes eleven. So one zero one one is binary for eleven. Here's the key idea. Any whole number can be written with just zeros and ones. You only need enough bits."
+  },
+  {
+   "id": "video:text",
+   "kind": "video",
+   "title": "Video, Text as numbers (2:33)",
+   "t0": 153.715,
+   "text": "Now, text. How do you store a letter with bits? People simply agreed on a code. Every character gets a number. In the classic code called ASCII, capital A is sixty five, capital B is sixty six, and so on through the alphabet. Small letters start at ninety seven. Even a space has a number: thirty two. So the word Hi is stored as seventy two, then one hundred and five. In bits, that's two bytes. Notice something important. Sixty six isn't more than sixty five in any useful way. B isn't bigger than A. The number is just a label."
+  },
+  {
+   "id": "video:unicode",
+   "kind": "video",
+   "title": "Video, Unicode (3:12)",
+   "t0": 192.434,
+   "text": "ASCII has room for only one hundred and twenty eight characters. Enough for English, but not for the world. So today, computers use Unicode. It gives a number to the characters of almost every writing system, and even to emoji. That's well over a hundred thousand characters. A common way to store them, called U T F eight, uses one byte for the basic English letters, and up to four bytes for the others. Here's the key idea. The same bits could mean a number, a letter, or a colour. The agreed code tells the computer which."
+  },
+  {
+   "id": "video:tokens",
+   "kind": "video",
+   "title": "Video, Tokens are labels (3:46)",
+   "t0": 226.918,
+   "text": "What about AI? In lesson four, a chatbot split text into tokens, and gave each token an ID number. But those ID numbers are labels too. Token number ten isn't twice token number five, and nearby numbers don't mean nearby meanings. So modern AI turns every token into a long list of numbers, chosen so that similar words get similar lists. Those lists are called embeddings, and module five shows how they're learned. For now, remember: text becomes numbers."
+  },
+  {
+   "id": "video:grey",
+   "kind": "video",
+   "title": "Video, Pixels (4:19)",
+   "t0": 259.237,
+   "text": "Next, pictures. Zoom into any digital photo, and you'll find tiny squares of colour. Each one is called a pixel. Start with a black and white picture. Each pixel needs just one number: how bright it is. With one byte per pixel, zero means black, two hundred and fifty five means white, and everything in between is a shade of grey. Why stop at two fifty five? It's the biggest number one byte can hold: eight ones in binary. So zero to two fifty five gives two hundred and fifty six levels. Here's a tiny three by three picture. A white plus sign on a black background. The numbers are made up for teaching. Read it row by row. Zero, two fifty five, zero. Then two fifty five, three times. Then zero, two fifty five, zero. Nine pixels, so nine numbers. That's the whole picture, as far as the computer is concerned. Now you can see where the digit network's inputs came from. A digit image is twenty eight pixels by twenty eight. That's seven hundred and eighty four numbers."
+  },
+  {
+   "id": "video:colour",
+   "kind": "video",
+   "title": "Video, Colour channels (5:23)",
+   "t0": 323.714,
+   "text": "What about colour? Each pixel on your screen is really three tiny lights: red, green, and blue. So a colour pixel needs three numbers, one for each light. These are called the colour channels. Red at full, green and blue off, gives red. Red and green at full gives yellow. That's how light mixes, unlike paint. All three at full gives white. All three off gives black. With two hundred and fifty six levels for each light, how many colours is that? Two hundred and fifty six, times two hundred and fifty six, times two hundred and fifty six. That's more than sixteen million colours. So the same three by three picture in colour needs three numbers per pixel. Nine pixels, twenty seven numbers."
+  },
+  {
+   "id": "video:size",
+   "kind": "video",
+   "title": "Video, How big is a picture? (6:10)",
+   "t0": 370.968,
+   "text": "Let's scale that up to a real screen. A full H D picture is one thousand nine hundred and twenty pixels wide, and one thousand and eighty high. Multiply them, and you get about two point one million pixels. Each pixel needs three bytes. So one picture is about six point two million bytes, before any compression. Photo files are usually compressed to save space. But when an AI looks at a picture, it works on these pixel numbers. And a video is just many of these pictures, often thirty every second. That's a lot of numbers, which is one reason image AI needs so much computing power."
+  },
+  {
+   "id": "video:sound",
+   "kind": "video",
+   "title": "Video, Sound as samples (6:49)",
+   "t0": 409.249,
+   "text": "Now, sound. Sound is a wave: the air pressure going up and down, very quickly. A microphone turns that wave into an electrical signal. Then the computer measures the height of the wave, again and again. Each measurement is called a sample. How often you measure is the sample rate. Here's a tiny made-up wave, measured eight times. Eight samples, eight numbers. For music on a C D, the wave is measured forty four thousand one hundred times every second. Why so many? To capture a sound, you must measure more than twice as fast as its fastest vibration. And people can hear up to about twenty thousand vibrations a second. Old telephone lines used just eight thousand samples a second. That's why voices on them sound thin."
+  },
+  {
+   "id": "video:audiosize",
+   "kind": "video",
+   "title": "Video, How big is a sound? (7:38)",
+   "t0": 458.281,
+   "text": "Each C D sample is stored with sixteen bits. That's two bytes, enough for sixty five thousand five hundred and thirty six levels. And there are two channels, left and right, for stereo. So one second of C D sound is forty four thousand one hundred, times two bytes, times two channels. That's one hundred and seventy six thousand four hundred bytes, every second. About ten and a half million bytes a minute. Speech AI often uses less: one channel, and sixteen thousand samples a second, which is plenty for a voice."
+  },
+  {
+   "id": "video:table",
+   "kind": "video",
+   "title": "Video, Features and labels (8:12)",
+   "t0": 492.793,
+   "text": "So text, pictures and sound all become numbers. But machine learning needs one more step. It needs them organised. Remember the fruit in lesson one? Each fruit was an example. We measured its features, like weight and colour, and wrote its label: apple or orange. That's a table. Each row is one example. Each column is one feature. And one column holds the label. A digit image fits the same shape. One row per image, seven hundred and eighty four pixel columns, and a label column: the digit it shows. A short sound clip becomes a row of samples, with a label like yes, or no. An email becomes word counts, with a label: spam or not. Here's the key idea. Once data is a table of numbers, the same learning methods can work on all of it. But the table is only as good as what went into it. Where the examples come from, and who labelled them, is the next lesson."
+  },
+  {
+   "id": "video:categories",
+   "kind": "video",
+   "title": "Video, Categories as numbers (9:09)",
+   "t0": 549.899,
+   "text": "One more step. Look at the colour column in the fruit table. Red, orange, green. Those are words, not numbers. You might be tempted to number them. Red is one, orange is two, green is three. But then green would look three times as big as red, and orange would sit halfway between them. That's nonsense. Like letter codes, those numbers would only be labels. So instead, each category gets its own column. We write a one where it fits, and a zero where it doesn't. This is called one-hot encoding. A red fruit becomes one, zero, zero. An orange fruit becomes zero, one, zero. And green becomes zero, zero, one. Now no colour is bigger than another. The labels get the same treatment. Apple and orange become zeros and ones, and the table is ready for learning."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (10:03)",
+   "t0": 603.483,
+   "text": "Let's clear up three myths. Myth one: a computer sees a photo the way you do. It doesn't. It sees a grid of numbers, and has to learn what the patterns mean. Myth two: a bigger code number means more of something. Not for letters or tokens. Those numbers are just labels. Myth three: more detail is always better. More pixels and more samples cost storage and computing power. Often, a smaller version works just as well."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:33)",
+   "t0": 633.043,
+   "text": "Your turn. Pause whenever you need more time. Question one. What number is the binary pattern one, zero, one? Five. One four, no twos, and one one. Four plus one is five. Question two. In ASCII, capital A is sixty five. What's capital D? Sixty eight. A, B, C, D: sixty five, sixty six, sixty seven, sixty eight. Question three. A colour picture is ten pixels wide and ten pixels high. How many numbers does it need? Three hundred. Ten times ten is one hundred pixels, and each pixel needs three numbers. Question four. A phone line takes eight thousand samples a second. How many samples are in a three second hello? Twenty four thousand. Eight thousand, times three. Question five. The categories are red, orange and green, in that order. What's the one-hot code for green? Zero, zero, one. A one in the green column, and zeros everywhere else."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:08)",
+   "t0": 728.31,
+   "text": "Let's recap. A bit is a zero or a one. Eight bits make a byte, with two hundred and fifty six patterns. Text is stored with an agreed code, like ASCII or Unicode. The numbers are labels, not amounts. A picture is a grid of pixels. Grey needs one number per pixel. Colour needs three: red, green and blue. Sound is stored as samples: measurements of the wave, thousands of times a second. For machine learning, it all becomes a table. Rows are examples, columns are features, plus a label. And categories, like colours, get one column each: one-hot encoding."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:49)",
+   "t0": 769.079,
+   "text": "Well done. You now know how a computer turns the world into numbers. Next in AI Foundations for Everyone: collecting and labelling data, where training data comes from. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Bits, bytes and binary",
+   "text": "A bit is a single 0 or 1. Each extra bit doubles the number of possible patterns: n bits make 2 to the power n patterns (1 bit 2, 2 bits 4, 3 bits 8, 4 bits 16). A byte is 8 bits, so it has 256 patterns: the numbers 0 to 255. The largest byte, 11111111, is 255. Binary uses place values that double from right to left (1, 2, 4, 8, 16, ...). 1011 = 1 x 8 + 0 x 4 + 1 x 2 + 1 x 1 = 11. Simplification: bits are drawn as switches; inside a chip they are tiny electrical states, but each still has exactly two possible values."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Text as numbers",
+   "text": "Text is stored with an agreed code. In ASCII, 'A' = 65, 'B' = 66, 'a' = 97, space = 32. The word 'Hi' is 72 and 105: two bytes, 01001000 01101001. ASCII has 128 codes, enough for English only. Unicode numbers the characters of almost every writing system plus emoji (well over 100,000 characters). UTF-8 stores each character in 1 to 4 bytes: English letter 1, accented letter 2, Devanagari letter 3, euro sign 3, emoji 4. A code number is a label, not an amount: 66 is not 'more' than 65. The same holds for a chatbot's token IDs, which is why AI turns each token into an embedding, a list of numbers in which similar words get similar lists (Module 5)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Pictures as numbers",
+   "text": "A picture is a grid of pixels. A grey-scale pixel is one number (0 black to 255 white). The illustrative 3 x 3 plus sign is [0, 255, 0], [255, 255, 255], [0, 255, 0]: 9 numbers. A 28 x 28 digit is 784 numbers, the inputs of Module 1's digit network. A colour pixel is three numbers, the red, green and blue channels, each 0-255. Light mixes, so (255, 255, 0) is yellow. There are 256 x 256 x 256 = 16,777,216 colours. The 3 x 3 colour picture is 27 numbers. Full HD: 1,920 x 1,080 = 2,073,600 pixels; x 3 bytes = 6,220,800 bytes uncompressed. Video at 30 pictures a second: 186,624,000 bytes a second."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Sound as numbers",
+   "text": "Sound is a pressure wave. A microphone turns it into an electrical signal; the computer measures (samples) its height many times a second. The sample rate is the number of samples per second. The sampling theorem: sample more than twice as fast as the fastest vibration you need. People hear up to about 20,000 vibrations a second, so CDs use 44,100 samples a second (more than 40,000). Telephone speech used 8,000, which cuts the high sounds and makes voices thin; speech AI often uses 16,000. CD sound: 16 bits (2 bytes, 65,536 levels) per sample, 2 channels: 44,100 x 2 x 2 = 176,400 bytes a second, 10,584,000 bytes a minute uncompressed."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Everything becomes a table",
+   "text": "Machine learning organises data as a table: each row is an example, each column a feature, and one column is the label (Module 1, Lesson 1). A digit image becomes one row of 784 pixel columns plus its digit label; a one-second speech clip at 16,000 samples a second is 16,000 sample columns plus a label such as 'yes'; an email becomes word counts plus 'spam' or 'not spam' (the Module 2 lab builds one). Categories with no order (colours) are one-hot encoded: one column per category, 1 where it fits and 0 elsewhere. With the order red, orange, green: red = [1, 0, 0]; orange = [0, 1, 0]; green = [0, 0, 1]."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Converting a number to binary by repeated halving",
+   "text": "Divide by 2 again and again and write down each remainder; read the remainders from the bottom up. For 13: 13 / 2 = 6 remainder 1; 6 / 2 = 3 remainder 0; 3 / 2 = 1 remainder 1; 1 / 2 = 0 remainder 1. Bottom up: 1101. Check: 1101 = 8 + 4 + 0 + 1 = 13. How many bits do you need? Enough that 2 to the power of the number of bits is at least the number of values: 10 values need 4 bits, 26 values need 5 bits, 100 values need 7 bits, 1000 values need 10 bits."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Hexadecimal colour codes",
+   "text": "Web pages and design tools often write colours as six hexadecimal digits, two per channel. Hexadecimal counts in sixteens using 0-9 and A-F, so two hex digits cover 0 to 255, exactly one byte. Examples: red (255, 0, 0) = #FF0000; a sky blue (0, 128, 255) = #0080FF; yellow (255, 255, 0) = #FFFF00. It is the same three numbers written in a shorter form."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Units of storage",
+   "text": "A kilobyte (kB) is 1,000 bytes and a megabyte (MB) is 1,000,000 bytes. Some software counts in powers of two: a kibibyte (KiB) is 1,024 bytes and a mebibyte (MiB) is 1,048,576 bytes. One uncompressed full-HD picture is 6,220,800 bytes = 6.22 MB = 5.93 MiB. The difference explains why a file's size can look different on different devices."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Compression: lossless and lossy",
+   "text": "Lossless compression (for example PNG pictures, FLAC sound, ZIP files) stores the same numbers more cleverly and gives back exactly the original. Lossy compression (JPEG, MP3) throws away detail people are unlikely to notice, so the file is much smaller but the numbers change slightly. For AI this matters: a model trained on heavily compressed pictures may learn compression artefacts, and data should be stored in a way that keeps the detail the task needs."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Pictures as grids, and scaling pixel values",
+   "text": "An image model usually receives a picture as a grid of height x width x channels numbers. A 224 x 224 colour picture is 224 x 224 x 3 = 150,528 numbers; shrinking pictures before training saves a great deal of computing. Pixel values are often divided by 255 so they lie between 0 and 1, which helps training behave well (Module 1's learning-rate ideas): 0 -> 0, 51 -> 0.2, 128 -> 0.5, 255 -> 1."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Sampling too slowly, and kinds of feature",
+   "text": "If you sample a sound too slowly, fast vibrations are not just lost: they can turn into false, lower sounds (called aliasing). The same effect makes car wheels in films seem to spin backwards. This is why the sample rate must be more than twice the fastest vibration. Features come in kinds. Numbers that measure an amount (weight, price) can be used as they are. Categories with an order (small, medium, large) can be numbered 1, 2, 3 because the order means something. Categories without an order (colours, countries) need one-hot encoding. Free text and pictures need the methods of Modules 5 and 6."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: binary both ways",
+   "text": "Problem: (a) What is 1011 in ordinary numbers? (b) Write 13 in binary. Solution: (a) Place values from the right: 1, 2, 4, 8. 1011 = 1 x 8 + 0 x 4 + 1 x 2 + 1 x 1 = 11. (b) Halve and keep the remainders: 13 -> 6 r 1; 6 -> 3 r 0; 3 -> 1 r 1; 1 -> 0 r 1. Read the remainders bottom up: 1101. Check: 8 + 4 + 1 = 13."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a word in ASCII",
+   "text": "Problem: Write 'Cab' as ASCII codes and say how many bytes it needs. Solution: Capital C is 65 + 2 = 67; small a is 97; small b is 98. So 'Cab' = 67, 97, 98: one byte per character in ASCII and UTF-8, so 3 bytes. Note: 'a' (97) and 'A' (65) are different codes; the computer treats them as different characters."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: how many numbers in a picture?",
+   "text": "Problem: Find how many numbers each picture needs: (a) a 28 x 28 grey digit; (b) a 3 x 3 colour picture; (c) a full-HD colour picture. Solution: (a) 28 x 28 x 1 = 784. (b) 3 x 3 x 3 = 27. (c) 1,920 x 1,080 x 3 = 6,220,800 numbers, one byte each: 6,220,800 bytes uncompressed. Each extra channel multiplies the count; colour needs three times as many numbers as grey."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: how big is a sound?",
+   "text": "Problem: How many bytes does 3 minutes of uncompressed CD stereo need? How many samples are in 5 seconds of speech at 16,000 samples a second, one channel? Solution: CD: 44,100 samples/s x 2 bytes x 2 channels = 176,400 bytes a second. 3 minutes = 180 seconds: 176,400 x 180 = 31,752,000 bytes. Speech: 16,000 x 5 = 80,000 samples (160,000 bytes at 2 bytes each)."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: one-hot encoding a table",
+   "text": "Problem: A table has a colour column (red, orange, green) and a size column (small, medium, large). Encode both. Solution: Colour has no order: one-hot, three columns: red -> [1, 0, 0]; orange -> [0, 1, 0]; green -> [0, 0, 1]. Size has an order: one column is enough: small 1, medium 2, large 3 (the order means something). Each row now has four numeric columns for these two features (three for colour, one for size)."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a computer sees a picture the way we do"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a bigger code number means 'more' (codes are labels)"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a token's ID number carries its meaning"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "more detail (pixels, samples) is always better. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is a bit, and what is a byte?",
+   "text": "A bit is the smallest piece of computer data: it has just two possible values, 0 or 1, like a switch that is off or on. Every extra bit doubles the number of patterns: one bit gives 2, two bits give 4, three give 8. A byte is 8 bits together, so it can make 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = 256 different patterns. That is why so many things in computing come in steps of 256, such as the 256 brightness levels of a grey pixel."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How do I read a binary number like 1011?",
+   "text": "Binary uses place values, just like ordinary counting, but each place is worth twice the one to its right instead of ten times: 8, 4, 2, 1 for four digits. For 1011, read from the left: one 8, no 4s, one 2 and one 1. Add them: 8 + 2 + 1 = 11. So 1011 in binary is the number 11. The biggest number one byte can hold is 11111111, which is 255, so a byte can store 0 to 255."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How is text stored as numbers?",
+   "text": "People agreed on a code that gives every character a number. In the classic ASCII code, capital A is 65, capital B is 66, small a is 97 and a space is 32. So the word Hi is stored as 72 then 105, which in bits is two bytes: 01001000 and 01101001. ASCII has room for only 128 characters, so modern computers use Unicode, which numbers the characters of almost every writing system, and UTF-8, which stores them in one to four bytes."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "If B is 66 and A is 65, is B bigger than A?",
+   "text": "No. In a code table the number is only a label, not an amount. 66 is not 'more' than 65 in any useful sense, just as a house number does not measure the house. The same is true of a chatbot's token ID numbers: token 10 is not twice token 5, and nearby IDs do not mean nearby meanings. That is why AI turns tokens into embeddings, long lists of numbers in which similar words get similar lists, explained in Module 5."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How does a computer store a black and white picture?",
+   "text": "It splits the picture into a grid of tiny squares called pixels and stores one number per pixel: how bright it is. With one byte per pixel, 0 is black, 255 is white and the numbers in between are greys. The lesson's made-up 3 x 3 plus sign is 0, 255, 0, then 255, 255, 255, then 0, 255, 0: nine pixels, nine numbers. A handwritten digit image of 28 x 28 pixels is 784 numbers, the 784 inputs of the digit network in Module 1."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How are colours stored?",
+   "text": "Each pixel on a screen is really three tiny lights: red, green and blue, called the colour channels. So a colour pixel needs three numbers, each from 0 to 255. (255, 0, 0) is red, (255, 255, 0) is yellow because light mixes differently from paint, (255, 255, 255) is white and (0, 0, 0) is black. With 256 levels for each light there are 256 x 256 x 256 = 16,777,216 possible colours. A 3 x 3 colour picture needs 9 x 3 = 27 numbers."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How many numbers are in one full HD picture?",
+   "text": "A full HD picture is 1,920 pixels wide and 1,080 high, so it has 1,920 x 1,080 = 2,073,600 pixels. Each pixel needs three bytes, one per colour channel, so one picture is 6,220,800 bytes before compression. Photo files are usually compressed to save space, but an AI works on the pixel numbers. A video at 30 pictures a second multiplies that again, which is one reason image and video AI needs so much computing power."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How is sound turned into numbers?",
+   "text": "Sound is a wave of air pressure going up and down. A microphone turns it into an electrical signal, and the computer measures the height of the wave again and again; each measurement is a sample. A CD takes 44,100 samples every second, more than twice the fastest vibration people can hear (about 20,000 a second), which the sampling theorem requires. Old phone lines used only 8,000 samples a second, which is why voices on them sound thin."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How big is one second of CD sound?",
+   "text": "Each CD sample uses 16 bits, which is 2 bytes and allows 65,536 levels, and there are 2 channels for stereo. So one second is 44,100 samples x 2 bytes x 2 channels = 176,400 bytes, and one minute is 60 times that, 10,584,000 bytes, before compression. Speech AI often needs much less: one channel at 16,000 samples a second is plenty for a voice, so one second of speech is 16,000 numbers."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is a table of features and labels?",
+   "text": "Machine learning needs data organised as a table. Each row is one example; each column is one feature, a measurable property; and one column holds the label, the answer we want the model to learn. In the lesson's made-up fruit table, weight and colour are features and apple or orange is the label. A digit image becomes a row of 784 pixel columns with its digit as the label; an email becomes word counts with the label spam or not."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What is one-hot encoding, and why not just number the categories?",
+   "text": "If you number the colours red = 1, orange = 2, green = 3, the model would treat green as three times red and orange as halfway between, which is nonsense: like letter codes, those numbers are only labels. One-hot encoding gives each category its own column and writes 1 where it fits and 0 elsewhere. With the order red, orange, green, red becomes 1, 0, 0, orange becomes 0, 1, 0 and green becomes 0, 0, 1, so no colour is bigger than another."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many different patterns can one byte make? (a) 8 (b) 16 (c) 256 (d) 1,000",
+   "answer": "(c) 256",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: every extra bit doubles the number of possible patterns.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Convert to ordinary numbers: 110, 1001, 11111.",
+   "answer": "6, 9, 31",
+   "steps": [
+    "110 = 6",
+    "1001 = 9",
+    "11111 = 31"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Write in binary: 6, 20, 100.",
+   "answer": "110, 10100, 1100100",
+   "steps": [
+    "repeated halving, remainders read bottom up"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A code must give a different pattern to each of 10, 26, 100, 1000 things. How many bits does each need?",
+   "answer": "4, 5, 7, 10",
+   "steps": [
+    "smallest b with 2^b >= 10: 4",
+    "smallest b with 2^b >= 26: 5",
+    "smallest b with 2^b >= 100: 7",
+    "smallest b with 2^b >= 1000: 10"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is the largest value in one byte 255 and not 256?",
+   "answer": "A byte has 256 patterns, but counting starts at 0, so the patterns stand for 0 to 255; 11111111 = 255.",
+   "steps": [
+    "256 patterns (2); start at 0 (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain to a friend, in about 150 words, how a computer can store any whole number using only switches, with a worked example of your own.",
+   "answer": "Model: each switch is a bit (0 or 1); place values double (1, 2, 4, 8, ...); a number is the sum of the place values whose bits are 1 (e.g. 1011 = 8 + 2 + 1 = 11); more bits allow bigger numbers (n bits, 2^n patterns); conversion by halving.",
+   "steps": [
+    "Bits explained (2); place values (2); correct worked example (2); more bits for bigger numbers (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "In ASCII, 'A' = 65. What are 'B', 'E' and 'Z'?",
+   "answer": "66, 69, 90",
+   "steps": [
+    "count on through the alphabet"
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many characters does ASCII have room for? (a) 26 (b) 128 (c) 256 (d) over 100,000",
+   "answer": "(b) 128",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Write 'Cab' as ASCII codes. How many bytes?",
+   "answer": "67, 97, 98; 3 bytes",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In UTF-8, how many bytes do 'A', 'é', '€' and an emoji need, and how many bytes is the text 'A€'?",
+   "answer": "1, 2, 3, 4; 'A€' = 4 bytes",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is it wrong to say that 'B' is bigger than 'A' because 66 is bigger than 65?",
+   "answer": "The code numbers are labels agreed by people, not measurements; their size has no meaning, just as house numbers do not measure houses.",
+   "steps": [
+    "Label not amount (2); analogy or example (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A chatbot gives 'cat' token ID 9 and 'dog' ID 10. Why doesn't that show the model thinks cats and dogs are similar, and what does modern AI use instead?",
+   "answer": "IDs are just labels assigned to tokens, so nearby IDs say nothing about meaning; modern AI turns each token into an embedding, a list of numbers learned so that similar words get similar lists.",
+   "steps": [
+    "IDs are labels (2); embeddings (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain why ASCII was replaced by Unicode for most text, and how UTF-8 keeps English text small. Use numbers.",
+   "answer": "Model: ASCII has 128 codes, enough for English but not for other writing systems; Unicode numbers well over 100,000 characters; UTF-8 uses 1 byte for the ASCII characters and 2-4 bytes for others (é 2, € 3, emoji 4), so English text is the same size as in ASCII while every language fits.",
+   "steps": [
+    "ASCII limit (2); Unicode purpose (2); UTF-8 byte lengths with numbers (3); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a grey-scale image with one byte per pixel, what does 0 mean? (a) white (b) black (c) grey",
+   "answer": "(b) black",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many numbers does each image need? 64 x 64, grey; 224 x 224, colour; 640 x 480, colour",
+   "answer": "4,096, 150,528, 921,600",
+   "steps": [
+    "64 x 64 x 1 = 4,096",
+    "224 x 224 x 3 = 150,528",
+    "640 x 480 x 3 = 921,600"
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Name the colour: (255, 0, 0); (0, 0, 0); (255, 255, 255); (255, 255, 0).",
+   "answer": "red; black; white; yellow",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "With 256 levels per channel, how many colours can a pixel show? How many with only 4 levels per channel?",
+   "answer": "16,777,216; 64",
+   "steps": [
+    "256 x 256 x 256",
+    "4 x 4 x 4"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A video is full HD (1,920 x 1,080) at 30 pictures a second. How many bytes is one second, uncompressed? Why does this matter for AI?",
+   "answer": "186,624,000 bytes; huge amounts of numbers need storage and computing power, so video AI is expensive and pictures are often shrunk",
+   "steps": [
+    "2,073,600 pixels x 3 x 30",
+    "Calculation (2); reason (2)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why a computer does not 'see' a photo the way you do.",
+   "answer": "It receives only a grid of numbers (brightness or red, green and blue values); any idea of 'cat' or 'face' must be learned from patterns in those numbers across many examples.",
+   "steps": [
+    "Grid of numbers (2); meaning must be learned (2)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A school wants an AI to sort 10,000 colour photos of plant leaves, each 1,000 x 1,000 pixels. In about 150 words, estimate the uncompressed data size, explain what the AI actually receives, and suggest one way to reduce the computing needed.",
+   "answer": "Model: each photo is 1,000 x 1,000 x 3 = 3,000,000 numbers (bytes); 10,000 photos = 30,000,000,000 bytes = 30 GB uncompressed; the AI receives grids of red, green and blue values; shrink to e.g. 224 x 224 (about 20 times fewer pixels) or use grey-scale if colour does not matter.",
+   "steps": [
+    "Per-photo size (2); total (2); what the AI receives (2); sensible reduction (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What is a sample in digital sound? (a) a short song (b) one measurement of the wave's height (c) a microphone",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many samples are in 5 seconds of speech at 16,000 samples a second (one channel)? How many bytes at 16 bits per sample?",
+   "answer": "80,000 samples; 160,000 bytes",
+   "steps": [
+    "16,000 x 5",
+    "x 2 bytes"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many bytes is 3 minutes of uncompressed CD stereo?",
+   "answer": "31,752,000",
+   "steps": [
+    "176,400 x 180"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "practical",
+   "question": "One-hot encode the colours red, orange and green (in that order), and say how to encode the ordered sizes small, medium, large.",
+   "answer": "red = 1, 0, 0; orange = 0, 1, 0; green = 0, 0, 1; sizes can be 1, 2, 3 in one column",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do CDs take 44,100 samples a second and not 20,000?",
+   "answer": "To capture a vibration you must sample more than twice as fast as it; people hear up to about 20,000 vibrations a second, so more than 40,000 samples a second are needed.",
+   "steps": [
+    "Twice-as-fast rule (2); hearing limit (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A model predicting house prices numbers the neighbourhoods 1 to 5 alphabetically. What could go wrong, and how would you fix it?",
+   "answer": "The model may treat neighbourhood 5 as 'more' than 1 and 3 as halfway between, an order that means nothing; use one-hot encoding (one column per neighbourhood).",
+   "steps": [
+    "False order explained (2); one-hot fix (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Design a table (about 150 words) for teaching an AI to recognise the spoken words 'yes' and 'no' from one-second clips: rows, feature columns, label column, number of columns, and how the label is stored.",
+   "answer": "Model: one row per recorded clip; at 16,000 samples a second, one channel, each row has 16,000 sample columns; a label column 'yes'/'no' stored one-hot (yes = 1, 0; no = 0, 1) or as 1/0; many speakers and recordings; total 16,000 feature columns + label.",
+   "steps": [
+    "Rows as examples (2); correct number of feature columns (2); label column and encoding (2); data variety or sample-rate reasoning (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a bit, and what is a byte?",
+   "a": "A bit is the smallest piece of computer data: it has just two possible values, 0 or 1, like a switch that is off or on. Every extra bit doubles the number of patterns: one bit gives 2, two bits give 4, three give 8. A byte is 8 bits together, so it can make 2 x 2 x 2 x 2 x 2 x 2 x 2 x 2 = 256 different patterns. That is why so many things in computing come in steps of 256, such as the 256 brightness levels of a grey pixel."
+  },
+  {
+   "q": "How do I read a binary number like 1011?",
+   "a": "Binary uses place values, just like ordinary counting, but each place is worth twice the one to its right instead of ten times: 8, 4, 2, 1 for four digits. For 1011, read from the left: one 8, no 4s, one 2 and one 1. Add them: 8 + 2 + 1 = 11. So 1011 in binary is the number 11. The biggest number one byte can hold is 11111111, which is 255, so a byte can store 0 to 255."
+  },
+  {
+   "q": "How is text stored as numbers?",
+   "a": "People agreed on a code that gives every character a number. In the classic ASCII code, capital A is 65, capital B is 66, small a is 97 and a space is 32. So the word Hi is stored as 72 then 105, which in bits is two bytes: 01001000 and 01101001. ASCII has room for only 128 characters, so modern computers use Unicode, which numbers the characters of almost every writing system, and UTF-8, which stores them in one to four bytes."
+  },
+  {
+   "q": "If B is 66 and A is 65, is B bigger than A?",
+   "a": "No. In a code table the number is only a label, not an amount. 66 is not 'more' than 65 in any useful sense, just as a house number does not measure the house. The same is true of a chatbot's token ID numbers: token 10 is not twice token 5, and nearby IDs do not mean nearby meanings. That is why AI turns tokens into embeddings, long lists of numbers in which similar words get similar lists, explained in Module 5."
+  },
+  {
+   "q": "How does a computer store a black and white picture?",
+   "a": "It splits the picture into a grid of tiny squares called pixels and stores one number per pixel: how bright it is. With one byte per pixel, 0 is black, 255 is white and the numbers in between are greys. The lesson's made-up 3 x 3 plus sign is 0, 255, 0, then 255, 255, 255, then 0, 255, 0: nine pixels, nine numbers. A handwritten digit image of 28 x 28 pixels is 784 numbers, the 784 inputs of the digit network in Module 1."
+  },
+  {
+   "q": "How are colours stored?",
+   "a": "Each pixel on a screen is really three tiny lights: red, green and blue, called the colour channels. So a colour pixel needs three numbers, each from 0 to 255. (255, 0, 0) is red, (255, 255, 0) is yellow because light mixes differently from paint, (255, 255, 255) is white and (0, 0, 0) is black. With 256 levels for each light there are 256 x 256 x 256 = 16,777,216 possible colours. A 3 x 3 colour picture needs 9 x 3 = 27 numbers."
+  },
+  {
+   "q": "How many numbers are in one full HD picture?",
+   "a": "A full HD picture is 1,920 pixels wide and 1,080 high, so it has 1,920 x 1,080 = 2,073,600 pixels. Each pixel needs three bytes, one per colour channel, so one picture is 6,220,800 bytes before compression. Photo files are usually compressed to save space, but an AI works on the pixel numbers. A video at 30 pictures a second multiplies that again, which is one reason image and video AI needs so much computing power."
+  },
+  {
+   "q": "How is sound turned into numbers?",
+   "a": "Sound is a wave of air pressure going up and down. A microphone turns it into an electrical signal, and the computer measures the height of the wave again and again; each measurement is a sample. A CD takes 44,100 samples every second, more than twice the fastest vibration people can hear (about 20,000 a second), which the sampling theorem requires. Old phone lines used only 8,000 samples a second, which is why voices on them sound thin."
+  },
+  {
+   "q": "How big is one second of CD sound?",
+   "a": "Each CD sample uses 16 bits, which is 2 bytes and allows 65,536 levels, and there are 2 channels for stereo. So one second is 44,100 samples x 2 bytes x 2 channels = 176,400 bytes, and one minute is 60 times that, 10,584,000 bytes, before compression. Speech AI often needs much less: one channel at 16,000 samples a second is plenty for a voice, so one second of speech is 16,000 numbers."
+  },
+  {
+   "q": "What is a table of features and labels?",
+   "a": "Machine learning needs data organised as a table. Each row is one example; each column is one feature, a measurable property; and one column holds the label, the answer we want the model to learn. In the lesson's made-up fruit table, weight and colour are features and apple or orange is the label. A digit image becomes a row of 784 pixel columns with its digit as the label; an email becomes word counts with the label spam or not."
+  },
+  {
+   "q": "What is one-hot encoding, and why not just number the categories?",
+   "a": "If you number the colours red = 1, orange = 2, green = 3, the model would treat green as three times red and orange as halfway between, which is nonsense: like letter codes, those numbers are only labels. One-hot encoding gives each category its own column and writes 1 where it fits and 0 elsewhere. With the order red, orange, green, red becomes 1, 0, 0, orange becomes 0, 1, 0 and green becomes 0, 0, 1, so no colour is bigger than another."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Everything Is Numbers: How Computers Store Text, Images and Sound. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
