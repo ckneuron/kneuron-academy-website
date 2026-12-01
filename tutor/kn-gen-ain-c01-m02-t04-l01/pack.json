@@ -1,0 +1,1416 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T00:27:48",
+ "code": "KN-GEN-AIN-C01-M02-T04-L01",
+ "title": "Chance and Evidence: Probability and Bayes' Rule for AI",
+ "video_title": "Probability and Bayes' Rule for AI, by Counting | AI for Beginners, Module 2",
+ "summary": "An AI fraud alarm catches 90% of fraud and flags your payment: is it really 90% likely to be fraud? For a typical alarm the answer is about 15%. Learn probability as a fraction of cases, conditional probability with a frequency tree of 100 emails (why 60% one way is 75% the other), Bayes' rule by counting and as a formula, how a naive Bayes spam filter combines words, the base-rate trap on 10,000 payments, and why an AI's '90% sure' is evidence, not a promise. No formulas first, no programming.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe a probability as a fraction of cases on a scale from 0 to 1, check that the probabilities of all outcomes add up to 1, and use the 'not' rule P(not A) = 1 - P(A)."
+  },
+  {
+   "id": "O2",
+   "text": "Build a frequency tree from counts, work out a conditional probability by looking at one group only, and avoid confusing P(A | B) with P(B | A)."
+  },
+  {
+   "id": "O3",
+   "text": "Use Bayes' rule, by counting and as a formula, to update a prior belief into a posterior one, and explain how a naive Bayes spam filter combines words and why it is called naive."
+  },
+  {
+   "id": "O4",
+   "text": "Explain the base-rate trap with numbers (why most alarms for a rare event can be false), connect it to precision, and treat an AI system's stated probability as evidence that may or may not be well calibrated."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T03-L01 (rates and percentages; 'from what, to what?'); M02-T02-L01 (labels); M01-T02-L01 (spam filter, threshold, precision and recall); M01-T04-L01 (next-word probabilities that add up to 1). Arithmetic: fractions, decimals, percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T05-L01 \"Lab: Build a Simple Classifier with a Spreadsheet\". Blueprint note (objectives CO3, CO4): probability as a fraction of cases; conditional probability with a 100-email frequency tree; Bayes by counting (not formulas first); naive Bayes spam filter; base-rate trap (medical-test style example kept general). Running examples (ILLUSTRATIVE): 100 labelled emails, 20 spam and 80 normal; 'winner' in 12 of the 20 spam and 4 of the 80 normal (P(winner | spam) = 60%, P(spam | winner) = 12 / 16 = 75%); 'free' in 10 of 20 spam and 8 of 80 normal; naive Bayes for an email with both words: 20 x 0.6 x 0.5 = 6 versus 80 x 0.05 x 0.1 = 0.4, so 6 / 6.4 = about 94% spam. Base-rate trap: a fraud alarm that catches 90% of fraud and wrongly flags 5% of honest payments, on 10,000 payments with 1% fraud: 90 true flags and 495 false, so only 90 / 585 = about 15% of flagged payments are fraud (with 1% false alarms: 90 / 189 = about 48%). The trap is taught on payments, not on a medical test, so the example stays general (the notes mention that any screening test for something rare behaves the same way). Sources (consulted, not reproduced): Russell & Norvig AIMA 4th ed. ch. 12 (quantifying uncertainty, Bayes' rule, naive Bayes); Gigerenzer & Hoffrage (1995) on natural frequencies; Sahami et al. (1998) Bayesian junk-mail filtering; Jurafsky & Martin SLP3 (naive Bayes text classification); Illowsky & Dean, Introductory Statistics 2e ch. 3; Spiegelhalter, The Art of Statistics (2019). ILLUSTRATIVE (badged): every table and count. SIMPLIFIED (badged): the naive Bayes scene counts only the two words present in the email.",
+ "misconceptions": [
+  "P(A given B) equals P(B given A)",
+  "a '90% accurate' alarm means a flag is 90% likely to be right",
+  "a 90% probability means certain (or a 10% event won't happen). Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 12 \"Quantifying Uncertainty\" (probability, conditional probability, Bayes' rule, naive Bayes). https://aima.cs.berkeley.edu/\n- Gigerenzer, G. and Hoffrage, U. (1995). How to improve Bayesian reasoning without instruction: frequency formats. Psychological Review 102(4), 684-704 (natural frequencies; the counting approach used in the video). https://pure.mpg.de/pubman/item/item_3053997_2/component/file_3053998/id10003360.pdf\n- Sahami, M., Dumais, S., Heckerman, D. and Horvitz, E. (1998). A Bayesian Approach to Filtering Junk E-Mail. AAAI-98 Workshop on Learning for Text Categorization, AAAI Technical Report WS-98-05. https://www.microsoft.com/en-us/research/publication/a-bayesian-approach-to-filtering-junk-e-mail/\n- Jurafsky, D. and Martin, J. H. Speech and Language Processing, 3rd edition draft. Stanford University: \"Naive Bayes, Text Classification, and Sentiment\" (chapter 4 in earlier drafts; appendix B in the 2025 draft). https://web.stanford.edu/~jurafsky/slp3/\n- Illowsky, B. and Dean, S. (2023). Introductory Statistics 2e. OpenStax, Rice University, ch. 3 (probability topics: conditional probability, independence, tree diagrams). https://openstax.org/details/books/introductory-statistics-2e\n- Spiegelhalter, D. (2019). The Art of Statistics: Learning from Data. Pelican Books (probability as expected frequencies; screening and false positives).\n- Guo, C., Pleiss, G., Sun, Y. and Weinberger, K. Q. (2017). On Calibration of Modern Neural Networks. Proceedings of the 34th International Conference on Machine Learning (ICML 2017), PMLR 70, 1321-1330 (modern neural networks are often over-confident; calibration scene). https://proceedings.mlr.press/v70/guo17a.html\nHistorical note: Thomas Bayes (c. 1701-1761), English Presbyterian minister; \"An Essay towards solving a Problem in the Doctrine of Chances\" was published posthumously in 1763 (Philosophical Transactions of the Royal Society).\nIllustrative material (the 100 emails, the words winner / free / prize / meeting / urgent / offer, the 10,000 payments and the alarm rates, the photos, the parcels and the calibration example) was invented for teaching.\nNo medical or legal case is used: the base-rate trap is taught on payments; the notes mention only that screening tests for rare conditions behave the same way (general statement, no clinical figures). Q13 (helmets) is a general reasoning item without data.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.907
+  },
+  {
+   "name": "hook",
+   "title": "A puzzle",
+   "start": 9.907,
+   "end": 45.798
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 45.798,
+   "end": 68.819
+  },
+  {
+   "name": "why",
+   "title": "Why probability?",
+   "start": 68.819,
+   "end": 91.283
+  },
+  {
+   "name": "chance",
+   "title": "Probability = fraction of cases",
+   "start": 91.283,
+   "end": 126.965
+  },
+  {
+   "name": "scale",
+   "title": "From zero to one",
+   "start": 126.965,
+   "end": 159.125
+  },
+  {
+   "name": "tree",
+   "title": "A frequency tree",
+   "start": 159.125,
+   "end": 193.047
+  },
+  {
+   "name": "given",
+   "title": "Conditional probability",
+   "start": 193.047,
+   "end": 221.133
+  },
+  {
+   "name": "reverse",
+   "title": "Given what?",
+   "start": 221.133,
+   "end": 261.871
+  },
+  {
+   "name": "bayes",
+   "title": "Bayes' rule",
+   "start": 261.871,
+   "end": 303.133
+  },
+  {
+   "name": "formula",
+   "title": "Bayes' rule as a formula",
+   "start": 303.133,
+   "end": 340.651
+  },
+  {
+   "name": "naive",
+   "title": "Naive Bayes",
+   "start": 340.651,
+   "end": 393.075
+  },
+  {
+   "name": "why_naive",
+   "title": "Why 'naive'?",
+   "start": 393.075,
+   "end": 432.425
+  },
+  {
+   "name": "trap",
+   "title": "The fraud alarm, counted",
+   "start": 432.425,
+   "end": 468.506
+  },
+  {
+   "name": "base",
+   "title": "The base-rate trap",
+   "start": 468.506,
+   "end": 508.881
+  },
+  {
+   "name": "ai",
+   "title": "AI probabilities",
+   "start": 508.881,
+   "end": 540.652
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 540.652,
+   "end": 572.696
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 572.696,
+   "end": 684.059
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 684.059,
+   "end": 722.067
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 722.067,
+   "end": 749.958
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 8.21,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how AI weighs evidence, and the probability trap that fools almost everyone."
+  },
+  {
+   "t0": 10.26,
+   "t1": 17.21,
+   "scene": "hook",
+   "text": "Here's a puzzle. Your bank uses an AI alarm to spot fraud. It catches ninety percent of fraudulent payments."
+  },
+  {
+   "t0": 17.71,
+   "t1": 22.61,
+   "scene": "hook",
+   "text": "One day, it flags your payment. What's the chance that the payment really is fraud?"
+  },
+  {
+   "t0": 25.11,
+   "t1": 28.24,
+   "scene": "hook",
+   "text": "Most people say ninety percent. It sounds obvious."
+  },
+  {
+   "t0": 28.74,
+   "t1": 35.77,
+   "scene": "hook",
+   "text": "The real answer, for a typical alarm like this, is about fifteen percent. Most flagged payments are perfectly honest."
+  },
+  {
+   "t0": 36.27,
+   "t1": 44.7,
+   "scene": "hook",
+   "text": "By the end of this lesson, you'll see exactly why, just by counting. And you'll see how a spam filter uses the same idea to read your email."
+  },
+  {
+   "t0": 46.15,
+   "t1": 48.45,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 48.95,
+   "t1": 51.64,
+   "scene": "objectives",
+   "text": "describe a probability as a fraction of cases;"
+  },
+  {
+   "t0": 52.14,
+   "t1": 55.27,
+   "scene": "objectives",
+   "text": "work out a conditional probability from a frequency tree;"
+  },
+  {
+   "t0": 55.77,
+   "t1": 61.57,
+   "scene": "objectives",
+   "text": "update a belief with evidence using Bayes' rule, and explain how a naive Bayes spam filter works;"
+  },
+  {
+   "t0": 62.07,
+   "t1": 67.72,
+   "scene": "objectives",
+   "text": "and explain the base-rate trap, and why alarms for rare events raise so many false alarms."
+  },
+  {
+   "t0": 69.17,
+   "t1": 74.13,
+   "scene": "why",
+   "text": "Why does AI need probability? Because AI almost never knows anything for certain."
+  },
+  {
+   "t0": 74.63,
+   "t1": 82.34,
+   "scene": "why",
+   "text": "A spam filter can't be sure an email is junk. A chatbot picks the next word from a list of probabilities, as we saw in module one."
+  },
+  {
+   "t0": 82.84,
+   "t1": 90.18,
+   "scene": "why",
+   "text": "So AI works with chances, and updates them when new evidence arrives. Let's learn how, starting from the very beginning."
+  },
+  {
+   "t0": 91.63,
+   "t1": 96.1,
+   "scene": "chance",
+   "text": "A weather app says: seventy percent chance of rain. What does that mean?"
+  },
+  {
+   "t0": 96.6,
+   "t1": 101.84,
+   "scene": "chance",
+   "text": "Think of many days just like today. On about seven out of every ten of them, it rains."
+  },
+  {
+   "t0": 102.34,
+   "t1": 109.52,
+   "scene": "chance",
+   "text": "That's the key idea. A probability is a fraction of cases: how many cases have the outcome, out of all the cases."
+  },
+  {
+   "t0": 110.02,
+   "t1": 117.98,
+   "scene": "chance",
+   "text": "Here are one hundred emails, already labelled by people. Twenty are spam. Eighty are normal. The numbers are made up for teaching."
+  },
+  {
+   "t0": 118.48,
+   "t1": 125.86,
+   "scene": "chance",
+   "text": "Pick one at random. The probability that it's spam is twenty out of one hundred. That's zero point two, or twenty percent."
+  },
+  {
+   "t0": 127.31,
+   "t1": 130.38,
+   "scene": "scale",
+   "text": "Probabilities always sit between zero and one."
+  },
+  {
+   "t0": 130.88,
+   "t1": 138.55,
+   "scene": "scale",
+   "text": "Zero means it never happens. One means it always happens. Zero point five is a fair coin: heads half the time."
+  },
+  {
+   "t0": 139.05,
+   "t1": 147.02,
+   "scene": "scale",
+   "text": "And all the possible outcomes add up to one. Spam is zero point two, normal is zero point eight. Together, one."
+  },
+  {
+   "t0": 147.52,
+   "t1": 158.03,
+   "scene": "scale",
+   "text": "That gives us a handy rule. The chance that something does not happen is one minus the chance that it does. Not spam: one minus zero point two, which is zero point eight."
+  },
+  {
+   "t0": 159.47,
+   "t1": 164.84,
+   "scene": "tree",
+   "text": "Now, evidence. Spam emails love certain words. Let's look for the word winner."
+  },
+  {
+   "t0": 165.34,
+   "t1": 172.61,
+   "scene": "tree",
+   "text": "We'll draw a frequency tree. At the top, all one hundred emails. They split into twenty spam and eighty normal."
+  },
+  {
+   "t0": 173.11,
+   "t1": 178.23,
+   "scene": "tree",
+   "text": "Of the twenty spam emails, twelve contain the word winner. The other eight don't."
+  },
+  {
+   "t0": 178.73,
+   "t1": 183.3,
+   "scene": "tree",
+   "text": "Of the eighty normal emails, only four contain winner. Seventy six don't."
+  },
+  {
+   "t0": 183.8,
+   "t1": 191.95,
+   "scene": "tree",
+   "text": "Every email sits at the end of exactly one branch. Twelve, eight, four and seventy six. They add back up to one hundred."
+  },
+  {
+   "t0": 193.4,
+   "t1": 198.42,
+   "scene": "given",
+   "text": "Here's a new kind of question. If an email is spam, what's the chance it contains winner?"
+  },
+  {
+   "t0": 198.92,
+   "t1": 205.98,
+   "scene": "given",
+   "text": "The word if changes everything. We only look at the spam branch: twenty emails. Twelve of them have the word."
+  },
+  {
+   "t0": 206.48,
+   "t1": 213.99,
+   "scene": "given",
+   "text": "Twelve out of twenty is sixty percent. That's called a conditional probability: a probability given that something is already known."
+  },
+  {
+   "t0": 214.49,
+   "t1": 220.03,
+   "scene": "given",
+   "text": "We write it like this, and we read the bar as given. The probability of winner, given spam."
+  },
+  {
+   "t0": 221.48,
+   "t1": 226.69,
+   "scene": "reverse",
+   "text": "Now turn the question around. An email contains winner. What's the chance it's spam?"
+  },
+  {
+   "t0": 228.69,
+   "t1": 235.65,
+   "scene": "reverse",
+   "text": "This time, we look at every email that contains winner. Twelve spam, and four normal. Sixteen altogether."
+  },
+  {
+   "t0": 236.15,
+   "t1": 238.77,
+   "scene": "reverse",
+   "text": "Twelve out of sixteen is seventy five percent."
+  },
+  {
+   "t0": 239.27,
+   "t1": 246.01,
+   "scene": "reverse",
+   "text": "Notice: sixty percent one way, seventy five percent the other. Same table, different question, different answer."
+  },
+  {
+   "t0": 246.51,
+   "t1": 253.31,
+   "scene": "reverse",
+   "text": "Here's an everyday version. Most professional basketball players are tall. But most tall people are not basketball players."
+  },
+  {
+   "t0": 253.81,
+   "t1": 260.77,
+   "scene": "reverse",
+   "text": "So always ask: given what? Mixing up the two directions is one of the most common mistakes people make with probability."
+  },
+  {
+   "t0": 262.22,
+   "t1": 268.05,
+   "scene": "bayes",
+   "text": "What we just did has a famous name: Bayes' rule. It's how you update a belief when new evidence arrives."
+  },
+  {
+   "t0": 268.55,
+   "t1": 276.85,
+   "scene": "bayes",
+   "text": "Before we looked at the words, our best guess for any email was twenty percent spam. That's called the prior: the belief before the evidence."
+  },
+  {
+   "t0": 277.35,
+   "t1": 284.69,
+   "scene": "bayes",
+   "text": "Then we saw the word winner, and the chance jumped to seventy five percent. That's the posterior: the belief after the evidence."
+  },
+  {
+   "t0": 285.19,
+   "t1": 293.89,
+   "scene": "bayes",
+   "text": "Evidence can also lower a belief. An email without winner? Eight spam out of eighty four such emails. That's only about one in ten."
+  },
+  {
+   "t0": 294.39,
+   "t1": 302.03,
+   "scene": "bayes",
+   "text": "The rule was named after Thomas Bayes, an English minister who studied chance in the seventeen hundreds. You've just used it, by counting."
+  },
+  {
+   "t0": 303.48,
+   "t1": 306.93,
+   "scene": "formula",
+   "text": "Here's the same rule as a formula, now that you know what it means."
+  },
+  {
+   "t0": 307.43,
+   "t1": 315.84,
+   "scene": "formula",
+   "text": "The chance of spam, given the word, equals the chance of the word in spam, times the chance of spam before, divided by the chance of the word overall."
+  },
+  {
+   "t0": 316.34,
+   "t1": 325.19,
+   "scene": "formula",
+   "text": "Zero point six, times zero point two, is zero point one two. The word appears in sixteen of one hundred emails, so zero point one six overall."
+  },
+  {
+   "t0": 325.69,
+   "t1": 332.1,
+   "scene": "formula",
+   "text": "Zero point one two divided by zero point one six is zero point seven five. Exactly what we counted."
+  },
+  {
+   "t0": 332.6,
+   "t1": 339.55,
+   "scene": "formula",
+   "text": "The formula and the tree always agree. When in doubt, imagine a hundred, or ten thousand, cases, and count."
+  },
+  {
+   "t0": 341.0,
+   "t1": 347.75,
+   "scene": "naive",
+   "text": "Real emails have many words. How does a spam filter combine them? With a method called naive Bayes."
+  },
+  {
+   "t0": 348.25,
+   "t1": 357.79,
+   "scene": "naive",
+   "text": "Add a second word: free. It's in ten of the twenty spam emails, so half of them. And in eight of the eighty normal emails, one in ten."
+  },
+  {
+   "t0": 358.29,
+   "t1": 365.01,
+   "scene": "naive",
+   "text": "A new email arrives containing both winner and free. Let's count how many emails like it we'd expect in each group."
+  },
+  {
+   "t0": 365.51,
+   "t1": 372.43,
+   "scene": "naive",
+   "text": "Spam: start with twenty. Sixty percent contain winner, that's twelve. Half of those contain free. That leaves six."
+  },
+  {
+   "t0": 372.93,
+   "t1": 381.64,
+   "scene": "naive",
+   "text": "Normal: start with eighty. Five percent contain winner, that's four. One in ten of those contain free. That's zero point four of an email."
+  },
+  {
+   "t0": 382.14,
+   "t1": 391.98,
+   "scene": "naive",
+   "text": "So six spam for every zero point four normal. Six out of six point four is about ninety four percent spam. Two words, much stronger evidence."
+  },
+  {
+   "t0": 393.43,
+   "t1": 400.11,
+   "scene": "why_naive",
+   "text": "Why naive? Because we multiplied as if each word appeared independently of the others, within each group."
+  },
+  {
+   "t0": 400.61,
+   "t1": 407.95,
+   "scene": "why_naive",
+   "text": "That's not really true. Winner and free often travel together. But the shortcut works surprisingly well, and it's very fast."
+  },
+  {
+   "t0": 408.45,
+   "t1": 415.05,
+   "scene": "why_naive",
+   "text": "Researchers showed it could filter junk mail back in nineteen ninety eight, and spam filters built on this idea spread soon after."
+  },
+  {
+   "t0": 415.55,
+   "t1": 422.62,
+   "scene": "why_naive",
+   "text": "And notice what training means here. The filter simply counts words in labelled emails. That's why good labels matter so much."
+  },
+  {
+   "t0": 423.12,
+   "t1": 431.32,
+   "scene": "why_naive",
+   "text": "At the end, it compares the probability with a threshold. Above it, the email goes to junk. You met thresholds in module one."
+  },
+  {
+   "t0": 432.77,
+   "t1": 435.46,
+   "scene": "trap",
+   "text": "Now, back to the fraud alarm. Let's count."
+  },
+  {
+   "t0": 435.96,
+   "t1": 444.3,
+   "scene": "trap",
+   "text": "Imagine ten thousand payments. Fraud is rare: one percent. So one hundred are fraud, and nine thousand nine hundred are honest."
+  },
+  {
+   "t0": 444.8,
+   "t1": 448.63,
+   "scene": "trap",
+   "text": "The alarm catches ninety percent of the fraud. That's ninety flags."
+  },
+  {
+   "t0": 449.13,
+   "t1": 458.35,
+   "scene": "trap",
+   "text": "But no alarm is perfect. It also flags five percent of honest payments by mistake. Five percent of nine thousand nine hundred is four hundred and ninety five."
+  },
+  {
+   "t0": 458.85,
+   "t1": 467.41,
+   "scene": "trap",
+   "text": "So, five hundred and eighty five payments are flagged. Only ninety of them are fraud. Ninety out of five hundred and eighty five is about fifteen percent."
+  },
+  {
+   "t0": 468.86,
+   "t1": 473.44,
+   "scene": "base",
+   "text": "That's the base-rate trap. The base rate is how common something is to begin with."
+  },
+  {
+   "t0": 473.94,
+   "t1": 480.77,
+   "scene": "base",
+   "text": "When something is rare, the honest group is huge. A small mistake rate on a huge group makes a lot of false alarms."
+  },
+  {
+   "t0": 481.27,
+   "t1": 486.85,
+   "scene": "base",
+   "text": "In module one, you met this number under another name: precision. The share of flags that are right."
+  },
+  {
+   "t0": 487.35,
+   "t1": 497.34,
+   "scene": "base",
+   "text": "What helps? A better alarm. With one percent false alarms instead of five, only ninety nine honest payments are flagged, and the share of real fraud rises to about forty eight percent."
+  },
+  {
+   "t0": 497.84,
+   "t1": 507.78,
+   "scene": "base",
+   "text": "And a second check, like the bank sending you a text to confirm. Any test for something rare behaves the same way, so always ask: how common is it to begin with?"
+  },
+  {
+   "t0": 509.23,
+   "t1": 516.04,
+   "scene": "ai",
+   "text": "One last idea. Many AI systems give you a probability. This photo is ninety percent likely to be a cat."
+  },
+  {
+   "t0": 516.54,
+   "t1": 525.61,
+   "scene": "ai",
+   "text": "Ninety percent is not certain. If the system is honest about its chances, then of all the times it says ninety percent, it's wrong about one time in ten."
+  },
+  {
+   "t0": 526.11,
+   "t1": 534.87,
+   "scene": "ai",
+   "text": "When a system's stated chances match how often it's right, we call it well calibrated. Many systems aren't, and some are far too confident."
+  },
+  {
+   "t0": 535.37,
+   "t1": 539.55,
+   "scene": "ai",
+   "text": "So treat an AI's probability as evidence to weigh, not as a promise."
+  },
+  {
+   "t0": 541.0,
+   "t1": 542.65,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 543.15,
+   "t1": 552.79,
+   "scene": "myths",
+   "text": "Myth one: the chance of A given B is the same as the chance of B given A. Not so. Sixty percent and seventy five percent, from the same table."
+  },
+  {
+   "t0": 553.29,
+   "t1": 563.6,
+   "scene": "myths",
+   "text": "Myth two: if an alarm catches ninety percent of cases, a flag is ninety percent likely to be right. Not when the thing is rare. It was fifteen percent."
+  },
+  {
+   "t0": 564.1,
+   "t1": 571.6,
+   "scene": "myths",
+   "text": "Myth three: ninety percent means certain. It means wrong about one time in ten. And a small chance is not zero."
+  },
+  {
+   "t0": 573.05,
+   "t1": 575.69,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 576.19,
+   "t1": 585.27,
+   "scene": "practice",
+   "text": "Question one. Forty photos, and ten of them show cats. You pick one at random. What's the probability it shows a cat? And that it doesn't?"
+  },
+  {
+   "t0": 591.77,
+   "t1": 598.23,
+   "scene": "practice",
+   "text": "Ten out of forty is a quarter, zero point two five. Not a cat: one minus that, zero point seven five."
+  },
+  {
+   "t0": 598.73,
+   "t1": 609.55,
+   "scene": "practice",
+   "text": "Question two. Of thirty spam emails, six contain the word prize. Of seventy normal emails, seven contain it. What's the probability of prize, given spam?"
+  },
+  {
+   "t0": 616.05,
+   "t1": 618.24,
+   "scene": "practice",
+   "text": "Six out of thirty: twenty percent."
+  },
+  {
+   "t0": 618.74,
+   "t1": 624.55,
+   "scene": "practice",
+   "text": "Question three. Same emails. An email contains prize. What's the probability it's spam?"
+  },
+  {
+   "t0": 632.05,
+   "t1": 639.45,
+   "scene": "practice",
+   "text": "Six spam and seven normal contain prize. Thirteen altogether. Six out of thirteen is about forty six percent."
+  },
+  {
+   "t0": 639.95,
+   "t1": 651.66,
+   "scene": "practice",
+   "text": "Question four. A scanner checks one thousand parcels. Ten are damaged, and it flags all ten. It also wrongly flags forty good ones. A parcel is flagged. What's the chance it's damaged?"
+  },
+  {
+   "t0": 659.16,
+   "t1": 664.28,
+   "scene": "practice",
+   "text": "Fifty parcels are flagged, and ten are damaged. Ten out of fifty is twenty percent."
+  },
+  {
+   "t0": 664.78,
+   "t1": 671.94,
+   "scene": "practice",
+   "text": "Question five. A chatbot says it's eighty percent sure of an answer. If it's well calibrated, what should you expect?"
+  },
+  {
+   "t0": 678.44,
+   "t1": 682.96,
+   "scene": "practice",
+   "text": "About one in five answers like that are wrong. So check the important ones."
+  },
+  {
+   "t0": 684.41,
+   "t1": 685.56,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 686.06,
+   "t1": 693.27,
+   "scene": "summary",
+   "text": "A probability is a fraction of cases, from zero to one. Not happening is one minus happening."
+  },
+  {
+   "t0": 693.77,
+   "t1": 698.5,
+   "scene": "summary",
+   "text": "A conditional probability looks only at one group. Always ask: given what?"
+  },
+  {
+   "t0": 699.0,
+   "t1": 706.78,
+   "scene": "summary",
+   "text": "Bayes' rule updates a prior belief into a posterior one, when evidence arrives. Counting a frequency tree does the same job."
+  },
+  {
+   "t0": 707.28,
+   "t1": 715.05,
+   "scene": "summary",
+   "text": "Naive Bayes combines words by multiplying, as if they were independent. It's simple, fast, and powers classic spam filters."
+  },
+  {
+   "t0": 715.55,
+   "t1": 720.97,
+   "scene": "summary",
+   "text": "And for rare events, mind the base rate: most alarms can be false, even from a good alarm."
+  },
+  {
+   "t0": 722.42,
+   "t1": 730.37,
+   "scene": "outro",
+   "text": "Well done. You can now reason about chance and evidence, the way a spam filter does, and spot the trap that fools almost everyone."
+  },
+  {
+   "t0": 730.87,
+   "t1": 738.41,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: a hands-on lab. You'll build a simple spam classifier in a spreadsheet, with no programming."
+  },
+  {
+   "t0": 738.91,
+   "t1": 743.72,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 744.22,
+   "t1": 747.06,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how AI weighs evidence, and the probability trap that fools almost everyone."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A puzzle (0:09)",
+   "t0": 9.907,
+   "text": "Here's a puzzle. Your bank uses an AI alarm to spot fraud. It catches ninety percent of fraudulent payments. One day, it flags your payment. What's the chance that the payment really is fraud? Most people say ninety percent. It sounds obvious. The real answer, for a typical alarm like this, is about fifteen percent. Most flagged payments are perfectly honest. By the end of this lesson, you'll see exactly why, just by counting. And you'll see how a spam filter uses the same idea to read your email."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:45)",
+   "t0": 45.798,
+   "text": "By the end of this lesson, you'll be able to: describe a probability as a fraction of cases; work out a conditional probability from a frequency tree; update a belief with evidence using Bayes' rule, and explain how a naive Bayes spam filter works; and explain the base-rate trap, and why alarms for rare events raise so many false alarms."
+  },
+  {
+   "id": "video:why",
+   "kind": "video",
+   "title": "Video, Why probability? (1:08)",
+   "t0": 68.819,
+   "text": "Why does AI need probability? Because AI almost never knows anything for certain. A spam filter can't be sure an email is junk. A chatbot picks the next word from a list of probabilities, as we saw in module one. So AI works with chances, and updates them when new evidence arrives. Let's learn how, starting from the very beginning."
+  },
+  {
+   "id": "video:chance",
+   "kind": "video",
+   "title": "Video, Probability = fraction of cases (1:31)",
+   "t0": 91.283,
+   "text": "A weather app says: seventy percent chance of rain. What does that mean? Think of many days just like today. On about seven out of every ten of them, it rains. That's the key idea. A probability is a fraction of cases: how many cases have the outcome, out of all the cases. Here are one hundred emails, already labelled by people. Twenty are spam. Eighty are normal. The numbers are made up for teaching. Pick one at random. The probability that it's spam is twenty out of one hundred. That's zero point two, or twenty percent."
+  },
+  {
+   "id": "video:scale",
+   "kind": "video",
+   "title": "Video, From zero to one (2:06)",
+   "t0": 126.965,
+   "text": "Probabilities always sit between zero and one. Zero means it never happens. One means it always happens. Zero point five is a fair coin: heads half the time. And all the possible outcomes add up to one. Spam is zero point two, normal is zero point eight. Together, one. That gives us a handy rule. The chance that something does not happen is one minus the chance that it does. Not spam: one minus zero point two, which is zero point eight."
+  },
+  {
+   "id": "video:tree",
+   "kind": "video",
+   "title": "Video, A frequency tree (2:39)",
+   "t0": 159.125,
+   "text": "Now, evidence. Spam emails love certain words. Let's look for the word winner. We'll draw a frequency tree. At the top, all one hundred emails. They split into twenty spam and eighty normal. Of the twenty spam emails, twelve contain the word winner. The other eight don't. Of the eighty normal emails, only four contain winner. Seventy six don't. Every email sits at the end of exactly one branch. Twelve, eight, four and seventy six. They add back up to one hundred."
+  },
+  {
+   "id": "video:given",
+   "kind": "video",
+   "title": "Video, Conditional probability (3:13)",
+   "t0": 193.047,
+   "text": "Here's a new kind of question. If an email is spam, what's the chance it contains winner? The word if changes everything. We only look at the spam branch: twenty emails. Twelve of them have the word. Twelve out of twenty is sixty percent. That's called a conditional probability: a probability given that something is already known. We write it like this, and we read the bar as given. The probability of winner, given spam."
+  },
+  {
+   "id": "video:reverse",
+   "kind": "video",
+   "title": "Video, Given what? (3:41)",
+   "t0": 221.133,
+   "text": "Now turn the question around. An email contains winner. What's the chance it's spam? This time, we look at every email that contains winner. Twelve spam, and four normal. Sixteen altogether. Twelve out of sixteen is seventy five percent. Notice: sixty percent one way, seventy five percent the other. Same table, different question, different answer. Here's an everyday version. Most professional basketball players are tall. But most tall people are not basketball players. So always ask: given what? Mixing up the two directions is one of the most common mistakes people make with probability."
+  },
+  {
+   "id": "video:bayes",
+   "kind": "video",
+   "title": "Video, Bayes' rule (4:21)",
+   "t0": 261.871,
+   "text": "What we just did has a famous name: Bayes' rule. It's how you update a belief when new evidence arrives. Before we looked at the words, our best guess for any email was twenty percent spam. That's called the prior: the belief before the evidence. Then we saw the word winner, and the chance jumped to seventy five percent. That's the posterior: the belief after the evidence. Evidence can also lower a belief. An email without winner? Eight spam out of eighty four such emails. That's only about one in ten. The rule was named after Thomas Bayes, an English minister who studied chance in the seventeen hundreds. You've just used it, by counting."
+  },
+  {
+   "id": "video:formula",
+   "kind": "video",
+   "title": "Video, Bayes' rule as a formula (5:03)",
+   "t0": 303.133,
+   "text": "Here's the same rule as a formula, now that you know what it means. The chance of spam, given the word, equals the chance of the word in spam, times the chance of spam before, divided by the chance of the word overall. Zero point six, times zero point two, is zero point one two. The word appears in sixteen of one hundred emails, so zero point one six overall. Zero point one two divided by zero point one six is zero point seven five. Exactly what we counted. The formula and the tree always agree. When in doubt, imagine a hundred, or ten thousand, cases, and count."
+  },
+  {
+   "id": "video:naive",
+   "kind": "video",
+   "title": "Video, Naive Bayes (5:40)",
+   "t0": 340.651,
+   "text": "Real emails have many words. How does a spam filter combine them? With a method called naive Bayes. Add a second word: free. It's in ten of the twenty spam emails, so half of them. And in eight of the eighty normal emails, one in ten. A new email arrives containing both winner and free. Let's count how many emails like it we'd expect in each group. Spam: start with twenty. Sixty percent contain winner, that's twelve. Half of those contain free. That leaves six. Normal: start with eighty. Five percent contain winner, that's four. One in ten of those contain free. That's zero point four of an email. So six spam for every zero point four normal. Six out of six point four is about ninety four percent spam. Two words, much stronger evidence."
+  },
+  {
+   "id": "video:why_naive",
+   "kind": "video",
+   "title": "Video, Why 'naive'? (6:33)",
+   "t0": 393.075,
+   "text": "Why naive? Because we multiplied as if each word appeared independently of the others, within each group. That's not really true. Winner and free often travel together. But the shortcut works surprisingly well, and it's very fast. Researchers showed it could filter junk mail back in nineteen ninety eight, and spam filters built on this idea spread soon after. And notice what training means here. The filter simply counts words in labelled emails. That's why good labels matter so much. At the end, it compares the probability with a threshold. Above it, the email goes to junk. You met thresholds in module one."
+  },
+  {
+   "id": "video:trap",
+   "kind": "video",
+   "title": "Video, The fraud alarm, counted (7:12)",
+   "t0": 432.425,
+   "text": "Now, back to the fraud alarm. Let's count. Imagine ten thousand payments. Fraud is rare: one percent. So one hundred are fraud, and nine thousand nine hundred are honest. The alarm catches ninety percent of the fraud. That's ninety flags. But no alarm is perfect. It also flags five percent of honest payments by mistake. Five percent of nine thousand nine hundred is four hundred and ninety five. So, five hundred and eighty five payments are flagged. Only ninety of them are fraud. Ninety out of five hundred and eighty five is about fifteen percent."
+  },
+  {
+   "id": "video:base",
+   "kind": "video",
+   "title": "Video, The base-rate trap (7:48)",
+   "t0": 468.506,
+   "text": "That's the base-rate trap. The base rate is how common something is to begin with. When something is rare, the honest group is huge. A small mistake rate on a huge group makes a lot of false alarms. In module one, you met this number under another name: precision. The share of flags that are right. What helps? A better alarm. With one percent false alarms instead of five, only ninety nine honest payments are flagged, and the share of real fraud rises to about forty eight percent. And a second check, like the bank sending you a text to confirm. Any test for something rare behaves the same way, so always ask: how common is it to begin with?"
+  },
+  {
+   "id": "video:ai",
+   "kind": "video",
+   "title": "Video, AI probabilities (8:28)",
+   "t0": 508.881,
+   "text": "One last idea. Many AI systems give you a probability. This photo is ninety percent likely to be a cat. Ninety percent is not certain. If the system is honest about its chances, then of all the times it says ninety percent, it's wrong about one time in ten. When a system's stated chances match how often it's right, we call it well calibrated. Many systems aren't, and some are far too confident. So treat an AI's probability as evidence to weigh, not as a promise."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:00)",
+   "t0": 540.652,
+   "text": "Let's clear up three myths. Myth one: the chance of A given B is the same as the chance of B given A. Not so. Sixty percent and seventy five percent, from the same table. Myth two: if an alarm catches ninety percent of cases, a flag is ninety percent likely to be right. Not when the thing is rare. It was fifteen percent. Myth three: ninety percent means certain. It means wrong about one time in ten. And a small chance is not zero."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:32)",
+   "t0": 572.696,
+   "text": "Your turn. Pause whenever you need more time. Question one. Forty photos, and ten of them show cats. You pick one at random. What's the probability it shows a cat? And that it doesn't? Ten out of forty is a quarter, zero point two five. Not a cat: one minus that, zero point seven five. Question two. Of thirty spam emails, six contain the word prize. Of seventy normal emails, seven contain it. What's the probability of prize, given spam? Six out of thirty: twenty percent. Question three. Same emails. An email contains prize. What's the probability it's spam? Six spam and seven normal contain prize. Thirteen altogether. Six out of thirteen is about forty six percent. Question four. A scanner checks one thousand parcels. Ten are damaged, and it flags all ten. It also wrongly flags forty good ones. A parcel is flagged. What's the chance it's damaged? Fifty parcels are flagged, and ten are damaged. Ten out of fifty is twenty percent. Question five. A chatbot says it's eighty percent sure of an answer. If it's well calibrated, what should you expect? About one in five answers like that are wrong. So check the important ones."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:24)",
+   "t0": 684.059,
+   "text": "Let's recap. A probability is a fraction of cases, from zero to one. Not happening is one minus happening. A conditional probability looks only at one group. Always ask: given what? Bayes' rule updates a prior belief into a posterior one, when evidence arrives. Counting a frequency tree does the same job. Naive Bayes combines words by multiplying, as if they were independent. It's simple, fast, and powers classic spam filters. And for rare events, mind the base rate: most alarms can be false, even from a good alarm."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:02)",
+   "t0": 722.067,
+   "text": "Well done. You can now reason about chance and evidence, the way a spam filter does, and spot the trap that fools almost everyone. Next in AI Foundations for Everyone: a hands-on lab. You'll build a simple spam classifier in a spreadsheet, with no programming. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. A probability is a fraction of cases",
+   "text": "A probability says how often something happens among many similar cases. A 70% chance of rain means that on about 7 of every 10 days like today, it rains. From counts: probability = cases with the outcome / all cases. Of 100 labelled emails, 20 are spam, so P(spam) = 20 / 100 = 0.2 = 20%. Probabilities run from 0 (never) to 1 (always); 0.5 is a fair coin. The probabilities of all the possible outcomes add up to 1: spam 0.2 + normal 0.8 = 1. So P(not A) = 1 - P(A): P(not spam) = 1 - 0.2 = 0.8. AI systems output probabilities all the time: a chatbot's next-word list (Module 1), a spam filter's spam score, an image system's 'cat, 90%'."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Frequency trees and conditional probability",
+   "text": "A frequency tree splits a group step by step. 100 emails -> 20 spam and 80 normal; spam -> 12 containing 'winner' and 8 without; normal -> 4 with and 76 without. The four ends add back up to 100. A conditional probability looks at one group only. P(winner | spam), read 'the probability of winner given spam', uses only the 20 spam emails: 12 / 20 = 60%. Turned around, P(spam | winner) uses only the 16 emails that contain the word: 12 / 16 = 75%. Same table, different question, different answer. Most professional basketball players are tall, but most tall people are not basketball players: always ask 'given what?'."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Bayes' rule: updating a belief",
+   "text": "The prior is the belief before the evidence (P(spam) = 20%); the posterior is the belief after it (P(spam | winner) = 75%). Evidence can also lower a belief: with no 'winner', P(spam) = 8 / 84 = 9.5%, about one in ten. As a formula: P(spam | winner) = P(winner | spam) x P(spam) / P(winner) = 0.6 x 0.2 / 0.16 = 0.75. The tree and the formula always agree; when in doubt, imagine 100 or 10,000 cases and count (natural frequencies, Gigerenzer and Hoffrage, 1995). The rule is named after Thomas Bayes (about 1701-1761), an English Presbyterian minister whose essay on chance was published after his death, in 1763."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Naive Bayes: a spam filter by counting",
+   "text": "Two words: 'winner' (spam 60%, normal 5%) and 'free' (spam 50%, normal 10%). For an email containing both, the expected number of such emails is 20 x 0.6 x 0.5 = 6 among spam and 80 x 0.05 x 0.1 = 0.4 among normal emails, so P(spam | both) = 6 / 6.4 = 93.8%. 'Naive' means the filter multiplies as if words appeared independently within each group. They don't (winner and free travel together), yet the method works well and is very fast. Training is counting words in labelled emails, so label quality matters; a threshold then decides inbox or junk (Module 1). Naive Bayes filtering of junk e-mail was described by Sahami, Dumais, Heckerman and Horvitz (1998); it remains a standard first text classifier (Jurafsky and Martin, Speech and Language Processing)."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. The base-rate trap and calibration",
+   "text": "10,000 payments, 1% fraud = 100; the alarm catches 90% = 90 and wrongly flags 5% of 9,900 honest payments = 495. Flagged: 585; fraud among them 90 / 585 = 15.4%. This share is Module 1's precision. The base rate (how common the thing is to begin with) drives the result: a small error rate on a huge honest group makes many false alarms. With 1% false alarms: 90 / 189 = 47.6%. A second, independent check helps (the bank's text message). Any screening test for something rare behaves the same way. A system is well calibrated when its stated chances match how often it is right: of all answers given '90%', about 1 in 10 should be wrong. Many systems are over-confident; treat a probability as evidence, not a promise."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, 'And', 'or' and independence",
+   "text": "P(spam and winner) = 12 / 100 = 0.12. P(spam or winner) counts every email that is spam, contains winner, or both, once: (20 + 16 - 12) / 100 = 0.24. We subtract the 12 so they are not counted twice. Two things are independent when knowing one doesn't change the chance of the other. Here P(winner) = 0.16 but P(winner | spam) = 0.6: knowing 'spam' changes the chance a lot, so the word and spam are strongly linked. That link is exactly what makes the word useful evidence."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Bayes' rule with odds: multiply by the evidence",
+   "text": "Odds compare 'yes' to 'no'. Prior odds of spam = 20 : 80 = 1 : 4. The likelihood ratio of a word = P(word | spam) / P(word | normal). Winner: 0.6 / 0.05 = 12. Free: 0.5 / 0.1 = 5. Posterior odds = prior odds x likelihood ratio. After 'winner': 1/4 x 12 = 3 : 1, i.e. 3 / (3 + 1) = 75%. After 'free' too (naive): 3 x 5 = 15 : 1 = 93.8%, the same answer as the counting in the video."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Words that are missing, and zero counts",
+   "text": "Suppose the word 'meeting' appears in 0 of 20 spam and 16 of 80 normal emails. Raw counting gives P(meeting | spam) = 0, so one occurrence would make spam impossible, however many spam words the email has. Add-one (Laplace) smoothing pretends we saw each outcome once more: P(meeting | spam) = (0 + 1) / (20 + 2) = 0.045; P(meeting | normal) = (16 + 1) / (80 + 2) = 0.207. Small, but never zero. Real naive Bayes filters also use the words that are absent (the Bernoulli version) or how often each word appears (the multinomial version); the video counted only the two words present (SIMPLIFIED)."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Why real filters add logarithms",
+   "text": "An email of 200 words means multiplying 200 small probabilities. 0.1 multiplied 200 times is 10 to the power -200, far too small for ordinary computer numbers (it rounds to zero). Taking logarithms turns multiplication into addition: log(a x b) = log a + log b. Filters add the logs of the word probabilities for each class and compare the totals; the class with the larger total wins. The ranking is the same, without the tiny numbers."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Checking twice: why a second test helps",
+   "text": "Take the 585 flagged payments and run an independent second check of the same quality (90% catch, 5% false alarms). Expected flags: 90 x 0.9 = 81 fraud and 495 x 0.05 = 24.75 honest. Fraud among payments flagged twice: 81 / 105.75 = 77%. The first flag raised the base rate from 1% to about 15%; the second check starts from that higher prior. This is why a positive screening result is usually followed by a different, more specific test (assuming the two checks make independent mistakes)."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Prior, likelihood, posterior: the vocabulary",
+   "text": "Prior P(H): belief in a hypothesis before the evidence. Likelihood P(E | H): how probable the evidence is if the hypothesis is true. Evidence P(E): how probable the evidence is overall. Posterior P(H | E): belief after the evidence. Bayes' rule: posterior = likelihood x prior / evidence. These words reappear across the course: in Module 3 (learning methods) and Module 4 (reasoning under uncertainty)."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a frequency tree and both conditional probabilities",
+   "text": "Problem: Of 100 emails, 20 are spam; 'winner' appears in 12 spam and 4 normal emails. Find P(winner | spam) and P(spam | winner). Solution: Tree: 100 -> 20 spam (12 with, 8 without) and 80 normal (4 with, 76 without). P(winner | spam): spam branch only, 12 / 20 = 60%. P(spam | winner): emails with the word, 12 + 4 = 16; 12 / 16 = 75%. Different questions, different answers."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: Bayes' rule as a formula",
+   "text": "Problem: Check the counted answer with P(spam | winner) = P(winner | spam) x P(spam) / P(winner). Solution: P(winner | spam) = 0.6; P(spam) = 0.2; product 0.12. P(winner) = 16 / 100 = 0.16. 0.12 / 0.16 = 0.75, matching the tree."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: naive Bayes with two words",
+   "text": "Problem: An email contains 'winner' and 'free'. Use the counts to estimate P(spam). Solution: Spam: 20 x 0.6 = 12; x 0.5 = 6. Normal: 80 x 0.05 = 4; x 0.1 = 0.4. P(spam) = 6 / (6 + 0.4) = 93.8%, about 94%. Assumption: the words are independent within each group (naive)."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: the base-rate trap",
+   "text": "Problem: An alarm catches 90% of fraud and wrongly flags 5% of honest payments; 1% of payments are fraud. A payment is flagged: what is the chance it is fraud? Solution: Imagine 10,000 payments: 100 fraud, 9,900 honest. True flags 90; false flags 5% x 9,900 = 495; total 585. 90 / 585 = 15.4%. With 1% false alarms: 90 / 189 = 47.6%. Lesson: the base rate matters as much as the alarm's quality."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "P(A given B) equals P(B given A)"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a '90% accurate' alarm means a flag is 90% likely to be right"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a 90% probability means certain (or a 10% event won't happen). Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does a probability actually mean?",
+   "text": "It's a fraction of cases. A 70% chance of rain means that on about seven out of every ten days like today, it rains. From counts, you divide the cases with the outcome by all the cases: in the lesson, 20 of 100 labelled emails were spam, so the probability that a randomly picked email is spam is 20 of 100 = 0.2, or 20%. Probabilities run from 0 (never) to 1 (always), and all the outcomes add up to 1."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What's the 'not' rule?",
+   "text": "The chance that something does not happen is one minus the chance that it does. It works because all the possible outcomes add up to 1. In the lesson, P(spam) was 0.2, so P(not spam) = 1 - 0.2 = 0.8, which is exactly the 80 normal emails out of 100. It's handy whenever counting the 'not' cases directly would be harder than counting the cases that do happen."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is a conditional probability?",
+   "text": "It's a probability worked out inside one group only, the group we already know about. The bar in P(winner | spam) is read 'given'. To find it, ignore the normal emails and look only at the spam ones: 12 of the 20 spam emails contained 'winner', so P(winner | spam) = 12 of the 20 = 60%. Inside the normal group it's very different: only 4 of the 80 contained the word, 5%. The word 'given' (or 'if') tells you which group to divide by."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why are 60% and 75% different if they come from the same table?",
+   "text": "Because they answer different questions, so they divide by different groups. P(winner | spam) looks at 12 of the 20 spam emails: 60%. P(spam | winner) looks at all 16 emails that contain the word, 12 spam plus 4 normal, and asks how many are spam: 12 out of 16 = 75%. Mixing the two up is a very common mistake. Most basketball players are tall, but most tall people aren't basketball players."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What are the prior and the posterior?",
+   "text": "The prior is your belief before you see the evidence; the posterior is your belief after. In the lesson, before reading any words, the best guess was 20% spam, the prior. After seeing the word 'winner' it rose to 75%, the posterior. Evidence can also lower a belief: an email without 'winner' had only 8 spam out of 84 such emails, about one in ten. Bayes' rule is simply the method for this update."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How does the Bayes formula give the same answer as counting?",
+   "text": "The formula is P(spam | winner) = P(winner | spam) x P(spam) / P(winner). Putting in the lesson's numbers: 0.6 x 0.2 = 0.12, and the word appears in 16 of 100 emails, so P(winner) = 0.16. Then 0.12 / 0.16 = 0.75, exactly the 12 out of 16 we counted. The formula is a shortcut for the counting. If you're ever unsure, imagine 100 or 10,000 cases and count them on a tree."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How does a naive Bayes spam filter combine two words?",
+   "text": "It counts how many emails like the new one you'd expect in each group. Spam: start with 20, 60% contain 'winner' (12), half of those contain 'free', leaving 6. Normal: start with 80, 5% contain 'winner' (4), one in ten of those contain 'free', so 0.4. That's 6 spam for every 0.4 normal, so 6 out of 6.4, about 94% spam. Two words together give much stronger evidence than one."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Why is it called 'naive'?",
+   "text": "Because it multiplies the word evidence as if each word appeared independently of the others within each group, and that isn't really true: 'winner' and 'free' often appear together. The assumption is naive, but the method still works surprisingly well, needs only counting, and is very fast. In the lesson it turned 6 and 0.4 expected emails into about 94% spam. Training is just counting words in labelled emails, so good labels matter."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why was the fraud alarm right only about 15% of the time?",
+   "text": "Because fraud is rare. Imagine 10,000 payments with 1% fraud: 100 fraud and 9,900 honest. The alarm catches 90% of the fraud, 90 flags. But it also wrongly flags 5% of the honest payments, which is 495. So 585 payments are flagged, and only 90 of them are fraud: 90 out of 585, about 15%. A small mistake rate on a huge honest group makes lots of false alarms."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How can the alarm get better?",
+   "text": "Two ways from the lesson. First, a better alarm with fewer false alarms: with 1% false alarms instead of 5%, only 99 honest payments are flagged, so 90 out of 189 flags are fraud, about 48%. Second, a second check, like the bank texting you to confirm. Module 1 called the share of flags that are right 'precision'. It always depends on the base rate: how common the problem is to begin with."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "If an AI says it's 90% sure, can I trust it?",
+   "text": "Treat it as evidence, not a promise. If the system is well calibrated, then of all the times it says 90%, it's wrong about one in ten. So for anything important you should still check. And many systems aren't well calibrated: some are far too confident, saying 90% when they're right much less often. A small chance of being wrong is never zero."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A probability of 0 means: (a) the event always happens (b) the event never happens (c) the event happens half the time",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the probabilities of all the possible outcomes of a situation add up to 1.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A bag of 12 sweets has 3 red ones. You take one without looking. What is P(red), as a fraction, a decimal and a percentage?",
+   "answer": "3/12 = 0.25 = 25%",
+   "steps": [
+    "count / total"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The chance of rain tomorrow is 0.3. What is the chance of no rain?",
+   "answer": "1 - 0.3 = 0.7",
+   "steps": [
+    "'not' rule"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A forecast says '70% chance of rain' and it stays dry. Was the forecast wrong? Explain.",
+   "answer": "Not necessarily: 70% means rain on about 7 of 10 such days, so about 3 in 10 stay dry. A forecast is judged over many days (calibration).",
+   "steps": [
+    "meaning as a fraction of cases (2); over many days / calibration (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A chatbot's next-word list says: mat 0.4, floor 0.3, sofa 0.2, roof 0.2. What is wrong with this list?",
+   "answer": "The probabilities add up to 1.1; the probabilities of all possible outcomes must add up to exactly 1 (Module 1's list was mat 0.4, floor 0.3, sofa 0.2, roof 0.1).",
+   "steps": [
+    "sum computed (2); rule stated (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend what a probability is, using an everyday example and an AI example, and say what 0, 0.5 and 1 mean.",
+   "answer": "Model: a probability is the fraction of cases with the outcome among many similar cases; 0 never, 0.5 half the time (fair coin), 1 always; all outcomes add to 1; example rain 70% = 7 of 10 days; AI example spam score or next-word list; probabilities are about many cases, not a promise for one.",
+   "steps": [
+    "Definition as fraction of cases (2); scale 0 / 0.5 / 1 (2); everyday example (1); AI example (1); 'adds to 1' or 'not' rule (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In P(A | B), the bar '|' is read as: (a) 'or' (b) 'given' (c) 'minus'",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Of 50 spam emails, 15 contain 'offer'; of 150 normal emails, 5 contain it. Find P(offer | spam).",
+   "answer": "15/50 = 30%",
+   "steps": [
+    "spam group only"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Same emails as Q09. Find P(spam | offer).",
+   "answer": "15/(15 + 5) = 15/20 = 75%",
+   "steps": [
+    "all emails with the word",
+    "spam among them"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: P(spam | winner) and P(winner | spam) are always equal.",
+   "answer": "False (in the lesson 75% and 60%)",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Draw (or describe) a frequency tree for Q09 and use it to explain why the two answers differ.",
+   "answer": "200 emails -> 50 spam (15 offer, 35 not) and 150 normal (5 offer, 145 not). P(offer | spam) divides by the 50 spam; P(spam | offer) divides by the 20 emails with the word. Different groups, different denominators.",
+   "steps": [
+    "tree correct (2); explanation of denominators (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A news story says: 'Most people in hospital after cycling accidents were not wearing a helmet, so helmets don't matter much.' Which conditional probability is the story using, and which would you need instead?",
+   "answer": "It uses P(no helmet | hurt); to judge helmets you need to compare P(hurt | no helmet) with P(hurt | helmet), which also depends on how many cyclists wear helmets (the base rate).",
+   "steps": [
+    "identifies direction (2); what is needed (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain why confusing the two directions of a conditional probability can lead to bad decisions, with one example from AI or daily life.",
+   "answer": "Model: P(A | B) looks only at group B; reversing changes the group and the denominator; example winner 60% vs 75%, or tall/basketball; consequence e.g. trusting an alarm because it catches most cases; remedy: ask 'given what?' and draw a frequency tree.",
+   "steps": [
+    "Definition (2); correct example with numbers (2); consequence (2); remedy (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In Bayes' rule, the 'prior' is: (a) the belief after seeing the evidence (b) the belief before seeing the evidence (c) the evidence itself",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: evidence can lower a probability as well as raise it.",
+   "answer": "True (no 'winner': spam falls from 20% to about 10%)",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Use the formula: P(word | spam) = 0.3, P(spam) = 0.25, P(word) = 0.1. Find P(spam | word).",
+   "answer": "0.3 x 0.25 / 0.1 = 0.75",
+   "steps": [
+    "multiply",
+    "divide"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "With the lesson's 20 spam and 80 normal emails, the word 'urgent' appears in 80% of spam and 25% of normal emails. Estimate P(spam | urgent) by counting.",
+   "answer": "spam 20 x 0.8 = 16; normal 80 x 0.25 = 20; 16/36 = 44%",
+   "steps": [
+    "expected counts (2); division (2)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is naive Bayes called 'naive', and why is it still useful?",
+   "answer": "It assumes words appear independently within each class, which is false (words travel together); it is still useful because it is simple, fast, needs little data and often classifies well.",
+   "steps": [
+    "assumption (2); why useful (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "scenario",
+   "question": "A spam filter was trained on emails whose spam labels were often wrong. How would this affect naive Bayes, and why?",
+   "answer": "Training is counting words in labelled emails; wrong labels give wrong counts, so the word probabilities and every posterior are wrong (garbage in, garbage out).",
+   "steps": [
+    "training = counting (2); effect (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain step by step how a naive Bayes spam filter decides about a new email containing two words, using the lesson's numbers.",
+   "answer": "Model: counts from labelled emails give P(word | class) (winner 60% / 5%, free 50% / 10%); start from class sizes 20 / 80; multiply (naive independence) -> 6 vs 0.4; normalise -> about 94%; compare with a threshold; caveats: independence false, zero counts need smoothing.",
+   "steps": [
+    "Counting / training (2); multiplication with numbers (2); normalising and threshold (2); naive assumption stated (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "The 'base rate' of fraud is: (a) how often the alarm is right (b) how common fraud is to begin with (c) the alarm's threshold",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "1,000 people are screened for a rare condition with base rate 2%. The test catches 95% of cases and wrongly flags 10% of others. How many true and false positives? What share of positives are real?",
+   "answer": "20 have it; 19 true positives; 980 do not; 98 false positives; 19/(19 + 98) = 16%",
+   "steps": [
+    "counts (2); share (2)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: if an alarm catches 90% of fraud, then 90% of its flags are fraud.",
+   "answer": "False (in the lesson only 15.4% were)",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do alarms for rare events produce so many false alarms, even when the alarm is good?",
+   "answer": "The honest (negative) group is huge, so even a small false-alarm rate produces many false flags, which can outnumber the few true cases.",
+   "steps": [
+    "huge negative group (2); small rate x big group (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A bank wants more of its fraud flags to be real. Suggest two changes and show the effect of one with the lesson's numbers.",
+   "answer": "Reduce false alarms (5% -> 1%: 15.4% -> 47.6%); add a second independent check (text message); only flag higher-risk payments (raises the base rate).",
+   "steps": [
+    "two changes (2); numbers for one (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "An image system says 'cat, 90%' for 200 photos. If it is well calibrated, about how many of these are not cats? Why should you still check important ones?",
+   "answer": "About 20; 90% is a chance, not a promise, and many systems are over-confident (not well calibrated).",
+   "steps": [
+    "number (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain the base-rate trap to a manager who wants to buy a '95% accurate' AI alarm for a rare problem, and say what questions to ask the seller.",
+   "answer": "Model: accuracy can hide low precision for rare events; base rate sets how many true cases exist; illustrate with 10,000 cases and counts; ask: how common is the problem here, catch rate and false-alarm rate separately, precision on data like ours, calibration, cost of each error, plan for a second check.",
+   "steps": [
+    "Trap explained (2); numerical illustration (2); questions to ask (2); link to precision or calibration (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does a probability actually mean?",
+   "a": "It's a fraction of cases. A 70% chance of rain means that on about seven out of every ten days like today, it rains. From counts, you divide the cases with the outcome by all the cases: in the lesson, 20 of 100 labelled emails were spam, so the probability that a randomly picked email is spam is 20 of 100 = 0.2, or 20%. Probabilities run from 0 (never) to 1 (always), and all the outcomes add up to 1."
+  },
+  {
+   "q": "What's the 'not' rule?",
+   "a": "The chance that something does not happen is one minus the chance that it does. It works because all the possible outcomes add up to 1. In the lesson, P(spam) was 0.2, so P(not spam) = 1 - 0.2 = 0.8, which is exactly the 80 normal emails out of 100. It's handy whenever counting the 'not' cases directly would be harder than counting the cases that do happen."
+  },
+  {
+   "q": "What is a conditional probability?",
+   "a": "It's a probability worked out inside one group only, the group we already know about. The bar in P(winner | spam) is read 'given'. To find it, ignore the normal emails and look only at the spam ones: 12 of the 20 spam emails contained 'winner', so P(winner | spam) = 12 of the 20 = 60%. Inside the normal group it's very different: only 4 of the 80 contained the word, 5%. The word 'given' (or 'if') tells you which group to divide by."
+  },
+  {
+   "q": "Why are 60% and 75% different if they come from the same table?",
+   "a": "Because they answer different questions, so they divide by different groups. P(winner | spam) looks at 12 of the 20 spam emails: 60%. P(spam | winner) looks at all 16 emails that contain the word, 12 spam plus 4 normal, and asks how many are spam: 12 out of 16 = 75%. Mixing the two up is a very common mistake. Most basketball players are tall, but most tall people aren't basketball players."
+  },
+  {
+   "q": "What are the prior and the posterior?",
+   "a": "The prior is your belief before you see the evidence; the posterior is your belief after. In the lesson, before reading any words, the best guess was 20% spam, the prior. After seeing the word 'winner' it rose to 75%, the posterior. Evidence can also lower a belief: an email without 'winner' had only 8 spam out of 84 such emails, about one in ten. Bayes' rule is simply the method for this update."
+  },
+  {
+   "q": "How does the Bayes formula give the same answer as counting?",
+   "a": "The formula is P(spam | winner) = P(winner | spam) x P(spam) / P(winner). Putting in the lesson's numbers: 0.6 x 0.2 = 0.12, and the word appears in 16 of 100 emails, so P(winner) = 0.16. Then 0.12 / 0.16 = 0.75, exactly the 12 out of 16 we counted. The formula is a shortcut for the counting. If you're ever unsure, imagine 100 or 10,000 cases and count them on a tree."
+  },
+  {
+   "q": "How does a naive Bayes spam filter combine two words?",
+   "a": "It counts how many emails like the new one you'd expect in each group. Spam: start with 20, 60% contain 'winner' (12), half of those contain 'free', leaving 6. Normal: start with 80, 5% contain 'winner' (4), one in ten of those contain 'free', so 0.4. That's 6 spam for every 0.4 normal, so 6 out of 6.4, about 94% spam. Two words together give much stronger evidence than one."
+  },
+  {
+   "q": "Why is it called 'naive'?",
+   "a": "Because it multiplies the word evidence as if each word appeared independently of the others within each group, and that isn't really true: 'winner' and 'free' often appear together. The assumption is naive, but the method still works surprisingly well, needs only counting, and is very fast. In the lesson it turned 6 and 0.4 expected emails into about 94% spam. Training is just counting words in labelled emails, so good labels matter."
+  },
+  {
+   "q": "Why was the fraud alarm right only about 15% of the time?",
+   "a": "Because fraud is rare. Imagine 10,000 payments with 1% fraud: 100 fraud and 9,900 honest. The alarm catches 90% of the fraud, 90 flags. But it also wrongly flags 5% of the honest payments, which is 495. So 585 payments are flagged, and only 90 of them are fraud: 90 out of 585, about 15%. A small mistake rate on a huge honest group makes lots of false alarms."
+  },
+  {
+   "q": "How can the alarm get better?",
+   "a": "Two ways from the lesson. First, a better alarm with fewer false alarms: with 1% false alarms instead of 5%, only 99 honest payments are flagged, so 90 out of 189 flags are fraud, about 48%. Second, a second check, like the bank texting you to confirm. Module 1 called the share of flags that are right 'precision'. It always depends on the base rate: how common the problem is to begin with."
+  },
+  {
+   "q": "If an AI says it's 90% sure, can I trust it?",
+   "a": "Treat it as evidence, not a promise. If the system is well calibrated, then of all the times it says 90%, it's wrong about one in ten. So for anything important you should still check. And many systems aren't well calibrated: some are far too confident, saying 90% when they're right much less often. A small chance of being wrong is never zero."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Chance and Evidence: Probability and Bayes' Rule for AI. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
