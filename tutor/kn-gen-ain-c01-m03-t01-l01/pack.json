@@ -1,0 +1,1381 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T15:28:09",
+ "code": "KN-GEN-AIN-C01-M03-T01-L01",
+ "title": "Nearest Neighbours: Learning by Similarity",
+ "video_title": "Nearest Neighbours Explained: How AI Learns by Similarity | AI for Beginners, Module 3",
+ "summary": "How does a shop know what else you might buy, when nobody wrote a rule for your taste? Meet the simplest machine learning method: nearest neighbours. Using a made-up diary of 13 films scored for action and laughs, you'll measure distance on a chart with Pythagoras (4 across and 3 up is 5), see why one odd film fools k = 1 but not k = 5 (4 votes to 1), choose k with validation films (4, 6, 6 and 4 out of 6 for k = 1, 3, 5, 7), learn why features must be scaled (minutes drown out action scores), predict a number by averaging neighbours, and see where the method is used, from recommendations to search by example, and its limits.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, percentages and a square root on a calculator)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how a nearest-neighbour model makes a prediction (store labelled examples; find the k most similar; vote for a label or average for a number) and how it differs from a model trained with a loop."
+  },
+  {
+   "id": "O2",
+   "text": "Measure the straight-line distance between two examples described by two (or more) features, and rank stored examples from nearest to furthest."
+  },
+  {
+   "id": "O3",
+   "text": "Choose the number of neighbours k with validation data, and explain what goes wrong when k is too small (overfitting to odd examples) or too large (everyone gets the most common label)."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why features must be put on the same scale before measuring distance, and describe where nearest neighbours is used (recommendations, search by example, filling gaps, spotting the unusual) and its limits."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T01-L01 (examples as rows of features with a label); M02-T02-L02 (units, missing values); M02-T03-L01 (scatter plots, averages); M01-T02-L01 (training, validation and test data; overfitting; the lazy model). Arithmetic: squares, square roots on a calculator, averages.",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T02-L01 \"Drawing the Best Line: Linear Regression\". Blueprint note (objective CO4): distance on a 2-feature chart; k = 1 vs k = 5; scaling features; recommendation-style uses. Running example (ILLUSTRATIVE): Ada's film diary, 13 films she has seen, each scored 0-10 for action and for laughs, labelled liked (7) or didn't like (6); one 'odd' film (an action film she disliked) sits inside the liked region. New film at (action 6, laughs 3). Straight-line distance by Pythagoras (4 across, 3 up -> 5); sorted distances; k = 1 says 'won't like' (the odd film, distance 1), k = 3 and k = 5 say 'will like' (2 of 3, 4 of 5). Decision maps for k = 1 and k = 5 (an island around the odd film). Choosing k on 6 validation films (k = 1: 4 of 6, fooled twice by the odd film; k = 3: 6; k = 5: 6; k = 7: 4); k = every film (13) = the lazy model (always 'liked').",
+ "misconceptions": [
+  "nearest neighbours 'learns rules' during training",
+  "more neighbours is always better",
+  "the computer knows which features matter (it treats every number equally, whatever its units). Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson. Section 19.7 (nonparametric models: nearest-neighbour models, choosing k, distance measures and normalisation, the curse of dimensionality, approximate search). https://aima.cs.berkeley.edu/\n- Fix, E. and Hodges, J. L. (1951). Discriminatory Analysis. Nonparametric Discrimination: Consistency Properties. Technical Report 4, Project 21-49-004, USAF School of Aviation Medicine, Randolph Field, Texas. Reprinted in International Statistical Review 57(3), 238-247 (1989). https://apps.dtic.mil/sti/pdfs/ADA800276.pdf (origin of the nearest-neighbour rule; history in the notes only).\n- Cover, T. M. and Hart, P. E. (1967). Nearest Neighbor Pattern Classification. IEEE Transactions on Information Theory 13(1), 21-27. https://doi.org/10.1109/TIT.1967.1053964 (the 1-nearest-neighbour error is at most twice the best possible error, with unlimited data; notes only).\n- Linden, G., Smith, B. and York, J. (2003). Amazon.com Recommendations: Item-to-Item Collaborative Filtering. IEEE Internet Computing 7(1), 76-80. https://doi.org/10.1109/MIC.2003.1167344 (items bought by the same customers are treated as similar; used in the 'uses' scene).\n- scikit-learn developers. User Guide: 1.6 Nearest Neighbors; 7.3 Preprocessing data (scaling features). https://scikit-learn.org/stable/modules/neighbors.html\n- Google for Developers. Machine Learning Crash Course: Numerical data, normalisation. https://developers.google.com/machine-learning/crash-course\nIllustrative material (Ada's 13 films and 6 validation films, the scores, film lengths, flats and rents, the practice questions) was invented for teaching. No real person is depicted.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.1
+  },
+  {
+   "name": "hook",
+   "title": "Customers who bought this...",
+   "start": 9.1,
+   "end": 41.053
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 41.053,
+   "end": 61.907
+  },
+  {
+   "name": "idea",
+   "title": "The idea",
+   "start": 61.907,
+   "end": 93.112
+  },
+  {
+   "name": "chart",
+   "title": "Ada's film diary",
+   "start": 93.112,
+   "end": 141.031
+  },
+  {
+   "name": "distance",
+   "title": "Measuring distance",
+   "start": 141.031,
+   "end": 185.681
+  },
+  {
+   "name": "nearest",
+   "title": "The nearest neighbour",
+   "start": 185.681,
+   "end": 214.841
+  },
+  {
+   "name": "vote",
+   "title": "Letting neighbours vote",
+   "start": 214.841,
+   "end": 252.957
+  },
+  {
+   "name": "map",
+   "title": "Too few, too many",
+   "start": 252.957,
+   "end": 294.972
+  },
+  {
+   "name": "choosek",
+   "title": "Choosing k",
+   "start": 294.972,
+   "end": 337.717
+  },
+  {
+   "name": "scale",
+   "title": "Scaling features",
+   "start": 337.717,
+   "end": 392.653
+  },
+  {
+   "name": "numbers",
+   "title": "Predicting numbers",
+   "start": 392.653,
+   "end": 422.679
+  },
+  {
+   "name": "uses",
+   "title": "Where it's used",
+   "start": 422.679,
+   "end": 462.803
+  },
+  {
+   "name": "limits",
+   "title": "Limits",
+   "start": 462.803,
+   "end": 509.142
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 509.142,
+   "end": 538.783
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 538.783,
+   "end": 641.834
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 641.834,
+   "end": 675.823
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 675.823,
+   "end": 698.538
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.4,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: the simplest way a machine can learn. By remembering, and comparing."
+  },
+  {
+   "t0": 9.45,
+   "t1": 14.79,
+   "scene": "hook",
+   "text": "You've just bought a book online, and the shop says: customers who bought this also bought these."
+  },
+  {
+   "t0": 15.29,
+   "t1": 18.63,
+   "scene": "hook",
+   "text": "How does it know? Nobody wrote a rule for your taste."
+  },
+  {
+   "t0": 20.63,
+   "t1": 26.66,
+   "scene": "hook",
+   "text": "The idea is old and simple. Find things that are similar, and use what you already know about them."
+  },
+  {
+   "t0": 27.16,
+   "t1": 34.32,
+   "scene": "hook",
+   "text": "You do it every day. You'd ask the neighbours if a street is noisy at night. You'd trust a friend with the same taste in films."
+  },
+  {
+   "t0": 34.82,
+   "t1": 39.95,
+   "scene": "hook",
+   "text": "Today, a machine learns exactly that way. It's called nearest neighbours."
+  },
+  {
+   "t0": 41.4,
+   "t1": 43.78,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 44.28,
+   "t1": 47.17,
+   "scene": "objectives",
+   "text": "explain how a nearest-neighbour model makes a prediction;"
+  },
+  {
+   "t0": 47.67,
+   "t1": 50.39,
+   "scene": "objectives",
+   "text": "measure the distance between two examples on a chart;"
+  },
+  {
+   "t0": 50.89,
+   "t1": 54.69,
+   "scene": "objectives",
+   "text": "choose how many neighbours to ask, and what goes wrong if you get it wrong;"
+  },
+  {
+   "t0": 55.19,
+   "t1": 60.81,
+   "scene": "objectives",
+   "text": "and explain why features need the same scale, where this method is used, and its limits."
+  },
+  {
+   "t0": 62.26,
+   "t1": 69.82,
+   "scene": "idea",
+   "text": "Here's the whole idea in one sentence. To label something new, find the labelled examples most like it, and copy their answer."
+  },
+  {
+   "t0": 70.32,
+   "t1": 78.63,
+   "scene": "idea",
+   "text": "Notice what's missing. There are no rules. There's no training loop, like the one in module one. The model simply keeps every example."
+  },
+  {
+   "t0": 79.13,
+   "t1": 84.77,
+   "scene": "idea",
+   "text": "All the work happens later, when a new example arrives. That's why it's sometimes called a lazy learner."
+  },
+  {
+   "t0": 85.27,
+   "t1": 92.01,
+   "scene": "idea",
+   "text": "To make it work, we need two things: a way to measure how similar two examples are, and a rule for combining the answers."
+  },
+  {
+   "t0": 93.46,
+   "t1": 100.42,
+   "scene": "chart",
+   "text": "Meet Ada. She keeps a diary of the films she's seen, and whether she liked them. The films and scores are made up for teaching."
+  },
+  {
+   "t0": 100.92,
+   "t1": 106.58,
+   "scene": "chart",
+   "text": "For each film, she gives two scores from zero to ten: how much action it has, and how many laughs."
+  },
+  {
+   "t0": 107.08,
+   "t1": 114.69,
+   "scene": "chart",
+   "text": "So every film is just two numbers, its features, plus a label: liked, or didn't like. Just like the tables in module two."
+  },
+  {
+   "t0": 115.19,
+   "t1": 122.63,
+   "scene": "chart",
+   "text": "Let's draw them. Action goes across, laughs go up. Green dots are films she liked. Red dots are films she didn't."
+  },
+  {
+   "t0": 123.13,
+   "t1": 132.62,
+   "scene": "chart",
+   "text": "See the pattern? She mostly likes films with plenty of action. But look at this red dot. An action film she didn't like. Maybe it had a terrible ending."
+  },
+  {
+   "t0": 133.12,
+   "t1": 138.43,
+   "scene": "chart",
+   "text": "Now a new film comes out. Action six, laughs three. Will Ada like it?"
+  },
+  {
+   "t0": 141.38,
+   "t1": 148.4,
+   "scene": "distance",
+   "text": "First, we need to measure how close two films are. On a chart, close means a short straight line between the dots."
+  },
+  {
+   "t0": 148.9,
+   "t1": 153.61,
+   "scene": "distance",
+   "text": "Take the new film, and this film she didn't like, at action two, laughs six."
+  },
+  {
+   "t0": 154.11,
+   "t1": 158.89,
+   "scene": "distance",
+   "text": "Going across, the difference is four. Going up, the difference is three."
+  },
+  {
+   "t0": 159.39,
+   "t1": 169.35,
+   "scene": "distance",
+   "text": "The straight line is the long side of a right-angled triangle. Square both differences: sixteen and nine. Add them: twenty five. Take the square root: five."
+  },
+  {
+   "t0": 169.85,
+   "t1": 174.93,
+   "scene": "distance",
+   "text": "So the distance is five. That's Pythagoras' rule, the one you may remember from school."
+  },
+  {
+   "t0": 175.43,
+   "t1": 180.59,
+   "scene": "distance",
+   "text": "For the odd action film, it's easy. It's one step straight down. A distance of one."
+  },
+  {
+   "t0": 181.09,
+   "t1": 184.58,
+   "scene": "distance",
+   "text": "And a computer does this for every film in the diary, in a blink."
+  },
+  {
+   "t0": 186.03,
+   "t1": 190.01,
+   "scene": "nearest",
+   "text": "Here are all thirteen distances, sorted from nearest to furthest."
+  },
+  {
+   "t0": 190.51,
+   "t1": 195.77,
+   "scene": "nearest",
+   "text": "The very nearest film is the odd one, at a distance of one. And Ada didn't like it."
+  },
+  {
+   "t0": 196.27,
+   "t1": 201.38,
+   "scene": "nearest",
+   "text": "If we only ask the single nearest neighbour, the prediction is: Ada won't like the new film."
+  },
+  {
+   "t0": 201.88,
+   "t1": 209.07,
+   "scene": "nearest",
+   "text": "That's called one nearest neighbour, or k equals one. Here, k is simply how many neighbours we ask."
+  },
+  {
+   "t0": 209.57,
+   "t1": 213.74,
+   "scene": "nearest",
+   "text": "But is one film enough to go on? It's the film with the terrible ending."
+  },
+  {
+   "t0": 215.19,
+   "t1": 217.53,
+   "scene": "vote",
+   "text": "Let's ask more neighbours, and let them vote."
+  },
+  {
+   "t0": 218.03,
+   "t1": 224.76,
+   "scene": "vote",
+   "text": "With k equals three, the three nearest are the odd film, and two films she liked. Two votes to one: she'll like it."
+  },
+  {
+   "t0": 225.26,
+   "t1": 231.17,
+   "scene": "vote",
+   "text": "With k equals five, it's four liked, and one didn't like. Four votes to one: she'll like it."
+  },
+  {
+   "t0": 231.67,
+   "t1": 239.09,
+   "scene": "vote",
+   "text": "And you can see why. The new film sits among her favourite action films. One strange film shouldn't outvote all of them."
+  },
+  {
+   "t0": 239.59,
+   "t1": 246.13,
+   "scene": "vote",
+   "text": "With two labels, people usually pick an odd number for k, like three or five, so the vote can't end in a tie."
+  },
+  {
+   "t0": 246.63,
+   "t1": 251.86,
+   "scene": "vote",
+   "text": "And the answer comes with a reason you can show: she liked four of the five most similar films."
+  },
+  {
+   "t0": 253.31,
+   "t1": 257.48,
+   "scene": "map",
+   "text": "Let's colour the whole chart by what the model would predict for a film at each spot."
+  },
+  {
+   "t0": 257.98,
+   "t1": 266.49,
+   "scene": "map",
+   "text": "With k equals one, there's a little red island around the odd film. Any new film that lands there gets a no, even in the middle of the action films."
+  },
+  {
+   "t0": 266.99,
+   "t1": 273.32,
+   "scene": "map",
+   "text": "With k equals five, the island disappears. The border between yes and no is smoother."
+  },
+  {
+   "t0": 273.82,
+   "t1": 282.68,
+   "scene": "map",
+   "text": "If k is too small, the model follows every quirk in the data. That's overfitting, from module one. The model is memorising, not generalising."
+  },
+  {
+   "t0": 283.18,
+   "t1": 293.87,
+   "scene": "map",
+   "text": "But a k that's too big has the opposite problem. Ask all thirteen films, and seven of them are liked. So every new film gets a yes. That's the lazy model again."
+  },
+  {
+   "t0": 295.32,
+   "t1": 301.66,
+   "scene": "choosek",
+   "text": "So how do we choose k? Not by guessing. By testing, on films the model hasn't seen."
+  },
+  {
+   "t0": 302.16,
+   "t1": 309.09,
+   "scene": "choosek",
+   "text": "Ada watches six more films, and notes whether she liked them. We keep them out of the diary, and use them to test each k."
+  },
+  {
+   "t0": 309.59,
+   "t1": 321.06,
+   "scene": "choosek",
+   "text": "With k equals one, the model gets four of the six right. It's fooled twice by the odd film. With three, all six. With five, all six again. With seven, only four."
+  },
+  {
+   "t0": 321.56,
+   "t1": 327.65,
+   "scene": "choosek",
+   "text": "So for Ada's diary, three or five neighbours work best. Too few, or too many, and the score drops."
+  },
+  {
+   "t0": 328.15,
+   "t1": 336.62,
+   "scene": "choosek",
+   "text": "This is validation, just like in module one. Choose k with validation data, then check the final model once on the test data."
+  },
+  {
+   "t0": 338.07,
+   "t1": 341.45,
+   "scene": "scale",
+   "text": "Now a trap that catches many beginners. Units."
+  },
+  {
+   "t0": 341.95,
+   "t1": 348.22,
+   "scene": "scale",
+   "text": "Ada adds a new feature: the film's length, in minutes. Films run from about ninety to one hundred and eighty minutes."
+  },
+  {
+   "t0": 348.72,
+   "t1": 358.71,
+   "scene": "scale",
+   "text": "Two films. One has exactly the same action as the new film, and is ten minutes longer. The other has no action at all, and is just one minute longer."
+  },
+  {
+   "t0": 359.21,
+   "t1": 365.91,
+   "scene": "scale",
+   "text": "Which one is closer? The distance says the film with no action, because one minute is a smaller number than ten minutes."
+  },
+  {
+   "t0": 366.41,
+   "t1": 375.13,
+   "scene": "scale",
+   "text": "That's nonsense. The minutes are big numbers, so they drown out the action scores. The computer doesn't know what the numbers mean. It just measures."
+  },
+  {
+   "t0": 375.63,
+   "t1": 383.76,
+   "scene": "scale",
+   "text": "The fix is to rescale every feature to the same range, usually zero to one. Zero for the smallest value, one for the largest."
+  },
+  {
+   "t0": 384.26,
+   "t1": 391.55,
+   "scene": "scale",
+   "text": "After rescaling, the film with the same action is clearly the nearer one. Always scale your features before measuring distances."
+  },
+  {
+   "t0": 393.0,
+   "t1": 397.72,
+   "scene": "numbers",
+   "text": "Nearest neighbours can predict numbers, too. Instead of a vote, take the average."
+  },
+  {
+   "t0": 398.22,
+   "t1": 405.05,
+   "scene": "numbers",
+   "text": "To guess the rent for a flat, find the three most similar flats nearby, by size and distance to the station."
+  },
+  {
+   "t0": 405.55,
+   "t1": 412.32,
+   "scene": "numbers",
+   "text": "They rent for nine hundred, one thousand, and eleven hundred a month. The average is one thousand. That's the prediction."
+  },
+  {
+   "t0": 412.82,
+   "t1": 421.58,
+   "scene": "numbers",
+   "text": "Predicting a label is called classification. Predicting a number is called regression. Next lesson, we'll predict numbers a different way: with a line."
+  },
+  {
+   "t0": 423.03,
+   "t1": 426.22,
+   "scene": "uses",
+   "text": "Where is this used? Anywhere that similar is useful."
+  },
+  {
+   "t0": 426.72,
+   "t1": 437.31,
+   "scene": "uses",
+   "text": "Recommendations. Amazon described its approach in two thousand and three. Items bought by many of the same customers are treated as similar, so you're shown items close to the ones you bought."
+  },
+  {
+   "t0": 437.81,
+   "t1": 447.85,
+   "scene": "uses",
+   "text": "Search by example. Show a photo, and find the most similar photos, songs or documents. You'll see in module five how AI turns them into numbers for this."
+  },
+  {
+   "t0": 448.35,
+   "t1": 455.34,
+   "scene": "uses",
+   "text": "Filling gaps. A missing value, like last module's missing parcel weight, can be filled from the most similar rows."
+  },
+  {
+   "t0": 455.84,
+   "t1": 461.7,
+   "scene": "uses",
+   "text": "And spotting the unusual. A payment that's far from all of a customer's usual payments deserves a second look."
+  },
+  {
+   "t0": 463.15,
+   "t1": 465.41,
+   "scene": "limits",
+   "text": "Every method has limits. Here are four."
+  },
+  {
+   "t0": 465.91,
+   "t1": 477.47,
+   "scene": "limits",
+   "text": "One. It's slow at prediction time. The model compares the new example with every stored example. With millions, real systems use clever shortcuts that find almost the nearest, much faster."
+  },
+  {
+   "t0": 477.97,
+   "t1": 487.83,
+   "scene": "limits",
+   "text": "Two. With hundreds of features, everything starts to look far from everything else, and near stops meaning much. You'll hear this called the curse of dimensionality."
+  },
+  {
+   "t0": 488.33,
+   "t1": 495.19,
+   "scene": "limits",
+   "text": "Three. It's only as good as the features and the scaling. Leave out what matters, and the neighbours are the wrong ones."
+  },
+  {
+   "t0": 495.69,
+   "t1": 500.92,
+   "scene": "limits",
+   "text": "Four. It copies the past. If the stored examples are unfair, the neighbours will be too."
+  },
+  {
+   "t0": 501.42,
+   "t1": 508.04,
+   "scene": "limits",
+   "text": "Its big strength? It's easy to explain. Here are the five most similar cases, and what happened to them."
+  },
+  {
+   "t0": 509.49,
+   "t1": 510.98,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 511.48,
+   "t1": 518.59,
+   "scene": "myths",
+   "text": "Myth one: the model learns rules during training. It doesn't. It stores the examples, and compares at prediction time."
+  },
+  {
+   "t0": 519.09,
+   "t1": 528.44,
+   "scene": "myths",
+   "text": "Myth two: more neighbours is always better. Too many, and every answer becomes the most common label. Choose k with validation data."
+  },
+  {
+   "t0": 528.94,
+   "t1": 537.68,
+   "scene": "myths",
+   "text": "Myth three: the computer knows which features matter. It treats every number equally, whatever its units. Scale them, and choose them with care."
+  },
+  {
+   "t0": 539.13,
+   "t1": 541.85,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 542.35,
+   "t1": 549.98,
+   "scene": "practice",
+   "text": "Question one. On a chart, one dot is at one, one. Another is at four, five. What's the straight-line distance?"
+  },
+  {
+   "t0": 557.48,
+   "t1": 563.56,
+   "scene": "practice",
+   "text": "Five. Across three, up four. Nine plus sixteen is twenty five, and the square root is five."
+  },
+  {
+   "t0": 564.06,
+   "t1": 571.53,
+   "scene": "practice",
+   "text": "Question two. With k equals three, the nearest neighbours are labelled spam, normal, spam. What does the model predict?"
+  },
+  {
+   "t0": 577.03,
+   "t1": 579.14,
+   "scene": "practice",
+   "text": "Spam. Two votes to one."
+  },
+  {
+   "t0": 579.64,
+   "t1": 588.14,
+   "scene": "practice",
+   "text": "Question three. One training example has the wrong label. Which is more likely to be fooled near it: k equals one, or k equals five?"
+  },
+  {
+   "t0": 594.64,
+   "t1": 598.76,
+   "scene": "practice",
+   "text": "k equals one. With five neighbours, the four correct ones outvote it."
+  },
+  {
+   "t0": 599.26,
+   "t1": 610.05,
+   "scene": "practice",
+   "text": "Question four. Fruit are described by weight, from one hundred to two hundred grams, and width, from six to nine centimetres. Which feature will dominate the distance, and what's the fix?"
+  },
+  {
+   "t0": 617.55,
+   "t1": 622.53,
+   "scene": "practice",
+   "text": "Weight, because its numbers are much bigger. Rescale both features to zero to one."
+  },
+  {
+   "t0": 623.03,
+   "t1": 632.12,
+   "scene": "practice",
+   "text": "Question five. The three most similar used bikes sold for one hundred and fifty, one hundred and eighty, and two hundred and ten. What price does nearest neighbours predict?"
+  },
+  {
+   "t0": 638.62,
+   "t1": 640.73,
+   "scene": "practice",
+   "text": "One hundred and eighty: the average of the three."
+  },
+  {
+   "t0": 642.18,
+   "t1": 643.01,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 643.51,
+   "t1": 648.7,
+   "scene": "summary",
+   "text": "Nearest neighbours stores labelled examples, and labels a new one by copying the most similar."
+  },
+  {
+   "t0": 649.2,
+   "t1": 653.11,
+   "scene": "summary",
+   "text": "Similar means close: measure the straight-line distance with Pythagoras."
+  },
+  {
+   "t0": 653.61,
+   "t1": 661.99,
+   "scene": "summary",
+   "text": "k is how many neighbours vote. Too small follows the noise. Too big gives everyone the most common answer. Choose it with validation."
+  },
+  {
+   "t0": 662.49,
+   "t1": 665.21,
+   "scene": "summary",
+   "text": "Scale features to the same range before measuring."
+  },
+  {
+   "t0": 665.71,
+   "t1": 667.72,
+   "scene": "summary",
+   "text": "Average the neighbours to predict a number."
+  },
+  {
+   "t0": 668.22,
+   "t1": 674.72,
+   "scene": "summary",
+   "text": "It powers recommendations and search by example, but it's slow with huge data, and copies the past."
+  },
+  {
+   "t0": 676.17,
+   "t1": 680.66,
+   "scene": "outro",
+   "text": "Well done. You've met your first real machine learning method, and you could run it by hand."
+  },
+  {
+   "t0": 681.16,
+   "t1": 686.86,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: drawing the best line, with linear regression."
+  },
+  {
+   "t0": 687.36,
+   "t1": 692.13,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 692.63,
+   "t1": 695.64,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: the simplest way a machine can learn. By remembering, and comparing."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Customers who bought this... (0:09)",
+   "t0": 9.1,
+   "text": "You've just bought a book online, and the shop says: customers who bought this also bought these. How does it know? Nobody wrote a rule for your taste. The idea is old and simple. Find things that are similar, and use what you already know about them. You do it every day. You'd ask the neighbours if a street is noisy at night. You'd trust a friend with the same taste in films. Today, a machine learns exactly that way. It's called nearest neighbours."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:41)",
+   "t0": 41.053,
+   "text": "By the end of this lesson, you'll be able to: explain how a nearest-neighbour model makes a prediction; measure the distance between two examples on a chart; choose how many neighbours to ask, and what goes wrong if you get it wrong; and explain why features need the same scale, where this method is used, and its limits."
+  },
+  {
+   "id": "video:idea",
+   "kind": "video",
+   "title": "Video, The idea (1:01)",
+   "t0": 61.907,
+   "text": "Here's the whole idea in one sentence. To label something new, find the labelled examples most like it, and copy their answer. Notice what's missing. There are no rules. There's no training loop, like the one in module one. The model simply keeps every example. All the work happens later, when a new example arrives. That's why it's sometimes called a lazy learner. To make it work, we need two things: a way to measure how similar two examples are, and a rule for combining the answers."
+  },
+  {
+   "id": "video:chart",
+   "kind": "video",
+   "title": "Video, Ada's film diary (1:33)",
+   "t0": 93.112,
+   "text": "Meet Ada. She keeps a diary of the films she's seen, and whether she liked them. The films and scores are made up for teaching. For each film, she gives two scores from zero to ten: how much action it has, and how many laughs. So every film is just two numbers, its features, plus a label: liked, or didn't like. Just like the tables in module two. Let's draw them. Action goes across, laughs go up. Green dots are films she liked. Red dots are films she didn't. See the pattern? She mostly likes films with plenty of action. But look at this red dot. An action film she didn't like. Maybe it had a terrible ending. Now a new film comes out. Action six, laughs three. Will Ada like it?"
+  },
+  {
+   "id": "video:distance",
+   "kind": "video",
+   "title": "Video, Measuring distance (2:21)",
+   "t0": 141.031,
+   "text": "First, we need to measure how close two films are. On a chart, close means a short straight line between the dots. Take the new film, and this film she didn't like, at action two, laughs six. Going across, the difference is four. Going up, the difference is three. The straight line is the long side of a right-angled triangle. Square both differences: sixteen and nine. Add them: twenty five. Take the square root: five. So the distance is five. That's Pythagoras' rule, the one you may remember from school. For the odd action film, it's easy. It's one step straight down. A distance of one. And a computer does this for every film in the diary, in a blink."
+  },
+  {
+   "id": "video:nearest",
+   "kind": "video",
+   "title": "Video, The nearest neighbour (3:05)",
+   "t0": 185.681,
+   "text": "Here are all thirteen distances, sorted from nearest to furthest. The very nearest film is the odd one, at a distance of one. And Ada didn't like it. If we only ask the single nearest neighbour, the prediction is: Ada won't like the new film. That's called one nearest neighbour, or k equals one. Here, k is simply how many neighbours we ask. But is one film enough to go on? It's the film with the terrible ending."
+  },
+  {
+   "id": "video:vote",
+   "kind": "video",
+   "title": "Video, Letting neighbours vote (3:34)",
+   "t0": 214.841,
+   "text": "Let's ask more neighbours, and let them vote. With k equals three, the three nearest are the odd film, and two films she liked. Two votes to one: she'll like it. With k equals five, it's four liked, and one didn't like. Four votes to one: she'll like it. And you can see why. The new film sits among her favourite action films. One strange film shouldn't outvote all of them. With two labels, people usually pick an odd number for k, like three or five, so the vote can't end in a tie. And the answer comes with a reason you can show: she liked four of the five most similar films."
+  },
+  {
+   "id": "video:map",
+   "kind": "video",
+   "title": "Video, Too few, too many (4:12)",
+   "t0": 252.957,
+   "text": "Let's colour the whole chart by what the model would predict for a film at each spot. With k equals one, there's a little red island around the odd film. Any new film that lands there gets a no, even in the middle of the action films. With k equals five, the island disappears. The border between yes and no is smoother. If k is too small, the model follows every quirk in the data. That's overfitting, from module one. The model is memorising, not generalising. But a k that's too big has the opposite problem. Ask all thirteen films, and seven of them are liked. So every new film gets a yes. That's the lazy model again."
+  },
+  {
+   "id": "video:choosek",
+   "kind": "video",
+   "title": "Video, Choosing k (4:54)",
+   "t0": 294.972,
+   "text": "So how do we choose k? Not by guessing. By testing, on films the model hasn't seen. Ada watches six more films, and notes whether she liked them. We keep them out of the diary, and use them to test each k. With k equals one, the model gets four of the six right. It's fooled twice by the odd film. With three, all six. With five, all six again. With seven, only four. So for Ada's diary, three or five neighbours work best. Too few, or too many, and the score drops. This is validation, just like in module one. Choose k with validation data, then check the final model once on the test data."
+  },
+  {
+   "id": "video:scale",
+   "kind": "video",
+   "title": "Video, Scaling features (5:37)",
+   "t0": 337.717,
+   "text": "Now a trap that catches many beginners. Units. Ada adds a new feature: the film's length, in minutes. Films run from about ninety to one hundred and eighty minutes. Two films. One has exactly the same action as the new film, and is ten minutes longer. The other has no action at all, and is just one minute longer. Which one is closer? The distance says the film with no action, because one minute is a smaller number than ten minutes. That's nonsense. The minutes are big numbers, so they drown out the action scores. The computer doesn't know what the numbers mean. It just measures. The fix is to rescale every feature to the same range, usually zero to one. Zero for the smallest value, one for the largest. After rescaling, the film with the same action is clearly the nearer one. Always scale your features before measuring distances."
+  },
+  {
+   "id": "video:numbers",
+   "kind": "video",
+   "title": "Video, Predicting numbers (6:32)",
+   "t0": 392.653,
+   "text": "Nearest neighbours can predict numbers, too. Instead of a vote, take the average. To guess the rent for a flat, find the three most similar flats nearby, by size and distance to the station. They rent for nine hundred, one thousand, and eleven hundred a month. The average is one thousand. That's the prediction. Predicting a label is called classification. Predicting a number is called regression. Next lesson, we'll predict numbers a different way: with a line."
+  },
+  {
+   "id": "video:uses",
+   "kind": "video",
+   "title": "Video, Where it's used (7:02)",
+   "t0": 422.679,
+   "text": "Where is this used? Anywhere that similar is useful. Recommendations. Amazon described its approach in two thousand and three. Items bought by many of the same customers are treated as similar, so you're shown items close to the ones you bought. Search by example. Show a photo, and find the most similar photos, songs or documents. You'll see in module five how AI turns them into numbers for this. Filling gaps. A missing value, like last module's missing parcel weight, can be filled from the most similar rows. And spotting the unusual. A payment that's far from all of a customer's usual payments deserves a second look."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Limits (7:42)",
+   "t0": 462.803,
+   "text": "Every method has limits. Here are four. One. It's slow at prediction time. The model compares the new example with every stored example. With millions, real systems use clever shortcuts that find almost the nearest, much faster. Two. With hundreds of features, everything starts to look far from everything else, and near stops meaning much. You'll hear this called the curse of dimensionality. Three. It's only as good as the features and the scaling. Leave out what matters, and the neighbours are the wrong ones. Four. It copies the past. If the stored examples are unfair, the neighbours will be too. Its big strength? It's easy to explain. Here are the five most similar cases, and what happened to them."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:29)",
+   "t0": 509.142,
+   "text": "Let's clear up three myths. Myth one: the model learns rules during training. It doesn't. It stores the examples, and compares at prediction time. Myth two: more neighbours is always better. Too many, and every answer becomes the most common label. Choose k with validation data. Myth three: the computer knows which features matter. It treats every number equally, whatever its units. Scale them, and choose them with care."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (8:58)",
+   "t0": 538.783,
+   "text": "Your turn. Pause whenever you need more time. Question one. On a chart, one dot is at one, one. Another is at four, five. What's the straight-line distance? Five. Across three, up four. Nine plus sixteen is twenty five, and the square root is five. Question two. With k equals three, the nearest neighbours are labelled spam, normal, spam. What does the model predict? Spam. Two votes to one. Question three. One training example has the wrong label. Which is more likely to be fooled near it: k equals one, or k equals five? k equals one. With five neighbours, the four correct ones outvote it. Question four. Fruit are described by weight, from one hundred to two hundred grams, and width, from six to nine centimetres. Which feature will dominate the distance, and what's the fix? Weight, because its numbers are much bigger. Rescale both features to zero to one. Question five. The three most similar used bikes sold for one hundred and fifty, one hundred and eighty, and two hundred and ten. What price does nearest neighbours predict? One hundred and eighty: the average of the three."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:41)",
+   "t0": 641.834,
+   "text": "Let's recap. Nearest neighbours stores labelled examples, and labels a new one by copying the most similar. Similar means close: measure the straight-line distance with Pythagoras. k is how many neighbours vote. Too small follows the noise. Too big gives everyone the most common answer. Choose it with validation. Scale features to the same range before measuring. Average the neighbours to predict a number. It powers recommendations and search by example, but it's slow with huge data, and copies the past."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:15)",
+   "t0": 675.823,
+   "text": "Well done. You've met your first real machine learning method, and you could run it by hand. Next in AI Foundations for Everyone: drawing the best line, with linear regression. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. The idea: learning by similarity",
+   "text": "A nearest-neighbour model stores every labelled example it is given. To label a new example, it finds the stored examples most similar to it and copies their answer. There is no training loop and no rules: all the work happens at prediction time, which is why it is called a 'lazy learner'. It needs two ingredients: a way to measure similarity (a distance between examples described by numbers) and a rule for combining the neighbours' answers (a majority vote for a label; an average for a number). Running example: Ada's diary of 13 films, each described by two features scored 0-10 (action, laughs) and a label (7 liked, 6 didn't like). She mostly likes action films, except one odd action film at (6, 2) that she didn't like. A new film is at (6, 3)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Measuring distance",
+   "text": "On a chart, 'similar' means 'close'. The straight-line distance between two points uses Pythagoras: distance = square root of (difference across squared + difference up squared). From the new film (6, 3) to the film at (2, 6): across 4, up 3; 16 + 9 = 25; square root 5. To the odd film (6, 2) the distance is 1 (one step straight down). Sorted, the five nearest films are at distances 1.00, 1.41, 2.24, 2.83, 3.00 with labels didn't like, liked, liked, liked, liked. With more features, the same rule simply adds more squared differences under the square root (extra section below)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Choosing k",
+   "text": "k is the number of neighbours that vote. For the new film: k = 1 gives 'didn't like' (only the odd film votes); k = 3 gives 2 of 3 liked, 'liked'; k = 5 gives 4 of 5 liked, 'liked'. With two labels, use an odd k so a vote cannot tie. Too small a k follows every quirk: on a map of predictions, k = 1 leaves a small 'didn't like' island around the odd film inside the action region (overfitting). Too large a k ignores where the example is: with k = 13 every film votes, 7 of 13 are liked, so every new film gets 'liked' (the lazy model of Module 1). Choose k with validation data, never by guessing and never on the test set. Six validation films that Ada watched later ((7, 2) liked, (7, 3) liked, (9, 6) liked, (5, 1) didn't like, (4, 7) didn't like, (1, 4) didn't like) are predicted correctly 4, 6, 6 and 4 times out of 6 for k = 1, 3, 5 and 7: k = 3 or 5 work best for this diary; k = 1 is fooled twice by the odd film. Then check the chosen model once on test data."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Scaling, numbers, uses and limits",
+   "text": "Distances treat every number equally, whatever its units. With action (0-10) and length (90-180 minutes), a film with the same action but 10 minutes longer is at raw distance 10, while a film with no action but 1 minute longer is at 6.08: the minutes drown out the action. Rescaling each feature to 0-1 (action / 10; (minutes - 90) / 90) gives 0.11 and 0.60: the film with the same action is clearly nearer. To predict a number (regression), average the neighbours: three similar flats renting for 900, 1,000, 1,100 a month give a prediction of 1,000. Predicting a label is classification. Uses: recommendations (Linden, Smith and York (2003) describe Amazon's item-to-item approach, where items bought by many of the same customers count as similar), search by example (similar photos, songs, documents; Module 5 shows how they become numbers), filling missing values from similar rows, and spotting unusual cases far from all usual ones. Limits: slow at prediction time with millions of examples (real systems use fast approximate search); with very many features 'near' loses meaning (the curse of dimensionality); only as good as the chosen and scaled features; copies the past, including unfair patterns. Strength: easy to explain ('these five similar cases')."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Distance with more features, and the city-block distance",
+   "text": "With three features, add a third squared difference: from (2, 5, 1) to (3, 7, 3) the differences are 1, 2 and 2, so the distance is √(1 + 4 + 4) = √9 = 3. Any number of features works the same way. Another common choice is the city-block (Manhattan) distance: add the differences without squaring, like walking along streets on a grid. From the new film (6, 3) to (2, 6): 4 + 3 = 7, compared with the straight-line 5."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Weighting the vote by distance",
+   "text": "Instead of one vote each, nearer neighbours can count more, for example with weight 1 / distance. For the new film with k = 5: liked weights 0.71 + 0.45 + 0.35 + 0.33 = 1.84; didn't-like weight 1 / 1 = 1.00. Liked still wins, but the odd film counts more than any single liked film because it is the nearest. Weighting also removes most ties, and with a number to predict it gives a weighted average in which close examples matter most."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Min-max scaling, standardisation and extreme values",
+   "text": "Min-max scaling maps the smallest value to 0 and the largest to 1. One extreme value spoils it: for lengths 95, 100, 110, 120, 130, 150 minutes, 120 scales to 0.45; add one 600-minute film and 120 becomes 0.05, squeezing all normal films together near 0. Standardisation instead subtracts the mean (117.5) and divides by the standard deviation (18.65): 120 minutes becomes 0.13 ('0.13 standard deviations above the mean'). It is not immune to extreme values either: the 600-minute film also pulls the mean and the standard deviation, and the six normal lengths then all fall between -0.54 and -0.21. With extreme values, a robust scaling (subtract the median, divide by the spread of the middle half of the values, as scikit-learn's RobustScaler does) is safer. Either way, compute the scaling from the training data only and apply the same numbers to validation, test and new examples (Module 2's leakage rule)."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Nearest neighbours for recommendations",
+   "text": "User-based recommendation: describe each person by their ratings, find the people nearest to you, and suggest what they liked that you have not seen. Ratings (1-5) of three films: you 5, 1, 4; Bo 4, 2, 5; Cy 1, 5, 2; Di 5, 1, 3. Distances from you: Bo 1.73, Cy 6.00, Di 1.00. Your nearest neighbour is Di, so Di's other favourites are good candidates. Item-to-item systems (Linden et al. 2003) turn this around and compare items by the customers who bought them, which scales better for a large shop."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, The curse of dimensionality in numbers",
+   "text": "Imagine examples spread evenly over every feature's range. To capture the nearest 10% of them, how much of each feature's range must the neighbourhood cover? 1 feature: 10%; 2 features: 32%; 10 features: 79%; 100 features: 98%. With many features, the 'nearest' 10% stretch across most of every range: they are not really near. Real systems reduce or learn better features first (Module 5: embeddings). This calculation is a simplified illustration of the idea (AIMA, section 19.7)."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "The nearest-neighbour rule was described by Evelyn Fix and Joseph Hodges in a 1951 technical report for the US Air Force School of Aviation Medicine. In 1967 Thomas Cover and Peter Hart showed that, with unlimited data, the simple one-nearest-neighbour rule makes at most about twice as many errors as the best possible rule. It remains a standard baseline and the heart of similarity search."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: distance by Pythagoras",
+   "text": "Problem: Find the distance from the new film (6, 3) to the films at (2, 6) and (7, 5). Solution: To (2, 6): across 4, up 3; 4² + 3² = 25; √25 = 5. To (7, 5): across 1, up 2; 1 + 4 = 5; √5 = 2.24. The second film is much nearer, so it is more similar."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: k = 1, 3 and 5",
+   "text": "Problem: Use the sorted distances to predict whether Ada will like the new film with k = 1, 3 and 5. Solution: Nearest five: (6, 2) 1.00 didn't like; (5, 4) 1.41 liked; (7, 5) 2.24 liked; (8, 1) 2.83 liked; (6, 6) 3.00 liked. k = 1: didn't like. k = 3: 2 liked vs 1, liked. k = 5: 4 vs 1, liked. One odd film decides k = 1; with more neighbours the surrounding liked films outvote it. Report the reason: 'she liked 4 of the 5 most similar films'."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: choosing k with validation films",
+   "text": "Problem: Six validation films: (7, 2) liked, (7, 3) liked, (9, 6) liked, (5, 1) didn't like, (4, 7) didn't like, (1, 4) didn't like. Which k (1, 3, 5, 7) should Ada use? Solution: Correct predictions: k = 1: 4; k = 3: 6; k = 5: 6; k = 7: 4 (out of 6). k = 1 is fooled by the odd film at (6, 2) for the two liked films at (7, 2) and (7, 3); k = 7 reaches into the didn't-like films for (5, 1) and (4, 7). Choose k = 3 or 5; then test the final model once on films not used so far."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: scaling before measuring",
+   "text": "Problem: New film: action 6, 120 minutes. Film P: 6, 130 minutes. Film Q: 0, 121 minutes. Lengths run 90-180. Solution: Raw: to P √(0² + 10²) = 10; to Q √(6² + 1²) = 6.08. Q looks nearer. Scaled (action / 10, (minutes - 90) / 90): new (0.6, 0.33), P (0.6, 0.44), Q (0, 0.34). Scaled distances: to P 0.11, to Q 0.60. P is nearer, as common sense says."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: predicting a number",
+   "text": "Problem: The three flats most similar to a new flat rent for 900, 1,000, 1,100 a month. Predict its rent. Solution: Average: (900 + 1,000 + 1,100) / 3 = 1,000. This is nearest-neighbour regression. A weighted average (nearer flats count more) is a common refinement."
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "nearest neighbours 'learns rules' during training"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "more neighbours is always better"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the computer knows which features matter (it treats every number equally, whatever its units). Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does a nearest-neighbour model actually learn?",
+   "text": "Nothing in the usual sense. It doesn't run a training loop or work out rules. It simply stores every labelled example, like Ada's diary of 13 films, each with two scores and a label. All the work happens later: when a new example arrives, it measures how far the new example is from every stored one, picks the nearest few, and copies their answer. That's why it's called a lazy learner. Its 'knowledge' is the stored examples themselves, so if you add new films to the diary, the model changes straight away."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How do I work out the distance between two dots?",
+   "text": "Use Pythagoras. Find how far apart the dots are going across and going up, square both numbers, add them, then take the square root. In the lesson, the new film was at (6, 3) and another film at (2, 6). Across: 6 minus 2 is 4. Up: 6 minus 3 is 3. Then 4 times 4 plus 3 times 3 gives 16 + 9 = 25, and the square root of 25 is 5. A calculator's square root key does the last step. A smaller distance means the two films are more similar."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why did k = 1 say Ada wouldn't like the new film?",
+   "text": "Because the single nearest film was the odd one. The new film is at (6, 3), and the film at (6, 2) is just one step below it, a distance of 1. Ada didn't like that film, perhaps because of a terrible ending. With k = 1, that one film decides everything, so the model predicts 'won't like'. But that film is unusual: almost all the films around it are action films she liked. Asking more neighbours protects the prediction from one strange example."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What changes with k = 3 and k = 5?",
+   "text": "More neighbours get a vote. With k = 3, the three nearest films are the odd film plus two films she liked, so she liked 2 of the 3 and the prediction becomes 'will like'. With k = 5, she liked 4 of the 5 nearest films, so the vote is four to one. The answer also comes with a reason you can show someone: she liked 4 of the 5 most similar films. With two labels, people choose an odd k, like 3 or 5, so a vote can never end in a tie."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "So is a bigger k always better?",
+   "text": "No. If k is too big, the model stops looking at where the new example is. In the lesson, asking all 13 films means 7 of the 13 are liked, so every new film gets a yes, even a gentle comedy with no action at all. That's the lazy model from Module 1. If k is too small, one odd film can fool it. The best k is somewhere in between, and you find it by testing, not by guessing."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How do I choose the right k?",
+   "text": "Test several values on examples the model hasn't stored: validation data. In the lesson, Ada watched 6 validation films. With k = 1 the model got 4 of 6 right, because the odd film at (6, 2) fooled it twice. With k = 3 and k = 5 it got 6 of 6. With k = 7 it dropped back to 4 of 6. So k = 3 or 5 suits her diary. Never choose k by looking at the test set: that's leakage. Choose on validation data, then check the final model once on test data."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why do features need to be scaled?",
+   "text": "Because distance treats every number the same, whatever its units. In the lesson, films were described by action (0 to 10) and length in minutes (90 to 180). A film with the same action but 10 minutes longer was at a raw distance of 10, while a film with no action and just 1 minute longer was at only 6.08, so it looked nearer, which is nonsense. After rescaling both features to 0 to 1, the distances became 0.11 and 0.60, and the film with the same action was clearly nearer."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How do I rescale a feature to 0 to 1?",
+   "text": "Subtract the smallest value, then divide by the range, the largest minus the smallest. For action scores from 0 to 10, just divide by 10, so action 6 becomes 0.6. For film lengths from 90 to 180 minutes, subtract 90 and divide by 90: a 120-minute film becomes 30 divided by 90, about 0.33. Do this for every feature before measuring distances. Work out the smallest and largest values from the training data only, and use those same numbers for any new film."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Can nearest neighbours predict a number instead of a label?",
+   "text": "Yes. Instead of a vote, take the average of the neighbours. In the lesson, to guess a flat's rent, we found the three most similar flats, which rented for 900, 1,000 and 1,100 a month. Their average is 1,000, so that's the prediction. Predicting a label, like liked or didn't like, is called classification. Predicting a number, like a rent, is called regression. The next lesson predicts numbers in a different way, by drawing the best straight line through the data."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Where is nearest neighbours used in real life?",
+   "text": "Wherever 'similar' is useful. Online shops recommend products this way: in 2003, Amazon's engineers described treating items bought by many of the same customers as similar, so you're shown items close to ones you bought. Search by example finds photos, songs or documents most like the one you give. Missing values in a table can be filled from the most similar rows. And a payment far from all of a customer's usual payments can be flagged for a second look."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What are the weaknesses of nearest neighbours?",
+   "text": "Four main ones. It's slow when predicting, because it compares the new example with every stored example; huge systems use shortcuts that find almost the nearest neighbours quickly. With hundreds of features, everything looks far from everything, so 'near' stops meaning much: the curse of dimensionality. It's only as good as the features you choose and scale. And it copies the past: if the stored examples reflect unfair decisions, the neighbours will too. Its strength is that it's easy to explain: here are the most similar cases."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A nearest-neighbour model predicts the label of a new example by: (a) applying hand-written rules (b) copying the labels of the most similar stored examples (c) picking a label at random",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a nearest-neighbour model runs a long training loop before it can make predictions.",
+   "answer": "False: it stores the examples and does the work at prediction time (a 'lazy learner').",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The five nearest neighbours of a photo are labelled cat, dog, cat, dog, dog. What is predicted with k = 3, and with k = 5?",
+   "answer": "k = 3: cat (2 votes to 1); k = 5: dog (3 votes to 2)",
+   "steps": [
+    "first three only for k = 3"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "To predict a delivery time, the three most similar past deliveries took 12, 15, 21 minutes. What does nearest neighbours predict?",
+   "answer": "16 minutes (the average)",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Name the two ingredients every nearest-neighbour model needs, and explain each in one sentence.",
+   "answer": "A distance (how similar two examples are, from their feature numbers) and a combining rule (majority vote for a label, average for a number).",
+   "steps": [
+    "distance (2); combining rule (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A bank says its nearest-neighbour model 'explains every decision'. What kind of explanation can it honestly give, and what can it not tell you?",
+   "answer": "It can show the k most similar past cases and their outcomes; it cannot say why those features matter or whether the past cases were decided fairly.",
+   "steps": [
+    "similar cases (2); limit of the explanation (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare a nearest-neighbour model with the trained models of Module 1 (spam neuron, training loop): what is stored, when the work happens, and one advantage and one disadvantage of each.",
+   "answer": "Model: trained models keep learned numbers (weights) after a training loop and predict quickly; nearest neighbours keeps every example, has no training loop, and compares at prediction time; NN is simple and explainable but slow and memory-hungry at scale; trained models need training time but are compact and fast.",
+   "steps": [
+    "What is stored (2); when the work happens (2); advantages and disadvantages (2); accuracy of terms (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "On a chart, two examples are most similar when: (a) their dots are far apart (b) their dots are close together (c) they have the same colour",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the straight-line distance between (2, 3) and (8, 11).",
+   "answer": "10 (across 6, up 8; 36 + 64 = 100; √100)",
+   "steps": [
+    "differences",
+    "squares",
+    "square root"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the distance between (0, 0) and (1, 1) to two decimal places.",
+   "answer": "1.41",
+   "steps": [
+    "√2"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A new point is at (3, 3). Stored points: (1, 2), (4, 6), (6, 1). Rank them from nearest to furthest with their distances.",
+   "answer": "(1, 2) 2.24; (4, 6) 3.16; (6, 1) 3.61",
+   "steps": [
+    "three distances (3)",
+    "order (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Find the distance between (2, 5, 1) and (3, 7, 3), three features.",
+   "answer": "3 (√(1 + 4 + 4))",
+   "steps": [
+    "three squared differences"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does a nearest-neighbour model need every example described by numbers, and what would you do with a feature such as 'genre: comedy / drama / horror'?",
+   "answer": "Distance is calculated from numbers; turn categories into numbers without a false order, e.g. one-hot (Module 2): comedy 1,0,0 / drama 0,1,0 / horror 0,0,1.",
+   "steps": [
+    "numbers needed (2); one-hot (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a beginner how a computer measures how similar two films are, using two features and Pythagoras, with a worked numerical example.",
+   "answer": "Model: each film = point (action, laughs); difference across and up; square, add, square root; e.g. (6, 3) to (2, 6): 4 and 3, 16 + 9 = 25, distance 5; smaller distance = more similar; more features add more squared differences.",
+   "steps": [
+    "Features as coordinates (2); method (2); correct worked example (2); interpretation (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In nearest neighbours, k is: (a) the number of features (b) the number of neighbours that vote (c) the number of labels",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: with two labels, an odd k avoids tied votes.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A data set has 40 examples, 25 labelled 'yes'. With k = 40 (every example votes), what is predicted for any new example, and why is that a problem?",
+   "answer": "'yes' every time (25 of 40); it ignores the new example's features: the lazy model",
+   "steps": [
+    "prediction (1); reason (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Validation accuracy: k = 1 4/6, k = 3 6/6, k = 5 6/6, k = 7 4/6. Which k would you choose, and what would you do next?",
+   "answer": "k = 3 or 5; then check the final model once on the test data",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does k = 1 tend to overfit? Use the idea of a mislabelled or unusual training example.",
+   "answer": "With k = 1 a single odd or wrong example decides every prediction near it (an island on the prediction map); larger k lets the surrounding examples outvote it.",
+   "steps": [
+    "single example decides (2); larger k smooths (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A student tries k = 1 to 25 and picks the k with the best score on the test set. What is wrong, and what should they do?",
+   "answer": "Tuning on the test set is leakage: the test score is no longer an honest estimate. Choose k on validation data (or cross-validation), then use the test set once.",
+   "steps": [
+    "leakage (2); correct procedure (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain what happens to a nearest-neighbour model as k grows from 1 to the size of the training set, using prediction maps and Ada's films as examples.",
+   "answer": "Model: k = 1 follows every quirk (red island around the odd film; overfitting); moderate k (3 or 5) smooths the border and scored best on validation (6/6); very large k blurs everything; k = 13 gives 'liked' everywhere (7 of 13; the lazy model); choose with validation.",
+   "steps": [
+    "Small k (2); large k (2); use of examples (2); choosing k (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Before measuring distances, features should usually be: (a) left in their original units (b) put on the same scale, e.g. 0 to 1 (c) rounded to whole numbers",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: nearest neighbours can be used to recommend products.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Rescale a film length of 150 minutes to 0-1 when lengths run from 90 to 180 minutes.",
+   "answer": "0.67 ((150 - 90) / 90)",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "People are described by age (years, 18-90) and a score (0-1,000). A = (30, 700), B = (60, 710), C = (31, 740). Find the raw distances A-B and A-C, then the distances after scaling age by (age - 18) / 72 and score by / 1,000. Does the nearer person change?",
+   "answer": "raw: A-B 31.62, A-C 40.01 (B looks nearer: the big score numbers dominate); scaled: A-B 0.42, A-C 0.04: C is nearer (almost the same age, similar score). Yes, it changes.",
+   "steps": [
+    "raw distances (1); scaling (2); comparison (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two situations where nearest neighbours is useful, and for each say what 'similar' means.",
+   "answer": "e.g. recommendations (items bought by the same customers); search by example (photos with similar numbers); filling missing values (similar rows); spotting unusual payments (far from usual ones).",
+   "steps": [
+    "two uses (2); meaning of similar for each (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A loan model finds the 5 most similar past applicants and copies whether they were approved. Name two risks.",
+   "answer": "It copies past decisions, including unfair ones (bias); features may be unscaled or miss what matters; it may be slow with millions of applicants. General education, not financial advice.",
+   "steps": [
+    "two risks with reasons (4)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, advise a small online shop that wants 'customers who bought this also bought' recommendations using nearest neighbours: features, scaling, choosing k, and two limits.",
+   "answer": "Model: describe items by which customers bought them (item-to-item, Linden et al. 2003) or customers by ratings; put features on the same scale; choose k (number of similar items) with validation data, e.g. clicks on a held-out period; limits: slow without indexing at large scale, new items with no purchases (cold start), popularity and past bias copied.",
+   "steps": [
+    "Features / similarity (2); scaling and k (2); two limits (2); link to the lesson (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does a nearest-neighbour model actually learn?",
+   "a": "Nothing in the usual sense. It doesn't run a training loop or work out rules. It simply stores every labelled example, like Ada's diary of 13 films, each with two scores and a label. All the work happens later: when a new example arrives, it measures how far the new example is from every stored one, picks the nearest few, and copies their answer. That's why it's called a lazy learner. Its 'knowledge' is the stored examples themselves, so if you add new films to the diary, the model changes straight away."
+  },
+  {
+   "q": "How do I work out the distance between two dots?",
+   "a": "Use Pythagoras. Find how far apart the dots are going across and going up, square both numbers, add them, then take the square root. In the lesson, the new film was at (6, 3) and another film at (2, 6). Across: 6 minus 2 is 4. Up: 6 minus 3 is 3. Then 4 times 4 plus 3 times 3 gives 16 + 9 = 25, and the square root of 25 is 5. A calculator's square root key does the last step. A smaller distance means the two films are more similar."
+  },
+  {
+   "q": "Why did k = 1 say Ada wouldn't like the new film?",
+   "a": "Because the single nearest film was the odd one. The new film is at (6, 3), and the film at (6, 2) is just one step below it, a distance of 1. Ada didn't like that film, perhaps because of a terrible ending. With k = 1, that one film decides everything, so the model predicts 'won't like'. But that film is unusual: almost all the films around it are action films she liked. Asking more neighbours protects the prediction from one strange example."
+  },
+  {
+   "q": "What changes with k = 3 and k = 5?",
+   "a": "More neighbours get a vote. With k = 3, the three nearest films are the odd film plus two films she liked, so she liked 2 of the 3 and the prediction becomes 'will like'. With k = 5, she liked 4 of the 5 nearest films, so the vote is four to one. The answer also comes with a reason you can show someone: she liked 4 of the 5 most similar films. With two labels, people choose an odd k, like 3 or 5, so a vote can never end in a tie."
+  },
+  {
+   "q": "So is a bigger k always better?",
+   "a": "No. If k is too big, the model stops looking at where the new example is. In the lesson, asking all 13 films means 7 of the 13 are liked, so every new film gets a yes, even a gentle comedy with no action at all. That's the lazy model from Module 1. If k is too small, one odd film can fool it. The best k is somewhere in between, and you find it by testing, not by guessing."
+  },
+  {
+   "q": "How do I choose the right k?",
+   "a": "Test several values on examples the model hasn't stored: validation data. In the lesson, Ada watched 6 validation films. With k = 1 the model got 4 of 6 right, because the odd film at (6, 2) fooled it twice. With k = 3 and k = 5 it got 6 of 6. With k = 7 it dropped back to 4 of 6. So k = 3 or 5 suits her diary. Never choose k by looking at the test set: that's leakage. Choose on validation data, then check the final model once on test data."
+  },
+  {
+   "q": "Why do features need to be scaled?",
+   "a": "Because distance treats every number the same, whatever its units. In the lesson, films were described by action (0 to 10) and length in minutes (90 to 180). A film with the same action but 10 minutes longer was at a raw distance of 10, while a film with no action and just 1 minute longer was at only 6.08, so it looked nearer, which is nonsense. After rescaling both features to 0 to 1, the distances became 0.11 and 0.60, and the film with the same action was clearly nearer."
+  },
+  {
+   "q": "How do I rescale a feature to 0 to 1?",
+   "a": "Subtract the smallest value, then divide by the range, the largest minus the smallest. For action scores from 0 to 10, just divide by 10, so action 6 becomes 0.6. For film lengths from 90 to 180 minutes, subtract 90 and divide by 90: a 120-minute film becomes 30 divided by 90, about 0.33. Do this for every feature before measuring distances. Work out the smallest and largest values from the training data only, and use those same numbers for any new film."
+  },
+  {
+   "q": "Can nearest neighbours predict a number instead of a label?",
+   "a": "Yes. Instead of a vote, take the average of the neighbours. In the lesson, to guess a flat's rent, we found the three most similar flats, which rented for 900, 1,000 and 1,100 a month. Their average is 1,000, so that's the prediction. Predicting a label, like liked or didn't like, is called classification. Predicting a number, like a rent, is called regression. The next lesson predicts numbers in a different way, by drawing the best straight line through the data."
+  },
+  {
+   "q": "Where is nearest neighbours used in real life?",
+   "a": "Wherever 'similar' is useful. Online shops recommend products this way: in 2003, Amazon's engineers described treating items bought by many of the same customers as similar, so you're shown items close to ones you bought. Search by example finds photos, songs or documents most like the one you give. Missing values in a table can be filled from the most similar rows. And a payment far from all of a customer's usual payments can be flagged for a second look."
+  },
+  {
+   "q": "What are the weaknesses of nearest neighbours?",
+   "a": "Four main ones. It's slow when predicting, because it compares the new example with every stored example; huge systems use shortcuts that find almost the nearest neighbours quickly. With hundreds of features, everything looks far from everything, so 'near' stops meaning much: the curse of dimensionality. It's only as good as the features you choose and scale. And it copies the past: if the stored examples reflect unfair decisions, the neighbours will too. Its strength is that it's easy to explain: here are the most similar cases."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Nearest Neighbours: Learning by Similarity. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
