@@ -1,0 +1,1362 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T03:28:28",
+ "code": "KN-GEN-AIN-C01-M04-T01-L01",
+ "title": "Thinking in States and Actions: AI as Search",
+ "video_title": "AI as Search Explained: States, Actions, Breadth-First vs Depth-First | AI for Beginners, Module 4",
+ "summary": "How does a route planner find the way before you take a single step? It searches. On a made-up town of nine places and ten roads you'll describe a problem with five ingredients (states, start, actions, goal test, path cost), then run breadth-first search (a queue: 2 roads, 11 km) and depth-first search (a stack: 5 roads, 16 km) by hand, and see why cheapest-first search finds the 8 km route. Then the classic wolf, goat and cabbage river puzzle (16 states, 10 allowed, 7 crossings) and why the number of states explodes: 59,049 sequences after ten steps of three choices, 43 billion billion Rubik's cube positions.",
+ "course": "AI Foundations for Everyone",
+ "module": "Problem Solving, Search and Reasoning",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; adding small whole numbers, multiplying, alphabetical order)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe a problem as a search problem: states, start state, actions, goal test and path cost; recognise states that are snapshots rather than places."
+  },
+  {
+   "id": "O2",
+   "text": "Run breadth-first and depth-first search by hand with a to-do list (queue or stack) and a note of places reached, and read the route back."
+  },
+  {
+   "id": "O3",
+   "text": "Compare breadth-first, depth-first and uniform-cost (cheapest-first) search: what each is sure to find, what it costs in memory and effort."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why the number of states explodes as problems grow (combinatorial explosion), and why real systems need smarter search; name real uses of search."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M03-T05-L01 (the cleaning robot: states, actions and rewards; learning without a map); M03-T07-L01 (Module 3 review). Arithmetic: adding small numbers, multiplying, powers such as 2 x 2 x 2; alphabetical order.",
+ "next_lesson": "KN-GEN-AIN-C01-M04-T02-L01 \"Shortcuts That Work: Heuristics and Route Planning\". Blueprint note (objective CO6): states, actions, goal test, path cost; route on a small town map; breadth-first vs depth-first by hand; why the number of states explodes. Running example (ILLUSTRATIVE): a made-up town of nine places joined by ten roads (lengths in km): Home-Bank 3, Home-Market 5, Home-Park 2, Bank-Cafe 3, Cafe-Farm 4 (dead end), Cafe-School 3, School-Library 3, Park-Library 2, Library-Station 4, Market-Station 6. Start Home, goal Station. Neighbours are always checked in alphabetical order; the goal test is applied when a place is taken off the to-do list; a place is never added twice. Breadth-first (queue): explores Home, Bank, Market, Park, Cafe, then takes Station -> Home-Market-Station, 2 roads, 5 + 6 = 11 km. Depth-first (stack): Home, Bank, Cafe, Farm (dead end), School, Library, then Station -> Home-Bank-Cafe-School-Library-Station, 5 roads, 16 km. Uniform-cost (cheapest first): Home 0, Park 2, Bank 3, Library 4, Market 5, Cafe 6, School 7, then Station at 8 -> Home-Park-Library-Station, 3 roads, 8 km.",
+ "misconceptions": [
+  "AI always learns from data",
+  "computers are fast enough to try everything",
+  "the first solution found is the best. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "Russell & Norvig AIMA 4th ed. (2020) ch. 3 (problem formulation: states, initial state, actions, transition model, goal test, action cost; breadth-first, uniform-cost, depth-first search; graph search with a reached table); Poole & Mackworth,\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.331
+  },
+  {
+   "name": "hook",
+   "title": "Planning before moving",
+   "start": 9.331,
+   "end": 42.556
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 42.556,
+   "end": 65.192
+  },
+  {
+   "name": "plan",
+   "title": "From learning to planning",
+   "start": 65.192,
+   "end": 103.729
+  },
+  {
+   "name": "parts",
+   "title": "Five ingredients",
+   "start": 103.729,
+   "end": 148.682
+  },
+  {
+   "name": "tree",
+   "title": "The to-do list",
+   "start": 148.682,
+   "end": 201.231
+  },
+  {
+   "name": "bfs",
+   "title": "Breadth-first search",
+   "start": 201.231,
+   "end": 259.175
+  },
+  {
+   "name": "dfs",
+   "title": "Depth-first search",
+   "start": 259.175,
+   "end": 308.259
+  },
+  {
+   "name": "compare",
+   "title": "Which search is best?",
+   "start": 308.259,
+   "end": 379.842
+  },
+  {
+   "name": "puzzle",
+   "title": "States as snapshots",
+   "start": 379.842,
+   "end": 437.82
+  },
+  {
+   "name": "explode",
+   "title": "The explosion of states",
+   "start": 437.82,
+   "end": 498.592
+  },
+  {
+   "name": "uses",
+   "title": "Where search is used",
+   "start": 498.592,
+   "end": 531.156
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 531.156,
+   "end": 560.038
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 560.038,
+   "end": 658.892
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 658.892,
+   "end": 691.371
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 691.371,
+   "end": 716.083
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.63,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today a computer solves a problem by searching, before it takes a single step."
+  },
+  {
+   "t0": 9.68,
+   "t1": 14.44,
+   "scene": "hook",
+   "text": "You're at home, and you need to get to the train station. Your phone shows a route in a blink."
+  },
+  {
+   "t0": 14.94,
+   "t1": 19.96,
+   "scene": "hook",
+   "text": "It didn't learn that route from rewards, or from millions of examples. It searched."
+  },
+  {
+   "t0": 20.46,
+   "t1": 25.15,
+   "scene": "hook",
+   "text": "It tried possible routes in its memory, before you moved at all, and kept a good one."
+  },
+  {
+   "t0": 26.45,
+   "t1": 33.63,
+   "scene": "hook",
+   "text": "Here's a different problem. A farmer must get a wolf, a goat and a cabbage across a river, in a tiny boat. How?"
+  },
+  {
+   "t0": 35.33,
+   "t1": 41.46,
+   "scene": "hook",
+   "text": "Both problems can be solved the same way. You describe them as states and actions, and then you search."
+  },
+  {
+   "t0": 42.91,
+   "t1": 45.35,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 45.85,
+   "t1": 50.72,
+   "scene": "objectives",
+   "text": "describe a problem with states, a start, actions, a goal test and a path cost;"
+  },
+  {
+   "t0": 51.22,
+   "t1": 54.7,
+   "scene": "objectives",
+   "text": "run breadth-first and depth-first search by hand on a small map;"
+  },
+  {
+   "t0": 55.2,
+   "t1": 58.49,
+   "scene": "objectives",
+   "text": "compare what each kind of search finds, and what it costs;"
+  },
+  {
+   "t0": 58.99,
+   "t1": 64.09,
+   "scene": "objectives",
+   "text": "and explain why the number of states explodes, so smarter search is needed."
+  },
+  {
+   "t0": 65.54,
+   "t1": 72.37,
+   "scene": "plan",
+   "text": "Module three was about learning from data. This module is about another side of AI: planning and reasoning."
+  },
+  {
+   "t0": 72.87,
+   "t1": 81.58,
+   "scene": "plan",
+   "text": "Remember the cleaning robot? It had states, the squares, and actions, the moves. But it had no map, so it learned by trial and error."
+  },
+  {
+   "t0": 82.08,
+   "t1": 89.86,
+   "scene": "plan",
+   "text": "Today the computer does have the map. It knows what each action does. So it can plan ahead, in its head, before it moves."
+  },
+  {
+   "t0": 90.36,
+   "t1": 95.51,
+   "scene": "plan",
+   "text": "That's search. Try out sequences of actions on paper, and find one that reaches the goal."
+  },
+  {
+   "t0": 96.01,
+   "t1": 102.63,
+   "scene": "plan",
+   "text": "It's one of the oldest ideas in AI, and it still works inside sat navs, delivery planners and game programs."
+  },
+  {
+   "t0": 104.08,
+   "t1": 111.09,
+   "scene": "parts",
+   "text": "Here's a small town, made up for teaching. Nine places, joined by ten roads, with each road's length in kilometres."
+  },
+  {
+   "t0": 111.59,
+   "t1": 115.42,
+   "scene": "parts",
+   "text": "To turn this into a search problem, we need five ingredients."
+  },
+  {
+   "t0": 115.92,
+   "t1": 121.2,
+   "scene": "parts",
+   "text": "One. The states. Here, a state is simply where you are: one of the nine places."
+  },
+  {
+   "t0": 121.7,
+   "t1": 123.93,
+   "scene": "parts",
+   "text": "Two. The start state. You're at home."
+  },
+  {
+   "t0": 124.43,
+   "t1": 128.89,
+   "scene": "parts",
+   "text": "Three. The actions. From each place, you can take any road leading out of it."
+  },
+  {
+   "t0": 129.39,
+   "t1": 135.34,
+   "scene": "parts",
+   "text": "Four. The goal test. A yes or no question we can ask about any state: is this the station?"
+  },
+  {
+   "t0": 135.84,
+   "t1": 140.14,
+   "scene": "parts",
+   "text": "Five. The path cost. Here, the total length of the roads you've used."
+  },
+  {
+   "t0": 140.64,
+   "t1": 147.58,
+   "scene": "parts",
+   "text": "A solution is a sequence of actions from the start to the goal. The best solution is the one with the lowest path cost."
+  },
+  {
+   "t0": 149.03,
+   "t1": 155.94,
+   "scene": "tree",
+   "text": "How does a computer search? It can't take in the whole map at a glance, the way you can. It explores one place at a time."
+  },
+  {
+   "t0": 156.44,
+   "t1": 163.84,
+   "scene": "tree",
+   "text": "It keeps a to-do list of places it has reached, but not yet explored. At the start, the list holds just one place: home."
+  },
+  {
+   "t0": 164.34,
+   "t1": 173.45,
+   "scene": "tree",
+   "text": "Each round, it takes one place off the list. If it's the goal, we're done. If not, it adds each new neighbour to the list, and notes how it got there."
+  },
+  {
+   "t0": 173.95,
+   "t1": 179.84,
+   "scene": "tree",
+   "text": "Drawn out, the paths it tries branch like a tree, growing from home. That's why it's called a search tree."
+  },
+  {
+   "t0": 180.34,
+   "t1": 193.34,
+   "scene": "tree",
+   "text": "One more rule matters. Keep a note of every place already reached, and never add it twice. Otherwise you can go round in circles: home, park, library, school, cafe, bank, and home again."
+  },
+  {
+   "t0": 193.84,
+   "t1": 200.13,
+   "scene": "tree",
+   "text": "The big question is which place to take off the list next. That one choice is the difference between search methods."
+  },
+  {
+   "t0": 201.58,
+   "t1": 210.49,
+   "scene": "bfs",
+   "text": "The first method is breadth-first search. It explores in rings. First every place one road from home, then every place two roads away, and so on."
+  },
+  {
+   "t0": 210.99,
+   "t1": 212.74,
+   "scene": "bfs",
+   "text": "Like ripples spreading on a pond."
+  },
+  {
+   "t0": 213.24,
+   "t1": 219.34,
+   "scene": "bfs",
+   "text": "Its to-do list works like a queue at a shop. First in, first out. New places join at the back."
+  },
+  {
+   "t0": 219.84,
+   "t1": 225.03,
+   "scene": "bfs",
+   "text": "Let's run it. We'll always check neighbours in alphabetical order, so everyone gets the same result."
+  },
+  {
+   "t0": 225.53,
+   "t1": 231.3,
+   "scene": "bfs",
+   "text": "Take home off the list. It isn't the station. Add its neighbours: the bank, the market and the park."
+  },
+  {
+   "t0": 231.8,
+   "t1": 236.06,
+   "scene": "bfs",
+   "text": "Take the bank, and add the cafe. Take the market, and add the station."
+  },
+  {
+   "t0": 236.56,
+   "t1": 241.34,
+   "scene": "bfs",
+   "text": "Take the park, and add the library. Take the cafe, and add the farm and the school."
+  },
+  {
+   "t0": 241.84,
+   "t1": 248.33,
+   "scene": "bfs",
+   "text": "Next off the list is the station. Goal! Now follow the notes back: station, market, home."
+  },
+  {
+   "t0": 248.83,
+   "t1": 258.07,
+   "scene": "bfs",
+   "text": "Breadth-first found a route with just two roads. It always finds the route with the fewest steps. Its length: five plus six, eleven kilometres."
+  },
+  {
+   "t0": 259.52,
+   "t1": 266.58,
+   "scene": "dfs",
+   "text": "The second method is depth-first search. It follows one road as far as it can, and only backs up at a dead end."
+  },
+  {
+   "t0": 267.08,
+   "t1": 271.93,
+   "scene": "dfs",
+   "text": "Like exploring a cave. Go deeper and deeper, and turn back only when you're stuck."
+  },
+  {
+   "t0": 272.43,
+   "t1": 278.98,
+   "scene": "dfs",
+   "text": "Its to-do list works like a stack of plates. Last in, first out. The newest place is explored first."
+  },
+  {
+   "t0": 279.48,
+   "t1": 285.32,
+   "scene": "dfs",
+   "text": "From home, it goes to the bank. From the bank, to the cafe. From the cafe, to the farm."
+  },
+  {
+   "t0": 285.82,
+   "t1": 293.02,
+   "scene": "dfs",
+   "text": "The farm is a dead end. There's nothing new to add. So it backs up, and takes the next place on the stack: the school."
+  },
+  {
+   "t0": 293.52,
+   "t1": 299.9,
+   "scene": "dfs",
+   "text": "From the school, it goes to the library. The library adds the station, which comes off the stack next. Goal!"
+  },
+  {
+   "t0": 300.4,
+   "t1": 307.16,
+   "scene": "dfs",
+   "text": "Depth-first found a route too. But look at it: five roads, sixteen kilometres. It wandered right round the town."
+  },
+  {
+   "t0": 308.61,
+   "t1": 311.55,
+   "scene": "compare",
+   "text": "So which is better? It depends on what you care about."
+  },
+  {
+   "t0": 312.05,
+   "t1": 321.25,
+   "scene": "compare",
+   "text": "Breadth-first is sure to find the route with the fewest steps. But it has to remember every place in every ring. On a big map, that's a lot of memory."
+  },
+  {
+   "t0": 321.75,
+   "t1": 332.89,
+   "scene": "compare",
+   "text": "Depth-first can get by with far less memory, because it mostly needs the road it's on. But its first route can be long. And on an endless map, it can head off forever in the wrong direction."
+  },
+  {
+   "t0": 333.39,
+   "t1": 341.46,
+   "scene": "compare",
+   "text": "And notice: neither one looked at the road lengths. Breadth-first counted roads, not kilometres. Fewest roads isn't always shortest."
+  },
+  {
+   "t0": 341.96,
+   "t1": 350.0,
+   "scene": "compare",
+   "text": "The shortest route here goes home, park, library, station. Two plus two plus four. Eight kilometres, using three roads."
+  },
+  {
+   "t0": 350.5,
+   "t1": 359.36,
+   "scene": "compare",
+   "text": "A third method finds it. Always explore the place that's closest to home so far. It's called uniform cost search, and it's sure to find the cheapest route."
+  },
+  {
+   "t0": 359.86,
+   "t1": 368.8,
+   "scene": "compare",
+   "text": "Here it explores the park at two, the bank at three, the library at four, and so on, in order of distance, until the station comes off the list at eight."
+  },
+  {
+   "t0": 369.3,
+   "t1": 378.74,
+   "scene": "compare",
+   "text": "The price: it explored seven places before the station. Breadth-first needed five, and depth-first six. Being sure costs effort."
+  },
+  {
+   "t0": 380.19,
+   "t1": 385.7,
+   "scene": "puzzle",
+   "text": "States don't have to be places on a map. Back to the farmer, the wolf, the goat and the cabbage."
+  },
+  {
+   "t0": 386.2,
+   "t1": 394.24,
+   "scene": "puzzle",
+   "text": "The boat holds the farmer and at most one passenger. Left alone together, the wolf eats the goat, and the goat eats the cabbage."
+  },
+  {
+   "t0": 394.74,
+   "t1": 402.89,
+   "scene": "puzzle",
+   "text": "Here, a state is a snapshot: who is on which bank. An action is one boat trip. The goal test: is everyone on the far bank?"
+  },
+  {
+   "t0": 403.39,
+   "t1": 412.59,
+   "scene": "puzzle",
+   "text": "Each of the four can be on either bank. That's two times two times two times two: sixteen states. Six are unsafe, so only ten are allowed."
+  },
+  {
+   "t0": 413.09,
+   "t1": 421.13,
+   "scene": "puzzle",
+   "text": "Breadth-first search through those ten states finds the shortest plans: seven crossings. There are two, and both share a surprising move."
+  },
+  {
+   "t0": 421.63,
+   "t1": 429.86,
+   "scene": "puzzle",
+   "text": "Take the goat over, and come back. Take the wolf over, and bring the goat back with you! Then take the cabbage over, come back, and fetch the goat."
+  },
+  {
+   "t0": 430.36,
+   "t1": 436.72,
+   "scene": "puzzle",
+   "text": "Carrying the goat back looks like undoing your progress. Search finds it, because it doesn't judge a move by how it looks."
+  },
+  {
+   "t0": 438.17,
+   "t1": 444.15,
+   "scene": "explode",
+   "text": "So why doesn't AI just search everything, every time? Because the number of states explodes."
+  },
+  {
+   "t0": 444.65,
+   "t1": 455.81,
+   "scene": "explode",
+   "text": "Imagine every state offers three choices. After one step, there are three possibilities. After two steps, nine. After ten steps, fifty nine thousand and forty nine."
+  },
+  {
+   "t0": 456.31,
+   "t1": 459.99,
+   "scene": "explode",
+   "text": "After twenty steps, almost three and a half billion."
+  },
+  {
+   "t0": 460.49,
+   "t1": 471.35,
+   "scene": "explode",
+   "text": "Real problems are worse. A delivery van with ten stops can visit them in over three and a half million different orders. With twenty stops, it's over two billion billion."
+  },
+  {
+   "t0": 471.85,
+   "t1": 479.69,
+   "scene": "explode",
+   "text": "A Rubik's cube has about forty three billion billion arrangements. Checking a billion every second would take over a thousand years."
+  },
+  {
+   "t0": 480.19,
+   "t1": 489.61,
+   "scene": "explode",
+   "text": "This is called a combinatorial explosion. Faster computers barely help. With three choices per step, doubling the speed buys less than one extra step."
+  },
+  {
+   "t0": 490.11,
+   "t1": 497.49,
+   "scene": "explode",
+   "text": "So real AI doesn't search blindly. It uses clues about which way the goal lies. That's the next lesson."
+  },
+  {
+   "t0": 498.94,
+   "t1": 500.67,
+   "scene": "uses",
+   "text": "Where is search used today?"
+  },
+  {
+   "t0": 501.17,
+   "t1": 506.79,
+   "scene": "uses",
+   "text": "Sat navs and map apps search road networks with millions of junctions, using clever shortcuts."
+  },
+  {
+   "t0": 507.29,
+   "t1": 514.17,
+   "scene": "uses",
+   "text": "Delivery firms plan routes. Factories, hospitals and airlines plan schedules: who does what, and when."
+  },
+  {
+   "t0": 514.67,
+   "t1": 523.2,
+   "scene": "uses",
+   "text": "Robots plan how to move an arm without hitting anything. And game programs search ahead through possible moves. That's coming later in this module."
+  },
+  {
+   "t0": 523.7,
+   "t1": 530.06,
+   "scene": "uses",
+   "text": "Even AI assistants that carry out a task in steps face the same question: which action next, to reach the goal?"
+  },
+  {
+   "t0": 531.51,
+   "t1": 533.24,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 533.74,
+   "t1": 541.95,
+   "scene": "myths",
+   "text": "Myth one: AI always learns from data. Search needs no training data at all. It needs a correct description of the problem."
+  },
+  {
+   "t0": 542.45,
+   "t1": 549.77,
+   "scene": "myths",
+   "text": "Myth two: computers are so fast they can just try everything. For most real problems, there are far too many possibilities."
+  },
+  {
+   "t0": 550.27,
+   "t1": 558.94,
+   "scene": "myths",
+   "text": "Myth three: the first solution found is the best. It depends on the method. Depth-first found sixteen kilometres, when eight was possible."
+  },
+  {
+   "t0": 560.39,
+   "t1": 563.2,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 563.7,
+   "t1": 569.05,
+   "scene": "practice",
+   "text": "Question one. In a sat nav, what are the states, the actions and the goal test?"
+  },
+  {
+   "t0": 575.55,
+   "t1": 583.25,
+   "scene": "practice",
+   "text": "The states are places, or junctions. The actions are the roads you can take. The goal test asks: is this the destination?"
+  },
+  {
+   "t0": 583.75,
+   "t1": 589.83,
+   "scene": "practice",
+   "text": "Question two. On our map, breadth-first search starts at home. Which three places make up the first ring?"
+  },
+  {
+   "t0": 595.33,
+   "t1": 599.79,
+   "scene": "practice",
+   "text": "The bank, the market and the park. Each one is a single road from home."
+  },
+  {
+   "t0": 600.29,
+   "t1": 607.04,
+   "scene": "practice",
+   "text": "Question three. A to-do list where the newest place is always taken first. Is that breadth-first or depth-first?"
+  },
+  {
+   "t0": 612.54,
+   "t1": 616.57,
+   "scene": "practice",
+   "text": "Depth-first. Last in, first out, like a stack of plates."
+  },
+  {
+   "t0": 617.07,
+   "t1": 623.18,
+   "scene": "practice",
+   "text": "Question four. Every state offers two choices. How many different sequences are there after ten steps?"
+  },
+  {
+   "t0": 629.68,
+   "t1": 635.24,
+   "scene": "practice",
+   "text": "One thousand and twenty four. That's two, multiplied by itself ten times."
+  },
+  {
+   "t0": 635.74,
+   "t1": 645.62,
+   "scene": "practice",
+   "text": "Question five. One route has three roads of two, two and four kilometres. Another has two roads of five and six. Which has the lower path cost?"
+  },
+  {
+   "t0": 652.12,
+   "t1": 657.79,
+   "scene": "practice",
+   "text": "The route with three roads: eight kilometres, against eleven. Fewer roads isn't always shorter."
+  },
+  {
+   "t0": 659.24,
+   "t1": 659.92,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 660.42,
+   "t1": 665.06,
+   "scene": "summary",
+   "text": "A search problem has states, a start, actions, a goal test and a path cost."
+  },
+  {
+   "t0": 665.56,
+   "t1": 670.92,
+   "scene": "summary",
+   "text": "Search keeps a to-do list, explores one state at a time, and never adds a state twice."
+  },
+  {
+   "t0": 671.42,
+   "t1": 676.76,
+   "scene": "summary",
+   "text": "Breadth-first explores in rings. It finds the fewest steps, but needs lots of memory."
+  },
+  {
+   "t0": 677.26,
+   "t1": 685.14,
+   "scene": "summary",
+   "text": "Depth-first dives deep and saves memory, but its first answer can be long. Uniform cost search finds the cheapest."
+  },
+  {
+   "t0": 685.64,
+   "t1": 690.27,
+   "scene": "summary",
+   "text": "The number of states explodes as problems grow, so smarter search is needed."
+  },
+  {
+   "t0": 691.72,
+   "t1": 696.55,
+   "scene": "outro",
+   "text": "Well done. You can now describe a problem as states and actions, and search it by hand."
+  },
+  {
+   "t0": 697.05,
+   "t1": 704.29,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: shortcuts that work. Heuristics, and how route planners find the way fast."
+  },
+  {
+   "t0": 704.79,
+   "t1": 709.8,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 710.3,
+   "t1": 713.18,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today a computer solves a problem by searching, before it takes a single step."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Planning before moving (0:09)",
+   "t0": 9.331,
+   "text": "You're at home, and you need to get to the train station. Your phone shows a route in a blink. It didn't learn that route from rewards, or from millions of examples. It searched. It tried possible routes in its memory, before you moved at all, and kept a good one. Here's a different problem. A farmer must get a wolf, a goat and a cabbage across a river, in a tiny boat. How? Both problems can be solved the same way. You describe them as states and actions, and then you search."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:42)",
+   "t0": 42.556,
+   "text": "By the end of this lesson, you'll be able to: describe a problem with states, a start, actions, a goal test and a path cost; run breadth-first and depth-first search by hand on a small map; compare what each kind of search finds, and what it costs; and explain why the number of states explodes, so smarter search is needed."
+  },
+  {
+   "id": "video:plan",
+   "kind": "video",
+   "title": "Video, From learning to planning (1:05)",
+   "t0": 65.192,
+   "text": "Module three was about learning from data. This module is about another side of AI: planning and reasoning. Remember the cleaning robot? It had states, the squares, and actions, the moves. But it had no map, so it learned by trial and error. Today the computer does have the map. It knows what each action does. So it can plan ahead, in its head, before it moves. That's search. Try out sequences of actions on paper, and find one that reaches the goal. It's one of the oldest ideas in AI, and it still works inside sat navs, delivery planners and game programs."
+  },
+  {
+   "id": "video:parts",
+   "kind": "video",
+   "title": "Video, Five ingredients (1:43)",
+   "t0": 103.729,
+   "text": "Here's a small town, made up for teaching. Nine places, joined by ten roads, with each road's length in kilometres. To turn this into a search problem, we need five ingredients. One. The states. Here, a state is simply where you are: one of the nine places. Two. The start state. You're at home. Three. The actions. From each place, you can take any road leading out of it. Four. The goal test. A yes or no question we can ask about any state: is this the station? Five. The path cost. Here, the total length of the roads you've used. A solution is a sequence of actions from the start to the goal. The best solution is the one with the lowest path cost."
+  },
+  {
+   "id": "video:tree",
+   "kind": "video",
+   "title": "Video, The to-do list (2:28)",
+   "t0": 148.682,
+   "text": "How does a computer search? It can't take in the whole map at a glance, the way you can. It explores one place at a time. It keeps a to-do list of places it has reached, but not yet explored. At the start, the list holds just one place: home. Each round, it takes one place off the list. If it's the goal, we're done. If not, it adds each new neighbour to the list, and notes how it got there. Drawn out, the paths it tries branch like a tree, growing from home. That's why it's called a search tree. One more rule matters. Keep a note of every place already reached, and never add it twice. Otherwise you can go round in circles: home, park, library, school, cafe, bank, and home again. The big question is which place to take off the list next. That one choice is the difference between search methods."
+  },
+  {
+   "id": "video:bfs",
+   "kind": "video",
+   "title": "Video, Breadth-first search (3:21)",
+   "t0": 201.231,
+   "text": "The first method is breadth-first search. It explores in rings. First every place one road from home, then every place two roads away, and so on. Like ripples spreading on a pond. Its to-do list works like a queue at a shop. First in, first out. New places join at the back. Let's run it. We'll always check neighbours in alphabetical order, so everyone gets the same result. Take home off the list. It isn't the station. Add its neighbours: the bank, the market and the park. Take the bank, and add the cafe. Take the market, and add the station. Take the park, and add the library. Take the cafe, and add the farm and the school. Next off the list is the station. Goal! Now follow the notes back: station, market, home. Breadth-first found a route with just two roads. It always finds the route with the fewest steps. Its length: five plus six, eleven kilometres."
+  },
+  {
+   "id": "video:dfs",
+   "kind": "video",
+   "title": "Video, Depth-first search (4:19)",
+   "t0": 259.175,
+   "text": "The second method is depth-first search. It follows one road as far as it can, and only backs up at a dead end. Like exploring a cave. Go deeper and deeper, and turn back only when you're stuck. Its to-do list works like a stack of plates. Last in, first out. The newest place is explored first. From home, it goes to the bank. From the bank, to the cafe. From the cafe, to the farm. The farm is a dead end. There's nothing new to add. So it backs up, and takes the next place on the stack: the school. From the school, it goes to the library. The library adds the station, which comes off the stack next. Goal! Depth-first found a route too. But look at it: five roads, sixteen kilometres. It wandered right round the town."
+  },
+  {
+   "id": "video:compare",
+   "kind": "video",
+   "title": "Video, Which search is best? (5:08)",
+   "t0": 308.259,
+   "text": "So which is better? It depends on what you care about. Breadth-first is sure to find the route with the fewest steps. But it has to remember every place in every ring. On a big map, that's a lot of memory. Depth-first can get by with far less memory, because it mostly needs the road it's on. But its first route can be long. And on an endless map, it can head off forever in the wrong direction. And notice: neither one looked at the road lengths. Breadth-first counted roads, not kilometres. Fewest roads isn't always shortest. The shortest route here goes home, park, library, station. Two plus two plus four. Eight kilometres, using three roads. A third method finds it. Always explore the place that's closest to home so far. It's called uniform cost search, and it's sure to find the cheapest route. Here it explores the park at two, the bank at three, the library at four, and so on, in order of distance, until the station comes off the list at eight. The price: it explored seven places before the station. Breadth-first needed five, and depth-first six. Being sure costs effort."
+  },
+  {
+   "id": "video:puzzle",
+   "kind": "video",
+   "title": "Video, States as snapshots (6:19)",
+   "t0": 379.842,
+   "text": "States don't have to be places on a map. Back to the farmer, the wolf, the goat and the cabbage. The boat holds the farmer and at most one passenger. Left alone together, the wolf eats the goat, and the goat eats the cabbage. Here, a state is a snapshot: who is on which bank. An action is one boat trip. The goal test: is everyone on the far bank? Each of the four can be on either bank. That's two times two times two times two: sixteen states. Six are unsafe, so only ten are allowed. Breadth-first search through those ten states finds the shortest plans: seven crossings. There are two, and both share a surprising move. Take the goat over, and come back. Take the wolf over, and bring the goat back with you! Then take the cabbage over, come back, and fetch the goat. Carrying the goat back looks like undoing your progress. Search finds it, because it doesn't judge a move by how it looks."
+  },
+  {
+   "id": "video:explode",
+   "kind": "video",
+   "title": "Video, The explosion of states (7:17)",
+   "t0": 437.82,
+   "text": "So why doesn't AI just search everything, every time? Because the number of states explodes. Imagine every state offers three choices. After one step, there are three possibilities. After two steps, nine. After ten steps, fifty nine thousand and forty nine. After twenty steps, almost three and a half billion. Real problems are worse. A delivery van with ten stops can visit them in over three and a half million different orders. With twenty stops, it's over two billion billion. A Rubik's cube has about forty three billion billion arrangements. Checking a billion every second would take over a thousand years. This is called a combinatorial explosion. Faster computers barely help. With three choices per step, doubling the speed buys less than one extra step. So real AI doesn't search blindly. It uses clues about which way the goal lies. That's the next lesson."
+  },
+  {
+   "id": "video:uses",
+   "kind": "video",
+   "title": "Video, Where search is used (8:18)",
+   "t0": 498.592,
+   "text": "Where is search used today? Sat navs and map apps search road networks with millions of junctions, using clever shortcuts. Delivery firms plan routes. Factories, hospitals and airlines plan schedules: who does what, and when. Robots plan how to move an arm without hitting anything. And game programs search ahead through possible moves. That's coming later in this module. Even AI assistants that carry out a task in steps face the same question: which action next, to reach the goal?"
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:51)",
+   "t0": 531.156,
+   "text": "Let's clear up three myths. Myth one: AI always learns from data. Search needs no training data at all. It needs a correct description of the problem. Myth two: computers are so fast they can just try everything. For most real problems, there are far too many possibilities. Myth three: the first solution found is the best. It depends on the method. Depth-first found sixteen kilometres, when eight was possible."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:20)",
+   "t0": 560.038,
+   "text": "Your turn. Pause whenever you need more time. Question one. In a sat nav, what are the states, the actions and the goal test? The states are places, or junctions. The actions are the roads you can take. The goal test asks: is this the destination? Question two. On our map, breadth-first search starts at home. Which three places make up the first ring? The bank, the market and the park. Each one is a single road from home. Question three. A to-do list where the newest place is always taken first. Is that breadth-first or depth-first? Depth-first. Last in, first out, like a stack of plates. Question four. Every state offers two choices. How many different sequences are there after ten steps? One thousand and twenty four. That's two, multiplied by itself ten times. Question five. One route has three roads of two, two and four kilometres. Another has two roads of five and six. Which has the lower path cost? The route with three roads: eight kilometres, against eleven. Fewer roads isn't always shorter."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:58)",
+   "t0": 658.892,
+   "text": "Let's recap. A search problem has states, a start, actions, a goal test and a path cost. Search keeps a to-do list, explores one state at a time, and never adds a state twice. Breadth-first explores in rings. It finds the fewest steps, but needs lots of memory. Depth-first dives deep and saves memory, but its first answer can be long. Uniform cost search finds the cheapest. The number of states explodes as problems grow, so smarter search is needed."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:31)",
+   "t0": 691.371,
+   "text": "Well done. You can now describe a problem as states and actions, and search it by hand. Next in AI Foundations for Everyone: shortcuts that work. Heuristics, and how route planners find the way fast. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. From learning to planning",
+   "text": "Module 3 was about learning from data: answers (supervised), no answers (unsupervised), answers made from the data (self-supervised) and rewards (reinforcement learning, where the cleaning robot had no map and learned by trial and error). This module is about planning and reasoning: when the computer knows the rules of the problem, it can try out sequences of actions in its head before acting. That is search. Search needs no training data. It needs a correct description of the problem. If the description is wrong (a road missing from the map, a rule forgotten), the search can be carried out perfectly and still give a bad answer."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Five ingredients of a search problem",
+   "text": "States: the situations you could be in (on the illustrative town map, which of its 9 places you are at). Start state: where you begin (home). Actions: what you can do in a state (take any road leading out). Goal test: a yes/no question about a state (is this the station?). Path cost: how good a route is (total kilometres; the town has 10 roads of 2 to 6 km). A solution is a sequence of actions from the start to a state that passes the goal test; an optimal (best) solution has the lowest path cost. Textbooks also name the transition model: a description of which state each action leads to (taking the road from home to the park leads to the park). States need not be places. In the wolf, goat and cabbage puzzle a state is a snapshot of who is on which bank: 2 x 2 x 2 x 2 = 16 snapshots, of which 6 are unsafe and 10 allowed. An action is one boat trip; the shortest plans take 7 crossings, and there are 2 of them, both carrying the goat back once."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Searching with a to-do list",
+   "text": "Every method in this lesson uses the same loop. Keep a to-do list (the frontier) of states reached but not yet explored; at the start it holds only the start state. Repeat: take one state off the list; if it passes the goal test, stop and read the route back from the notes; otherwise add each neighbour not reached before, noting where it came from. Keeping a note of every state reached (the reached table) stops the search going round in circles. Breadth-first search takes the oldest entry (a queue: first in, first out) and explores in rings. On the town it takes Home, Bank, Market, Park, Café, Station and finds Home - Market - Station: 2 roads, 11 km. Depth-first search takes the newest entry (a stack: last in, first out) and dives deep. On the town it takes Home, Bank, Café, Farm, School, Library, Station (the farm is a dead end) and finds Home - Bank - Café - School - Library - Station: 5 roads, 16 km. Uniform-cost search takes the entry with the smallest path cost so far. On the town it takes Home 0, Park 2, Bank 3, Library 4, Market 5, Café 6, School 7, Station 8 and finds Home - Park - Library - Station: 3 roads, 8 km, the cheapest route."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Comparing the methods, and the explosion of states",
+   "text": "Breadth-first is sure to find a route with the fewest steps, but remembers every state of every ring. Depth-first can run with little memory (mostly the current route) but its first route can be long, and on an endless map it may never come back. Uniform-cost is sure to find the cheapest route when every action costs something positive, at the price of more effort: it explored 7 places before the station, against 5 (breadth-first) and 6 (depth-first). With b choices in every state, there are b x b x ... (d times) = b^d sequences of d steps. With 3 choices: 59,049 after 10 steps, 3,486,784,401 after 20. Ten delivery stops can be visited in 3,628,800 orders, twenty in 2,432,902,008,176,640,000. A Rubik's cube has 43,252,003,274,489,856,000 positions: at a billion a second, about 1,371 years. This combinatorial explosion means faster computers barely help (twice the speed buys about 0.63 of a step with 3 choices per step); real systems need smarter search, which the next lesson begins (heuristics). Uses: sat navs and map apps (road networks with millions of junctions), delivery routes and schedules, robot motion planning, game programs searching ahead, and assistants that carry out a task in steps."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Checking the goal earlier",
+   "text": "The lesson checks a place when it comes off the list. Breadth-first search can safely check a place when it is added instead: on the town it then stops as soon as the market adds the station, after exploring only 3 places (Home, Bank, Market) instead of 5. The route is the same. Uniform-cost search must not do this: a place added early may be reached later by a cheaper route, so the cheapest route is only certain when the goal comes off the list."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, How memory grows",
+   "text": "If every state has b neighbours and the goal is d steps away, breadth-first search may have to remember about b^d states. With b = 10: 1,000,000 at depth 6, 100,000,000 at depth 8. Depth-first search on the same tree only needs the current route and the untried neighbours along it: about b x d entries (10 x 8 = 80). Russell and Norvig summarise the trade-off this way: breadth-first is complete and finds the fewest steps but its memory grows exponentially; depth-first is frugal with memory but neither complete on infinite maps nor optimal."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Depth limits and iterative deepening",
+   "text": "Depth-limited search is depth-first search that refuses to go deeper than a set number of steps. Iterative deepening runs it with limit 0, then 1, then 2, and so on. On the town the station is first reached with limit 2, the fewest-roads route, like breadth-first search, while using only depth-first memory. Repeating the shallow levels costs surprisingly little, because most states of a big tree are in its deepest level."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Why the 'reached' note matters",
+   "text": "Without the note of places already reached, a search may follow every possible route. Even our small town has 3 different routes from home to the station that never visit a place twice (lengths 8, 11, 16 km), and routes that do revisit places are endless (home, park, library, school, cafe, bank, home ...). With the note, each place is explored at most once."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Counting states in puzzles",
+   "text": "The sliding 8-puzzle (eight numbered tiles and one gap in a 3 x 3 frame) has 9! = 362,880 arrangements, but only half of them, 181,440, can be reached from any given start. The Rubik's cube count comes from the same kind of reasoning: 8! x 3^7 x 12! x 2^11 / 2 = 43,252,003,274,489,856,000. In 2010 a team used about 35 years of computer time to show that every position can be solved in 20 moves or fewer (published 2014), and even they did not search the positions one by one: they used symmetry and clever grouping."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "Breadth-first search was described for finding the shortest path through a maze by Edward Moore (1959); Edsger Dijkstra published the cheapest-first idea for road-like networks the same year. In 1968 Peter Hart, Nils Nilsson and Bertram Raphael, working on the Shakey robot, added a heuristic guide to it: the A* algorithm, the subject of the next lesson. The river puzzle is far older: it appears in a collection of problems attributed to Alcuin of York, around the year 800."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: breadth-first search on the town",
+   "text": "Problem: Neighbours in alphabetical order; check each place when it comes off the list; never add a place twice. Solution: Take Home: add Bank, Market, Park; list now Bank, Market, Park. Take Bank: add Café; list now Market, Park, Café. Take Market: add Station; list now Park, Café, Station. Take Park: add Library; list now Café, Station, Library. Take Café: add Farm, School; list now Station, Library, Farm, School. Take the station: goal. Notes back: station from market, market from home. Route Home - Market - Station, 2 roads, 5 + 6 = 11 km."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: depth-first search on the town",
+   "text": "Problem: Same rules, but the list is a stack: the newest place comes off first. Solution: Take Home: add Bank, Market, Park; stack now (top last) Park, Market, Bank. Take Bank: add Café; stack now (top last) Park, Market, Café. Take Café: add Farm, School; stack now (top last) Park, Market, School, Farm. Take Farm: add nothing new (dead end); stack now (top last) Park, Market, School. Take School: add Library; stack now (top last) Park, Market, Library. Take Library: add Station; stack now (top last) Park, Market, Station. Take the station: goal. Route Home - Bank - Café - School - Library - Station: 5 roads, 3 + 3 + 3 + 3 + 4 = 16 km."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: uniform-cost search on the town",
+   "text": "Problem: Always take the place with the smallest distance from home so far. Solution: Order taken (km): Home 0, Park 2, Bank 3, Library 4, Market 5, Café 6, School 7, Station 8. When the library (4) is explored, the station is reached at 4 + 4 = 8; later the market (5) offers 5 + 6 = 11, which is worse, so the note stays. The station comes off the list at 8: route Home - Park - Library - Station."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: counting the river-crossing states",
+   "text": "Problem: Farmer, wolf, goat and cabbage, each on the near or far bank. Solution: 2 x 2 x 2 x 2 = 16 snapshots. Unsafe: the goat on the bank without the farmer together with the wolf or the cabbage. With the farmer near and the goat far, 3 of the 4 wolf/cabbage placings are unsafe; the same with sides swapped: 6 unsafe, 10 allowed. Breadth-first search over the 10 allowed snapshots finds 2 plans of 7 crossings: goat over, back alone, wolf (or cabbage) over, goat back, cabbage (or wolf) over, back alone, goat over."
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "AI always learns from data"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "computers are fast enough to try everything"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the first solution found is the best. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does it mean to describe a problem as states and actions?",
+   "text": "You list five things. The states are the situations you could be in: on our made-up town map, simply which of the nine places you are at. The start state is where you begin: home. The actions are what you can do from a state: take any road leading out. The goal test is a yes or no question you can ask about any state: is this the station? The path cost says how good a route is: here, the total kilometres. Once a problem is written this way, a computer can solve it by search, without any training data."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is the to-do list, and why do we never add a place twice?",
+   "text": "Search keeps a to-do list (often called the frontier) of places it has reached but not yet explored. Each round it takes one place off the list. If that place passes the goal test, it stops. If not, it adds each new neighbour to the list and notes where it came from, so the route can be read back at the end. It also keeps a note of every place already reached and never adds one twice. Without that note it could go round in circles forever: home, park, library, school, cafe, bank and home again."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How does breadth-first search work on the town map?",
+   "text": "Breadth-first search explores in rings, like ripples on a pond: first the places one road from home (bank, market, park), then the places two roads away, and so on. Its to-do list is a queue: first in, first out. Taking neighbours in alphabetical order, it takes home, then the bank (adds the cafe), the market (adds the station), the park (adds the library), the cafe (adds the farm and the school), and then the station. Following the notes back gives home, market, station: 2 roads, 5 + 6 = 11 km."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "How does depth-first search work, and why did it find a 16 km route?",
+   "text": "Depth-first search follows one road as far as it can and backs up only at a dead end. Its to-do list is a stack, like a stack of plates: last in, first out. From home it went to the bank, the cafe and then the farm, which is a dead end, so it backed up to the school, then the library, which added the station. The route home, bank, cafe, school, library, station uses 5 roads: 3 + 3 + 3 + 3 + 4 = 16 km. Depth-first search takes the first route it stumbles on, not the best one."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Which is better, breadth-first or depth-first search?",
+   "text": "It depends on what you care about. Breadth-first search always finds the route with the fewest steps, but it must remember every place in every ring, which takes a lot of memory on a big map. Depth-first search can get by with much less memory, because it mostly needs the road it is on, but its first route can be long, and on an endless map it can wander off forever. Neither looks at road lengths: on our map breadth-first found 11 km, depth-first 16 km, while the shortest route is 8 km."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is uniform cost search?",
+   "text": "Uniform cost search always explores the place with the smallest distance from home so far. On our map it took home at 0, the park at 2, the bank at 3, the library at 4, the market at 5, the cafe at 6 and the school at 7, and then the station came off the list at 8. That gives the cheapest route: home, park, library, station, 2 + 2 + 4 = 8 km, using three roads. The price is effort: it explored seven places before the station, where breadth-first needed five and depth-first six. It is the idea behind Dijkstra's algorithm."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why is fewest roads not always the shortest route?",
+   "text": "Because roads have different lengths. Breadth-first search counts steps, so it found home, market, station: only 2 roads, but 5 + 6 = 11 km. The route home, park, library, station uses 3 roads yet totals 2 + 2 + 4 = 8 km. Whenever actions have different costs, such as kilometres, minutes or money, you need a method that adds up the path cost, like uniform cost search, rather than one that only counts steps. In practice question five, 8 km beat 11 km in the same way."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How do states work in the wolf, goat and cabbage puzzle?",
+   "text": "Here a state is not a place but a snapshot: who is on which bank. Each of the four (farmer, wolf, goat, cabbage) can be on either side, so there are 2 x 2 x 2 x 2 = 16 states. Six are unsafe because the wolf would be left with the goat, or the goat with the cabbage, without the farmer, so ten are allowed. An action is one boat trip. Breadth-first search finds the shortest plans: seven crossings, and there are two of them. Both carry the goat back once, a move that looks backwards but is needed."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is a combinatorial explosion?",
+   "text": "It is the way the number of possibilities grows when choices multiply. With three choices at every step there are 3 sequences after one step, 9 after two, 59,049 after ten and 3,486,784,401 after twenty. A delivery van with ten stops can visit them in 3,628,800 orders. A Rubik's cube has 43,252,003,274,489,856,000 positions: checking a billion a second would take about 1,371 years. A computer twice as fast only reaches about 0.63 of a step further with three choices per step, so speed alone cannot beat the explosion."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "If searching everything is impossible, how do real systems cope?",
+   "text": "They search cleverly instead of blindly. The next lesson shows heuristics: rough clues about which way the goal lies, such as the straight-line distance to the station on a map. Sat navs use such clues and precomputed shortcuts to search road networks with millions of junctions in a moment. Game programs look ahead only a few moves and judge the positions they reach. Schedulers stop at a good plan rather than the perfect one. The five ingredients from this lesson stay the same; only the order of the to-do list gets smarter."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Does search need training data like machine learning?",
+   "text": "No. In Module 3 the methods learned from data: examples with answers, groups found in data, or rewards collected by trial and error, like the cleaning robot. Search needs no training data at all. Instead it needs a correct description of the problem: the states, the start, the actions, the goal test and the path cost. If that description is wrong, for example a road missing from the map, the search can be perfectly done and still give a bad answer. Many modern systems combine both ideas, as the game-playing lesson will show."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a search problem, 'is this the station?' is: (a) an action (b) the goal test (c) the path cost",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match: state, action, path cost, start state to (i) where you begin (ii) total km used (iii) where you are now (iv) taking a road.",
+   "answer": "state (iii), action (iv), path cost (ii), start state (i)",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "For a sat nav, give the states, actions, goal test and a sensible path cost.",
+   "answer": "States: junctions/places; actions: drive along a road segment; goal test: is this the destination?; path cost: total time (or distance, or fuel).",
+   "steps": [
+    "each part 1 (max 2)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A light switch puzzle has 4 switches, each on or off. How many states are there?",
+   "answer": "16: 2 x 2 x 2 x 2",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Describe the 8-puzzle (eight numbered tiles and a gap in a 3 x 3 frame) as a search problem: states, start, actions, goal test, path cost.",
+   "answer": "State: arrangement of the tiles; start: the given scramble; actions: slide a tile next to the gap into it (gap up/down/left/right); goal test: tiles in order; path cost: number of moves.",
+   "steps": [
+    "states (1); actions (1); goal test (1); cost (1)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In the wolf, goat and cabbage puzzle, why is a state a 'snapshot' and not a place? Why are only 10 of the 16 snapshots allowed?",
+   "answer": "A state records who is on which bank, not a location on a map. Six snapshots leave the goat alone with the wolf or the cabbage without the farmer, so 10 remain.",
+   "steps": [
+    "snapshot (2); unsafe rule and count (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, choose a planning problem from daily life (e.g. packing a car boot, planning errands) and describe it with the five ingredients. Explain what would make a solution 'best'.",
+   "answer": "Model: clear states; start; actions with their effects; a precise goal test; a path cost that matches what matters (time, money, effort); best = lowest path cost; note any rules that make states not allowed.",
+   "steps": [
+    "Five ingredients (5); best solution linked to cost (1); constraints (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Breadth-first search keeps its to-do list as: (a) a queue (b) a stack (c) a list sorted by distance",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "On the lesson's town, which places does breadth-first search put on the list in its first round, and which comes off first after home?",
+   "answer": "Bank, market and park; the bank comes off next (first in, first out, alphabetical).",
+   "steps": [
+    "list (1); next (1)"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Why must a search keep a note of the places it has already reached?",
+   "answer": "Otherwise it can add the same place again and again and go round in circles (home, park, library, school, cafe, bank, home ...), wasting effort or never stopping.",
+   "steps": [
+    "circles (1); wasted/never stops (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Map: A-B 1, A-C 4, B-D 5, C-D 1, D-E 2. Run breadth-first search from A to E (alphabetical, check when taken off). In what order are places taken off, and what route and length are found?",
+   "answer": "Order A, B, C, D, E; route A-B-D-E, 8 km.",
+   "steps": [
+    "order (2); route and length (2)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Same map. Run depth-first search from A to E (stack; alphabetically first neighbour comes off first). Order taken off, route and length?",
+   "answer": "Order A, B, D, E; route A-B-D-E, 8 km.",
+   "steps": [
+    "order (2); route and length (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In the lesson's depth-first run, what happened at the farm, and why did the school come off the stack next?",
+   "answer": "The farm's only neighbour (the cafe) was already reached, so nothing new was added: a dead end. The search backed up and took the newest remaining entry on the stack, the school, added when the cafe was explored.",
+   "steps": [
+    "dead end (2); stack order (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain step by step how breadth-first search found the route home-market-station on the town, including the queue, the notes and how the route is read back.",
+   "answer": "Model: start list [home]; take home, add bank, market, park; take bank add cafe; take market add station; take park add library; take cafe add farm, school; take station: goal; notes station<-market<-home; 2 roads, 11 km.",
+   "steps": [
+    "Queue steps (4); notes and read-back (2); result (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: breadth-first search always finds the shortest route in kilometres.",
+   "answer": "False: it finds the fewest steps (roads); on the town that was 11 km while 8 km was possible.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which search always explores the place closest to the start so far? (a) depth-first (b) breadth-first (c) uniform cost",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Route 1 uses roads of 2, 2 and 4 km; route 2 uses roads of 5 and 6 km. Which has fewer steps, and which the lower path cost?",
+   "answer": "Route 2 has fewer steps (2 vs 3); route 1 has the lower cost (8 km vs 11 km).",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Give one advantage and one disadvantage of depth-first search.",
+   "answer": "Advantage: little memory (mostly the current route). Disadvantage: the first route can be long; may wander forever on an endless map.",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "On the A-E map (A-B 1, A-C 4, B-D 5, C-D 1, D-E 2), what route would uniform-cost search find, and how long is it? Compare with breadth-first.",
+   "answer": "A-C-D-E, 7 km; breadth-first found A-B-D-E at 8 km (same number of roads, but longer).",
+   "steps": [
+    "route (2); comparison (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "On the town, uniform-cost search explored 7 places before the station, breadth-first 5 and depth-first 6. What does this show?",
+   "answer": "Being sure of the cheapest route costs extra effort: uniform cost explores every place closer than the goal; faster methods may give worse routes.",
+   "steps": [
+    "trade-off (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare breadth-first, depth-first and uniform-cost search using the town results (11 km, 16 km, 8 km), and say which you would choose for a delivery app and why.",
+   "answer": "Model: BFS fewest steps, much memory; DFS little memory, long/unsafe on endless maps; UCS cheapest with positive costs, more effort; delivery app: costs differ, so UCS (or a heuristic version next lesson).",
+   "steps": [
+    "Three methods correctly (4); numbers used (1); justified choice (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "The rapid growth of possibilities as choices multiply is called: (a) overfitting (b) combinatorial explosion (c) data leakage",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Every state offers 4 choices. How many sequences are there after 5 steps?",
+   "answer": "1,024: 4 x 4 x 4 x 4 x 4",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In how many different orders can a van visit 5 stops?",
+   "answer": "120: 5 x 4 x 3 x 2 x 1",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does a computer twice as fast barely help against a combinatorial explosion? Use 3 choices per step.",
+   "answer": "Each extra step multiplies the work by 3; doubling the speed only covers log 2 / log 3 ≈ 0.63 of a step.",
+   "steps": [
+    "multiplying (2); 0.63 step (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two real uses of search and, for each, what the states and actions are.",
+   "answer": "Sat nav: junctions / roads; delivery planning: which stops are done and where the van is / drive to next stop; robot arm: arm positions / small joint moves; game program: board positions / legal moves.",
+   "steps": [
+    "two uses with states and actions, 2 each"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Checking a billion arrangements a second, roughly how long would it take to check all 43,252,003,274,489,856,000 positions of a Rubik's cube?",
+   "answer": "About 1,371 years (4.3 x 10^10 seconds).",
+   "steps": [
+    "seconds (2); years (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain why 'just try everything' fails for most real planning problems and what real AI systems do instead.",
+   "answer": "Model: b^d growth (3 choices: 59,049 at 10 steps, 3.5 billion at 20); factorial orders (10 stops 3,628,800); cube 1,371 years; speed barely helps; use heuristics (next lesson), shortcuts, limits, good-enough answers; description must be correct.",
+   "steps": [
+    "Growth explained with numbers (3); speed argument (1); alternatives (3); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does it mean to describe a problem as states and actions?",
+   "a": "You list five things. The states are the situations you could be in: on our made-up town map, simply which of the nine places you are at. The start state is where you begin: home. The actions are what you can do from a state: take any road leading out. The goal test is a yes or no question you can ask about any state: is this the station? The path cost says how good a route is: here, the total kilometres. Once a problem is written this way, a computer can solve it by search, without any training data."
+  },
+  {
+   "q": "What is the to-do list, and why do we never add a place twice?",
+   "a": "Search keeps a to-do list (often called the frontier) of places it has reached but not yet explored. Each round it takes one place off the list. If that place passes the goal test, it stops. If not, it adds each new neighbour to the list and notes where it came from, so the route can be read back at the end. It also keeps a note of every place already reached and never adds one twice. Without that note it could go round in circles forever: home, park, library, school, cafe, bank and home again."
+  },
+  {
+   "q": "How does breadth-first search work on the town map?",
+   "a": "Breadth-first search explores in rings, like ripples on a pond: first the places one road from home (bank, market, park), then the places two roads away, and so on. Its to-do list is a queue: first in, first out. Taking neighbours in alphabetical order, it takes home, then the bank (adds the cafe), the market (adds the station), the park (adds the library), the cafe (adds the farm and the school), and then the station. Following the notes back gives home, market, station: 2 roads, 5 + 6 = 11 km."
+  },
+  {
+   "q": "How does depth-first search work, and why did it find a 16 km route?",
+   "a": "Depth-first search follows one road as far as it can and backs up only at a dead end. Its to-do list is a stack, like a stack of plates: last in, first out. From home it went to the bank, the cafe and then the farm, which is a dead end, so it backed up to the school, then the library, which added the station. The route home, bank, cafe, school, library, station uses 5 roads: 3 + 3 + 3 + 3 + 4 = 16 km. Depth-first search takes the first route it stumbles on, not the best one."
+  },
+  {
+   "q": "Which is better, breadth-first or depth-first search?",
+   "a": "It depends on what you care about. Breadth-first search always finds the route with the fewest steps, but it must remember every place in every ring, which takes a lot of memory on a big map. Depth-first search can get by with much less memory, because it mostly needs the road it is on, but its first route can be long, and on an endless map it can wander off forever. Neither looks at road lengths: on our map breadth-first found 11 km, depth-first 16 km, while the shortest route is 8 km."
+  },
+  {
+   "q": "What is uniform cost search?",
+   "a": "Uniform cost search always explores the place with the smallest distance from home so far. On our map it took home at 0, the park at 2, the bank at 3, the library at 4, the market at 5, the cafe at 6 and the school at 7, and then the station came off the list at 8. That gives the cheapest route: home, park, library, station, 2 + 2 + 4 = 8 km, using three roads. The price is effort: it explored seven places before the station, where breadth-first needed five and depth-first six. It is the idea behind Dijkstra's algorithm."
+  },
+  {
+   "q": "Why is fewest roads not always the shortest route?",
+   "a": "Because roads have different lengths. Breadth-first search counts steps, so it found home, market, station: only 2 roads, but 5 + 6 = 11 km. The route home, park, library, station uses 3 roads yet totals 2 + 2 + 4 = 8 km. Whenever actions have different costs, such as kilometres, minutes or money, you need a method that adds up the path cost, like uniform cost search, rather than one that only counts steps. In practice question five, 8 km beat 11 km in the same way."
+  },
+  {
+   "q": "How do states work in the wolf, goat and cabbage puzzle?",
+   "a": "Here a state is not a place but a snapshot: who is on which bank. Each of the four (farmer, wolf, goat, cabbage) can be on either side, so there are 2 x 2 x 2 x 2 = 16 states. Six are unsafe because the wolf would be left with the goat, or the goat with the cabbage, without the farmer, so ten are allowed. An action is one boat trip. Breadth-first search finds the shortest plans: seven crossings, and there are two of them. Both carry the goat back once, a move that looks backwards but is needed."
+  },
+  {
+   "q": "What is a combinatorial explosion?",
+   "a": "It is the way the number of possibilities grows when choices multiply. With three choices at every step there are 3 sequences after one step, 9 after two, 59,049 after ten and 3,486,784,401 after twenty. A delivery van with ten stops can visit them in 3,628,800 orders. A Rubik's cube has 43,252,003,274,489,856,000 positions: checking a billion a second would take about 1,371 years. A computer twice as fast only reaches about 0.63 of a step further with three choices per step, so speed alone cannot beat the explosion."
+  },
+  {
+   "q": "If searching everything is impossible, how do real systems cope?",
+   "a": "They search cleverly instead of blindly. The next lesson shows heuristics: rough clues about which way the goal lies, such as the straight-line distance to the station on a map. Sat navs use such clues and precomputed shortcuts to search road networks with millions of junctions in a moment. Game programs look ahead only a few moves and judge the positions they reach. Schedulers stop at a good plan rather than the perfect one. The five ingredients from this lesson stay the same; only the order of the to-do list gets smarter."
+  },
+  {
+   "q": "Does search need training data like machine learning?",
+   "a": "No. In Module 3 the methods learned from data: examples with answers, groups found in data, or rewards collected by trial and error, like the cleaning robot. Search needs no training data at all. Instead it needs a correct description of the problem: the states, the start, the actions, the goal test and the path cost. If that description is wrong, for example a road missing from the map, the search can be perfectly done and still give a bad answer. Many modern systems combine both ideas, as the game-playing lesson will show."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Thinking in States and Actions: AI as Search! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
