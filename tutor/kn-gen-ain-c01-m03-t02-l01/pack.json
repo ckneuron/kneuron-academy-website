@@ -1,0 +1,1533 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T18:28:15",
+ "code": "KN-GEN-AIN-C01-M03-T02-L01",
+ "title": "Drawing the Best Line: Linear Regression",
+ "video_title": "Linear Regression Explained: Drawing the Best Line | AI for Beginners, Module 3",
+ "summary": "What's a house worth? Linear regression answers with one straight line, and it's one of the oldest and most useful ideas in machine learning. With five made-up house sales you'll read a line's slope and intercept (price = 20 + 2 x size), predict a 75 square metre house (170 thousand), measure errors properly (they add up to zero, so use sizes or squares: 3.2 and 56), compare lines by total squared error (4,056 vs 536 vs 56), find the best line by hand in three steps, see gradient descent learn it step by step, test it on new houses, catch a too-perfect curve overfitting, and learn why extrapolation is dangerous.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; multiplication, averages, squares and a square root on a calculator)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what linear regression does (fit a straight line through examples to predict a number from a feature), how it differs from nearest neighbours, and tell regression tasks from classification tasks."
+  },
+  {
+   "id": "O2",
+   "text": "Read and interpret a line's slope and intercept (including when the intercept has no real meaning), and use the line to make predictions."
+  },
+  {
+   "id": "O3",
+   "text": "Measure how wrong a line is (errors, mean absolute error, total and mean squared error, root mean squared error) and explain how least squares chooses the best line, by the three-step recipe or by gradient descent."
+  },
+  {
+   "id": "O4",
+   "text": "Evaluate a line on test data, recognise overfitting, extrapolation, non-linear patterns, outliers and cause-and-effect claims, and explain where linear regression is used."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M03-T01-L01 (nearest neighbours; classification vs regression); M02-T03-L01 (scatter plots, averages, correlation is not causation); M01-T02-L01 (training, validation and test data; overfitting; gradient descent; the lazy model); M01-T03-L01 (the neuron: weights and bias). Arithmetic: multiplication, averages, squares and square roots on a calculator.",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T03-L01 \"Decision Trees: Learning by Asking Questions\". Blueprint note (objectives CO4, CO5): house-size vs price ILLUSTRATIVE; slope and intercept; error and least squares by eye then by numbers; regression vs classification; extrapolation danger. Running example (ILLUSTRATIVE): five houses, 50 / 60 / 70 / 80 / 90 square metres, sold for 122 / 136 / 164 / 176 / 202 thousand (any currency). Best line price = 20 + 2 x size (in thousands). New house 75 m2 -> 170. Errors (actual - predicted) +2 -4 +4 -4 +2: they add up to 0, so use sizes: mean absolute error 16 / 5 = 3.2; squared errors 4 + 16 + 16 + 16 + 4 = 56 (mean 11.2, root about 3.3).",
+ "misconceptions": [
+  "the best line goes through every point",
+  "a good fit proves one thing causes the other",
+  "the line works for any value. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson. Chapter 19 'Learning from Examples', section on linear regression and classification (univariate linear regression, least squares, gradient descent, multivariable regression, overfitting). https://aima.cs.berkeley.edu/\n- James, G., Witten, D., Hastie, T. and Tibshirani, R. (2021). An Introduction to Statistical Learning, with Applications in R, 2nd edition. Springer. Chapter 3 'Linear Regression' (least squares estimates of slope and intercept, residual sum of squares, R squared, multiple regression, and potential problems such as non-linearity, shown by residual plots, and outliers). The extrapolation warning is standard teaching, illustrated with the lesson's own examples. Free PDF: https://www.statlearning.com/\n- Legendre, A.-M. (1805). Nouvelles méthodes pour la détermination des orbites des comètes. Paris: Firmin Didot. Appendix 'Sur la méthode des moindres quarrés' (first published statement of least squares). https://www.britannica.com/topic/Nouvelles-methodes-pour-la-determination-des-orbites-des-cometes ; translation notes: https://www.york.ac.uk/depts/maths/histstat/legendre.htm (supports 'more than two hundred years old').\n- Gauss, C. F. (1809). Theoria motus corporum coelestium in sectionibus conicis solem ambientium. Hamburg: Perthes und Besser (least squares justified with the normal error law; history in the notes only).\n- Galton, F. (1886). Regression towards mediocrity in hereditary stature. Journal of the Anthropological Institute of Great Britain and Ireland 15, 246-263. https://galton.org/bib/JournalItem.aspx_action=view_id=157 (origin of the word 'regression'; notes only).\n- Google for Developers. Machine Learning Crash Course: Linear regression (loss, mean squared error, gradient descent). https://developers.google.com/machine-learning/crash-course\nIllustrative material (the five houses and their prices, the two test houses, the child's heights, the practice questions, the ice cream / drownings callback from M02-T03) was invented for teaching. No real person or property is depicted. The 'ice cream and drownings' example is a classic textbook illustration of a hidden third factor, reused from M02-T03-L01.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.773
+  },
+  {
+   "name": "hook",
+   "title": "What's my flat worth?",
+   "start": 9.773,
+   "end": 41.113
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 41.113,
+   "end": 61.813
+  },
+  {
+   "name": "data",
+   "title": "Five houses",
+   "start": 61.813,
+   "end": 101.562
+  },
+  {
+   "name": "line",
+   "title": "A line is a rule",
+   "start": 101.562,
+   "end": 151.095
+  },
+  {
+   "name": "predict",
+   "title": "Making a prediction",
+   "start": 151.095,
+   "end": 174.826
+  },
+  {
+   "name": "errors",
+   "title": "Measuring errors",
+   "start": 174.826,
+   "end": 228.427
+  },
+  {
+   "name": "squares",
+   "title": "Squared errors",
+   "start": 228.427,
+   "end": 268.19
+  },
+  {
+   "name": "compare",
+   "title": "Comparing lines",
+   "start": 268.19,
+   "end": 303.798
+  },
+  {
+   "name": "bynumbers",
+   "title": "The best line by numbers",
+   "start": 303.798,
+   "end": 373.414
+  },
+  {
+   "name": "loop",
+   "title": "Learning the line step by step",
+   "start": 373.414,
+   "end": 418.587
+  },
+  {
+   "name": "testing",
+   "title": "Testing on new houses",
+   "start": 418.587,
+   "end": 458.266
+  },
+  {
+   "name": "overfit",
+   "title": "The too-perfect curve",
+   "start": 458.266,
+   "end": 501.387
+  },
+  {
+   "name": "regclass",
+   "title": "Regression or classification?",
+   "start": 501.387,
+   "end": 529.25
+  },
+  {
+   "name": "extrap",
+   "title": "The danger of extrapolation",
+   "start": 529.25,
+   "end": 586.603
+  },
+  {
+   "name": "limits",
+   "title": "Three more things to watch",
+   "start": 586.603,
+   "end": 635.126
+  },
+  {
+   "name": "uses",
+   "title": "Where it's used",
+   "start": 635.126,
+   "end": 669.648
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 669.648,
+   "end": 698.181
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 698.181,
+   "end": 799.231
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 799.231,
+   "end": 835.517
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 835.517,
+   "end": 858.828
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 8.07,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we draw one straight line, and it turns out to be one of the most useful ideas in machine learning."
+  },
+  {
+   "t0": 10.12,
+   "t1": 11.98,
+   "scene": "hook",
+   "text": "You're selling your flat. What's it worth?"
+  },
+  {
+   "t0": 12.48,
+   "t1": 18.67,
+   "scene": "hook",
+   "text": "An estate agent looks at what similar homes sold for, and gives you a number. Not a yes or no. A number."
+  },
+  {
+   "t0": 20.37,
+   "t1": 26.55,
+   "scene": "hook",
+   "text": "Last lesson, we predicted a rent by averaging the three most similar flats. That's nearest neighbours."
+  },
+  {
+   "t0": 27.05,
+   "t1": 34.23,
+   "scene": "hook",
+   "text": "Today, a different way. Instead of remembering every example, we find one simple rule that fits them all. A straight line."
+  },
+  {
+   "t0": 34.73,
+   "t1": 40.01,
+   "scene": "hook",
+   "text": "It's called linear regression. It's more than two hundred years old, and it's still everywhere."
+  },
+  {
+   "t0": 41.46,
+   "t1": 43.72,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 44.22,
+   "t1": 46.84,
+   "scene": "objectives",
+   "text": "explain what linear regression does;"
+  },
+  {
+   "t0": 47.34,
+   "t1": 50.46,
+   "scene": "objectives",
+   "text": "read a line's slope and intercept, and use it to predict;"
+  },
+  {
+   "t0": 50.96,
+   "t1": 55.31,
+   "scene": "objectives",
+   "text": "measure how wrong a line is, and explain how the best line is chosen;"
+  },
+  {
+   "t0": 55.81,
+   "t1": 60.71,
+   "scene": "objectives",
+   "text": "and check a line properly, spotting overfitting, extrapolation and misleading claims."
+  },
+  {
+   "t0": 62.16,
+   "t1": 67.79,
+   "scene": "data",
+   "text": "Here's our data. Five houses that sold recently. The houses and prices are made up for teaching."
+  },
+  {
+   "t0": 68.29,
+   "t1": 73.22,
+   "scene": "data",
+   "text": "For each one, we know its size, in square metres, and the price it sold for, in thousands."
+  },
+  {
+   "t0": 73.72,
+   "t1": 79.18,
+   "scene": "data",
+   "text": "Size is the feature: what we know. Price is the target: the number we want to predict."
+  },
+  {
+   "t0": 79.68,
+   "t1": 84.91,
+   "scene": "data",
+   "text": "Let's plot them. Size goes across. Price goes up. One dot for each house."
+  },
+  {
+   "t0": 85.41,
+   "t1": 91.92,
+   "scene": "data",
+   "text": "See the pattern? Bigger houses sell for more. The dots climb, almost in a straight line, but not quite."
+  },
+  {
+   "t0": 92.42,
+   "t1": 98.96,
+   "scene": "data",
+   "text": "Now a new house comes on the market. Seventy five square metres. What price should we expect?"
+  },
+  {
+   "t0": 101.91,
+   "t1": 107.74,
+   "scene": "line",
+   "text": "Let's draw a straight line through the dots, by eye. Not through every dot. Through the middle of them."
+  },
+  {
+   "t0": 108.24,
+   "t1": 114.08,
+   "scene": "line",
+   "text": "A straight line is just a rule. Start at one number, and add the same amount for every extra square metre."
+  },
+  {
+   "t0": 114.58,
+   "t1": 119.01,
+   "scene": "line",
+   "text": "Our line says: price equals twenty, plus two times the size."
+  },
+  {
+   "t0": 119.51,
+   "t1": 126.51,
+   "scene": "line",
+   "text": "The two is the slope. It's how steep the line is. Here, every extra square metre adds two thousand to the price."
+  },
+  {
+   "t0": 127.01,
+   "t1": 132.37,
+   "scene": "line",
+   "text": "The twenty is the intercept. It's where the line would cross the price axis, at a size of zero."
+  },
+  {
+   "t0": 132.87,
+   "t1": 141.88,
+   "scene": "line",
+   "text": "Careful, though. No house has a size of zero. So the intercept isn't the price of an empty plot. It's just where the line starts, so that it fits the houses we have."
+  },
+  {
+   "t0": 142.38,
+   "t1": 150.0,
+   "scene": "line",
+   "text": "Those two numbers, the slope and the intercept, are everything the model learns. Two numbers, instead of a whole diary of examples."
+  },
+  {
+   "t0": 151.44,
+   "t1": 155.36,
+   "scene": "predict",
+   "text": "Now let's use it. The new house is seventy five square metres."
+  },
+  {
+   "t0": 155.86,
+   "t1": 160.95,
+   "scene": "predict",
+   "text": "Two times seventy five is one hundred and fifty. Add twenty: one hundred and seventy."
+  },
+  {
+   "t0": 161.45,
+   "t1": 168.87,
+   "scene": "predict",
+   "text": "So the line predicts one hundred and seventy thousand. On the chart, go across to seventy five, up to the line, and read off the price."
+  },
+  {
+   "t0": 169.37,
+   "t1": 173.73,
+   "scene": "predict",
+   "text": "That's it. Any size in our range, one multiplication and one addition."
+  },
+  {
+   "t0": 175.18,
+   "t1": 179.96,
+   "scene": "errors",
+   "text": "But how good is our line? Let's measure how wrong it is for the houses we know."
+  },
+  {
+   "t0": 180.46,
+   "t1": 188.7,
+   "scene": "errors",
+   "text": "The fifty square metre house: the line says one hundred and twenty. It actually sold for one hundred and twenty two. The error is plus two."
+  },
+  {
+   "t0": 189.2,
+   "t1": 197.13,
+   "scene": "errors",
+   "text": "An error is simply the actual price, minus the predicted price. On the chart, it's the vertical gap between the dot and the line."
+  },
+  {
+   "t0": 197.63,
+   "t1": 203.62,
+   "scene": "errors",
+   "text": "For all five houses, the errors are plus two, minus four, plus four, minus four, and plus two."
+  },
+  {
+   "t0": 204.12,
+   "t1": 211.49,
+   "scene": "errors",
+   "text": "Here's a trap. Add them up, and you get zero. As if the line were perfect! The pluses and minuses cancel out."
+  },
+  {
+   "t0": 211.99,
+   "t1": 221.33,
+   "scene": "errors",
+   "text": "So we ignore the signs. The misses are two, four, four, four and two. That's sixteen in total. Divide by five houses: three point two."
+  },
+  {
+   "t0": 221.83,
+   "t1": 227.33,
+   "scene": "errors",
+   "text": "That's the mean absolute error. On average, the line misses by about three thousand."
+  },
+  {
+   "t0": 228.78,
+   "t1": 235.17,
+   "scene": "squares",
+   "text": "There's another way to get rid of the signs: square each error. A negative times a negative is positive."
+  },
+  {
+   "t0": 235.67,
+   "t1": 242.99,
+   "scene": "squares",
+   "text": "Two squared is four. Four squared is sixteen. So the squares are four, sixteen, sixteen, sixteen and four."
+  },
+  {
+   "t0": 243.49,
+   "t1": 245.72,
+   "scene": "squares",
+   "text": "The total squared error is fifty six."
+  },
+  {
+   "t0": 246.22,
+   "t1": 253.64,
+   "scene": "squares",
+   "text": "Squaring has a second effect. A big miss counts much more than a small one. Miss by ten, and it costs a hundred."
+  },
+  {
+   "t0": 254.14,
+   "t1": 262.29,
+   "scene": "squares",
+   "text": "Average the squares, and you get the mean squared error: eleven point two. Take its square root to get back to thousands: about three point three."
+  },
+  {
+   "t0": 262.79,
+   "t1": 267.09,
+   "scene": "squares",
+   "text": "These are the error measures you'll see in any report on a model that predicts numbers."
+  },
+  {
+   "t0": 268.54,
+   "t1": 272.47,
+   "scene": "compare",
+   "text": "Now we can compare lines with a number, instead of arguing about them."
+  },
+  {
+   "t0": 272.97,
+   "t1": 282.45,
+   "scene": "compare",
+   "text": "Line one is the lazy model. A flat line at the average price, one hundred and sixty, whatever the size. Its total squared error is four thousand and fifty six."
+  },
+  {
+   "t0": 282.95,
+   "t1": 290.45,
+   "scene": "compare",
+   "text": "Line two is a steep guess: price equals two point four times the size. Its total is five hundred and thirty six."
+  },
+  {
+   "t0": 290.95,
+   "t1": 294.41,
+   "scene": "compare",
+   "text": "Line three is our line. Its total is just fifty six."
+  },
+  {
+   "t0": 294.91,
+   "t1": 302.7,
+   "scene": "compare",
+   "text": "The best line is the one with the smallest total squared error. That's called least squares, and it's what linear regression means."
+  },
+  {
+   "t0": 304.15,
+   "t1": 311.0,
+   "scene": "bynumbers",
+   "text": "So far, we drew the line by eye. Can we find the best line exactly? Yes, with three steps."
+  },
+  {
+   "t0": 311.5,
+   "t1": 322.38,
+   "scene": "bynumbers",
+   "text": "Step one. Find the average size, and the average price. Seventy square metres, and one hundred and sixty thousand. The best line always passes through this point."
+  },
+  {
+   "t0": 322.88,
+   "t1": 333.07,
+   "scene": "bynumbers",
+   "text": "Step two, the slope. For each house, how far is it from the average size, and from the average price? Multiply those two gaps, and add them up. You get two thousand."
+  },
+  {
+   "t0": 333.57,
+   "t1": 342.76,
+   "scene": "bynumbers",
+   "text": "Then square each size gap, and add those up. You get one thousand. Divide: two thousand over one thousand. The slope is two."
+  },
+  {
+   "t0": 343.26,
+   "t1": 353.3,
+   "scene": "bynumbers",
+   "text": "Step three, the intercept. Start from the average price, one hundred and sixty, and take away the slope times the average size, two times seventy. That leaves twenty."
+  },
+  {
+   "t0": 353.8,
+   "t1": 361.59,
+   "scene": "bynumbers",
+   "text": "Slope two, intercept twenty. Exactly the line we drew. No other straight line has a smaller total squared error for these houses."
+  },
+  {
+   "t0": 362.09,
+   "t1": 372.31,
+   "scene": "bynumbers",
+   "text": "Don't worry about memorising the recipe. A spreadsheet or a computer does it in an instant. What matters is what it means: the line that misses least, measured with squares."
+  },
+  {
+   "t0": 373.76,
+   "t1": 377.92,
+   "scene": "loop",
+   "text": "There's a second way a computer can find the line. And you've seen it before."
+  },
+  {
+   "t0": 378.42,
+   "t1": 386.41,
+   "scene": "loop",
+   "text": "Remember the training loop from module one? Predict, measure the error, adjust, and repeat. And the walker going downhill in the fog?"
+  },
+  {
+   "t0": 386.91,
+   "t1": 396.93,
+   "scene": "loop",
+   "text": "Start with any line. Measure its total squared error. Nudge the slope and the intercept a little in the direction that makes the error smaller. Repeat, many times."
+  },
+  {
+   "t0": 397.43,
+   "t1": 406.72,
+   "scene": "loop",
+   "text": "The line swings and slides, and settles on the same best line. That's gradient descent, the walk down the valley, where the valley is the squared error."
+  },
+  {
+   "t0": 407.22,
+   "t1": 417.49,
+   "scene": "loop",
+   "text": "For one straight line, the recipe is quicker. But gradient descent also trains much bigger models, like the neural networks of module one, where no simple recipe exists."
+  },
+  {
+   "t0": 418.94,
+   "t1": 425.64,
+   "scene": "testing",
+   "text": "A line that fits the houses it learned from isn't enough. The real question is: does it work on houses it has never seen?"
+  },
+  {
+   "t0": 426.14,
+   "t1": 430.86,
+   "scene": "testing",
+   "text": "So we try the line on two more houses, kept aside, just like test data in module one."
+  },
+  {
+   "t0": 431.36,
+   "t1": 438.76,
+   "scene": "testing",
+   "text": "A fifty five square metre house sold for one hundred and thirty three. The line predicted one hundred and thirty. A miss of three."
+  },
+  {
+   "t0": 439.26,
+   "t1": 447.35,
+   "scene": "testing",
+   "text": "An eighty five square metre house sold for one hundred and ninety two. The line predicted one hundred and ninety. A miss of two."
+  },
+  {
+   "t0": 447.85,
+   "t1": 457.17,
+   "scene": "testing",
+   "text": "The mean absolute error on the test houses is two point five. That's close to the three point two on the training houses. A good sign: the line generalises."
+  },
+  {
+   "t0": 458.62,
+   "t1": 465.43,
+   "scene": "overfit",
+   "text": "Now, a tempting idea. Why not use a curve that bends through every single dot? Then the training error is zero!"
+  },
+  {
+   "t0": 465.93,
+   "t1": 470.82,
+   "scene": "overfit",
+   "text": "Here it is. It hits all five houses exactly. Perfect, on paper."
+  },
+  {
+   "t0": 471.32,
+   "t1": 481.33,
+   "scene": "overfit",
+   "text": "But look at the test houses. For the fifty five square metre house, the curve dips, and misses by about ten. For the eighty five square metre house, it misses by about nine."
+  },
+  {
+   "t0": 481.83,
+   "t1": 486.78,
+   "scene": "overfit",
+   "text": "Its test error is about nine and a half. Nearly four times worse than the straight line."
+  },
+  {
+   "t0": 487.28,
+   "t1": 500.29,
+   "scene": "overfit",
+   "text": "That's overfitting, just like the bendy curves in module one. The curve learned the noise in five sales, not the pattern. A perfect score on training data proves nothing. Always judge a model on data it hasn't seen."
+  },
+  {
+   "t0": 501.74,
+   "t1": 504.09,
+   "scene": "regclass",
+   "text": "Let's place linear regression on the map."
+  },
+  {
+   "t0": 504.59,
+   "t1": 510.72,
+   "scene": "regclass",
+   "text": "When the answer is a number, like a price, a temperature, or a delivery time, the task is called regression."
+  },
+  {
+   "t0": 511.22,
+   "t1": 517.97,
+   "scene": "regclass",
+   "text": "When the answer is a label, like spam or not spam, liked or not liked, the task is called classification."
+  },
+  {
+   "t0": 518.47,
+   "t1": 528.15,
+   "scene": "regclass",
+   "text": "Nearest neighbours can do both: vote for a label, or average for a number. Linear regression predicts numbers. And next lesson's decision trees can do both, too."
+  },
+  {
+   "t0": 529.6,
+   "t1": 533.88,
+   "scene": "extrap",
+   "text": "Now the biggest danger with any line. Using it where there's no data."
+  },
+  {
+   "t0": 534.38,
+   "t1": 543.36,
+   "scene": "extrap",
+   "text": "Our houses were all between fifty and ninety square metres. Ask the line about a three hundred square metre mansion, and it says six hundred and twenty thousand."
+  },
+  {
+   "t0": 543.86,
+   "t1": 551.49,
+   "scene": "extrap",
+   "text": "Maybe. Maybe not. Mansions may sell in a completely different way. The line has no evidence out there. It just keeps going."
+  },
+  {
+   "t0": 551.99,
+   "t1": 559.3,
+   "scene": "extrap",
+   "text": "Ask it about a tiny five square metre storeroom, and it says thirty thousand. That's the intercept talking, not the market."
+  },
+  {
+   "t0": 559.8,
+   "t1": 568.86,
+   "scene": "extrap",
+   "text": "Here's a clearer case. A child is eighty six centimetres tall at age two, and grows about six centimetres a year. A straight line fits her childhood well."
+  },
+  {
+   "t0": 569.36,
+   "t1": 579.43,
+   "scene": "extrap",
+   "text": "Extend that line to age forty, and it predicts three hundred and fourteen centimetres. Over three metres tall! Children stop growing. The line doesn't know that."
+  },
+  {
+   "t0": 579.93,
+   "t1": 585.5,
+   "scene": "extrap",
+   "text": "Predicting outside the range of your data is called extrapolation. Treat it with great suspicion."
+  },
+  {
+   "t0": 586.95,
+   "t1": 588.64,
+   "scene": "limits",
+   "text": "Three more things to watch."
+  },
+  {
+   "t0": 589.14,
+   "t1": 599.01,
+   "scene": "limits",
+   "text": "One. A line assumes the pattern is straight. If the real pattern curves, a straight line will keep missing in the same places. Plot the data and the errors first."
+  },
+  {
+   "t0": 599.51,
+   "t1": 607.99,
+   "scene": "limits",
+   "text": "Two. Because errors are squared, one wild example can drag the whole line towards it. Check for odd values, like we did in module two."
+  },
+  {
+   "t0": 608.49,
+   "t1": 619.22,
+   "scene": "limits",
+   "text": "Three. A good fit doesn't prove one thing causes the other. Remember ice cream sales and drownings in module two? They rise together, because hot weather drives both."
+  },
+  {
+   "t0": 619.72,
+   "t1": 634.03,
+   "scene": "limits",
+   "text": "And real models use more than one feature. Size, location, age, number of rooms. That's multiple regression. The idea is the same: one number per feature, chosen to make the squared error as small as possible."
+  },
+  {
+   "t0": 635.48,
+   "t1": 639.07,
+   "scene": "uses",
+   "text": "Where is it used? Almost everywhere numbers are predicted."
+  },
+  {
+   "t0": 639.57,
+   "t1": 647.77,
+   "scene": "uses",
+   "text": "Estimating prices and costs. Forecasting demand, like how much electricity a city will need on a hot day. Planning delivery times."
+  },
+  {
+   "t0": 648.27,
+   "t1": 655.14,
+   "scene": "uses",
+   "text": "It's also the first thing a careful analyst tries. A simple line is a baseline that fancier models must beat."
+  },
+  {
+   "t0": 655.64,
+   "t1": 668.55,
+   "scene": "uses",
+   "text": "And it's a building block of neural networks. Remember the spam neuron from module one? It multiplied each input by a weight, added them up, and added a bias. That's a line with several features, followed by a switch."
+  },
+  {
+   "t0": 670.0,
+   "t1": 671.7,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 672.2,
+   "t1": 680.34,
+   "scene": "myths",
+   "text": "Myth one: the best line goes through every point. It doesn't. It balances the misses, so the total squared error is as small as possible."
+  },
+  {
+   "t0": 680.84,
+   "t1": 689.66,
+   "scene": "myths",
+   "text": "Myth two: a good fit proves cause and effect. It doesn't. It shows that two things move together. The reason may be something else."
+  },
+  {
+   "t0": 690.16,
+   "t1": 697.08,
+   "scene": "myths",
+   "text": "Myth three: the line works for any value. Only inside the range of the data. Outside it, you're extrapolating."
+  },
+  {
+   "t0": 698.53,
+   "t1": 701.18,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 701.68,
+   "t1": 709.26,
+   "scene": "practice",
+   "text": "Question one. A line says: price equals thirty, plus three times the size. What does it predict for a size of forty?"
+  },
+  {
+   "t0": 715.76,
+   "t1": 719.98,
+   "scene": "practice",
+   "text": "One hundred and fifty. Three times forty is one hundred and twenty, plus thirty."
+  },
+  {
+   "t0": 720.48,
+   "t1": 726.67,
+   "scene": "practice",
+   "text": "Question two. A house sold for one hundred and fifty, and the line predicted one hundred and forty. What's the error?"
+  },
+  {
+   "t0": 732.17,
+   "t1": 736.74,
+   "scene": "practice",
+   "text": "Plus ten. Actual minus predicted: the line was ten too low."
+  },
+  {
+   "t0": 737.24,
+   "t1": 746.51,
+   "scene": "practice",
+   "text": "Question three. A line's errors are plus three, minus three, plus one and minus one. What's their total, and what's the mean absolute error?"
+  },
+  {
+   "t0": 754.01,
+   "t1": 762.67,
+   "scene": "practice",
+   "text": "The total is zero, which hides the misses. The mean absolute error is two: three, three, one and one make eight, divided by four."
+  },
+  {
+   "t0": 763.17,
+   "t1": 771.34,
+   "scene": "practice",
+   "text": "Question four. Line A has a total squared error of fifty six. Line B has five hundred and thirty six. Which does least squares choose?"
+  },
+  {
+   "t0": 776.84,
+   "t1": 779.91,
+   "scene": "practice",
+   "text": "Line A. It has the smaller total squared error."
+  },
+  {
+   "t0": 780.41,
+   "t1": 787.65,
+   "scene": "practice",
+   "text": "Question five. A model was built from people aged twenty to sixty. Should you trust its prediction for someone aged ninety five?"
+  },
+  {
+   "t0": 794.15,
+   "t1": 798.13,
+   "scene": "practice",
+   "text": "Not without checking. That's extrapolation: there's no data out there."
+  },
+  {
+   "t0": 799.58,
+   "t1": 800.45,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 800.95,
+   "t1": 804.47,
+   "scene": "summary",
+   "text": "Linear regression fits a straight line to predict a number from a feature."
+  },
+  {
+   "t0": 804.97,
+   "t1": 810.75,
+   "scene": "summary",
+   "text": "The slope is how much the prediction rises for each extra unit. The intercept is where the line starts."
+  },
+  {
+   "t0": 811.25,
+   "t1": 817.27,
+   "scene": "summary",
+   "text": "An error is actual minus predicted. Use their sizes, or their squares, never the plain total."
+  },
+  {
+   "t0": 817.77,
+   "t1": 824.02,
+   "scene": "summary",
+   "text": "Least squares picks the line with the smallest total squared error. A recipe or gradient descent finds it."
+  },
+  {
+   "t0": 824.52,
+   "t1": 830.48,
+   "scene": "summary",
+   "text": "Judge the line on test data. A curve with zero training error can still be badly overfitted."
+  },
+  {
+   "t0": 830.98,
+   "t1": 834.42,
+   "scene": "summary",
+   "text": "Don't extrapolate, and don't read a good fit as cause and effect."
+  },
+  {
+   "t0": 835.87,
+   "t1": 841.44,
+   "scene": "outro",
+   "text": "Well done. You can now draw the best line, measure its errors, and know when not to trust it."
+  },
+  {
+   "t0": 841.94,
+   "t1": 847.19,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: decision trees, learning by asking questions."
+  },
+  {
+   "t0": 847.69,
+   "t1": 852.44,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 852.94,
+   "t1": 855.93,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we draw one straight line, and it turns out to be one of the most useful ideas in machine learning."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, What's my flat worth? (0:09)",
+   "t0": 9.773,
+   "text": "You're selling your flat. What's it worth? An estate agent looks at what similar homes sold for, and gives you a number. Not a yes or no. A number. Last lesson, we predicted a rent by averaging the three most similar flats. That's nearest neighbours. Today, a different way. Instead of remembering every example, we find one simple rule that fits them all. A straight line. It's called linear regression. It's more than two hundred years old, and it's still everywhere."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:41)",
+   "t0": 41.113,
+   "text": "By the end of this lesson, you'll be able to: explain what linear regression does; read a line's slope and intercept, and use it to predict; measure how wrong a line is, and explain how the best line is chosen; and check a line properly, spotting overfitting, extrapolation and misleading claims."
+  },
+  {
+   "id": "video:data",
+   "kind": "video",
+   "title": "Video, Five houses (1:01)",
+   "t0": 61.813,
+   "text": "Here's our data. Five houses that sold recently. The houses and prices are made up for teaching. For each one, we know its size, in square metres, and the price it sold for, in thousands. Size is the feature: what we know. Price is the target: the number we want to predict. Let's plot them. Size goes across. Price goes up. One dot for each house. See the pattern? Bigger houses sell for more. The dots climb, almost in a straight line, but not quite. Now a new house comes on the market. Seventy five square metres. What price should we expect?"
+  },
+  {
+   "id": "video:line",
+   "kind": "video",
+   "title": "Video, A line is a rule (1:41)",
+   "t0": 101.562,
+   "text": "Let's draw a straight line through the dots, by eye. Not through every dot. Through the middle of them. A straight line is just a rule. Start at one number, and add the same amount for every extra square metre. Our line says: price equals twenty, plus two times the size. The two is the slope. It's how steep the line is. Here, every extra square metre adds two thousand to the price. The twenty is the intercept. It's where the line would cross the price axis, at a size of zero. Careful, though. No house has a size of zero. So the intercept isn't the price of an empty plot. It's just where the line starts, so that it fits the houses we have. Those two numbers, the slope and the intercept, are everything the model learns. Two numbers, instead of a whole diary of examples."
+  },
+  {
+   "id": "video:predict",
+   "kind": "video",
+   "title": "Video, Making a prediction (2:31)",
+   "t0": 151.095,
+   "text": "Now let's use it. The new house is seventy five square metres. Two times seventy five is one hundred and fifty. Add twenty: one hundred and seventy. So the line predicts one hundred and seventy thousand. On the chart, go across to seventy five, up to the line, and read off the price. That's it. Any size in our range, one multiplication and one addition."
+  },
+  {
+   "id": "video:errors",
+   "kind": "video",
+   "title": "Video, Measuring errors (2:54)",
+   "t0": 174.826,
+   "text": "But how good is our line? Let's measure how wrong it is for the houses we know. The fifty square metre house: the line says one hundred and twenty. It actually sold for one hundred and twenty two. The error is plus two. An error is simply the actual price, minus the predicted price. On the chart, it's the vertical gap between the dot and the line. For all five houses, the errors are plus two, minus four, plus four, minus four, and plus two. Here's a trap. Add them up, and you get zero. As if the line were perfect! The pluses and minuses cancel out. So we ignore the signs. The misses are two, four, four, four and two. That's sixteen in total. Divide by five houses: three point two. That's the mean absolute error. On average, the line misses by about three thousand."
+  },
+  {
+   "id": "video:squares",
+   "kind": "video",
+   "title": "Video, Squared errors (3:48)",
+   "t0": 228.427,
+   "text": "There's another way to get rid of the signs: square each error. A negative times a negative is positive. Two squared is four. Four squared is sixteen. So the squares are four, sixteen, sixteen, sixteen and four. The total squared error is fifty six. Squaring has a second effect. A big miss counts much more than a small one. Miss by ten, and it costs a hundred. Average the squares, and you get the mean squared error: eleven point two. Take its square root to get back to thousands: about three point three. These are the error measures you'll see in any report on a model that predicts numbers."
+  },
+  {
+   "id": "video:compare",
+   "kind": "video",
+   "title": "Video, Comparing lines (4:28)",
+   "t0": 268.19,
+   "text": "Now we can compare lines with a number, instead of arguing about them. Line one is the lazy model. A flat line at the average price, one hundred and sixty, whatever the size. Its total squared error is four thousand and fifty six. Line two is a steep guess: price equals two point four times the size. Its total is five hundred and thirty six. Line three is our line. Its total is just fifty six. The best line is the one with the smallest total squared error. That's called least squares, and it's what linear regression means."
+  },
+  {
+   "id": "video:bynumbers",
+   "kind": "video",
+   "title": "Video, The best line by numbers (5:03)",
+   "t0": 303.798,
+   "text": "So far, we drew the line by eye. Can we find the best line exactly? Yes, with three steps. Step one. Find the average size, and the average price. Seventy square metres, and one hundred and sixty thousand. The best line always passes through this point. Step two, the slope. For each house, how far is it from the average size, and from the average price? Multiply those two gaps, and add them up. You get two thousand. Then square each size gap, and add those up. You get one thousand. Divide: two thousand over one thousand. The slope is two. Step three, the intercept. Start from the average price, one hundred and sixty, and take away the slope times the average size, two times seventy. That leaves twenty. Slope two, intercept twenty. Exactly the line we drew. No other straight line has a smaller total squared error for these houses. Don't worry about memorising the recipe. A spreadsheet or a computer does it in an instant. What matters is what it means: the line that misses least, measured with squares."
+  },
+  {
+   "id": "video:loop",
+   "kind": "video",
+   "title": "Video, Learning the line step by step (6:13)",
+   "t0": 373.414,
+   "text": "There's a second way a computer can find the line. And you've seen it before. Remember the training loop from module one? Predict, measure the error, adjust, and repeat. And the walker going downhill in the fog? Start with any line. Measure its total squared error. Nudge the slope and the intercept a little in the direction that makes the error smaller. Repeat, many times. The line swings and slides, and settles on the same best line. That's gradient descent, the walk down the valley, where the valley is the squared error. For one straight line, the recipe is quicker. But gradient descent also trains much bigger models, like the neural networks of module one, where no simple recipe exists."
+  },
+  {
+   "id": "video:testing",
+   "kind": "video",
+   "title": "Video, Testing on new houses (6:58)",
+   "t0": 418.587,
+   "text": "A line that fits the houses it learned from isn't enough. The real question is: does it work on houses it has never seen? So we try the line on two more houses, kept aside, just like test data in module one. A fifty five square metre house sold for one hundred and thirty three. The line predicted one hundred and thirty. A miss of three. An eighty five square metre house sold for one hundred and ninety two. The line predicted one hundred and ninety. A miss of two. The mean absolute error on the test houses is two point five. That's close to the three point two on the training houses. A good sign: the line generalises."
+  },
+  {
+   "id": "video:overfit",
+   "kind": "video",
+   "title": "Video, The too-perfect curve (7:38)",
+   "t0": 458.266,
+   "text": "Now, a tempting idea. Why not use a curve that bends through every single dot? Then the training error is zero! Here it is. It hits all five houses exactly. Perfect, on paper. But look at the test houses. For the fifty five square metre house, the curve dips, and misses by about ten. For the eighty five square metre house, it misses by about nine. Its test error is about nine and a half. Nearly four times worse than the straight line. That's overfitting, just like the bendy curves in module one. The curve learned the noise in five sales, not the pattern. A perfect score on training data proves nothing. Always judge a model on data it hasn't seen."
+  },
+  {
+   "id": "video:regclass",
+   "kind": "video",
+   "title": "Video, Regression or classification? (8:21)",
+   "t0": 501.387,
+   "text": "Let's place linear regression on the map. When the answer is a number, like a price, a temperature, or a delivery time, the task is called regression. When the answer is a label, like spam or not spam, liked or not liked, the task is called classification. Nearest neighbours can do both: vote for a label, or average for a number. Linear regression predicts numbers. And next lesson's decision trees can do both, too."
+  },
+  {
+   "id": "video:extrap",
+   "kind": "video",
+   "title": "Video, The danger of extrapolation (8:49)",
+   "t0": 529.25,
+   "text": "Now the biggest danger with any line. Using it where there's no data. Our houses were all between fifty and ninety square metres. Ask the line about a three hundred square metre mansion, and it says six hundred and twenty thousand. Maybe. Maybe not. Mansions may sell in a completely different way. The line has no evidence out there. It just keeps going. Ask it about a tiny five square metre storeroom, and it says thirty thousand. That's the intercept talking, not the market. Here's a clearer case. A child is eighty six centimetres tall at age two, and grows about six centimetres a year. A straight line fits her childhood well. Extend that line to age forty, and it predicts three hundred and fourteen centimetres. Over three metres tall! Children stop growing. The line doesn't know that. Predicting outside the range of your data is called extrapolation. Treat it with great suspicion."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Three more things to watch (9:46)",
+   "t0": 586.603,
+   "text": "Three more things to watch. One. A line assumes the pattern is straight. If the real pattern curves, a straight line will keep missing in the same places. Plot the data and the errors first. Two. Because errors are squared, one wild example can drag the whole line towards it. Check for odd values, like we did in module two. Three. A good fit doesn't prove one thing causes the other. Remember ice cream sales and drownings in module two? They rise together, because hot weather drives both. And real models use more than one feature. Size, location, age, number of rooms. That's multiple regression. The idea is the same: one number per feature, chosen to make the squared error as small as possible."
+  },
+  {
+   "id": "video:uses",
+   "kind": "video",
+   "title": "Video, Where it's used (10:35)",
+   "t0": 635.126,
+   "text": "Where is it used? Almost everywhere numbers are predicted. Estimating prices and costs. Forecasting demand, like how much electricity a city will need on a hot day. Planning delivery times. It's also the first thing a careful analyst tries. A simple line is a baseline that fancier models must beat. And it's a building block of neural networks. Remember the spam neuron from module one? It multiplied each input by a weight, added them up, and added a bias. That's a line with several features, followed by a switch."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (11:09)",
+   "t0": 669.648,
+   "text": "Let's clear up three myths. Myth one: the best line goes through every point. It doesn't. It balances the misses, so the total squared error is as small as possible. Myth two: a good fit proves cause and effect. It doesn't. It shows that two things move together. The reason may be something else. Myth three: the line works for any value. Only inside the range of the data. Outside it, you're extrapolating."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (11:38)",
+   "t0": 698.181,
+   "text": "Your turn. Pause whenever you need more time. Question one. A line says: price equals thirty, plus three times the size. What does it predict for a size of forty? One hundred and fifty. Three times forty is one hundred and twenty, plus thirty. Question two. A house sold for one hundred and fifty, and the line predicted one hundred and forty. What's the error? Plus ten. Actual minus predicted: the line was ten too low. Question three. A line's errors are plus three, minus three, plus one and minus one. What's their total, and what's the mean absolute error? The total is zero, which hides the misses. The mean absolute error is two: three, three, one and one make eight, divided by four. Question four. Line A has a total squared error of fifty six. Line B has five hundred and thirty six. Which does least squares choose? Line A. It has the smaller total squared error. Question five. A model was built from people aged twenty to sixty. Should you trust its prediction for someone aged ninety five? Not without checking. That's extrapolation: there's no data out there."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (13:19)",
+   "t0": 799.231,
+   "text": "Let's recap. Linear regression fits a straight line to predict a number from a feature. The slope is how much the prediction rises for each extra unit. The intercept is where the line starts. An error is actual minus predicted. Use their sizes, or their squares, never the plain total. Least squares picks the line with the smallest total squared error. A recipe or gradient descent finds it. Judge the line on test data. A curve with zero training error can still be badly overfitted. Don't extrapolate, and don't read a good fit as cause and effect."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:55)",
+   "t0": 835.517,
+   "text": "Well done. You can now draw the best line, measure its errors, and know when not to trust it. Next in AI Foundations for Everyone: decision trees, learning by asking questions. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. What linear regression does",
+   "text": "Linear regression predicts a number (the target) from a feature by fitting one straight line through the examples. Running example (illustrative): five houses of 50, 60, 70, 80, 90 square metres sold for 122, 136, 164, 176, 202 thousand. The dots on a scatter plot climb almost, but not exactly, in a straight line. The best line is price = 20 + 2 × size. A new 75 m² house is predicted at 20 + 2 × 75 = 170 thousand. The whole model is two numbers; nearest neighbours (previous lesson) instead keeps every example and averages the most similar ones. Predicting a number is regression; predicting a label is classification. Nearest neighbours and decision trees can do both; linear regression predicts numbers."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Slope and intercept",
+   "text": "In y = a + b × x, the slope b is how much the prediction rises for each extra unit of x: here each extra square metre adds 2 thousand, so 10 m² more adds 20 thousand. A negative slope means the prediction falls as x grows. The intercept a is where the line crosses the y-axis, at x = 0: here 20. When x = 0 is far outside the data (no house has size 0) the intercept is only the line's starting height, not a meaningful price."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Errors and least squares",
+   "text": "An error (residual) is actual minus predicted: +2, −4, +4, −4, +2 for the five houses. They add up to 0, so the plain total hides the misses. Mean absolute error (MAE): average size of the misses, 16 ÷ 5 = 3.2. Total squared error: 4 + 16 + 16 + 16 + 4 = 56; mean squared error (MSE) 11.2; root mean squared error (RMSE) about 3.35, back in thousands. Squaring makes big misses count much more. Least squares chooses the line with the smallest total squared error. Compared on the five houses: flat line at the average 160 (the lazy model) 4,056; steep guess price = 2.4 × size 536; best line 56. Recipe: (1) averages 70 and 160, the line passes through (70, 160); (2) slope = sum of (size gap × price gap) ÷ sum of (size gap)² = 2,000 ÷ 1,000 = 2; (3) intercept = average price − slope × average size = 160 − 2 × 70 = 20. Gradient descent reaches the same line: start anywhere, measure the squared error, nudge slope and intercept downhill, repeat. In the lesson's animation the total squared error falls from 22,056 to 56 in 40 steps. The recipe works only for straight-line models; gradient descent also trains neural networks."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Testing, overfitting, extrapolation and limits",
+   "text": "Judge a line on examples it never saw. Test houses 55 m² (sold 133, line 130) and 85 m² (sold 192, line 190): test MAE 2.5, close to the training 3.2. A curve through all five training houses has training error 0 but misses the test houses by about 10 and 9 (test MAE about 9.5): overfitting. Extrapolation (predicting outside the data's range, here 50-90 m²) is unreliable: 300 m² gives 620, 5 m² gives 30. A child of 86 cm at age 2 growing 6 cm a year would be 314 cm at 40 on the line. Also watch: curved patterns (plot the data and the errors), single extreme values (squares let them drag the line), and cause-and-effect claims (ice cream sales and drownings rise together because of hot weather). Real models use several features (multiple regression). Uses: prices and costs, demand forecasting, delivery times, and as the baseline every fancier model must beat."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, How much does the line explain? R squared",
+   "text": "Compare the best line's total squared error (56) with the lazy flat line's (4,056). R² = 1 − 56 ÷ 4,056 = 0.99: the line accounts for about 99% of the variation in these five prices. R² near 1 does not mean the model is right, causal or safe to extrapolate; with very few points it is easily high by chance. Always look at test error too."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, One extreme sale",
+   "text": "Add a sixth house: 70 m² sold for 220 thousand (perhaps it had a large garden). Refitting by least squares gives price = 30 + 2 × size: the slope stays 2 because the extra house sits at the average size, but the whole line rises by 10 thousand, so the 75 m² prediction becomes 180 instead of 170. One unusual example moved every prediction. Check odd values first (Module 2), and consider measures less sensitive to extremes, such as fitting by absolute errors (least absolute deviations)."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, One gradient-descent step by hand",
+   "text": "Measure sizes from the average (−20, −10, 0, 10, 20) and write the line as price = c + b × (size − 70). Start flat: b = 0, c = 100; total squared error 22,056. For c, the slope of the mean squared error is −2 × average(actual − c) = -120: negative, so raising c lowers the error. Stepping against it with step size 0.15: c becomes 100 − 0.15 × (-120) = 118. The slope b is nudged in the same way, using its own error slope and a smaller step size (the size gaps are large numbers), to 3.2. New total: 10,316. b overshoots 2 at first and then swings in towards it; repeating 40 times reaches b = 2, c = 160 (so a = 160 − 2 × 70 = 20)."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Multiple regression: more than one feature",
+   "text": "With size and number of rooms, a model might learn price = 10 + 1.8 × size + 5 × rooms (illustrative numbers). A 75 m², 3-room flat: 10 + 135 + 15 = 160 thousand. Each coefficient is the change in the prediction for one extra unit of that feature with the others held fixed. Least squares still chooses all the numbers together. A neuron (Module 1) computes the same weighted sum, then applies a switch."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Reading the errors: is the pattern straight?",
+   "text": "For points with y = x² at x = 1 to 5 (1, 4, 9, 16, 25), the least-squares line is y = -7 + 6 × x. Its errors are +2, −1, −2, −1, +2: positive at both ends and negative in the middle. A curved run of errors like this says the pattern is not straight. Errors from a good straight-line fit look like random scatter around zero."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Why least-squares errors always add up to zero",
+   "text": "The best line passes through the point of averages, so the dots above it and below it balance exactly: the sum of the errors is always 0 for a least-squares line with an intercept. That is why the plain total of errors is useless as a quality measure."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "Adrien-Marie Legendre published the method of least squares in 1805, in an appendix to a book on the orbits of comets; Carl Friedrich Gauss published his account in 1809 and linked it to the bell-shaped law of errors. The word 'regression' comes from Francis Galton's 1886 study of the heights of parents and children, in which very tall parents tended to have children closer to the average ('regression towards mediocrity')."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: predicting with a line",
+   "text": "Problem: The line is price = 20 + 2 × size (thousands). Predict prices for 75 m² and 62 m², and say what the slope means. Solution: 75 m²: 20 + 2 × 75 = 20 + 150 = 170. 62 m²: 20 + 2 × 62 = 144. Slope 2: each extra square metre adds 2 thousand; the 13 m² difference adds 26 thousand (170 − 144)."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: errors, MAE and squared error",
+   "text": "Problem: Five houses (50 m² sold 122, 60 m² sold 136, 70 m² sold 164, 80 m² sold 176, 90 m² sold 202) and the line 20 + 2 × size. Find the errors, the MAE and the mean squared error. Solution: Predictions: 120, 140, 160, 180, 200. Errors (actual − predicted): +2, −4, +4, −4, +2; total 0. MAE = (2 + 4 + 4 + 4 + 2) ÷ 5 = 3.2. Squares 4, 16, 16, 16, 4; total 56; MSE 11.2; RMSE √11.2 ≈ 3.35."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: the least-squares recipe",
+   "text": "Problem: Find the best straight line through the five houses by hand. Solution: Averages: size 70, price 160. Gaps: size −20, −10, 0, +10, +20; price −38, −24, +4, +16, +42. Products: +760, +240, 0, +160, +840, total 2,000; size gaps squared: 400, 100, 0, 100, 400, total 1,000. Slope 2,000 ÷ 1,000 = 2; intercept 160 − 2 × 70 = 20."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: choosing between lines",
+   "text": "Problem: Which is better for the five houses: the flat line at 160, price = 2.4 × size, or price = 20 + 2 × size? Solution: Flat: errors −38, −24, +4, +16, +42; total squared 4,056. Steep: predictions 120, 144, 168, 192, 216; errors +2, −8, −4, −16, −14; total squared 536. Best line: 56. Least squares picks it."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: testing and extrapolation",
+   "text": "Problem: Test houses: 55 m² sold 133, 85 m² sold 192. Evaluate the line, then comment on predicting a 300 m² house. Solution: Predictions 130 and 190; misses 3 and 2; test MAE 2.5 vs training 3.2: it generalises. 300 m² is far outside 50-90 m²: the line's 620 is an extrapolation with no supporting data; collect sales of large houses before trusting any figure."
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the best line goes through every point"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a good fit proves one thing causes the other"
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the line works for any value. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What does linear regression actually do?",
+   "text": "It finds one straight line that runs through the middle of your examples, so you can predict a number from a feature. In the lesson, five made-up houses of 50 to 90 square metres sold for 122 to 202 thousand. The best line is price = 20 + 2 × size. For a new 75 square metre house you multiply and add: 2 × 75 = 150, plus 20, gives 170 thousand. Unlike nearest neighbours, which remembers every example, the model keeps just two numbers: the slope and the intercept."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What do the slope and the intercept mean?",
+   "text": "In price = 20 + 2 × size, the 2 is the slope: how much the prediction rises for each extra unit of the feature. Here each extra square metre adds 2 thousand, so 10 more square metres add 20 thousand. The 20 is the intercept: where the line would cross the price axis at size zero. No house has size zero, so don't read it as the price of an empty plot. It is just the starting height that makes the line fit the houses we actually have."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why can't I just add up the errors to see how good a line is?",
+   "text": "Because positive and negative errors cancel. An error is actual minus predicted. For our line the five errors are +2, −4, +4, −4, +2, and they add up to exactly 0, as if the line were perfect. In fact a least-squares line always has errors that add up to zero. So we remove the signs: either take the sizes of the misses (2 + 4 + 4 + 4 + 2 = 16, divided by 5 houses = 3.2, the mean absolute error) or square them."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is the difference between mean absolute error and mean squared error?",
+   "text": "Mean absolute error averages the sizes of the misses: 16 ÷ 5 = 3.2 thousand for our line, so it misses by about 3 thousand on average. Mean squared error averages the squared misses: 4 + 16 + 16 + 16 + 4 = 56, divided by 5 = 11.2. Its units are squared, so people often take the square root, about 3.3 thousand, called the root mean squared error. Squaring punishes big misses much more: a miss of 2 costs 4, but a miss of 10 costs 100."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What does least squares mean?",
+   "text": "It is the rule for choosing the best line: among all straight lines, pick the one with the smallest total squared error. In the lesson we compared three lines on the same five houses. A flat line at the average price of 160 (the lazy model) had a total of 4,056. A steep guess, price = 2.4 × size, had 536. Our line, 20 + 2 × size, had just 56, and no other straight line does better for these houses."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How do you find the best line by hand?",
+   "text": "Three steps. First, average the sizes and the prices: 70 and 160. The best line always passes through the point (70, 160). Second, for each house find its gap from the average size and from the average price, multiply the two gaps and add them up: 2,000. Add up the squared size gaps: 1,000. The slope is 2,000 ÷ 1,000 = 2. Third, the intercept is the average price minus slope times average size: 160 − 2 × 70 = 20."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How does a computer learn the line with gradient descent?",
+   "text": "It uses the same loop as in Module 1: predict, measure the error, adjust, repeat. It starts with any line, for example a flat one, works out the total squared error, then nudges the slope and intercept a little in the direction that lowers the error. In the lesson's animation the line swings and slides for a few steps, then settles on slope 2 with a total squared error of 56, the same line the recipe gives. The error is the valley; each step walks downhill."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How do I know whether my line will work on new data?",
+   "text": "Test it on examples it never learned from. We kept two houses aside: 55 square metres sold for 133 (the line said 130, a miss of 3) and 85 square metres sold for 192 (the line said 190, a miss of 2). The test mean absolute error is (3 + 2) ÷ 2 = 2.5, close to the 3.2 on the training houses. When test error stays close to training error, the line generalises. A much larger test error would be a warning sign."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why not use a curve that passes through every point?",
+   "text": "Because a perfect training score proves nothing. A bendy curve through all five houses has a training error of 0, but it bends to follow the noise in five sales. On the two test houses it misses by about 10 (it dips to about 123 at 55 square metres, where the house sold for 133) and by about 9, a test error of about 9.5. That's nearly four times worse than the straight line's 2.5. This is overfitting: learning the noise, not the pattern."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is extrapolation and why is it dangerous?",
+   "text": "Extrapolation means predicting outside the range of your data. Our houses were all 50 to 90 square metres. The line still answers for a 300 square metre mansion, 20 + 2 × 300 = 620 thousand, but it has no evidence there. A child who is 86 cm at age 2 and grows about 6 cm a year fits a straight line in childhood, yet extending it to age 40 gives 86 + 6 × 38 = 314 cm. Children stop growing; the line doesn't know."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Is linear regression the same as classification?",
+   "text": "No. Regression predicts a number, such as a price, a temperature or a delivery time. Classification predicts a label, such as spam or not spam. Linear regression is a regression method: our line predicts 130 for a 55 square metre house and 190 for an 85 square metre one. Nearest neighbours can do both (average or vote), and decision trees, in the next lesson, can do both too. A good fit also never proves cause and effect: two things can rise together because of a hidden factor."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Linear regression is used to predict: (a) a label such as spam / not spam (b) a number such as a price (c) a group of similar customers",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a linear regression model keeps every training example and compares new examples with them.",
+   "answer": "False: it keeps only the line's numbers (slope and intercept); nearest neighbours keeps every example.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Regression or classification? (i) tomorrow's highest temperature (ii) whether a parcel will be late (iii) a taxi fare (iv) which language a sentence is in.",
+   "answer": "(i) regression (ii) classification (iii) regression (iv) classification",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A delivery model says minutes = 5 + 0.5 × distance in km. Predict the time for 40 km.",
+   "answer": "25 minutes",
+   "steps": [
+    "multiply then add"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain one advantage and one disadvantage of linear regression compared with nearest neighbours for predicting house prices.",
+   "answer": "Advantage: a compact two-number model, fast to use, easy to read (slope). Disadvantage: assumes a straight-line pattern; nearest neighbours can follow any shape of pattern (if features are scaled and data is plentiful).",
+   "steps": [
+    "advantage (2); disadvantage (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A café owner records daily temperature and iced-drink sales for one summer. Describe how linear regression could help her, and what the feature and target are.",
+   "answer": "Feature: temperature; target: iced drinks sold; fit a line to predict sales from a forecast temperature for ordering stock; only within the summer temperature range seen.",
+   "steps": [
+    "feature and target (2); use (1); range caveat (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain linear regression to a friend with no maths background, using the house example: what the line is, how it predicts, and why it is called 'learning'.",
+   "answer": "Model: dots for houses; a straight line through their middle; price = 20 + 2 × size; prediction 170 for 75 m²; learning = choosing slope and intercept from data so the squared misses are as small as possible.",
+   "steps": [
+    "Line and dots (2); prediction worked (2); learning from data / least squares (2); plain language (1); accuracy (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In price = 20 + 2 × size, the number 2 is: (a) the intercept (b) the slope (c) the error",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using y = 15 + 4 × x, predict y for x = 30.",
+   "answer": "135",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A line goes through (2, 10), (4, 14) and (6, 18). Find its slope and intercept.",
+   "answer": "slope 2, intercept 6",
+   "steps": [
+    "rise ÷ run (2)",
+    "intercept (2)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "A line predicts a car's value (thousands) from its age in years: value = 24 − 2 × age. What do the 24 and the −2 mean?",
+   "answer": "24: predicted value when new (age 0, inside the data if new cars are included); −2: the value falls by 2 thousand per year of age.",
+   "steps": [
+    "24 (1); −2 including the sign (2)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why should you not read the intercept of the house-price line (20) as 'the price of land'?",
+   "answer": "No house in the data has size 0; the intercept is a starting height that makes the line fit sizes 50-90; reading it at size 0 is extrapolation.",
+   "steps": [
+    "size 0 outside data (2); extrapolation link (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "With price = 20 + 2 × size, how much more should a 90 m² house cost than a 72 m² one? Answer without computing either price.",
+   "answer": "36 thousand (18 m² × 2)",
+   "steps": [
+    "use the slope (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain slope and intercept with your own example (not houses), including a prediction, the units of the slope, and when the intercept is meaningless.",
+   "answer": "Model: e.g. taxi fare = 3 + 1.5 × km: 3 = starting charge (meaningful at 0 km), slope 1.5 per km; prediction for 10 km = 18; contrast an example where x = 0 is outside the data.",
+   "steps": [
+    "Correct slope meaning with units (2); intercept meaning and when it fails (2); correct prediction (2); clarity (1); own example (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "An error (residual) is: (a) predicted − actual squared (b) actual − predicted (c) the slope of the line",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if a line's errors add up to zero, the line is perfect.",
+   "answer": "False: positive and negative errors cancel; every least-squares line has errors that add up to zero.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Actual values 10, 14, 9, 17; predictions 12, 13, 10, 13. Find the errors, the MAE and the total squared error.",
+   "answer": "errors −2, +1, −1, +4; MAE 2; total squared 22",
+   "steps": [
+    "errors (1)",
+    "MAE (1)",
+    "squares (2)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Continue Q17: find the mean squared error and the root mean squared error (2 decimal places).",
+   "answer": "MSE 5.5; RMSE 2.35",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Use the three-step recipe to find the least-squares line through (1, 3), (2, 7), (3, 8), (4, 12).",
+   "answer": "averages 2.5, 7.5; slope 2.8; intercept 0.5: y = 0.5 + 2.8x",
+   "steps": [
+    "averages (1); slope (2); intercept (1)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "For the points of Q19, compare the total squared error of your line (1.8) with that of y = 2 + 3x. Which is better, and why must it be?",
+   "answer": "y = 2 + 3x: 18 > 1.8; the least-squares line has the smallest possible total",
+   "steps": [
+    "second total (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how gradient descent finds the best line, linking it to the Module 1 training loop and to the valley analogy, and say why we use it although a recipe exists for straight lines.",
+   "answer": "Model: start with any slope and intercept; compute total squared error; work out which direction lowers it; take a small step; repeat until it stops falling; the error surface is the valley; recipe only for straight lines, gradient descent works for any model including neural networks with millions of weights.",
+   "steps": [
+    "Loop steps (2); valley / downhill (2); same answer as recipe (1); why gradient descent matters (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Predicting outside the range of the training data is called: (a) interpolation (b) extrapolation (c) classification",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A model's error is 1.2 on training data and 7.8 on test data. What does this suggest, and what would you try?",
+   "answer": "Overfitting (test error much larger); a simpler model, more data, or fewer features; judge on validation data.",
+   "steps": [
+    "diagnosis (2)",
+    "remedy (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "A line through children's heights from age 2 to 10 predicts 314 cm at age 40. Name the problem and explain it.",
+   "answer": "Extrapolation: the data covers ages 2-10; growth stops in adolescence, which a straight line cannot know.",
+   "steps": [
+    "name (1); explanation (2)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A report says: 'Our line fits sales and advertising spend almost perfectly, so doubling advertising will double sales.' Give two reasons to be cautious.",
+   "answer": "Fit is not cause and effect (hidden factors such as season); doubling spend may be outside the data range (extrapolation); check on test data.",
+   "steps": [
+    "two reasons with explanation (4)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Describe what a plot of a line's errors looks like when the real pattern is curved, and what you would do.",
+   "answer": "Errors form a run (e.g. positive at both ends, negative in the middle) instead of random scatter; try a curved model or transformed feature, then test.",
+   "steps": [
+    "pattern (2); action (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A curve fits all 5 training houses exactly (error 0) but misses the test houses by about 10 and 9; the straight line misses them by 3 and 2. Which would you use and why?",
+   "answer": "The straight line: test MAE 2.5 vs about 9.5; the curve learned noise (overfitting).",
+   "steps": [
+    "choice (1); test errors compared (2); overfitting named (1)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, write a checklist a manager could use before trusting a linear regression prediction in a report.",
+   "answer": "Model: plotted data looks roughly straight; errors look random; error reported on test data, not training only; prediction inside the data's range; no single extreme value driving the line; correlation not read as cause; features sensible; uncertainty stated.",
+   "steps": [
+    "At least five relevant checks (5); link to lesson examples (1); clarity (1); no false claims (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What does linear regression actually do?",
+   "a": "It finds one straight line that runs through the middle of your examples, so you can predict a number from a feature. In the lesson, five made-up houses of 50 to 90 square metres sold for 122 to 202 thousand. The best line is price = 20 + 2 × size. For a new 75 square metre house you multiply and add: 2 × 75 = 150, plus 20, gives 170 thousand. Unlike nearest neighbours, which remembers every example, the model keeps just two numbers: the slope and the intercept."
+  },
+  {
+   "q": "What do the slope and the intercept mean?",
+   "a": "In price = 20 + 2 × size, the 2 is the slope: how much the prediction rises for each extra unit of the feature. Here each extra square metre adds 2 thousand, so 10 more square metres add 20 thousand. The 20 is the intercept: where the line would cross the price axis at size zero. No house has size zero, so don't read it as the price of an empty plot. It is just the starting height that makes the line fit the houses we actually have."
+  },
+  {
+   "q": "Why can't I just add up the errors to see how good a line is?",
+   "a": "Because positive and negative errors cancel. An error is actual minus predicted. For our line the five errors are +2, −4, +4, −4, +2, and they add up to exactly 0, as if the line were perfect. In fact a least-squares line always has errors that add up to zero. So we remove the signs: either take the sizes of the misses (2 + 4 + 4 + 4 + 2 = 16, divided by 5 houses = 3.2, the mean absolute error) or square them."
+  },
+  {
+   "q": "What is the difference between mean absolute error and mean squared error?",
+   "a": "Mean absolute error averages the sizes of the misses: 16 ÷ 5 = 3.2 thousand for our line, so it misses by about 3 thousand on average. Mean squared error averages the squared misses: 4 + 16 + 16 + 16 + 4 = 56, divided by 5 = 11.2. Its units are squared, so people often take the square root, about 3.3 thousand, called the root mean squared error. Squaring punishes big misses much more: a miss of 2 costs 4, but a miss of 10 costs 100."
+  },
+  {
+   "q": "What does least squares mean?",
+   "a": "It is the rule for choosing the best line: among all straight lines, pick the one with the smallest total squared error. In the lesson we compared three lines on the same five houses. A flat line at the average price of 160 (the lazy model) had a total of 4,056. A steep guess, price = 2.4 × size, had 536. Our line, 20 + 2 × size, had just 56, and no other straight line does better for these houses."
+  },
+  {
+   "q": "How do you find the best line by hand?",
+   "a": "Three steps. First, average the sizes and the prices: 70 and 160. The best line always passes through the point (70, 160). Second, for each house find its gap from the average size and from the average price, multiply the two gaps and add them up: 2,000. Add up the squared size gaps: 1,000. The slope is 2,000 ÷ 1,000 = 2. Third, the intercept is the average price minus slope times average size: 160 − 2 × 70 = 20."
+  },
+  {
+   "q": "How does a computer learn the line with gradient descent?",
+   "a": "It uses the same loop as in Module 1: predict, measure the error, adjust, repeat. It starts with any line, for example a flat one, works out the total squared error, then nudges the slope and intercept a little in the direction that lowers the error. In the lesson's animation the line swings and slides for a few steps, then settles on slope 2 with a total squared error of 56, the same line the recipe gives. The error is the valley; each step walks downhill."
+  },
+  {
+   "q": "How do I know whether my line will work on new data?",
+   "a": "Test it on examples it never learned from. We kept two houses aside: 55 square metres sold for 133 (the line said 130, a miss of 3) and 85 square metres sold for 192 (the line said 190, a miss of 2). The test mean absolute error is (3 + 2) ÷ 2 = 2.5, close to the 3.2 on the training houses. When test error stays close to training error, the line generalises. A much larger test error would be a warning sign."
+  },
+  {
+   "q": "Why not use a curve that passes through every point?",
+   "a": "Because a perfect training score proves nothing. A bendy curve through all five houses has a training error of 0, but it bends to follow the noise in five sales. On the two test houses it misses by about 10 (it dips to about 123 at 55 square metres, where the house sold for 133) and by about 9, a test error of about 9.5. That's nearly four times worse than the straight line's 2.5. This is overfitting: learning the noise, not the pattern."
+  },
+  {
+   "q": "What is extrapolation and why is it dangerous?",
+   "a": "Extrapolation means predicting outside the range of your data. Our houses were all 50 to 90 square metres. The line still answers for a 300 square metre mansion, 20 + 2 × 300 = 620 thousand, but it has no evidence there. A child who is 86 cm at age 2 and grows about 6 cm a year fits a straight line in childhood, yet extending it to age 40 gives 86 + 6 × 38 = 314 cm. Children stop growing; the line doesn't know."
+  },
+  {
+   "q": "Is linear regression the same as classification?",
+   "a": "No. Regression predicts a number, such as a price, a temperature or a delivery time. Classification predicts a label, such as spam or not spam. Linear regression is a regression method: our line predicts 130 for a 55 square metre house and 190 for an 85 square metre one. Nearest neighbours can do both (average or vote), and decision trees, in the next lesson, can do both too. A good fit also never proves cause and effect: two things can rise together because of a hidden factor."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Drawing the Best Line: Linear Regression. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
