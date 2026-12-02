@@ -1,0 +1,1277 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T13:28:47",
+ "code": "KN-GEN-AIN-C01-M05-T03-L01",
+ "title": "Words as Points in Space: Embeddings and Translation",
+ "video_title": "Words as Points in Space: Embeddings, Meaning Search and Translation | AI for Beginners",
+ "summary": "How does a search for 'cheap flights' find 'low-cost airfare deals' when not one word is the same? Give every word a place on a map of meaning, measure similarity with Pythagoras, and find a word's nearest neighbour. Then do arithmetic with meanings (king - man + woman = queen), see why searching by meaning beats keyword matching, translate a word by turning one language's map onto another's, and face the hard part: why a word map trained on news articles completed 'man is to computer programmer as woman is to ...' with 'homemaker'.",
+ "course": "AI Foundations for Everyone",
+ "module": "Deep Learning: Seeing, Hearing and Understanding Language",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; coordinates and Pythagoras' distance from M03-T01)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain why token ID numbers cannot capture meaning, and what an embedding (a list of numbers placing a word on a map of meaning) is."
+  },
+  {
+   "id": "O2",
+   "text": "Measure the similarity of two words as the distance between their points (Pythagoras, with two or more numbers) and find a word's nearest neighbour."
+  },
+  {
+   "id": "O3",
+   "text": "Do simple arithmetic with embeddings (analogies) and explain how embeddings support meaning-based search, recommendation and translation."
+  },
+  {
+   "id": "O4",
+   "text": "Explain how embeddings learn from the company words keep, and how they pick up and can spread human bias, and how bias can be measured and reduced."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T04-L01 (tokens, ID numbers, next-word prediction), M02-T01-L01 (code numbers are labels), M03-T01-L01 (nearest neighbours, distance by Pythagoras), M01-T05-L01 (bias from data). Arithmetic: squares, square roots, adding and subtracting pairs of numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M05-T04-L01 \"Data, Chips and Energy: What It Takes to Train a Large Model\". Blueprint note (objectives CO7, CO4): embeddings on a 2-D map, similarity by distance, translation, search and recommendation; bias carried in embeddings. Running numbers (computed in scenes.py, checked in facts.py): - Token IDs (ILLUSTRATIVE): cat 2,415, car 2,416, kitten 17,830 -> IDs next to each other say nothing about meaning. - Word map (ILLUSTRATIVE, SIMPLIFIED to 2 numbers; axes labelled 'size' and 'alive' for teaching only): kitten (1, 8), cat (2, 8), puppy (3, 7), dog (4, 7), horse (6, 8), bicycle (3, 3), car (5, 4), bus (8, 3), train (9, 2). cat -> kitten 1 across = 1; cat -> car 3 across, 4 down: 9 + 16 = 25 -> 5. cat's nearest neighbour = kitten. - Real scale (word2vec Google News vectors, 2013, not named): 300 numbers each for 3 million words and phrases, learned from about 100 billion words of news. Distance with more numbers: differences 2, 2, 1 -> 4 + 4 + 1 = 9 -> 3. - Arithmetic with meaning (ILLUSTRATIVE royal map): man (2, 2), woman (2, 7), king (8, 2), queen (8, 7); king - man + woman = (8 - 2 + 2, 2 - 2 + 7) = (8, 7) = queen. Real maps: Paris - France + Italy lands very close to Rome (word2vec project page). - Search (ILLUSTRATIVE meaning map): query 'cheap flights' (8, 8); 'low-cost airfare deals' (7, 8) distance 1; 'flight safety rules' (5, 4) distance 5; 'cheap phone plans' (2, 8) distance 6. Keyword match picks 'cheap phone plans' (shares 'cheap'); meaning picks 'low-cost airfare deals' (shares no word). - Translation (ILLUSTRATIVE, SIMPLIFIED to a quarter turn about the centre (5, 5): (x, y) -> (10 - y, x)): known pairs dog -> perro, horse -> caballo; cat (2, 8) -> (2, 2); nearest Spanish word gato (2.2, 2.1), distance about 0.2 (gatito about 0.8, perro 2.1). Mikolov, Le & Sutskever (2013): maps learned separately for two languages have similar shapes; a learned mapping translates. - Bias: Bolukbasi et al. (2016), embeddings trained on news articles; 'man is to computer programmer as woman is to ...' -> 'homemaker'. ILLUSTRATIVE 'he-she' direction (up axis of a stereotype strip, he 1 / she 9): engineer 3, programmer 3, doctor 4, nurse 7, homemaker 8 (distances to 'she': 6, 6, 5, 2, 1).",
+ "misconceptions": [
+  "the computer understands meaning like a person",
+  "each of the numbers has a human label",
+  "the word map is neutral"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. The token IDs (cat 2,415, car 2,416, kitten 17,830), the 2-number word map (size / alive labels), the royal map, the meaning map with 'cheap flights' and the three pages, the word points used for averaging, the Spanish map and the quarter turn, the he-she strip with job positions, and the practice items are ILLUSTRATIVE (invented for teaching); every result about them is computed in scenes.py / resources.py and checked in facts.py. No company, product, institution or researcher names are spoken or shown (narration says \"one widely shared word map from twenty thirteen\", \"in twenty thirteen, researchers noticed ...\", \"in twenty sixteen, researchers took a word map trained on news articles ...\", \"an old saying in linguistics\"); names appear only here and in the learner notes' history section.\n1. Jurafsky, D. & Martin, J. H. *Speech and Language Processing*, 3rd ed. draft (release of 19 Aug 2026 listed at https://web.stanford.edu/~jurafsky/slp3/ , checked 2 Dec 2026). Ch. 5 \"Embeddings\" (vector semantics, words as points, the distributional hypothesis and Firth's 'company it keeps', cosine similarity, word2vec, analogies / parallelogram method, bias in embeddings), ch. 13 \"Machine Translation\", ch. 7 \"Transformers and Pretraining\" (contextual embeddings). Supports: notes sections 1-8, extras (cosine, history). [VERIFIED 2 Dec 2026 (session A): ch. 5 sections 5.1 Lexical Semantics (distributional idea credited to Joos 1950, Harris 1954, Firth 1957), 5.4 Cosine for Measuring Similarity, 5.5 Word2vec, 5.7 Semantic properties of embeddings (parallelogram method; notes the three input words 'must be explicitly excluded'), 5.8 Bias and Embeddings (computer programmer - man + woman -> homemaker, attributed to Bolukbasi et al. 2016). Ch. 5 does not itself print Firth's sentence.]\n2. Mikolov, T., Chen, K., Corrado, G. & Dean, J. (2013). Efficient Estimation of Word Representations in Vector Space. arXiv:1301.3781. And the word2vec project page, https://code.google.com/archive/p/word2vec/ (as https://code.google.com/p/word2vec, checked 2 Dec 2026): pre-trained vectors trained on \"part of Google News dataset (about 100 billion words)\"; \"The model contains 300-dimensional vectors for 3 million words and phrases\"; overview: vector('Paris') - vector('France') + vector('Italy') results in a vector very close to vector('Rome'). Narration: \"One widely shared word map from twenty thirteen gave three hundred numbers to each of three million words and phrases. It learned them from about a hundred billion words of news.\" and \"Paris, minus France, plus Italy, lands very close to Rome. Not exactly on it, but closer than any other word.\" [VERIFIED 2 Dec 2026 (session A), archive text via mirror https://www.let.rug.nl/alfa/distro/word2vec.html (copy of code.google.com/archive/p/word2vec; the Google page itself needs JavaScript): '100 billion words', '300-dimensional vectors for 3 million w",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.01
+  },
+  {
+   "name": "hook",
+   "title": "Same meaning, no shared words",
+   "start": 8.01,
+   "end": 35.613
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 35.613,
+   "end": 57.42
+  },
+  {
+   "name": "ids",
+   "title": "Why ID numbers fail",
+   "start": 57.42,
+   "end": 93.781
+  },
+  {
+   "name": "map",
+   "title": "A map of meaning",
+   "start": 93.781,
+   "end": 137.886
+  },
+  {
+   "name": "distance",
+   "title": "Similarity = distance",
+   "start": 137.886,
+   "end": 184.504
+  },
+  {
+   "name": "learned",
+   "title": "Where the numbers come from",
+   "start": 184.504,
+   "end": 269.924
+  },
+  {
+   "name": "arith",
+   "title": "Arithmetic with meaning",
+   "start": 269.924,
+   "end": 313.942
+  },
+  {
+   "name": "search",
+   "title": "Search and recommendation",
+   "start": 313.942,
+   "end": 356.148
+  },
+  {
+   "name": "translate",
+   "title": "Translation",
+   "start": 356.148,
+   "end": 427.89
+  },
+  {
+   "name": "bias",
+   "title": "Bias in word maps",
+   "start": 427.89,
+   "end": 488.006
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 488.006,
+   "end": 515.607
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 515.607,
+   "end": 621.633
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 621.633,
+   "end": 658.914
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 658.914,
+   "end": 684.102
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 6.31,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how a computer can turn the meaning of a word into numbers."
+  },
+  {
+   "t0": 8.36,
+   "t1": 14.62,
+   "scene": "hook",
+   "text": "You type cheap flights into a search box. The top result is a page called low-cost airfare deals."
+  },
+  {
+   "t0": 15.12,
+   "t1": 21.51,
+   "scene": "hook",
+   "text": "Look closely. Not one word is the same. So how did the computer know they mean nearly the same thing?"
+  },
+  {
+   "t0": 22.01,
+   "t1": 27.06,
+   "scene": "hook",
+   "text": "And how can a translation app turn a sentence in English into Spanish, in less than a second?"
+  },
+  {
+   "t0": 27.56,
+   "t1": 34.51,
+   "scene": "hook",
+   "text": "Both tricks rest on one idea: give every word a place on a map, so that words with similar meanings sit close together."
+  },
+  {
+   "t0": 35.96,
+   "t1": 38.25,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 38.75,
+   "t1": 43.53,
+   "scene": "objectives",
+   "text": "explain why ID numbers can't capture meaning, and what an embedding is;"
+  },
+  {
+   "t0": 44.03,
+   "t1": 47.02,
+   "scene": "objectives",
+   "text": "measure how similar two words are, using distance;"
+  },
+  {
+   "t0": 47.52,
+   "t1": 51.82,
+   "scene": "objectives",
+   "text": "do simple arithmetic with meanings, and explain how this helps search and translation;"
+  },
+  {
+   "t0": 52.32,
+   "t1": 56.32,
+   "scene": "objectives",
+   "text": "and explain how these word maps pick up bias from the text they learn from."
+  },
+  {
+   "t0": 57.77,
+   "t1": 64.1,
+   "scene": "ids",
+   "text": "Remember from module one: a chatbot turns text into tokens, and every token gets an ID number."
+  },
+  {
+   "t0": 64.6,
+   "t1": 76.0,
+   "scene": "ids",
+   "text": "Here's a made-up example. Cat might be token two thousand four hundred and fifteen. Car might be the very next one: two thousand four hundred and sixteen. And kitten might be seventeen thousand eight hundred and thirty."
+  },
+  {
+   "t0": 76.5,
+   "t1": 86.29,
+   "scene": "ids",
+   "text": "Does that mean a cat is almost a car? Of course not. As you saw in module two, an ID is just a label, like a locker number. It tells you nothing about meaning."
+  },
+  {
+   "t0": 86.79,
+   "t1": 92.68,
+   "scene": "ids",
+   "text": "So we need numbers that do carry meaning. Not one number for each word, but a short list of them."
+  },
+  {
+   "t0": 94.13,
+   "t1": 98.65,
+   "scene": "map",
+   "text": "Let's start with just two numbers per word, so we can draw them as points on a map."
+  },
+  {
+   "t0": 99.15,
+   "t1": 107.71,
+   "scene": "map",
+   "text": "Imagine the first number says how big a thing is, and the second says how alive it is. These two labels are only for teaching. We'll come back to that."
+  },
+  {
+   "t0": 108.21,
+   "t1": 116.36,
+   "scene": "map",
+   "text": "Cat gets two and eight: small, and very alive. Kitten gets one and eight: even smaller. Puppy and dog sit just next to them."
+  },
+  {
+   "t0": 116.86,
+   "t1": 122.88,
+   "scene": "map",
+   "text": "Down here are things that aren't alive: bicycle, car, bus and train. Car gets five and four."
+  },
+  {
+   "t0": 123.38,
+   "t1": 130.45,
+   "scene": "map",
+   "text": "Look what happened. The animals form one cluster, and the vehicles form another. Words with similar meanings ended up close together."
+  },
+  {
+   "t0": 130.95,
+   "t1": 136.79,
+   "scene": "map",
+   "text": "A list of numbers that places a word on a map like this has a name. It's called an embedding."
+  },
+  {
+   "t0": 138.24,
+   "t1": 143.66,
+   "scene": "distance",
+   "text": "Now we can measure how similar two words are. Just measure the distance between their points."
+  },
+  {
+   "t0": 144.16,
+   "t1": 150.37,
+   "scene": "distance",
+   "text": "From cat to kitten, you move one step across, and no steps up. The distance is one. Very similar."
+  },
+  {
+   "t0": 150.87,
+   "t1": 166.43,
+   "scene": "distance",
+   "text": "From cat to car, you move three steps across and four steps down. That's Pythagoras, from the nearest neighbours lesson. Three squared is nine. Four squared is sixteen. Nine plus sixteen is twenty five, and the square root of twenty five is five."
+  },
+  {
+   "t0": 166.93,
+   "t1": 172.94,
+   "scene": "distance",
+   "text": "Five is much further than one. So, on this map, a cat is far more like a kitten than a car."
+  },
+  {
+   "t0": 173.44,
+   "t1": 183.4,
+   "scene": "distance",
+   "text": "And the closest word to cat is kitten. That's a nearest neighbour search, exactly like the films you compared in module three. Small distance, similar meaning."
+  },
+  {
+   "t0": 184.85,
+   "t1": 191.06,
+   "scene": "learned",
+   "text": "But who decides where each word goes? Nobody does. The computer learns it, from huge amounts of text."
+  },
+  {
+   "t0": 191.56,
+   "t1": 195.92,
+   "scene": "learned",
+   "text": "There's an old saying in linguistics: you shall know a word by the company it keeps."
+  },
+  {
+   "t0": 196.42,
+   "t1": 206.29,
+   "scene": "learned",
+   "text": "Look at these sentences. I fed the cat. I fed the kitten. The cat chased the mouse. The kitten chased the mouse. Cat and kitten keep turning up in the same gaps."
+  },
+  {
+   "t0": 206.79,
+   "t1": 219.4,
+   "scene": "learned",
+   "text": "So the computer plays the game from module one: hide a word, and guess it from its neighbours. Every time it guesses, it nudges the numbers a little. Words that fit the same gaps get pushed closer together."
+  },
+  {
+   "t0": 219.9,
+   "t1": 232.88,
+   "scene": "learned",
+   "text": "Real embeddings are much longer than two numbers. One widely shared word map from twenty thirteen gave three hundred numbers to each of three million words and phrases. It learned them from about a hundred billion words of news."
+  },
+  {
+   "t0": 233.38,
+   "t1": 243.82,
+   "scene": "learned",
+   "text": "And here's the catch: nobody labels those three hundred numbers. There's no number for size, or for alive. The meaning is spread across all of them, and distance still works the same way."
+  },
+  {
+   "t0": 244.32,
+   "t1": 254.51,
+   "scene": "learned",
+   "text": "So how do you measure distance with three hundred numbers? Exactly the same way. For each number, take the difference and square it. Add all the squares, and take the square root."
+  },
+  {
+   "t0": 255.01,
+   "t1": 268.82,
+   "scene": "learned",
+   "text": "With three numbers, if the differences are two, two and one, the squares are four, four and one. They add up to nine, and the square root of nine is three. With three hundred numbers, the computer simply adds three hundred squares instead of three."
+  },
+  {
+   "t0": 270.27,
+   "t1": 274.13,
+   "scene": "arith",
+   "text": "Here's something surprising. You can do arithmetic with these meanings."
+  },
+  {
+   "t0": 274.63,
+   "t1": 283.81,
+   "scene": "arith",
+   "text": "On this made-up map, man sits at two and two. Woman sits at two and seven. King sits at eight and two. And queen sits at eight and seven."
+  },
+  {
+   "t0": 284.31,
+   "t1": 294.32,
+   "scene": "arith",
+   "text": "Take king. Subtract man. Add woman. Across, that's eight minus two plus two: eight. Up, that's two minus two plus seven: seven."
+  },
+  {
+   "t0": 294.82,
+   "t1": 302.7,
+   "scene": "arith",
+   "text": "Eight and seven. That's exactly where queen is. The step from man to woman is the same arrow as the step from king to queen."
+  },
+  {
+   "t0": 303.2,
+   "t1": 312.84,
+   "scene": "arith",
+   "text": "Real word maps show the same pattern. Paris, minus France, plus Italy, lands very close to Rome. Not exactly on it, but closer than any other word."
+  },
+  {
+   "t0": 314.29,
+   "t1": 321.59,
+   "scene": "search",
+   "text": "Now back to our search box. A whole sentence can get its own point too. One simple way is to average the points of its words."
+  },
+  {
+   "t0": 322.09,
+   "t1": 327.53,
+   "scene": "search",
+   "text": "On this meaning map, cheap flights lands here. Now we measure the distance to three pages."
+  },
+  {
+   "t0": 328.03,
+   "t1": 336.31,
+   "scene": "search",
+   "text": "Low-cost airfare deals is just one step away. Flight safety rules is five away. And cheap phone plans is six away."
+  },
+  {
+   "t0": 336.81,
+   "t1": 346.87,
+   "scene": "search",
+   "text": "An old-style keyword search would pick cheap phone plans, because it shares the word cheap. Searching by meaning picks low-cost airfare deals, which shares no words at all."
+  },
+  {
+   "t0": 347.37,
+   "t1": 355.05,
+   "scene": "search",
+   "text": "Recommendations work the same way. Songs, films and products can get points too. Liked one? You'll be shown its nearest neighbours."
+  },
+  {
+   "t0": 356.5,
+   "t1": 364.59,
+   "scene": "translate",
+   "text": "Now, translation. Here's the English map again. And here's a map of Spanish words, learned separately, from Spanish text."
+  },
+  {
+   "t0": 365.09,
+   "t1": 375.55,
+   "scene": "translate",
+   "text": "In twenty thirteen, researchers noticed something remarkable. Maps learned separately for different languages have similar shapes. Animals cluster with animals, numbers with numbers, in both."
+  },
+  {
+   "t0": 376.05,
+   "t1": 386.28,
+   "scene": "translate",
+   "text": "In our simplified example, the Spanish map is the English map turned a quarter turn. We learn that turn from a few pairs we already know: dog is perro, horse is caballo."
+  },
+  {
+   "t0": 386.78,
+   "t1": 396.24,
+   "scene": "translate",
+   "text": "Now apply the same quarter turn to cat, a word we never told it about. Cat lands here. The nearest Spanish word is gato. And that's the right translation."
+  },
+  {
+   "t0": 396.74,
+   "t1": 404.67,
+   "scene": "translate",
+   "text": "Real maps need more than a simple turn, but the idea is the same: learn how to line up the two maps, then look for the nearest neighbour."
+  },
+  {
+   "t0": 405.17,
+   "t1": 416.36,
+   "scene": "translate",
+   "text": "Today's translation apps go further. One network turns the whole sentence into lists of numbers. Another writes the translation, one word at a time, just like the chatbots in module one."
+  },
+  {
+   "t0": 416.86,
+   "t1": 426.79,
+   "scene": "translate",
+   "text": "That matters because one word can mean different things. A river bank and a savings bank are very different. Modern systems give each word numbers that depend on the whole sentence around it."
+  },
+  {
+   "t0": 428.24,
+   "t1": 434.58,
+   "scene": "bias",
+   "text": "Now the hard part. Word maps learn from text that people wrote. So they learn our stereotypes too."
+  },
+  {
+   "t0": 435.08,
+   "t1": 444.16,
+   "scene": "bias",
+   "text": "In twenty sixteen, researchers took a word map trained on news articles, and asked it to complete a puzzle: man is to computer programmer, as woman is to what?"
+  },
+  {
+   "t0": 444.66,
+   "t1": 446.46,
+   "scene": "bias",
+   "text": "Its answer was: homemaker."
+  },
+  {
+   "t0": 446.96,
+   "t1": 458.65,
+   "scene": "bias",
+   "text": "Here's how that can happen. Imagine a direction on the map that runs from he to she. In our made-up example, engineer and programmer sit near the he end. Nurse and homemaker sit near the she end."
+  },
+  {
+   "t0": 459.15,
+   "t1": 464.93,
+   "scene": "bias",
+   "text": "Nothing about those jobs requires a gender. The map simply copied patterns in the text it learned from."
+  },
+  {
+   "t0": 465.43,
+   "t1": 473.95,
+   "scene": "bias",
+   "text": "Now think back to the CV-sorting system from module one. A tool that ranks applicants by meaning could quietly push some people down the list."
+  },
+  {
+   "t0": 474.45,
+   "t1": 486.91,
+   "scene": "bias",
+   "text": "The same researchers showed that the bias can be measured, and partly removed, by flattening that direction for words like doctor and nurse. But no fix is complete, so these systems need testing before they're trusted."
+  },
+  {
+   "t0": 488.36,
+   "t1": 490.25,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 490.75,
+   "t1": 499.21,
+   "scene": "myths",
+   "text": "Myth one: the computer understands meaning the way you do. It only knows which words keep similar company. It has never stroked a cat."
+  },
+  {
+   "t0": 499.71,
+   "t1": 507.21,
+   "scene": "myths",
+   "text": "Myth two: each number in an embedding means something we can name. Our labels were for teaching. Real numbers have no labels."
+  },
+  {
+   "t0": 507.71,
+   "t1": 514.51,
+   "scene": "myths",
+   "text": "Myth three: the map is neutral, because it's just maths. It learns from human writing, so it carries human bias."
+  },
+  {
+   "t0": 515.96,
+   "t1": 518.71,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 519.21,
+   "t1": 526.73,
+   "scene": "practice",
+   "text": "Question one. One word sits at one and one. Another sits at seven and nine. How far apart are they?"
+  },
+  {
+   "t0": 534.23,
+   "t1": 541.65,
+   "scene": "practice",
+   "text": "Ten. Six across and eight up. Thirty six plus sixty four is one hundred, and the square root of one hundred is ten."
+  },
+  {
+   "t0": 542.15,
+   "t1": 552.74,
+   "scene": "practice",
+   "text": "Question two. Puppy is at three and seven, dog is at four and seven, and cat is at two and eight. Work out puppy, minus dog, plus cat. Which word is there?"
+  },
+  {
+   "t0": 560.24,
+   "t1": 565.34,
+   "scene": "practice",
+   "text": "One and eight: kitten. Puppy is to dog as kitten is to cat."
+  },
+  {
+   "t0": 565.84,
+   "t1": 573.07,
+   "scene": "practice",
+   "text": "Question three. The word sun is token five hundred, and the word son is token five hundred and one. Are they close in meaning?"
+  },
+  {
+   "t0": 578.57,
+   "t1": 583.84,
+   "scene": "practice",
+   "text": "No. ID numbers are labels. Only an embedding puts similar meanings close together."
+  },
+  {
+   "t0": 584.34,
+   "t1": 592.33,
+   "scene": "practice",
+   "text": "Question four. A search for warm winter coats finds three pages, at distances four, one and seven. Which page comes first?"
+  },
+  {
+   "t0": 597.83,
+   "t1": 601.97,
+   "scene": "practice",
+   "text": "The page at distance one. The smallest distance means the closest meaning."
+  },
+  {
+   "t0": 602.47,
+   "t1": 607.39,
+   "scene": "practice",
+   "text": "Question five. Why might a word map link nurse with she, and engineer with he?"
+  },
+  {
+   "t0": 613.89,
+   "t1": 620.53,
+   "scene": "practice",
+   "text": "Because it learned from text where those words often appeared together. It copies the stereotype, not a fact about the jobs."
+  },
+  {
+   "t0": 621.98,
+   "t1": 622.67,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 623.17,
+   "t1": 628.75,
+   "scene": "summary",
+   "text": "ID numbers are labels. An embedding is a list of numbers that places a word on a map of meaning."
+  },
+  {
+   "t0": 629.25,
+   "t1": 636.24,
+   "scene": "summary",
+   "text": "Similar words sit close together, so distance measures similarity, and the nearest neighbour is the most similar word."
+  },
+  {
+   "t0": 636.74,
+   "t1": 644.99,
+   "scene": "summary",
+   "text": "The numbers are learned from the company words keep, and directions on the map can carry meaning, like king minus man plus woman."
+  },
+  {
+   "t0": 645.49,
+   "t1": 651.18,
+   "scene": "summary",
+   "text": "Search, recommendation and translation all use the same trick: find the nearest point."
+  },
+  {
+   "t0": 651.68,
+   "t1": 657.81,
+   "scene": "summary",
+   "text": "And because word maps learn from human text, they can carry human stereotypes, which must be tested for."
+  },
+  {
+   "t0": 659.26,
+   "t1": 664.38,
+   "scene": "outro",
+   "text": "Well done. You've measured meaning with Pythagoras, and translated a word by turning a map."
+  },
+  {
+   "t0": 664.88,
+   "t1": 672.05,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: data, chips and energy, and what it really takes to train a large model."
+  },
+  {
+   "t0": 672.55,
+   "t1": 677.62,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 678.12,
+   "t1": 681.2,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how a computer can turn the meaning of a word into numbers."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Same meaning, no shared words (0:08)",
+   "t0": 8.01,
+   "text": "You type cheap flights into a search box. The top result is a page called low-cost airfare deals. Look closely. Not one word is the same. So how did the computer know they mean nearly the same thing? And how can a translation app turn a sentence in English into Spanish, in less than a second? Both tricks rest on one idea: give every word a place on a map, so that words with similar meanings sit close together."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:35)",
+   "t0": 35.613,
+   "text": "By the end of this lesson, you'll be able to: explain why ID numbers can't capture meaning, and what an embedding is; measure how similar two words are, using distance; do simple arithmetic with meanings, and explain how this helps search and translation; and explain how these word maps pick up bias from the text they learn from."
+  },
+  {
+   "id": "video:ids",
+   "kind": "video",
+   "title": "Video, Why ID numbers fail (0:57)",
+   "t0": 57.42,
+   "text": "Remember from module one: a chatbot turns text into tokens, and every token gets an ID number. Here's a made-up example. Cat might be token two thousand four hundred and fifteen. Car might be the very next one: two thousand four hundred and sixteen. And kitten might be seventeen thousand eight hundred and thirty. Does that mean a cat is almost a car? Of course not. As you saw in module two, an ID is just a label, like a locker number. It tells you nothing about meaning. So we need numbers that do carry meaning. Not one number for each word, but a short list of them."
+  },
+  {
+   "id": "video:map",
+   "kind": "video",
+   "title": "Video, A map of meaning (1:33)",
+   "t0": 93.781,
+   "text": "Let's start with just two numbers per word, so we can draw them as points on a map. Imagine the first number says how big a thing is, and the second says how alive it is. These two labels are only for teaching. We'll come back to that. Cat gets two and eight: small, and very alive. Kitten gets one and eight: even smaller. Puppy and dog sit just next to them. Down here are things that aren't alive: bicycle, car, bus and train. Car gets five and four. Look what happened. The animals form one cluster, and the vehicles form another. Words with similar meanings ended up close together. A list of numbers that places a word on a map like this has a name. It's called an embedding."
+  },
+  {
+   "id": "video:distance",
+   "kind": "video",
+   "title": "Video, Similarity = distance (2:17)",
+   "t0": 137.886,
+   "text": "Now we can measure how similar two words are. Just measure the distance between their points. From cat to kitten, you move one step across, and no steps up. The distance is one. Very similar. From cat to car, you move three steps across and four steps down. That's Pythagoras, from the nearest neighbours lesson. Three squared is nine. Four squared is sixteen. Nine plus sixteen is twenty five, and the square root of twenty five is five. Five is much further than one. So, on this map, a cat is far more like a kitten than a car. And the closest word to cat is kitten. That's a nearest neighbour search, exactly like the films you compared in module three. Small distance, similar meaning."
+  },
+  {
+   "id": "video:learned",
+   "kind": "video",
+   "title": "Video, Where the numbers come from (3:04)",
+   "t0": 184.504,
+   "text": "But who decides where each word goes? Nobody does. The computer learns it, from huge amounts of text. There's an old saying in linguistics: you shall know a word by the company it keeps. Look at these sentences. I fed the cat. I fed the kitten. The cat chased the mouse. The kitten chased the mouse. Cat and kitten keep turning up in the same gaps. So the computer plays the game from module one: hide a word, and guess it from its neighbours. Every time it guesses, it nudges the numbers a little. Words that fit the same gaps get pushed closer together. Real embeddings are much longer than two numbers. One widely shared word map from twenty thirteen gave three hundred numbers to each of three million words and phrases. It learned them from about a hundred billion words of news. And here's the catch: nobody labels those three hundred numbers. There's no number for size, or for alive. The meaning is spread across all of them, and distance still works the same way. So how do you measure distance with three hundred numbers? Exactly the same way. For each number, take the difference and square it. Add all the squares, and take the square root. With three numbers, if the differences are two, two and one, the squares are four, four and one. They add up to nine, and the square root of nine is three. With three hundred numbers, the computer simply adds three hundred squares instead of three."
+  },
+  {
+   "id": "video:arith",
+   "kind": "video",
+   "title": "Video, Arithmetic with meaning (4:29)",
+   "t0": 269.924,
+   "text": "Here's something surprising. You can do arithmetic with these meanings. On this made-up map, man sits at two and two. Woman sits at two and seven. King sits at eight and two. And queen sits at eight and seven. Take king. Subtract man. Add woman. Across, that's eight minus two plus two: eight. Up, that's two minus two plus seven: seven. Eight and seven. That's exactly where queen is. The step from man to woman is the same arrow as the step from king to queen. Real word maps show the same pattern. Paris, minus France, plus Italy, lands very close to Rome. Not exactly on it, but closer than any other word."
+  },
+  {
+   "id": "video:search",
+   "kind": "video",
+   "title": "Video, Search and recommendation (5:13)",
+   "t0": 313.942,
+   "text": "Now back to our search box. A whole sentence can get its own point too. One simple way is to average the points of its words. On this meaning map, cheap flights lands here. Now we measure the distance to three pages. Low-cost airfare deals is just one step away. Flight safety rules is five away. And cheap phone plans is six away. An old-style keyword search would pick cheap phone plans, because it shares the word cheap. Searching by meaning picks low-cost airfare deals, which shares no words at all. Recommendations work the same way. Songs, films and products can get points too. Liked one? You'll be shown its nearest neighbours."
+  },
+  {
+   "id": "video:translate",
+   "kind": "video",
+   "title": "Video, Translation (5:56)",
+   "t0": 356.148,
+   "text": "Now, translation. Here's the English map again. And here's a map of Spanish words, learned separately, from Spanish text. In twenty thirteen, researchers noticed something remarkable. Maps learned separately for different languages have similar shapes. Animals cluster with animals, numbers with numbers, in both. In our simplified example, the Spanish map is the English map turned a quarter turn. We learn that turn from a few pairs we already know: dog is perro, horse is caballo. Now apply the same quarter turn to cat, a word we never told it about. Cat lands here. The nearest Spanish word is gato. And that's the right translation. Real maps need more than a simple turn, but the idea is the same: learn how to line up the two maps, then look for the nearest neighbour. Today's translation apps go further. One network turns the whole sentence into lists of numbers. Another writes the translation, one word at a time, just like the chatbots in module one. That matters because one word can mean different things. A river bank and a savings bank are very different. Modern systems give each word numbers that depend on the whole sentence around it."
+  },
+  {
+   "id": "video:bias",
+   "kind": "video",
+   "title": "Video, Bias in word maps (7:07)",
+   "t0": 427.89,
+   "text": "Now the hard part. Word maps learn from text that people wrote. So they learn our stereotypes too. In twenty sixteen, researchers took a word map trained on news articles, and asked it to complete a puzzle: man is to computer programmer, as woman is to what? Its answer was: homemaker. Here's how that can happen. Imagine a direction on the map that runs from he to she. In our made-up example, engineer and programmer sit near the he end. Nurse and homemaker sit near the she end. Nothing about those jobs requires a gender. The map simply copied patterns in the text it learned from. Now think back to the CV-sorting system from module one. A tool that ranks applicants by meaning could quietly push some people down the list. The same researchers showed that the bias can be measured, and partly removed, by flattening that direction for words like doctor and nurse. But no fix is complete, so these systems need testing before they're trusted."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:08)",
+   "t0": 488.006,
+   "text": "Let's clear up three myths. Myth one: the computer understands meaning the way you do. It only knows which words keep similar company. It has never stroked a cat. Myth two: each number in an embedding means something we can name. Our labels were for teaching. Real numbers have no labels. Myth three: the map is neutral, because it's just maths. It learns from human writing, so it carries human bias."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (8:35)",
+   "t0": 515.607,
+   "text": "Your turn. Pause whenever you need more time. Question one. One word sits at one and one. Another sits at seven and nine. How far apart are they? Ten. Six across and eight up. Thirty six plus sixty four is one hundred, and the square root of one hundred is ten. Question two. Puppy is at three and seven, dog is at four and seven, and cat is at two and eight. Work out puppy, minus dog, plus cat. Which word is there? One and eight: kitten. Puppy is to dog as kitten is to cat. Question three. The word sun is token five hundred, and the word son is token five hundred and one. Are they close in meaning? No. ID numbers are labels. Only an embedding puts similar meanings close together. Question four. A search for warm winter coats finds three pages, at distances four, one and seven. Which page comes first? The page at distance one. The smallest distance means the closest meaning. Question five. Why might a word map link nurse with she, and engineer with he? Because it learned from text where those words often appeared together. It copies the stereotype, not a fact about the jobs."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:21)",
+   "t0": 621.633,
+   "text": "Let's recap. ID numbers are labels. An embedding is a list of numbers that places a word on a map of meaning. Similar words sit close together, so distance measures similarity, and the nearest neighbour is the most similar word. The numbers are learned from the company words keep, and directions on the map can carry meaning, like king minus man plus woman. Search, recommendation and translation all use the same trick: find the nearest point. And because word maps learn from human text, they can carry human stereotypes, which must be tested for."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:58)",
+   "t0": 658.914,
+   "text": "Well done. You've measured meaning with Pythagoras, and translated a word by turning a map. Next in AI Foundations for Everyone: data, chips and energy, and what it really takes to train a large model. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Why ID numbers are not enough",
+   "text": "A chatbot splits text into tokens and gives each token an ID number (Module 1). In the lesson's made-up example, cat = 2,415, car = 2,416 and kitten = 17,830. The IDs of cat and car are 1 apart, but that says nothing about meaning: an ID is a label, like a locker number (Module 2). Another idea is a 'one-hot' list: as many numbers as there are words in the vocabulary (for example 50,257), all 0 except a single 1 in the word's own position. Every pair of different words is then exactly the same distance apart (the square root of 2, about 1.41), so similarity is invisible. We need short lists of numbers in which similar words get similar numbers."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Embeddings: a map of meaning",
+   "text": "An embedding is a list of numbers that places a word on a map of meaning. With two numbers we can draw it: in the lesson the first number was labelled 'size' and the second 'alive' (labels for teaching only). Cat (2, 8), kitten (1, 8), puppy (3, 7), dog (4, 7), horse (6, 8); bicycle (3, 3), car (5, 4), bus (8, 3), train (9, 2). The animals form one cluster and the vehicles another: words with similar meanings sit close together. Real embeddings use far more numbers, and none of them has a human label."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Similarity is distance",
+   "text": "Distance by Pythagoras (Module 3): cat to kitten is 1 across and 0 up, distance 1. Cat to car is 3 across and 4 down: 9 + 16 = 25, and the square root of 25 is 5. The nearest neighbour of cat is kitten. With more numbers the rule is the same: for each number take the difference, square it, add all the squares, then take the square root. Differences 2, 2 and 1 give 4 + 4 + 1 = 9, distance 3. With 300 numbers the computer adds 300 squares."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Where the numbers come from",
+   "text": "'You shall know a word by the company it keeps' (a linguist's saying from the 1950s). Words that appear in the same gaps ('I fed the cat', 'I fed the kitten') get similar numbers. The computer learns the numbers with the game from Module 1: hide a word and guess it from its neighbours. Each guess nudges the numbers a little (back-propagation), so words that fit the same gaps are pushed closer together. Nobody places the words by hand, and nobody labels the numbers. Scale: a widely shared word map from 2013 gave 300 numbers to each of 3 million words and phrases, learned from about 100 billion words of news."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Arithmetic with meaning",
+   "text": "On the lesson's made-up map, man (2, 2), woman (2, 7), king (8, 2), queen (8, 7). King - man + woman: across 8 - 2 + 2 = 8, up 2 - 2 + 7 = 7, giving (8, 7) = queen. The arrow from man to woman (0, 5) is the same as the arrow from king to queen. In real word maps the result lands close to the answer, not exactly on it: Paris - France + Italy lands very close to Rome, closer than any other word. Analogies are a striking demonstration, not a reliable reasoning tool."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Search and recommendation",
+   "text": "A sentence can get its own point; one simple way is the average of its word points. On the lesson's meaning map, 'cheap flights' is at (8, 8). Distances to three pages: 'low-cost airfare deals' 1, 'flight safety rules' 5, 'cheap phone plans' 6. Keyword search picks 'cheap phone plans' (it shares 'cheap'); meaning search picks 'low-cost airfare deals', which shares 0 words with the query. Recommendations work the same way: songs, films and products get points, and you are shown the nearest neighbours of what you liked (Module 3)."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Translation",
+   "text": "Maps learned separately for two languages have similar shapes: animals cluster with animals, numbers with numbers. Researchers showed in 2013 that a mapping learned from a list of known word pairs can line up the two maps and translate words that were not in the list. In the lesson (simplified to a quarter turn, (x, y) -> (10 - y, x)): the turn is learned from dog -> perro and horse -> caballo; cat (2, 8) turns to (2, 2), and the nearest Spanish word is gato (distance about 0.2). Today's translation systems work on whole sentences: one network turns the sentence into lists of numbers, another writes the translation one word at a time (Module 1). Each word's numbers depend on the whole sentence, so 'bank' gets different numbers in 'river bank' and 'savings bank'."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Bias in word maps",
+   "text": "Word maps learn from human writing, so they learn human stereotypes. A 2016 study of a word map trained on news articles found that the puzzle 'man is to computer programmer as woman is to ...' was completed with 'homemaker'. A direction on the map can run from 'he' to 'she'. In the lesson's illustrative strip (he 1, she 9): engineer 3, programmer 3, doctor 4, nurse 7, homemaker 8. Nothing about these jobs requires a gender; the map copied patterns in the text. If such a map is used to rank CVs or search results, it can quietly push some people down (Module 1, the CV-sorting story). The same researchers measured the bias and reduced it by flattening the gender direction for words that should be neutral, but no fix is complete: systems built on embeddings must be tested for unfair results before they are trusted."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Why one-hot lists cannot show meaning",
+   "text": "With a vocabulary of 50,257 words, a one-hot list has 50,257 numbers. For any two different words the lists differ in exactly two positions (a 1 and a 0, then a 0 and a 1), so the distance is the square root of 1 + 1 = 2, about 1.41, for every pair: 'cat' is as far from 'kitten' as from 'car'. A 300-number embedding is also about 167.5 times shorter."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Distance with any number of numbers",
+   "text": "Four numbers: (1, 0, 2, 4) and (3, 1, 0, 0). Differences 2, 1, 2, 4; squares 4, 1, 4, 16; total 25; distance 5. The rule never changes; only the number of squares grows. More distances on the lesson's map: horse-dog 2.24, bus-train 1.41, dog-bicycle 4.12."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Cosine similarity: comparing directions",
+   "text": "Many systems compare the directions of two arrows from the origin instead of the distance between their tips. Cosine similarity = (x1 x2 + y1 y2) / (length 1 x length 2); 1 means the same direction. Cat (2, 8) and kitten (1, 8): (2 + 64) / (8.25 x 8.06) = 0.993. Cat and car (5, 4): (10 + 32) / (8.25 x 6.40) = 0.795. The ranking agrees with distance here; cosine ignores how long the arrows are, which is useful when longer texts give longer arrows."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, A sentence as the average of its words",
+   "text": "Illustrative word points: cheap (6, 9), flights (10, 7). Average: ((6 + 10) / 2, (9 + 7) / 2) = (8, 8), the lesson's query point. low-cost (5, 9), airfare (9, 7), deals (7, 8): ((5 + 9 + 7) / 3, (9 + 7 + 8) / 3) = (7, 8). Averaging ignores word order ('dog bites man' = 'man bites dog'), which is why modern systems use networks that read the whole sentence."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Turn and stretch",
+   "text": "Real maps for two languages differ by more than a turn: they may also be stretched, squeezed or slightly bent. If the Spanish map were the English map turned a quarter turn and stretched to twice the size about the centre, cat (2, 8) would map to (-1, -1). The mapping is learned from known pairs by choosing the turn-and-stretch that puts them as close as possible to their translations."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Measuring bias along a direction",
+   "text": "One simple measure: how far each job word sits from the middle of the he-she strip (middle = 5). In the lesson's illustrative strip: engineer 2, programmer 2, doctor 1, nurse 2, homemaker 3; average 2.0. Flattening the direction for these words moves them all to the middle (average 0). Later research showed that bias can remain in other directions after such a fix, so outcomes must still be tested."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "1950s: linguists such as J. R. Firth describe meaning through the company words keep. 2013: word2vec (Mikolov and colleagues) makes fast, large word maps widely available, with the famous king - man + woman = queen pattern; the same year a team shows that word maps of two languages can be lined up to translate words. 2016: Bolukbasi and colleagues show gender stereotypes in a word map trained on news and propose a way to reduce them. Since about 2018, models give words numbers that depend on the whole sentence, the approach used by today's chatbots and translation systems."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: distances and the nearest neighbour",
+   "text": "Problem: The lesson's word map. Solution: cat (2, 8) to kitten (1, 8): differences 1 and 0; 1 + 0 = 1; distance 1. cat to car (5, 4): differences 3 and 4; 9 + 16 = 25; distance 5. Distances from cat, nearest first: kitten 1.00, puppy 1.41, dog 2.24, horse 4.00, car 5.00, bicycle 5.10, bus 7.81, train 9.22. Nearest neighbour: kitten."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: analogies by arithmetic",
+   "text": "Problem: Add and subtract coordinate by coordinate. Solution: king - man + woman = (8 - 2 + 2, 2 - 2 + 7) = (8, 7) = queen. puppy - dog + cat = (3 - 4 + 2, 7 - 7 + 8) = (1, 8) = kitten. queen - woman + man = (8 - 2 + 2, 7 - 7 + 2) = (8, 2) = king."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: meaning search versus keyword search",
+   "text": "Problem: Query 'cheap flights'. Solution: Query point = average of cheap (6, 9) and flights (10, 7) = (8, 8). Distances: 'low-cost airfare deals' 1; 'flight safety rules' 5; 'cheap phone plans' 6. Meaning search returns 'low-cost airfare deals' first; keyword search would return 'cheap phone plans' (shared word 'cheap')."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: translating by turning a map",
+   "text": "Problem: Quarter turn (x, y) -> (10 - y, x). Solution: Check on known pairs: dog (4, 7) -> (3, 4), near perro (3.1, 3.8); horse (6, 8) -> (2, 6), near caballo (2.1, 6.1). New word: cat (2, 8) -> (2, 2). Distances to Spanish words: gato 0.2, gatito 0.8, perro 2.1, caballo 4.1, coche 5.2. Translation: gato."
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the computer understands meaning like a person"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "each of the numbers has a human label"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the word map is neutral"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is an embedding, in plain words?",
+   "text": "An embedding is a short list of numbers that places a word on a map of meaning. In the lesson we used just two numbers so we could draw the map: cat sat at (2, 8) and kitten at (1, 8), close together, while car sat at (5, 4), further away. Words with similar meanings end up close together, so the computer can measure similarity as distance. Real embeddings use hundreds of numbers instead of two, but the idea is exactly the same: a place on a map, not a definition."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why can't the computer just use the token ID numbers?",
+   "text": "Because an ID is only a label, like a locker number. In the lesson's made-up example, cat was token 2,415 and car was token 2,416: their IDs are next to each other, but their meanings are not. Kitten was 17,830, far away in ID terms, yet very close in meaning to cat. ID numbers are given out in an order that has nothing to do with meaning, so doing arithmetic with them makes no sense. An embedding replaces each ID with a list of numbers that does carry meaning."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How do I work out the distance between two words?",
+   "text": "Use Pythagoras, as in the nearest neighbours lesson. Find how far apart the words are across and how far apart they are up or down, square both numbers, add them, and take the square root. From cat at (2, 8) to car at (5, 4) is 3 across and 4 down: 9 plus 16 is 25, and the square root of 25 is 5. From cat to kitten is just 1 across, so the distance is 1. The smaller the distance, the more similar the meanings, so kitten is the nearest neighbour of cat."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Real embeddings have hundreds of numbers. How can distance work then?",
+   "text": "Exactly the same way, just with more squares. For each number in the list, take the difference between the two words, square it, add all the squares, and take the square root. In the lesson's example with three numbers, differences of 2, 2 and 1 give squares of 4, 4 and 1, which add up to 9, so the distance is 3. A widely shared word map from 2013 used 300 numbers per word, so the computer simply adds 300 squares. You can't draw 300 directions, but the arithmetic never changes."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Who decides where each word goes on the map?",
+   "text": "Nobody places the words by hand. The computer learns the numbers from huge amounts of text, using the guessing game from Module 1: hide a word and guess it from its neighbours. Each guess nudges the numbers a little. Words that keep turning up in the same gaps, like 'I fed the cat' and 'I fed the kitten', get pushed closer together. The 2013 word map in the lesson learned 300 numbers for each of 3 million words and phrases from about 100 billion words of news, and none of those numbers has a human label."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How does king minus man plus woman give queen?",
+   "text": "You add and subtract the numbers one position at a time. On the lesson's made-up map, man was at (2, 2), woman at (2, 7), king at (8, 2) and queen at (8, 7). Across: 8 minus 2 plus 2 is 8. Up: 2 minus 2 plus 7 is 7. The result, (8, 7), is exactly where queen sits, because the arrow from man to woman is the same arrow as the one from king to queen. In real word maps the answer lands very close to the right word, like Paris minus France plus Italy landing near Rome, but not exactly on it."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How does searching by meaning differ from keyword search?",
+   "text": "Keyword search looks for the same words. Meaning search turns the query and every page into points and returns the nearest ones. In the lesson, 'cheap flights' sat at (8, 8). 'Low-cost airfare deals' was 1 step away, 'flight safety rules' 5 away and 'cheap phone plans' 6 away. Keyword search would pick 'cheap phone plans' because it shares the word 'cheap', but meaning search picks 'low-cost airfare deals', which shares no words at all with the query and is exactly what you wanted."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How can turning a map translate a word?",
+   "text": "Word maps learned separately for two languages have similar shapes: animals cluster with animals in both. In the lesson's simplified example, the Spanish map was the English map turned a quarter turn. We learned that turn from pairs we already knew, dog and perro, horse and caballo. Then we turned cat, which sits at (2, 8), and it landed at (2, 2). The nearest Spanish word there was gato, about 0.2 away, which is the right translation. Real maps need more than a turn, but the idea is the same."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Do translation apps still translate one word at a time like that?",
+   "text": "No. Today's systems work on whole sentences. One network turns the sentence into lists of numbers, and another writes the translation one word at a time, a bit like the chatbots in Module 1. Importantly, each word's numbers depend on the whole sentence around it. That's how a system can tell a river bank from a savings bank, which a fixed map with one point per word cannot do. The quarter-turn example shows the basic idea of lining up meanings across languages."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How can a word map be biased if it's just maths?",
+   "text": "The maths is learned from human writing, so it copies patterns in that writing, including stereotypes. In 2016, researchers took a word map trained on news articles and asked it to complete 'man is to computer programmer as woman is to ...'. It answered homemaker. Nothing about that job requires a gender; the map simply picked up how the words appeared together in text. If such a map is used to rank CVs or search results, it can quietly push some people down the list."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Can bias in embeddings be fixed?",
+   "text": "It can be measured and reduced, but not removed completely. One method is to find the direction on the map that runs from 'he' to 'she' and flatten it for words that should be neutral, like doctor and nurse, so that gender no longer separates them. In the lesson's illustrative strip, nurse sat 2 steps from 'she' and engineer 6; after flattening both sit in the middle. Bias can still hide in other directions, though, so any system built on embeddings must be tested for unfair results before it is trusted."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "Because 'cat' is token 2,415 and 'car' is token 2,416, the two words have similar meanings.",
+   "answer": "False: ID numbers are labels and carry no meaning.",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "An embedding is: (a) a token's ID number (b) a list of numbers that places a word on a map of meaning (c) a dictionary definition",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give two reasons why a list of numbers is more useful than a single ID number for each word.",
+   "answer": "Similar words can get similar numbers, so distance shows similarity; several numbers can capture several aspects of meaning; arithmetic and search become possible.",
+   "steps": [
+    "each reason (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "In the lesson, the map's two numbers were labelled 'size' and 'alive'. Why does the lesson say these labels are only for teaching?",
+   "answer": "In real embeddings nobody chooses or labels the numbers; they are learned, and meaning is spread across all of them.",
+   "steps": [
+    "learned, not chosen (1); no single meaning per number (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A one-hot list for a 50,257-word vocabulary has one 1 and the rest 0. What is the distance between the one-hot lists of any two different words? What does that tell you?",
+   "answer": "The square root of 2, about 1.41, for every pair; so one-hot lists cannot show which words are similar.",
+   "steps": [
+    "value (2); interpretation (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain, using the idea 'you shall know a word by the company it keeps', why 'cat' and 'kitten' end up close together.",
+   "answer": "They appear in the same gaps in text ('I fed the ...', 'the ... chased the mouse'); while learning to guess hidden words, the computer nudges their numbers in the same way, so they move together.",
+   "steps": [
+    "same contexts (2); learning by guessing nudges numbers (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend how a computer can learn an embedding for every word without anyone telling it what words mean.",
+   "answer": "Model: tokens and IDs are labels; start with random lists of numbers; play the hide-a-word game on huge amounts of text; each wrong guess nudges the numbers (back-propagation); words in the same contexts get similar numbers; result: clusters, distances, directions; real scale (300 numbers, 3 million words, about 100 billion words of news); numbers have no labels.",
+   "steps": [
+    "IDs vs embeddings (2); learning game (2); why similar words move together (2); scale and clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Two words sit at (2, 3) and (5, 7). How far apart are they?",
+   "answer": "5 (3 across, 4 up: 9 + 16 = 25).",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "On a word map, a smaller distance between two words means: (a) more similar meanings (b) longer words (c) more common words",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the lesson's map (dog (4, 7), horse (6, 8), bicycle (3, 3)), which is nearer to dog: horse or bicycle? Give both distances to 2 decimal places.",
+   "answer": "horse 2.24; bicycle 4.12; horse is nearer.",
+   "steps": [
+    "each distance (0.5); answer (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Two words have embeddings with three numbers: (1, 4, 2) and (3, 6, 3). What is their distance?",
+   "answer": "Differences 2, 2, 1; 4 + 4 + 1 = 9; distance 3.",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "From cat (2, 8), list puppy (3, 7), horse (6, 8) and car (5, 4) in order from nearest to furthest, with distances.",
+   "answer": "puppy 1.41, horse 4.00, car 5.00.",
+   "steps": [
+    "three distances (3); order (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Four numbers: (1, 0, 2, 4) and (3, 1, 0, 0). Find the distance and explain why the method is the same as with two numbers.",
+   "answer": "Differences 2, 1, 2, 4; squares 4, 1, 4, 16; total 25; distance 5. Pythagoras extends: one square per number.",
+   "steps": [
+    "working (2); answer (1); explanation (1)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Using the lesson's word map (kitten (1, 8), cat (2, 8), puppy (3, 7), dog (4, 7), horse (6, 8), bicycle (3, 3), car (5, 4), bus (8, 3), train (9, 2)), find the nearest neighbour of 'dog' and of 'bus', showing every distance, and explain what the results show about the map.",
+   "answer": "dog: puppy 1.00 is nearest (others larger); bus: train 1.41 is nearest. Each word's nearest neighbour is in its own cluster: similar meanings sit close together, so nearest-neighbour search finds similar words.",
+   "steps": [
+    "dog distances (3); bus distances (3); interpretation (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "man (2, 2), woman (2, 7), king (8, 2). Work out king - man + woman.",
+   "answer": "(8, 7): queen.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Why can a meaning-based search find 'low-cost airfare deals' for the query 'cheap flights'?",
+   "answer": "Both are turned into points on a meaning map; they land close together even though they share no words, and search returns the nearest pages.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A query sits at (8, 8). Pages are at (7, 8), (5, 4) and (2, 8). Give each distance and the order of results.",
+   "answer": "1, 5, 6: (7, 8) first, then (5, 4), then (2, 8).",
+   "steps": [
+    "distances (1); order (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the quarter turn (x, y) -> (10 - y, x), where does horse (6, 8) land? Which Spanish word is nearest: caballo (2.1, 6.1) or perro (3.1, 3.8)?",
+   "answer": "(2, 6); caballo.",
+   "steps": [
+    "turn (1); nearest (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Word points: cheap (6, 9), flights (10, 7). Find the sentence point of 'cheap flights' by averaging, and give one weakness of averaging.",
+   "answer": "(8, 8). Averaging ignores word order ('dog bites man' = 'man bites dog').",
+   "steps": [
+    "average (2); weakness (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do modern translation systems give the word 'bank' different numbers in different sentences?",
+   "answer": "One word can have several meanings (river bank, savings bank); numbers that depend on the whole sentence let the system pick the right meaning and the right translation.",
+   "steps": [
+    "ambiguity (2); context-dependent numbers (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a shop could use embeddings to recommend products and to power its search box, and one way this could go wrong.",
+   "answer": "Model: products and queries get points; similar products cluster; recommend nearest neighbours of items viewed or bought; search returns nearest products to the query point even without shared words; risks: popular or biased associations repeated, filter bubbles, mismatched meanings (e.g. 'apple' fruit vs brand), privacy of shopping data; test and monitor.",
+   "steps": [
+    "Recommendation (2); search (2); risk with explanation (2); clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "A word map is neutral because it is made only of numbers.",
+   "answer": "False: it learns from human writing, so it can carry human stereotypes.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A 2016 study asked a word map trained on news: 'man is to computer programmer as woman is to ...'. The answer was: (a) engineer (b) homemaker (c) scientist",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "On an illustrative he-she strip (he 1, she 9), nurse is at 7 and engineer at 3. How far is each from 'she'? From the middle (5)?",
+   "answer": "nurse 2, engineer 6; from the middle: 2 and 2.",
+   "steps": [
+    "to she (1); to middle (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Where does the bias in a word map come from? Give one example of text that could cause it.",
+   "answer": "From patterns in the text it learned from: e.g. news stories that mention nurses mostly as 'she' and engineers mostly as 'he'.",
+   "steps": [
+    "source (1); example (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A recruitment tool ranks CVs by how close they are, in meaning, to a job advert for 'software engineer'. Explain how a biased word map could treat applicants unfairly, even if no one intended it.",
+   "answer": "If 'engineer' sits near male words, CVs with female-associated words (e.g. a women's chess club) may land further from the advert and rank lower; the tool repeats stereotypes from text automatically (as in the Module 1 CV-sorting story).",
+   "steps": [
+    "mechanism (2); unfair outcome (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The researchers 'flattened' the gender direction for words such as doctor and nurse. What does this do, and why is it not a complete fix?",
+   "answer": "It moves those words to the middle of the he-she direction so that gender no longer separates them; bias can remain in other directions and in how words cluster, so the system's outcomes must still be tested.",
+   "steps": [
+    "what it does (2); why incomplete (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, advise a city council that wants to use an embedding-based search tool to match residents to services. Cover how it learns, what it does well, where bias could enter, and how to check it.",
+   "answer": "Model: learns from large text; finds services by meaning even with different words (helpful for people who don't know official terms); bias from text (gender, age, area, language) could rank some needs lower; test with varied real queries and groups, compare results, allow human help and feedback, keep a non-AI route; reasoned recommendation.",
+   "steps": [
+    "How it learns (2); benefits (2); bias risks (2); checks and conclusion (2). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is an embedding, in plain words?",
+   "a": "An embedding is a short list of numbers that places a word on a map of meaning. In the lesson we used just two numbers so we could draw the map: cat sat at (2, 8) and kitten at (1, 8), close together, while car sat at (5, 4), further away. Words with similar meanings end up close together, so the computer can measure similarity as distance. Real embeddings use hundreds of numbers instead of two, but the idea is exactly the same: a place on a map, not a definition."
+  },
+  {
+   "q": "Why can't the computer just use the token ID numbers?",
+   "a": "Because an ID is only a label, like a locker number. In the lesson's made-up example, cat was token 2,415 and car was token 2,416: their IDs are next to each other, but their meanings are not. Kitten was 17,830, far away in ID terms, yet very close in meaning to cat. ID numbers are given out in an order that has nothing to do with meaning, so doing arithmetic with them makes no sense. An embedding replaces each ID with a list of numbers that does carry meaning."
+  },
+  {
+   "q": "How do I work out the distance between two words?",
+   "a": "Use Pythagoras, as in the nearest neighbours lesson. Find how far apart the words are across and how far apart they are up or down, square both numbers, add them, and take the square root. From cat at (2, 8) to car at (5, 4) is 3 across and 4 down: 9 plus 16 is 25, and the square root of 25 is 5. From cat to kitten is just 1 across, so the distance is 1. The smaller the distance, the more similar the meanings, so kitten is the nearest neighbour of cat."
+  },
+  {
+   "q": "Real embeddings have hundreds of numbers. How can distance work then?",
+   "a": "Exactly the same way, just with more squares. For each number in the list, take the difference between the two words, square it, add all the squares, and take the square root. In the lesson's example with three numbers, differences of 2, 2 and 1 give squares of 4, 4 and 1, which add up to 9, so the distance is 3. A widely shared word map from 2013 used 300 numbers per word, so the computer simply adds 300 squares. You can't draw 300 directions, but the arithmetic never changes."
+  },
+  {
+   "q": "Who decides where each word goes on the map?",
+   "a": "Nobody places the words by hand. The computer learns the numbers from huge amounts of text, using the guessing game from Module 1: hide a word and guess it from its neighbours. Each guess nudges the numbers a little. Words that keep turning up in the same gaps, like 'I fed the cat' and 'I fed the kitten', get pushed closer together. The 2013 word map in the lesson learned 300 numbers for each of 3 million words and phrases from about 100 billion words of news, and none of those numbers has a human label."
+  },
+  {
+   "q": "How does king minus man plus woman give queen?",
+   "a": "You add and subtract the numbers one position at a time. On the lesson's made-up map, man was at (2, 2), woman at (2, 7), king at (8, 2) and queen at (8, 7). Across: 8 minus 2 plus 2 is 8. Up: 2 minus 2 plus 7 is 7. The result, (8, 7), is exactly where queen sits, because the arrow from man to woman is the same arrow as the one from king to queen. In real word maps the answer lands very close to the right word, like Paris minus France plus Italy landing near Rome, but not exactly on it."
+  },
+  {
+   "q": "How does searching by meaning differ from keyword search?",
+   "a": "Keyword search looks for the same words. Meaning search turns the query and every page into points and returns the nearest ones. In the lesson, 'cheap flights' sat at (8, 8). 'Low-cost airfare deals' was 1 step away, 'flight safety rules' 5 away and 'cheap phone plans' 6 away. Keyword search would pick 'cheap phone plans' because it shares the word 'cheap', but meaning search picks 'low-cost airfare deals', which shares no words at all with the query and is exactly what you wanted."
+  },
+  {
+   "q": "How can turning a map translate a word?",
+   "a": "Word maps learned separately for two languages have similar shapes: animals cluster with animals in both. In the lesson's simplified example, the Spanish map was the English map turned a quarter turn. We learned that turn from pairs we already knew, dog and perro, horse and caballo. Then we turned cat, which sits at (2, 8), and it landed at (2, 2). The nearest Spanish word there was gato, about 0.2 away, which is the right translation. Real maps need more than a turn, but the idea is the same."
+  },
+  {
+   "q": "Do translation apps still translate one word at a time like that?",
+   "a": "No. Today's systems work on whole sentences. One network turns the sentence into lists of numbers, and another writes the translation one word at a time, a bit like the chatbots in Module 1. Importantly, each word's numbers depend on the whole sentence around it. That's how a system can tell a river bank from a savings bank, which a fixed map with one point per word cannot do. The quarter-turn example shows the basic idea of lining up meanings across languages."
+  },
+  {
+   "q": "How can a word map be biased if it's just maths?",
+   "a": "The maths is learned from human writing, so it copies patterns in that writing, including stereotypes. In 2016, researchers took a word map trained on news articles and asked it to complete 'man is to computer programmer as woman is to ...'. It answered homemaker. Nothing about that job requires a gender; the map simply picked up how the words appeared together in text. If such a map is used to rank CVs or search results, it can quietly push some people down the list."
+  },
+  {
+   "q": "Can bias in embeddings be fixed?",
+   "a": "It can be measured and reduced, but not removed completely. One method is to find the direction on the map that runs from 'he' to 'she' and flatten it for words that should be neutral, like doctor and nurse, so that gender no longer separates them. In the lesson's illustrative strip, nurse sat 2 steps from 'she' and engineer 6; after flattening both sit in the middle. Bias can still hide in other directions, though, so any system built on embeddings must be tested for unfair results before it is trusted."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Words as Points in Space: Embeddings and Translation! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
