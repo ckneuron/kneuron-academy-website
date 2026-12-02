@@ -1,0 +1,1481 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T19:28:16",
+ "code": "KN-GEN-AIN-C01-M03-T03-L01",
+ "title": "Decision Trees: Learning by Asking Questions",
+ "video_title": "Decision Trees Explained: Learning by Asking Questions | AI for Beginners, Module 3",
+ "summary": "How does a computer learn which questions to ask? Like a game of twenty questions, a decision tree picks the question that splits the examples best. With twelve made-up days from Sam's diary (rain, temperature, wind: bike or bus?) you'll count the mistakes each question leaves (wind 5, temperature 3, rain 2), grow a two-question tree by hand (11 of 12 days right), follow it to a prediction, watch a tree grown until it is perfect memorise one odd day and fall back on new days (4 of 6 instead of 5 of 6), see how trees predict numbers with leaf averages, and learn why random forests let many trees vote.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; counting, fractions and averages)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how a decision tree makes a prediction (root, branches, questions, leaves) and follow a tree to predict a new case."
+  },
+  {
+   "id": "O2",
+   "text": "Choose the best question by counting the mistakes each candidate leaves (including cuts on a number feature), and grow a small tree by hand."
+  },
+  {
+   "id": "O3",
+   "text": "Recognise a tree that has grown too deep (overfitting), compare training and test results, and describe brakes: maximum depth, minimum leaf size, pruning and choosing on validation data."
+  },
+  {
+   "id": "O4",
+   "text": "Explain why trees are readable (and why readable is not the same as fair), how regression trees predict numbers, and how random forests combine many trees."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M03-T01-L01 (nearest neighbours; choosing k on validation data); M03-T02-L01 (regression vs classification, squared error); M01-T02-L01 (training, validation and test data; overfitting; the lazy model). Arithmetic: counting, fractions, averages.",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T04-L01 \"Finding Groups: Clustering and Unsupervised Learning\". Blueprint note (objectives CO4, CO5): 20-questions analogy; choosing the best split by counting mistakes; depth and overfitting; random forests named as many trees voting; explainability. Running example (ILLUSTRATIVE): Sam's 12 workdays: raining? temperature (degrees C), windy? -> cycled (7) or took the bus (5). No question (lazy model, always 'cycle'): 5 mistakes. Root candidates counted by mistakes: windy? 5 (useless), best temperature question 'colder than 8 degrees?' 3, raining? 2 (best). Rain branch: 3 bus days, pure leaf. Dry branch (7 cycled, 2 bus): 'colder than 6 degrees?' 1 mistake (windy? 2). Depth-2 tree: 11 of 12 training days right; the one miss is a dry, calm 16-degree day Sam took the bus (an odd day).",
+ "misconceptions": [
+  "a deeper tree is always better",
+  "trees are always fair because they are readable",
+  "one tree is the final answer. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson. Chapter 19 'Learning from Examples', section 19.3 'Learning decision trees' (expressiveness, greedy top-down learning, choosing attribute tests by information gain, generalisation and overfitting, pruning). https://aima.cs.berkeley.edu/\n- James, G., Witten, D., Hastie, T. and Tibshirani, R. (2021). An Introduction to Statistical Learning, with Applications in R, 2nd edition. Springer. Chapter 8 'Tree-Based Methods' (regression trees with leaf means and residual sum of squares, classification trees, Gini index and entropy, cost-complexity pruning chosen by cross-validation, bagging, random forests with a random subset of predictors at each split, boosting; trees are easy to explain but less robust). Free PDF: https://www.statlearning.com/\n- Breiman, L., Friedman, J. H., Olshen, R. A. and Stone, C. J. (1984). Classification and Regression Trees. Wadsworth (Monterey, CA). The CART method: binary splits, Gini impurity, regression trees, pruning. https://dblp.org/rec/books/wa/BreimanFOS84.html\n- Quinlan, J. R. (1986). Induction of decision trees. Machine Learning 1(1), 81-106. https://doi.org/10.1007/BF00116251 (ID3, information gain; notes only. The paper itself traces ID3 back to Quinlan's earlier work from the late 1970s, so the notes say 'set out in his 1986 paper', not 'introduced in 1986').\n- Quinlan, J. R. (1993). C4.5: Programs for Machine Learning. Morgan Kaufmann (San Mateo, CA). Successor to ID3 (history note only).\n- Breiman, L. (2001). Random forests. Machine Learning 45(1), 5-32. https://doi.org/10.1023/A:1010933404324 (supports 'introduced by the statistician Leo Breiman in two thousand and one'; bootstrap samples, random feature subsets, out-of-bag estimates).\n- Google for Developers. Machine Learning: Decision Forests course (decision trees, growing trees, overfitting and pruning, random forests, gradient boosted trees). https://developers.google.com/machine-learning/decision-forests\n- Grinsztajn, L., Oyallon, E. and Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? Advances in Neural Information Processing Systems 35 (Datasets and Benchmarks track). https://arxiv.org/abs/2207.08815 (supports 'on data in tables, forests and boosted trees are often among the very best methods'; the 'standard first choice in competitions' remark is a widely reported practitioner observation, stated cautiously).\nIllustrative material (Sam, the 12 diary days and 6 test days, the dentist appointment, the forest's 4-1 vote, the library and loan scenarios, the practice questions) was invented for teaching. The five houses are reused from M03-T02-L01 (also illustrative). No real person, company or loan decision is depicted. The 20-questions arithmetic (2^20 = 1,048,576) is computed.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 10.191
+  },
+  {
+   "name": "hook",
+   "title": "Twenty questions",
+   "start": 10.191,
+   "end": 44.982
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 44.982,
+   "end": 66.866
+  },
+  {
+   "name": "data",
+   "title": "Sam's diary",
+   "start": 66.866,
+   "end": 97.944
+  },
+  {
+   "name": "shape",
+   "title": "What a tree looks like",
+   "start": 97.944,
+   "end": 130.377
+  },
+  {
+   "name": "lazy",
+   "title": "Start with no questions",
+   "start": 130.377,
+   "end": 150.188
+  },
+  {
+   "name": "split",
+   "title": "Choosing the first question",
+   "start": 150.188,
+   "end": 212.855
+  },
+  {
+   "name": "grow",
+   "title": "Growing the tree",
+   "start": 212.855,
+   "end": 260.912
+  },
+  {
+   "name": "predict",
+   "title": "Making a prediction",
+   "start": 260.912,
+   "end": 284.334
+  },
+  {
+   "name": "explain",
+   "title": "A model you can read",
+   "start": 284.334,
+   "end": 319.03
+  },
+  {
+   "name": "deep",
+   "title": "Growing until perfect",
+   "start": 319.03,
+   "end": 361.07
+  },
+  {
+   "name": "testing",
+   "title": "Testing on new days",
+   "start": 361.07,
+   "end": 407.655
+  },
+  {
+   "name": "depth",
+   "title": "How deep?",
+   "start": 407.655,
+   "end": 438.598
+  },
+  {
+   "name": "numbers",
+   "title": "Trees for numbers",
+   "start": 438.598,
+   "end": 483.354
+  },
+  {
+   "name": "forest",
+   "title": "Random forests",
+   "start": 483.354,
+   "end": 532.863
+  },
+  {
+   "name": "uses",
+   "title": "Where trees are used",
+   "start": 532.863,
+   "end": 566.557
+  },
+  {
+   "name": "limits",
+   "title": "Three things to watch",
+   "start": 566.557,
+   "end": 595.244
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 595.244,
+   "end": 624.956
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 624.956,
+   "end": 736.959
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 736.959,
+   "end": 770.739
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 770.739,
+   "end": 792.454
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 8.49,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we teach a computer to play a guessing game, and it turns into one of the most popular tools in machine learning."
+  },
+  {
+   "t0": 10.54,
+   "t1": 16.23,
+   "scene": "hook",
+   "text": "Let's play a game. I'm thinking of an animal. You can ask questions, but I'll only answer yes or no."
+  },
+  {
+   "t0": 16.73,
+   "t1": 23.14,
+   "scene": "hook",
+   "text": "Does it fly? No. Does it live in water? Yes. Is it bigger than a person? Yes. A whale!"
+  },
+  {
+   "t0": 24.64,
+   "t1": 30.26,
+   "scene": "hook",
+   "text": "Good players don't ask random questions. They ask the question that splits the possibilities best."
+  },
+  {
+   "t0": 30.76,
+   "t1": 37.67,
+   "scene": "hook",
+   "text": "With twenty yes or no questions, you can tell apart more than a million things. Each answer halves what's left."
+  },
+  {
+   "t0": 38.17,
+   "t1": 43.88,
+   "scene": "hook",
+   "text": "A decision tree is a model that learns which questions to ask, and in what order, from examples."
+  },
+  {
+   "t0": 45.33,
+   "t1": 47.69,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 48.19,
+   "t1": 51.0,
+   "scene": "objectives",
+   "text": "explain how a decision tree makes a prediction;"
+  },
+  {
+   "t0": 51.5,
+   "t1": 56.17,
+   "scene": "objectives",
+   "text": "choose the best question by counting mistakes, and grow a small tree by hand;"
+  },
+  {
+   "t0": 56.67,
+   "t1": 58.63,
+   "scene": "objectives",
+   "text": "recognise a tree that's grown too deep;"
+  },
+  {
+   "t0": 59.13,
+   "t1": 65.77,
+   "scene": "objectives",
+   "text": "and explain why trees are easy to read, how they predict numbers, and what a random forest is."
+  },
+  {
+   "t0": 67.22,
+   "t1": 75.95,
+   "scene": "data",
+   "text": "Meet Sam. Every workday, Sam either cycles to work, or takes the bus. Here are twelve days from Sam's diary. They're made up for teaching."
+  },
+  {
+   "t0": 76.45,
+   "t1": 81.91,
+   "scene": "data",
+   "text": "For each day we know three things. Was it raining? What was the temperature? Was it windy?"
+  },
+  {
+   "t0": 82.41,
+   "t1": 87.38,
+   "scene": "data",
+   "text": "Those are the features. The label is what Sam did: cycled, or took the bus."
+  },
+  {
+   "t0": 87.88,
+   "t1": 91.14,
+   "scene": "data",
+   "text": "Sam cycled on seven days, and took the bus on five."
+  },
+  {
+   "t0": 91.64,
+   "t1": 95.64,
+   "scene": "data",
+   "text": "Our goal: learn a few simple questions that predict what Sam will do tomorrow."
+  },
+  {
+   "t0": 98.29,
+   "t1": 105.23,
+   "scene": "shape",
+   "text": "First, what does a decision tree look like? It's drawn upside down. The first question sits at the top. That's the root."
+  },
+  {
+   "t0": 105.73,
+   "t1": 109.65,
+   "scene": "shape",
+   "text": "Each answer sends you down a branch. Yes one way, no the other."
+  },
+  {
+   "t0": 110.15,
+   "t1": 116.75,
+   "scene": "shape",
+   "text": "A branch can lead to another question, or to an end point called a leaf. Each leaf holds a prediction."
+  },
+  {
+   "t0": 117.25,
+   "t1": 124.58,
+   "scene": "shape",
+   "text": "To use the tree, start at the root, answer each question, and follow the branches until you reach a leaf. It's just a flowchart."
+  },
+  {
+   "t0": 125.08,
+   "t1": 129.28,
+   "scene": "shape",
+   "text": "The hard part is learning which questions to put in it. Let's do that by hand."
+  },
+  {
+   "t0": 130.73,
+   "t1": 134.7,
+   "scene": "lazy",
+   "text": "Start with no questions at all. What's the best single guess for every day?"
+  },
+  {
+   "t0": 136.2,
+   "t1": 143.13,
+   "scene": "lazy",
+   "text": "Cycle, because Sam cycled more often. That's right on seven days, and wrong on five. Five mistakes."
+  },
+  {
+   "t0": 143.63,
+   "t1": 149.09,
+   "scene": "lazy",
+   "text": "That's the lazy model from module one. Any question worth asking has to beat five mistakes."
+  },
+  {
+   "t0": 150.54,
+   "t1": 154.21,
+   "scene": "split",
+   "text": "Now let's try one question at a time, and count the mistakes it leaves."
+  },
+  {
+   "t0": 154.71,
+   "t1": 166.12,
+   "scene": "split",
+   "text": "Question one: was it windy? On the five windy days, Sam cycled three times and took the bus twice. On the seven calm days, Sam cycled four times and took the bus three times."
+  },
+  {
+   "t0": 166.62,
+   "t1": 178.82,
+   "scene": "split",
+   "text": "On each side, we predict the more common answer: cycle on both sides. That's two mistakes plus three. Five mistakes. No better than no question at all. Wind tells us nothing here."
+  },
+  {
+   "t0": 179.32,
+   "t1": 186.82,
+   "scene": "split",
+   "text": "Question two: was it raining? On the three rainy days, Sam took the bus every time. Predict bus: no mistakes."
+  },
+  {
+   "t0": 187.32,
+   "t1": 194.75,
+   "scene": "split",
+   "text": "On the nine dry days, Sam cycled seven times and took the bus twice. Predict cycle: two mistakes. Total: two."
+  },
+  {
+   "t0": 195.25,
+   "t1": 204.24,
+   "scene": "split",
+   "text": "For temperature, a number, the computer tries a cut between every pair of neighbouring values. The best one, colder than eight degrees, leaves three mistakes."
+  },
+  {
+   "t0": 204.74,
+   "t1": 211.75,
+   "scene": "split",
+   "text": "So: wind five, temperature three, rain two. The winner is rain. It becomes the root of our tree."
+  },
+  {
+   "t0": 213.21,
+   "t1": 216.06,
+   "scene": "grow",
+   "text": "Now we repeat the same game on each branch."
+  },
+  {
+   "t0": 216.56,
+   "t1": 223.46,
+   "scene": "grow",
+   "text": "The rainy branch is already pure: all bus. There's nothing left to learn. It becomes a leaf that says bus."
+  },
+  {
+   "t0": 223.96,
+   "t1": 229.77,
+   "scene": "grow",
+   "text": "The dry branch has nine days: seven cycled, two bus. Can one more question fix it?"
+  },
+  {
+   "t0": 230.27,
+   "t1": 238.07,
+   "scene": "grow",
+   "text": "On dry days, asking about wind still leaves two mistakes. But asking, was it colder than six degrees, leaves just one."
+  },
+  {
+   "t0": 238.57,
+   "t1": 245.83,
+   "scene": "grow",
+   "text": "The only cold dry day, three degrees, Sam took the bus. Every other dry day, Sam cycled, except one."
+  },
+  {
+   "t0": 246.33,
+   "t1": 252.73,
+   "scene": "grow",
+   "text": "Here's our tree. Raining? Bus. Dry and colder than six degrees? Bus. Otherwise, cycle."
+  },
+  {
+   "t0": 253.23,
+   "t1": 259.81,
+   "scene": "grow",
+   "text": "It gets eleven of the twelve training days right. Two questions deep. Learned from data, not written by hand."
+  },
+  {
+   "t0": 261.26,
+   "t1": 266.94,
+   "scene": "predict",
+   "text": "Let's use it. Tomorrow will be dry, twelve degrees, and windy. What will Sam do?"
+  },
+  {
+   "t0": 268.94,
+   "t1": 273.25,
+   "scene": "predict",
+   "text": "Start at the root. Is it raining? No. Go down the dry branch."
+  },
+  {
+   "t0": 273.75,
+   "t1": 277.84,
+   "scene": "predict",
+   "text": "Is it colder than six degrees? No. We reach a leaf: cycle."
+  },
+  {
+   "t0": 278.34,
+   "t1": 283.23,
+   "scene": "predict",
+   "text": "Notice that the tree never even asked about the wind. It learned that wind didn't help."
+  },
+  {
+   "t0": 284.68,
+   "t1": 288.74,
+   "scene": "explain",
+   "text": "Here's why many people love decision trees. You can read them."
+  },
+  {
+   "t0": 289.24,
+   "t1": 299.49,
+   "scene": "explain",
+   "text": "Each path from the top question down to a leaf is a plain rule. If it's raining, Sam takes the bus. If it's dry and cold, the bus. If it's dry and mild, the bike."
+  },
+  {
+   "t0": 299.99,
+   "t1": 305.72,
+   "scene": "explain",
+   "text": "And every prediction comes with its reason. Cycle, because it was dry and above six degrees."
+  },
+  {
+   "t0": 306.22,
+   "t1": 312.17,
+   "scene": "explain",
+   "text": "Compare that with the neural networks of module one, with thousands of weights that nobody can read one by one."
+  },
+  {
+   "t0": 312.67,
+   "t1": 317.93,
+   "scene": "explain",
+   "text": "That matters when a decision has to be explained to the person it affects, or checked by an inspector."
+  },
+  {
+   "t0": 319.38,
+   "t1": 329.9,
+   "scene": "deep",
+   "text": "But one training day is still wrong. Day nine: dry, calm, sixteen degrees, and Sam took the bus. Maybe Sam had a dentist appointment. The diary doesn't say."
+  },
+  {
+   "t0": 330.4,
+   "t1": 333.71,
+   "scene": "deep",
+   "text": "What if we keep growing the tree until every training day is right?"
+  },
+  {
+   "t0": 334.21,
+   "t1": 341.13,
+   "scene": "deep",
+   "text": "On the dry, mild days, we add: was it warmer than fifteen degrees? And then: was it colder than seventeen?"
+  },
+  {
+   "t0": 341.63,
+   "t1": 348.84,
+   "scene": "deep",
+   "text": "Now the tree says: at exactly sixteen degrees, take the bus. Twelve out of twelve. A perfect score!"
+  },
+  {
+   "t0": 349.34,
+   "t1": 359.97,
+   "scene": "deep",
+   "text": "But that rule is nonsense. Nothing about sixteen degrees sends Sam to the bus. The tree has memorised one odd day, just like the odd film that fooled nearest neighbours with k equals one."
+  },
+  {
+   "t0": 361.42,
+   "t1": 365.87,
+   "scene": "testing",
+   "text": "As always, the real question is: how does it do on days it has never seen?"
+  },
+  {
+   "t0": 366.37,
+   "t1": 374.81,
+   "scene": "testing",
+   "text": "We kept six more days aside as test data. Let's score four trees: no questions, one question, two questions, and the perfect tree."
+  },
+  {
+   "t0": 375.31,
+   "t1": 381.67,
+   "scene": "testing",
+   "text": "On training days, deeper always looks better: seven, ten, eleven, then all twelve right."
+  },
+  {
+   "t0": 382.17,
+   "t1": 391.67,
+   "scene": "testing",
+   "text": "On the six test days, the lazy model gets four right. One question, four. Two questions, five. And the perfect tree? Back down to four."
+  },
+  {
+   "t0": 392.17,
+   "t1": 401.13,
+   "scene": "testing",
+   "text": "One of the test days was dry, windy and sixteen degrees, and Sam cycled. The perfect tree said bus, because of its silly sixteen degree rule."
+  },
+  {
+   "t0": 401.63,
+   "t1": 406.56,
+   "scene": "testing",
+   "text": "That's overfitting again. The deepest tree learned the noise in the diary, not the pattern."
+  },
+  {
+   "t0": 408.0,
+   "t1": 411.9,
+   "scene": "depth",
+   "text": "So how deep should a tree grow? There are a few common brakes."
+  },
+  {
+   "t0": 412.4,
+   "t1": 417.16,
+   "scene": "depth",
+   "text": "Limit the depth: no more than, perhaps, three or four questions on any path."
+  },
+  {
+   "t0": 417.66,
+   "t1": 422.88,
+   "scene": "depth",
+   "text": "Require enough examples in every leaf, so that no leaf rests on a single odd day."
+  },
+  {
+   "t0": 423.38,
+   "t1": 428.31,
+   "scene": "depth",
+   "text": "Or grow a big tree, then cut back the branches that don't help. That's called pruning."
+  },
+  {
+   "t0": 428.81,
+   "t1": 437.5,
+   "scene": "depth",
+   "text": "And choose the setting on validation data, just as we chose k for nearest neighbours. Keep the test data sealed until the very end, and use it once."
+  },
+  {
+   "t0": 438.95,
+   "t1": 443.21,
+   "scene": "numbers",
+   "text": "Last lesson, I promised that trees can predict numbers too. Here's how."
+  },
+  {
+   "t0": 443.71,
+   "t1": 450.35,
+   "scene": "numbers",
+   "text": "Take the five houses from the regression lesson. Ask one question: is the house smaller than sixty five square metres?"
+  },
+  {
+   "t0": 450.85,
+   "t1": 457.3,
+   "scene": "numbers",
+   "text": "The two small houses sold for one hundred and twenty two and one hundred and thirty six. Their average is one hundred and twenty nine."
+  },
+  {
+   "t0": 457.8,
+   "t1": 464.62,
+   "scene": "numbers",
+   "text": "The three bigger houses average about one hundred and eighty one. Each leaf simply predicts the average of its examples."
+  },
+  {
+   "t0": 465.12,
+   "t1": 474.15,
+   "scene": "numbers",
+   "text": "For numbers, we choose the question that leaves the smallest squared error, the same measure as the best line. Here, sixty five square metres wins."
+  },
+  {
+   "t0": 474.65,
+   "t1": 482.25,
+   "scene": "numbers",
+   "text": "So a tree's predictions climb in steps, like a staircase, not along a smooth line. More questions make more steps."
+  },
+  {
+   "t0": 483.7,
+   "t1": 490.18,
+   "scene": "forest",
+   "text": "One tree has a weakness. Change a few training days, and the tree can come out completely different. It's unstable."
+  },
+  {
+   "t0": 490.68,
+   "t1": 498.56,
+   "scene": "forest",
+   "text": "The fix is a crowd. Grow many trees, each from a random sample of the days, and let each split choose from a random few of the questions."
+  },
+  {
+   "t0": 499.06,
+   "t1": 504.03,
+   "scene": "forest",
+   "text": "Every tree is a bit different, and each makes its own mistakes. Then they vote."
+  },
+  {
+   "t0": 504.53,
+   "t1": 515.87,
+   "scene": "forest",
+   "text": "For that dry, windy, sixteen degree day, imagine five trees. Four say cycle, one says bus. The forest says cycle. The odd trees get outvoted."
+  },
+  {
+   "t0": 516.37,
+   "t1": 525.09,
+   "scene": "forest",
+   "text": "That's a random forest, introduced by the statistician Leo Breiman in two thousand and one. For numbers, the trees average instead of vote."
+  },
+  {
+   "t0": 525.59,
+   "t1": 531.76,
+   "scene": "forest",
+   "text": "Forests are usually more accurate than one tree. The price is that a hundred trees are much harder to read than one."
+  },
+  {
+   "t0": 533.21,
+   "t1": 538.22,
+   "scene": "uses",
+   "text": "Where are trees used? Almost anywhere the data sits in a table, with rows and columns."
+  },
+  {
+   "t0": 538.72,
+   "t1": 548.66,
+   "scene": "uses",
+   "text": "Predicting which customers might leave a phone company. Flagging unusual card payments. Estimating delivery times. Deciding which insurance claims need a closer look."
+  },
+  {
+   "t0": 549.16,
+   "t1": 559.3,
+   "scene": "uses",
+   "text": "On data in tables, forests and their close cousins, boosted trees, are often among the very best methods. They're a standard first choice in many data science competitions."
+  },
+  {
+   "t0": 559.8,
+   "t1": 565.46,
+   "scene": "uses",
+   "text": "For photos, sound and text, neural networks usually win. You'll meet them properly in module five."
+  },
+  {
+   "t0": 566.91,
+   "t1": 568.0,
+   "scene": "limits",
+   "text": "Three things to watch."
+  },
+  {
+   "t0": 568.5,
+   "t1": 578.5,
+   "scene": "limits",
+   "text": "One. Trees learn from past decisions. If the past was unfair, a tree learns the unfair rule, and states it very clearly. Readable isn't the same as fair."
+  },
+  {
+   "t0": 579.0,
+   "t1": 586.26,
+   "scene": "limits",
+   "text": "Two. A tree chooses the best question one step at a time. It never looks ahead, so it can miss a better pair of questions."
+  },
+  {
+   "t0": 586.76,
+   "t1": 594.14,
+   "scene": "limits",
+   "text": "Three. A tree only learns from its features. Sam's dentist appointment wasn't in the diary, so no tree could ever predict it."
+  },
+  {
+   "t0": 595.59,
+   "t1": 597.16,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 597.66,
+   "t1": 606.51,
+   "scene": "myths",
+   "text": "Myth one: a deeper tree is always better. It isn't. Past a point, extra questions memorise noise, and test results get worse."
+  },
+  {
+   "t0": 607.01,
+   "t1": 614.97,
+   "scene": "myths",
+   "text": "Myth two: a tree you can read must be fair. It isn't. Being able to read the rule lets you check it. You still have to check it."
+  },
+  {
+   "t0": 615.47,
+   "t1": 623.86,
+   "scene": "myths",
+   "text": "Myth three: one tree is the final answer. Often it isn't. Many trees voting together usually predict better than any single one."
+  },
+  {
+   "t0": 625.31,
+   "t1": 627.94,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 628.44,
+   "t1": 633.72,
+   "scene": "practice",
+   "text": "Question one. Use Sam's tree. It's dry and four degrees. Bike or bus?"
+  },
+  {
+   "t0": 640.22,
+   "t1": 643.86,
+   "scene": "practice",
+   "text": "Bus. It isn't raining, but it is colder than six degrees."
+  },
+  {
+   "t0": 644.36,
+   "t1": 656.07,
+   "scene": "practice",
+   "text": "Question two. A question splits ten days in two. On one side, four cycled and one took the bus. On the other side, one cycled and four took the bus. How many mistakes does it leave?"
+  },
+  {
+   "t0": 663.57,
+   "t1": 669.48,
+   "scene": "practice",
+   "text": "Two. Predict cycle on the first side, one mistake. Predict bus on the second side, one mistake."
+  },
+  {
+   "t0": 669.98,
+   "t1": 680.18,
+   "scene": "practice",
+   "text": "Question three. With no questions, a tree makes five mistakes. Question A leaves three mistakes. Question B leaves five. Which goes at the root?"
+  },
+  {
+   "t0": 685.68,
+   "t1": 689.38,
+   "scene": "practice",
+   "text": "Question A. Question B is no better than asking nothing."
+  },
+  {
+   "t0": 689.88,
+   "t1": 702.74,
+   "scene": "practice",
+   "text": "Question four. Tree one gets every training example right, but only six in ten test examples. Tree two gets nine in ten training examples right, and eight in ten test examples. Which would you use?"
+  },
+  {
+   "t0": 709.24,
+   "t1": 716.16,
+   "scene": "practice",
+   "text": "Tree two. Tree one is overfitted. Judge a model on examples it hasn't seen, not on its training examples."
+  },
+  {
+   "t0": 716.66,
+   "t1": 726.51,
+   "scene": "practice",
+   "text": "Question five. A leaf in a tree for prices holds three houses, sold for one hundred, one hundred and ten, and one hundred and twenty. What does the leaf predict?"
+  },
+  {
+   "t0": 733.01,
+   "t1": 735.86,
+   "scene": "practice",
+   "text": "One hundred and ten, the average of the three."
+  },
+  {
+   "t0": 737.31,
+   "t1": 738.1,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 738.6,
+   "t1": 743.43,
+   "scene": "summary",
+   "text": "A decision tree predicts by asking a chain of questions, from the root down to a leaf."
+  },
+  {
+   "t0": 743.93,
+   "t1": 751.26,
+   "scene": "summary",
+   "text": "It learns the best question by trying them all, and keeping the one that leaves the fewest mistakes. Then it repeats on each branch."
+  },
+  {
+   "t0": 751.76,
+   "t1": 758.8,
+   "scene": "summary",
+   "text": "A tree grown until it's perfect on training data usually overfits. Limit the depth, and choose it on validation data."
+  },
+  {
+   "t0": 759.3,
+   "t1": 762.91,
+   "scene": "summary",
+   "text": "For numbers, each leaf predicts the average of its examples."
+  },
+  {
+   "t0": 763.41,
+   "t1": 769.64,
+   "scene": "summary",
+   "text": "Trees are easy to read. Random forests combine many trees for better accuracy, at the cost of readability."
+  },
+  {
+   "t0": 771.09,
+   "t1": 775.43,
+   "scene": "outro",
+   "text": "Well done. You can now grow a decision tree by hand, and know when to stop."
+  },
+  {
+   "t0": 775.93,
+   "t1": 781.18,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: finding groups, when the data has no labels at all."
+  },
+  {
+   "t0": 781.68,
+   "t1": 786.35,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 786.85,
+   "t1": 789.55,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we teach a computer to play a guessing game, and it turns into one of the most popular tools in machine learning."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Twenty questions (0:10)",
+   "t0": 10.191,
+   "text": "Let's play a game. I'm thinking of an animal. You can ask questions, but I'll only answer yes or no. Does it fly? No. Does it live in water? Yes. Is it bigger than a person? Yes. A whale! Good players don't ask random questions. They ask the question that splits the possibilities best. With twenty yes or no questions, you can tell apart more than a million things. Each answer halves what's left. A decision tree is a model that learns which questions to ask, and in what order, from examples."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:44)",
+   "t0": 44.982,
+   "text": "By the end of this lesson, you'll be able to: explain how a decision tree makes a prediction; choose the best question by counting mistakes, and grow a small tree by hand; recognise a tree that's grown too deep; and explain why trees are easy to read, how they predict numbers, and what a random forest is."
+  },
+  {
+   "id": "video:data",
+   "kind": "video",
+   "title": "Video, Sam's diary (1:06)",
+   "t0": 66.866,
+   "text": "Meet Sam. Every workday, Sam either cycles to work, or takes the bus. Here are twelve days from Sam's diary. They're made up for teaching. For each day we know three things. Was it raining? What was the temperature? Was it windy? Those are the features. The label is what Sam did: cycled, or took the bus. Sam cycled on seven days, and took the bus on five. Our goal: learn a few simple questions that predict what Sam will do tomorrow."
+  },
+  {
+   "id": "video:shape",
+   "kind": "video",
+   "title": "Video, What a tree looks like (1:37)",
+   "t0": 97.944,
+   "text": "First, what does a decision tree look like? It's drawn upside down. The first question sits at the top. That's the root. Each answer sends you down a branch. Yes one way, no the other. A branch can lead to another question, or to an end point called a leaf. Each leaf holds a prediction. To use the tree, start at the root, answer each question, and follow the branches until you reach a leaf. It's just a flowchart. The hard part is learning which questions to put in it. Let's do that by hand."
+  },
+  {
+   "id": "video:lazy",
+   "kind": "video",
+   "title": "Video, Start with no questions (2:10)",
+   "t0": 130.377,
+   "text": "Start with no questions at all. What's the best single guess for every day? Cycle, because Sam cycled more often. That's right on seven days, and wrong on five. Five mistakes. That's the lazy model from module one. Any question worth asking has to beat five mistakes."
+  },
+  {
+   "id": "video:split",
+   "kind": "video",
+   "title": "Video, Choosing the first question (2:30)",
+   "t0": 150.188,
+   "text": "Now let's try one question at a time, and count the mistakes it leaves. Question one: was it windy? On the five windy days, Sam cycled three times and took the bus twice. On the seven calm days, Sam cycled four times and took the bus three times. On each side, we predict the more common answer: cycle on both sides. That's two mistakes plus three. Five mistakes. No better than no question at all. Wind tells us nothing here. Question two: was it raining? On the three rainy days, Sam took the bus every time. Predict bus: no mistakes. On the nine dry days, Sam cycled seven times and took the bus twice. Predict cycle: two mistakes. Total: two. For temperature, a number, the computer tries a cut between every pair of neighbouring values. The best one, colder than eight degrees, leaves three mistakes. So: wind five, temperature three, rain two. The winner is rain. It becomes the root of our tree."
+  },
+  {
+   "id": "video:grow",
+   "kind": "video",
+   "title": "Video, Growing the tree (3:32)",
+   "t0": 212.855,
+   "text": "Now we repeat the same game on each branch. The rainy branch is already pure: all bus. There's nothing left to learn. It becomes a leaf that says bus. The dry branch has nine days: seven cycled, two bus. Can one more question fix it? On dry days, asking about wind still leaves two mistakes. But asking, was it colder than six degrees, leaves just one. The only cold dry day, three degrees, Sam took the bus. Every other dry day, Sam cycled, except one. Here's our tree. Raining? Bus. Dry and colder than six degrees? Bus. Otherwise, cycle. It gets eleven of the twelve training days right. Two questions deep. Learned from data, not written by hand."
+  },
+  {
+   "id": "video:predict",
+   "kind": "video",
+   "title": "Video, Making a prediction (4:20)",
+   "t0": 260.912,
+   "text": "Let's use it. Tomorrow will be dry, twelve degrees, and windy. What will Sam do? Start at the root. Is it raining? No. Go down the dry branch. Is it colder than six degrees? No. We reach a leaf: cycle. Notice that the tree never even asked about the wind. It learned that wind didn't help."
+  },
+  {
+   "id": "video:explain",
+   "kind": "video",
+   "title": "Video, A model you can read (4:44)",
+   "t0": 284.334,
+   "text": "Here's why many people love decision trees. You can read them. Each path from the top question down to a leaf is a plain rule. If it's raining, Sam takes the bus. If it's dry and cold, the bus. If it's dry and mild, the bike. And every prediction comes with its reason. Cycle, because it was dry and above six degrees. Compare that with the neural networks of module one, with thousands of weights that nobody can read one by one. That matters when a decision has to be explained to the person it affects, or checked by an inspector."
+  },
+  {
+   "id": "video:deep",
+   "kind": "video",
+   "title": "Video, Growing until perfect (5:19)",
+   "t0": 319.03,
+   "text": "But one training day is still wrong. Day nine: dry, calm, sixteen degrees, and Sam took the bus. Maybe Sam had a dentist appointment. The diary doesn't say. What if we keep growing the tree until every training day is right? On the dry, mild days, we add: was it warmer than fifteen degrees? And then: was it colder than seventeen? Now the tree says: at exactly sixteen degrees, take the bus. Twelve out of twelve. A perfect score! But that rule is nonsense. Nothing about sixteen degrees sends Sam to the bus. The tree has memorised one odd day, just like the odd film that fooled nearest neighbours with k equals one."
+  },
+  {
+   "id": "video:testing",
+   "kind": "video",
+   "title": "Video, Testing on new days (6:01)",
+   "t0": 361.07,
+   "text": "As always, the real question is: how does it do on days it has never seen? We kept six more days aside as test data. Let's score four trees: no questions, one question, two questions, and the perfect tree. On training days, deeper always looks better: seven, ten, eleven, then all twelve right. On the six test days, the lazy model gets four right. One question, four. Two questions, five. And the perfect tree? Back down to four. One of the test days was dry, windy and sixteen degrees, and Sam cycled. The perfect tree said bus, because of its silly sixteen degree rule. That's overfitting again. The deepest tree learned the noise in the diary, not the pattern."
+  },
+  {
+   "id": "video:depth",
+   "kind": "video",
+   "title": "Video, How deep? (6:47)",
+   "t0": 407.655,
+   "text": "So how deep should a tree grow? There are a few common brakes. Limit the depth: no more than, perhaps, three or four questions on any path. Require enough examples in every leaf, so that no leaf rests on a single odd day. Or grow a big tree, then cut back the branches that don't help. That's called pruning. And choose the setting on validation data, just as we chose k for nearest neighbours. Keep the test data sealed until the very end, and use it once."
+  },
+  {
+   "id": "video:numbers",
+   "kind": "video",
+   "title": "Video, Trees for numbers (7:18)",
+   "t0": 438.598,
+   "text": "Last lesson, I promised that trees can predict numbers too. Here's how. Take the five houses from the regression lesson. Ask one question: is the house smaller than sixty five square metres? The two small houses sold for one hundred and twenty two and one hundred and thirty six. Their average is one hundred and twenty nine. The three bigger houses average about one hundred and eighty one. Each leaf simply predicts the average of its examples. For numbers, we choose the question that leaves the smallest squared error, the same measure as the best line. Here, sixty five square metres wins. So a tree's predictions climb in steps, like a staircase, not along a smooth line. More questions make more steps."
+  },
+  {
+   "id": "video:forest",
+   "kind": "video",
+   "title": "Video, Random forests (8:03)",
+   "t0": 483.354,
+   "text": "One tree has a weakness. Change a few training days, and the tree can come out completely different. It's unstable. The fix is a crowd. Grow many trees, each from a random sample of the days, and let each split choose from a random few of the questions. Every tree is a bit different, and each makes its own mistakes. Then they vote. For that dry, windy, sixteen degree day, imagine five trees. Four say cycle, one says bus. The forest says cycle. The odd trees get outvoted. That's a random forest, introduced by the statistician Leo Breiman in two thousand and one. For numbers, the trees average instead of vote. Forests are usually more accurate than one tree. The price is that a hundred trees are much harder to read than one."
+  },
+  {
+   "id": "video:uses",
+   "kind": "video",
+   "title": "Video, Where trees are used (8:52)",
+   "t0": 532.863,
+   "text": "Where are trees used? Almost anywhere the data sits in a table, with rows and columns. Predicting which customers might leave a phone company. Flagging unusual card payments. Estimating delivery times. Deciding which insurance claims need a closer look. On data in tables, forests and their close cousins, boosted trees, are often among the very best methods. They're a standard first choice in many data science competitions. For photos, sound and text, neural networks usually win. You'll meet them properly in module five."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Three things to watch (9:26)",
+   "t0": 566.557,
+   "text": "Three things to watch. One. Trees learn from past decisions. If the past was unfair, a tree learns the unfair rule, and states it very clearly. Readable isn't the same as fair. Two. A tree chooses the best question one step at a time. It never looks ahead, so it can miss a better pair of questions. Three. A tree only learns from its features. Sam's dentist appointment wasn't in the diary, so no tree could ever predict it."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:55)",
+   "t0": 595.244,
+   "text": "Let's clear up three myths. Myth one: a deeper tree is always better. It isn't. Past a point, extra questions memorise noise, and test results get worse. Myth two: a tree you can read must be fair. It isn't. Being able to read the rule lets you check it. You still have to check it. Myth three: one tree is the final answer. Often it isn't. Many trees voting together usually predict better than any single one."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:24)",
+   "t0": 624.956,
+   "text": "Your turn. Pause whenever you need more time. Question one. Use Sam's tree. It's dry and four degrees. Bike or bus? Bus. It isn't raining, but it is colder than six degrees. Question two. A question splits ten days in two. On one side, four cycled and one took the bus. On the other side, one cycled and four took the bus. How many mistakes does it leave? Two. Predict cycle on the first side, one mistake. Predict bus on the second side, one mistake. Question three. With no questions, a tree makes five mistakes. Question A leaves three mistakes. Question B leaves five. Which goes at the root? Question A. Question B is no better than asking nothing. Question four. Tree one gets every training example right, but only six in ten test examples. Tree two gets nine in ten training examples right, and eight in ten test examples. Which would you use? Tree two. Tree one is overfitted. Judge a model on examples it hasn't seen, not on its training examples. Question five. A leaf in a tree for prices holds three houses, sold for one hundred, one hundred and ten, and one hundred and twenty. What does the leaf predict? One hundred and ten, the average of the three."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:16)",
+   "t0": 736.959,
+   "text": "Let's recap. A decision tree predicts by asking a chain of questions, from the root down to a leaf. It learns the best question by trying them all, and keeping the one that leaves the fewest mistakes. Then it repeats on each branch. A tree grown until it's perfect on training data usually overfits. Limit the depth, and choose it on validation data. For numbers, each leaf predicts the average of its examples. Trees are easy to read. Random forests combine many trees for better accuracy, at the cost of readability."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:50)",
+   "t0": 770.739,
+   "text": "Well done. You can now grow a decision tree by hand, and know when to stop. Next in AI Foundations for Everyone: finding groups, when the data has no labels at all. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. How a decision tree predicts",
+   "text": "A decision tree is a flowchart learned from examples. The first question is the root; each answer follows a branch; a branch ends at another question or at a leaf, and each leaf holds a prediction. To predict, start at the root and follow the answers to a leaf. Running example (illustrative): Sam's diary of 12 workdays, with three features (raining?, temperature, windy?) and a label (cycled or took the bus): 7 bike days, 5 bus days. The tree learned in the lesson: raining? then bus; dry and colder than 6° then bus; otherwise then bike. Tomorrow (dry, 12°, windy) follows raining? no then colder than 6°? no then bike. The tree never asks about wind, because wind did not help. Like the guessing game twenty questions, a good question splits the possibilities well: twenty yes / no answers can separate 2 multiplied by itself 20 times = 1,048,576 things."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Choosing the best question by counting mistakes",
+   "text": "Start with no question (the lazy model): predict the more common label, bike, for every day: 5 mistakes. For each candidate question, split the days, predict the more common label on each side, and count the mistakes left. windy? leaves 5 (3 bike / 2 bus and 4 bike / 3 bus: no better than nothing). raining? leaves 2 (3 bus / 0 bike and 7 bike / 2 bus). For a number feature such as temperature, try a cut between every pair of neighbouring values; the best, colder than 8°, leaves 3. The fewest mistakes wins: raining? becomes the root. Repeat on each branch. The rainy branch is pure (all bus): a leaf. On the 9 dry days, windy? leaves 2 mistakes and colder than 6° leaves 1. The two-question tree gets 11 of 12 training days right; the only miss is day 9 (dry, calm, 16°, bus). Counting mistakes is a simplification used for teaching. Real software scores splits with Gini impurity or entropy (see the extra sections), but the idea is the same: pick the question that leaves the purest groups, then repeat. Because it chooses one question at a time and never looks ahead, a tree is a greedy learner."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Depth, overfitting and testing",
+   "text": "Grown until every training day is right, the tree adds warmer than 15°? and colder than 17°? on the dry, mild days, so exactly 16° means bus: 12 of 12 on training, but the rule describes one odd day (perhaps a dentist appointment), not a pattern. On 6 test days kept aside: no questions 4, one question 4, two questions 5, the perfect tree 4 right. Training scores always rise with depth (7, 10, 11, 12 of 12); test scores rise, then fall: overfitting. The perfect tree said bus for a dry, windy 16° day on which Sam cycled. Brakes: a maximum depth; a minimum number of examples per leaf; pruning (grow a large tree, then cut back branches that do not improve validation results); and choosing these settings on validation data, keeping the test data sealed for one final check, exactly as k was chosen for nearest neighbours."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Readable trees, numbers and forests",
+   "text": "Each root-to-leaf path is a plain rule (IF raining THEN bus), and every prediction comes with its reason. That makes trees popular where decisions must be explained or inspected. Readable is not the same as fair: a tree trained on unfair past decisions states the unfair rule clearly, and it can only use the features it was given. Regression trees predict numbers: each leaf predicts the average of its examples, and splits are chosen by the smallest total squared error. On the five houses of the previous lesson the best single cut is 65 m²: leaves 129 and about 181 (thousand). Predictions form a staircase, not a line. Single trees are unstable: change a few examples and the tree can change completely. A random forest (Breiman, 2001) grows many trees, each on a random sample of the examples and with a random few features considered at each split, and lets them vote (classification) or averages them (regression). Forests and boosted trees are among the strongest methods on data in tables; neural networks usually win on images, sound and text."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, How real software scores a split: Gini impurity",
+   "text": "The Gini impurity of a group is 1 − (share of bike)² − (share of bus)². A pure group scores 0. Sam's 12 days: 1 − (7/12)² − (5/12)² = 35/72 ≈ 0.486. A split is scored by the weighted average impurity of its two sides. raining?: 3/12 × 0 + 9/12 × (1 − (7/9)² − (2/9)²) ≈ 0.259. colder than 8°: ≈ 0.350. windy?: ≈ 0.4857, hardly below the starting 0.4861. The ranking is the same as counting mistakes: rain, then temperature, then wind."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Entropy and information gain",
+   "text": "Entropy measures uncertainty in bits: minus the sum of p × log2(p) over the two labels. For 7 bike and 5 bus days it is 0.980 bits (1 bit would be a 50/50 coin). After asking raining? the weighted entropy is 0.573, so the information gain is 0.407 bits; windy? gains only 0.001 bits. Quinlan's ID3 (1986) chose the question with the highest information gain; CART (Breiman and colleagues, 1984) uses Gini impurity. On most data the two choose the same or very similar trees."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Why counting mistakes stalls, and Gini keeps going",
+   "text": "The dry, mild node holds 7 bike days and the odd 16° bus day. Counting mistakes: 1 before any question, and still 1 after warmer than 15°? (the warm side, 16°, 18°, 20°, still has more bikes). No single question reduces the count, so a mistake-counter stops here. Gini drops from 0.219 to 0.167 with warmer than 15°?, because the cool side becomes pure. That is why real learners keep splitting until the leaves are pure (and overfit) unless a brake stops them."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, A deeper regression tree",
+   "text": "Split the three bigger houses again: the best cut is 85 m², giving leaves 164, 176 (average 170) and 202 (prediction 202). Total squared error: one flat average 4056; one cut 852.7; two cuts 170. The straight line of the previous lesson had 56. With five houses, a deep enough tree reaches 0, one house per leaf, which is pure memorising."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Inside a random forest: bootstrap samples",
+   "text": "Each tree is trained on a bootstrap sample: draw 12 days at random with replacement. The chance a given day is picked at least once is 1 − (11/12)¹² ≈ 65% (for large data sets it approaches 1 − 1/e ≈ 63%), so each tree sees about two thirds of the days and some days twice. Days a tree did not see (out-of-bag days) give a free check of that tree. Considering only a random few features at each split stops every tree from asking the same strongest question first, so the trees disagree in useful ways and their errors partly cancel in the vote."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Feature importance",
+   "text": "A simple importance score adds up how much each feature's splits reduce the mistakes (or impurity). In Sam's two-question tree, raining? removes 3 mistakes (from 5 to 2) and temperature removes 1 more (from 2 to 1); wind removes none. Importance scores describe the model, not the world: a feature can look important because it stands in for something else (a hidden factor), so treat them as a starting point for questions, not as proof of cause."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "Classification and Regression Trees (CART) by Leo Breiman, Jerome Friedman, Richard Olshen and Charles Stone (1984) set out tree growing, Gini impurity, regression trees and pruning. Ross Quinlan's ID3, set out in his widely cited 1986 paper (earlier versions date from the late 1970s), chose questions by information gain and was followed by C4.5 (1993). Breiman's random forests (2001) combined many randomised trees; boosted trees, which add trees one after another to fix earlier errors, followed in the late 1990s and 2000s."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: following a tree",
+   "text": "Problem: Sam's tree: raining? then bus; dry and colder than 6° then bus; otherwise bike. Predict: (a) rain, 15°, calm (b) dry, 4°, windy (c) dry, 12°, windy. Solution: (a) raining? yes then bus. (b) raining? no; colder than 6°? yes then bus. (c) no, no then bike. Note (a): on the test day like this Sam actually cycled, so the tree is not always right; it is right on most days."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: choosing the root by counting mistakes",
+   "text": "Problem: Score the three candidate questions on Sam's 12 days. Solution: No question: predict bike: 5 mistakes. windy?: yes side 3 bike / 2 bus then bike, 2 wrong; no side 4 / 3 then bike, 3 wrong; total 5. raining?: yes 0 / 3 then bus, 0 wrong; no 7 / 2 then bike, 2 wrong; total 2. Temperature: the cut between 7° and 9° (colder than 8°): yes 0 / 2, no 7 / 3: total 3. Winner: raining?."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: training versus test",
+   "text": "Problem: Score four trees on 12 training and 6 test days. Solution: Training right: no questions 7, 1 question 10, 2 questions 11, perfect tree 12. Test right: no questions 4, 1 question 4, 2 questions 5, perfect tree 4. Choose the two-question tree: it does best on unseen days. The perfect tree overfits; in practice this choice is made on validation data and the test set is used once at the end."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: a regression leaf",
+   "text": "Problem: A tree for house prices asks: smaller than 65 m²? Find each leaf's prediction. Solution: Small: 122 and 136: (122 + 136) ÷ 2 = 129. Big: 164, 176, 202: 542 ÷ 3 ≈ 180.67. A 75 m² house is predicted at about 181, the same as an 88 m² house: a staircase, not a line."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: Gini impurity of a split",
+   "text": "Problem: Compute the Gini score of raining? on Sam's days. Solution: Rain side (3 bus): 1 − 0² − 1² = 0. Dry side (7 bike, 2 bus): 1 − (7/9)² − (2/9)² = 1 − 49/81 − 4/81 = 28/81 ≈ 0.346. Weighted: 3/12 × 0 + 9/12 × 28/81 = 7/27 ≈ 0.259, down from 0.486."
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a deeper tree is always better"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "trees are always fair because they are readable"
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "one tree is the final answer. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is a decision tree?",
+   "text": "A decision tree is a model that predicts by asking a chain of yes or no questions, like a flowchart. The first question is the root, each answer follows a branch, and the path ends at a leaf that holds the prediction. In the lesson, Sam's tree asks: is it raining? If yes, bus. If not, is it colder than 6°? If yes, bus; otherwise, bike. The questions are not written by hand: the computer learns them from past examples, here 12 made-up days with 7 bike days and 5 bus days."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How does the tree choose which question to ask first?",
+   "text": "It tries every candidate question and counts the mistakes each one leaves. On each side of a question it predicts the more common answer, then counts the days it gets wrong. With no question at all, always guessing bike gives 5 mistakes. Asking windy? also leaves 5 mistakes, so wind tells us nothing here. The best temperature question, colder than 8°, leaves 3 mistakes. Asking raining? leaves just 2. Fewest mistakes wins, so raining? becomes the root. Real software uses a smoother score called Gini impurity or entropy, but the idea is the same."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How can a question use a number like temperature?",
+   "text": "The computer turns a number into yes or no questions by trying a cut between every pair of neighbouring values. For Sam's days it tries colder than 5°, colder than 8°, colder than 10° and so on, and scores each cut by the mistakes it leaves. At the root the best cut is colder than 8°, with 3 mistakes, which still loses to raining? with 2. On the dry branch, the cut colder than 6° wins: only the 3° day was cold, and Sam took the bus that day, leaving 1 mistake out of 9 dry days."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why didn't the tree ask about the wind?",
+   "text": "Because wind didn't help on Sam's days. On the 5 windy days Sam cycled 3 times and took the bus twice; on the 7 calm days, 4 bike and 3 bus. Either way the best guess is bike, so the question leaves 5 mistakes, exactly as many as asking nothing. On the dry days, wind still left 2 mistakes while colder than 6° left 1. A tree only keeps questions that earn their place, which is also why a tree can tell you which features mattered and which did not."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why is a tree that gets every training day right a bad tree?",
+   "text": "Because it memorises noise. Sam's two-question tree gets 11 of 12 training days right; the only miss is a dry, calm 16° day when Sam took the bus, perhaps for a dentist appointment. Grow the tree until it is perfect and it adds warmer than 15° and colder than 17°, so exactly 16° means bus: 12 of 12. On 6 new test days, the two-question tree gets 5 of 6, but the perfect tree only 4 of 6, because on a dry, windy 16° day Sam cycled. That is overfitting."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How do I decide how deep a tree should be?",
+   "text": "Use brakes, and choose them on validation data. Common brakes are a maximum depth (for example three or four questions on any path), a minimum number of examples in each leaf, and pruning, where you grow a big tree and cut back branches that do not help. Try a few settings and keep the one that does best on validation examples, just as we chose k for nearest neighbours. Keep the test data sealed and use it once at the end; in the lesson the test days showed 5 of 6 for two questions against 4 of 6 for the perfect tree."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How can a decision tree predict a number, like a price?",
+   "text": "Each leaf predicts the average of the examples that reach it, and questions are chosen by the smallest squared error instead of counting mistakes. With the five houses from the regression lesson, the best single question is: smaller than 65 m²? The two small houses sold for 122 and 136, so that leaf predicts 129. The three bigger houses average about 181. So every house in the big leaf gets the same prediction, and the tree's predictions climb in steps like a staircase, unlike the smooth straight line of linear regression."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What is a random forest?",
+   "text": "A random forest is a crowd of decision trees. Each tree is grown from a random sample of the examples, and at each split it may only choose from a random few of the questions, so the trees come out different and make different mistakes. Then they vote, or for numbers they average. In the lesson's illustrative example, five trees vote on the dry, windy 16° day: 4 say bike and 1 says bus, so the forest says bike. Random forests were introduced by the statistician Leo Breiman in 2001."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why do people say decision trees are explainable?",
+   "text": "Because each path from the root to a leaf is a plain rule you can read aloud: if it is raining, Sam takes the bus; if it is dry and colder than 6°, the bus; otherwise the bike. Every prediction comes with its reason. That helps when a decision must be explained to the person it affects or checked by an inspector. But readable is not the same as fair: a tree trained on unfair past decisions will state the unfair rule very clearly, so you still have to check it."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Is twenty questions really enough to guess almost anything?",
+   "text": "In principle, yes, if every question splits the remaining possibilities roughly in half. One yes or no answer separates 2 things, two answers separate 4, and twenty answers separate 2 multiplied by itself twenty times, which is 1,048,576, more than a million. That is why good players ask broad questions first. A decision tree follows the same idea: it picks the question that leaves the purest groups, like raining? for Sam, which left only 2 mistakes out of 12 days."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a decision tree, the end points that hold predictions are called: (a) roots (b) leaves (c) branches",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: to use a decision tree you must answer every question in the tree.",
+   "answer": "False: you answer only the questions on your path from the root to one leaf.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using Sam's tree, predict for: dry, 5°, calm; and dry, 13°, calm.",
+   "answer": "bus; bike",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Write Sam's tree as three IF ... THEN rules.",
+   "answer": "IF raining THEN bus; IF dry AND colder than 6° THEN bus; IF dry AND 6° or warmer THEN bike.",
+   "steps": [
+    "1 mark per rule"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why do good players of twenty questions ask 'Is it an animal?' before 'Is it a hedgehog?'",
+   "answer": "The first splits the possibilities roughly in half, so every answer is informative; the second is almost always 'no' and removes very little. A tree's best question similarly leaves the purest groups.",
+   "steps": [
+    "halving idea (2); link to trees (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A library app predicts whether a book will be returned late using: borrower's previous late returns (0, 1, 2+), loan length and season. Sketch a plausible two-level tree and explain one prediction.",
+   "answer": "Model: root 'any previous late returns?' then yes: 'loan longer than 3 weeks?' then late / on time; no then on time; a prediction traced along one path with its reason.",
+   "steps": [
+    "valid structure (2); prediction traced (1); reason stated (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend how a decision tree predicts, using a tree about your own daily choices.",
+   "answer": "Model: root, branches, leaves defined; an own example with 2-3 questions; one prediction traced; mention that the questions were learned from past examples.",
+   "steps": [
+    "Parts named (2); own example (2); prediction traced (2); learned from data (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "With no questions, a tree predicts: (a) the most common label (b) a random label (c) nothing",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "12 days: 9 bike, 3 bus. How many mistakes does the tree with no questions make?",
+   "answer": "3",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A question splits 12 days into one side with 4 bike and 2 bus and another with 1 bike and 5 bus. How many mistakes does it leave?",
+   "answer": "3 (2 + 1)",
+   "steps": [
+    "each side (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Temperatures in a group are 2°, 5°, 9°, 13°. Which cuts would the computer try?",
+   "answer": "colder than 3.5°, 7°, 11°",
+   "steps": [
+    "midpoints (2)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Score windy? and raining? on Sam's 12 days and say which goes at the root.",
+   "answer": "windy? 5; raining? 2; raining? goes at the root",
+   "steps": [
+    "windy (2); raining (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Compute the Gini impurity of a group with 6 bike and 2 bus days.",
+   "answer": "1 − (6/8)² − (2/8)² = 3/8 = 0.375",
+   "steps": [
+    "formula (1); arithmetic (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a tree is grown from data: candidate questions, scoring, choosing, repeating, and when it stops. Use Sam's diary.",
+   "answer": "Model: candidates (raining?, windy?, temperature cuts); score by mistakes 5/3/2; choose rain; repeat on dry branch (1 mistake); stop when pure or a brake applies; greedy one step at a time.",
+   "steps": [
+    "Candidates incl. number cuts (2); scoring (2); repetition per branch (2); stopping (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A tree that is perfect on training data but poor on test data is: (a) underfitting (b) overfitting (c) pruned",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: adding questions to a tree never makes its training score worse.",
+   "answer": "True: training scores rise or stay the same; that is why training scores cannot be used to choose the depth.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Training right: 7, 10, 11, 12 of 12; validation right (six days kept aside for choosing): 4, 4, 5, 4 of 6 for depth 0, 1, 2 and perfect. Which tree do you choose, what are its percentages, and what do you do next?",
+   "answer": "two questions: 92% training, 83% validation; then check it once on a separate, sealed test set",
+   "steps": [
+    "choice (1); percentages (1); test once (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Name three brakes that stop a tree growing too deep.",
+   "answer": "Maximum depth; minimum examples per leaf; pruning (also: choose settings on validation data).",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why must the depth be chosen on validation data and not on the test data?",
+   "answer": "Choosing on the test data tunes the model to it, so the test score is no longer an honest estimate (leakage); keep the test set sealed and use it once.",
+   "steps": [
+    "leakage idea (2); honest final check (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "The perfect tree says 'bus' at exactly 16°. Explain why this rule appeared and why it fails.",
+   "answer": "One odd training day (perhaps a dentist appointment) was memorised; the cause was not in the features; on a new 16° day Sam cycled, so the rule is noise.",
+   "steps": [
+    "memorised (2); missing cause (1); test failure (1)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare overfitting in decision trees with k = 1 in nearest neighbours and the wiggly curve in regression.",
+   "answer": "Model: all three fit training data perfectly by following individual odd examples; test performance falls; remedies: larger k, straight line / fewer bends, limited depth; choose on validation data.",
+   "steps": [
+    "Common idea (2); three examples correct (3); remedies (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A random forest combines trees by: (a) keeping the deepest tree (b) letting many trees vote or averaging them (c) asking the user",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A regression leaf holds prices 100, 120, 140, 160. What does it predict?",
+   "answer": "130",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Seven trees vote: bike, bus, bike, bike, bus, bike, bike. What does the forest predict, and by how many votes?",
+   "answer": "bike, 5 to 2",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two reasons why a bank or insurer might prefer a single readable tree to a forest, and one reason to prefer the forest.",
+   "answer": "Single tree: decisions can be explained to customers and checked by inspectors; easy to spot an unfair rule. Forest: usually more accurate and more stable.",
+   "steps": [
+    "two tree reasons (2); forest reason (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A loan tree trained on past decisions contains the rule 'IF postcode = X THEN refuse'. What should you check, and why doesn't readability settle it?",
+   "answer": "Whether postcode stands in for a protected characteristic or past unfair decisions; readability shows the rule but does not make it fair; check outcomes by group and the data's history.",
+   "steps": [
+    "proxy idea (2); readable ≠ fair (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why a regression tree's predictions look like a staircase while linear regression's look like a line.",
+   "answer": "Each leaf predicts one average for a whole range of inputs, so predictions jump between leaves; a line changes smoothly by the slope.",
+   "steps": [
+    "leaf average (2); contrast (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a random forest is built and why it usually beats one tree.",
+   "answer": "Model: many trees, each on a bootstrap sample of the examples and with a random few features per split; trees differ; vote / average; individual errors partly cancel; more stable; cost: less readable, more computing.",
+   "steps": [
+    "Sampling of rows (2); features per split (2); voting / averaging (2); trade-off (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a decision tree?",
+   "a": "A decision tree is a model that predicts by asking a chain of yes or no questions, like a flowchart. The first question is the root, each answer follows a branch, and the path ends at a leaf that holds the prediction. In the lesson, Sam's tree asks: is it raining? If yes, bus. If not, is it colder than 6°? If yes, bus; otherwise, bike. The questions are not written by hand: the computer learns them from past examples, here 12 made-up days with 7 bike days and 5 bus days."
+  },
+  {
+   "q": "How does the tree choose which question to ask first?",
+   "a": "It tries every candidate question and counts the mistakes each one leaves. On each side of a question it predicts the more common answer, then counts the days it gets wrong. With no question at all, always guessing bike gives 5 mistakes. Asking windy? also leaves 5 mistakes, so wind tells us nothing here. The best temperature question, colder than 8°, leaves 3 mistakes. Asking raining? leaves just 2. Fewest mistakes wins, so raining? becomes the root. Real software uses a smoother score called Gini impurity or entropy, but the idea is the same."
+  },
+  {
+   "q": "How can a question use a number like temperature?",
+   "a": "The computer turns a number into yes or no questions by trying a cut between every pair of neighbouring values. For Sam's days it tries colder than 5°, colder than 8°, colder than 10° and so on, and scores each cut by the mistakes it leaves. At the root the best cut is colder than 8°, with 3 mistakes, which still loses to raining? with 2. On the dry branch, the cut colder than 6° wins: only the 3° day was cold, and Sam took the bus that day, leaving 1 mistake out of 9 dry days."
+  },
+  {
+   "q": "Why didn't the tree ask about the wind?",
+   "a": "Because wind didn't help on Sam's days. On the 5 windy days Sam cycled 3 times and took the bus twice; on the 7 calm days, 4 bike and 3 bus. Either way the best guess is bike, so the question leaves 5 mistakes, exactly as many as asking nothing. On the dry days, wind still left 2 mistakes while colder than 6° left 1. A tree only keeps questions that earn their place, which is also why a tree can tell you which features mattered and which did not."
+  },
+  {
+   "q": "Why is a tree that gets every training day right a bad tree?",
+   "a": "Because it memorises noise. Sam's two-question tree gets 11 of 12 training days right; the only miss is a dry, calm 16° day when Sam took the bus, perhaps for a dentist appointment. Grow the tree until it is perfect and it adds warmer than 15° and colder than 17°, so exactly 16° means bus: 12 of 12. On 6 new test days, the two-question tree gets 5 of 6, but the perfect tree only 4 of 6, because on a dry, windy 16° day Sam cycled. That is overfitting."
+  },
+  {
+   "q": "How do I decide how deep a tree should be?",
+   "a": "Use brakes, and choose them on validation data. Common brakes are a maximum depth (for example three or four questions on any path), a minimum number of examples in each leaf, and pruning, where you grow a big tree and cut back branches that do not help. Try a few settings and keep the one that does best on validation examples, just as we chose k for nearest neighbours. Keep the test data sealed and use it once at the end; in the lesson the test days showed 5 of 6 for two questions against 4 of 6 for the perfect tree."
+  },
+  {
+   "q": "How can a decision tree predict a number, like a price?",
+   "a": "Each leaf predicts the average of the examples that reach it, and questions are chosen by the smallest squared error instead of counting mistakes. With the five houses from the regression lesson, the best single question is: smaller than 65 m²? The two small houses sold for 122 and 136, so that leaf predicts 129. The three bigger houses average about 181. So every house in the big leaf gets the same prediction, and the tree's predictions climb in steps like a staircase, unlike the smooth straight line of linear regression."
+  },
+  {
+   "q": "What is a random forest?",
+   "a": "A random forest is a crowd of decision trees. Each tree is grown from a random sample of the examples, and at each split it may only choose from a random few of the questions, so the trees come out different and make different mistakes. Then they vote, or for numbers they average. In the lesson's illustrative example, five trees vote on the dry, windy 16° day: 4 say bike and 1 says bus, so the forest says bike. Random forests were introduced by the statistician Leo Breiman in 2001."
+  },
+  {
+   "q": "Why do people say decision trees are explainable?",
+   "a": "Because each path from the root to a leaf is a plain rule you can read aloud: if it is raining, Sam takes the bus; if it is dry and colder than 6°, the bus; otherwise the bike. Every prediction comes with its reason. That helps when a decision must be explained to the person it affects or checked by an inspector. But readable is not the same as fair: a tree trained on unfair past decisions will state the unfair rule very clearly, so you still have to check it."
+  },
+  {
+   "q": "Is twenty questions really enough to guess almost anything?",
+   "a": "In principle, yes, if every question splits the remaining possibilities roughly in half. One yes or no answer separates 2 things, two answers separate 4, and twenty answers separate 2 multiplied by itself twenty times, which is 1,048,576, more than a million. That is why good players ask broad questions first. A decision tree follows the same idea: it picks the question that leaves the purest groups, like raining? for Sam, which left only 2 mistakes out of 12 days."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Decision Trees: Learning by Asking Questions! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
