@@ -1,0 +1,1300 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T04:28:32",
+ "code": "KN-GEN-AIN-C01-M04-T02-L01",
+ "title": "Shortcuts That Work: Heuristics and Route Planning",
+ "video_title": "Heuristics and A* Search Explained: Greedy vs A*, Route Planning | AI for Beginners, Module 4",
+ "summary": "How does a route planner avoid searching in every direction? It uses a heuristic: a quick guess of how far the goal is. On the same made-up town as the last lesson, the straight-line distance to the station guides two searches you run by hand. Greedy best-first search heads for whatever looks closest and is fooled (11 km after exploring 2 places); A* adds the distance so far to the guess and finds the shortest route (8 km) after exploring 3 places instead of uniform cost's 7. You'll see why a guess that never overestimates makes A* reliable, what goes wrong when it does, and how heuristics help sat navs, the sliding tile puzzle (5 tiles out of place, 10 moves) and everyday schedules.",
+ "course": "AI Foundations for Everyone",
+ "module": "Problem Solving, Search and Reasoning",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; adding small whole numbers, comparing numbers)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what a heuristic is and give examples (straight-line distance, tiles out of place); say when a guess never overestimates."
+  },
+  {
+   "id": "O2",
+   "text": "Run greedy best-first search by hand with a to-do list ordered by the guess, and explain why it can miss the best route."
+  },
+  {
+   "id": "O3",
+   "text": "Run A* search by hand (distance so far + guess = total) and explain why a guess that never overestimates makes it find the cheapest route."
+  },
+  {
+   "id": "O4",
+   "text": "Describe how heuristics are used in route planners, puzzles and schedules, and the trade-off between guaranteed best answers and speed."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M04-T01-L01 (states, actions, goal test and path cost; the to-do list; breadth-first, depth-first and uniform cost search on the made-up town). Arithmetic: adding small numbers, comparing numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M04-T03-L01 \"How Computers Play Games: From Noughts and Crosses to Go\". Blueprint note (objective CO6): greedy vs A* intuitively with straight-line distance; sat-nav routing; scheduling and puzzles. Running example (ILLUSTRATIVE): the same made-up town as M04-T01 (nine places, ten roads, km): Home-Bank 3, Home-Market 5, Home-Park 2, Bank-Cafe 3, Cafe-Farm 4, Cafe-School 3, School-Library 3, Park-Library 2, Library-Station 4, Market-Station 6. Start Home, goal Station.",
+ "misconceptions": [
+  "a heuristic is just a guess so the answer can't be trusted",
+  "heading towards the goal is always best",
+  "a heuristic has to be exact to help. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "Russell & Norvig AIMA 4th ed. (2020) ch. 3.5-3.6 (informed search, greedy best-first, A*, admissible and consistent heuristics, misplaced tiles h1 for the 8-puzzle); Hart, Nilsson & Raphael (1968) IEEE Trans. Systems Science and Cybernetics 4(2) (A*); Nilsson, The Quest for Artificial Intelligence (2010) on Shakey and A*; Poole & Mackworth 3rd ed. (2023) ch. 3.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.076
+  },
+  {
+   "name": "hook",
+   "title": "Searching blindly",
+   "start": 8.076,
+   "end": 45.508
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 45.508,
+   "end": 68.446
+  },
+  {
+   "name": "recap",
+   "title": "Which place next?",
+   "start": 68.446,
+   "end": 95.793
+  },
+  {
+   "name": "heuristic",
+   "title": "A heuristic",
+   "start": 95.793,
+   "end": 141.371
+  },
+  {
+   "name": "greedy",
+   "title": "Greedy best-first search",
+   "start": 141.371,
+   "end": 192.439
+  },
+  {
+   "name": "astar",
+   "title": "A* search",
+   "start": 192.439,
+   "end": 258.979
+  },
+  {
+   "name": "why",
+   "title": "Why A* can be sure",
+   "start": 258.979,
+   "end": 318.626
+  },
+  {
+   "name": "compare",
+   "title": "Three methods compared",
+   "start": 318.626,
+   "end": 351.617
+  },
+  {
+   "name": "satnav",
+   "title": "Route planners",
+   "start": 351.617,
+   "end": 393.473
+  },
+  {
+   "name": "puzzle",
+   "title": "Puzzles",
+   "start": 393.473,
+   "end": 435.127
+  },
+  {
+   "name": "everyday",
+   "title": "Schedules and deliveries",
+   "start": 435.127,
+   "end": 474.75
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 474.75,
+   "end": 504.054
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 504.054,
+   "end": 596.137
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 596.137,
+   "end": 628.925
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 628.925,
+   "end": 653.585
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 6.38,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we teach a search to aim for the goal, instead of searching blindly."
+  },
+  {
+   "t0": 8.43,
+   "t1": 14.11,
+   "scene": "hook",
+   "text": "Last time, uniform cost search found the shortest route across our little town: eight kilometres."
+  },
+  {
+   "t0": 14.61,
+   "t1": 21.95,
+   "scene": "hook",
+   "text": "But to be sure, it explored seven places before it reached the station. It spread out in every direction, even away from the station."
+  },
+  {
+   "t0": 22.45,
+   "t1": 28.7,
+   "scene": "hook",
+   "text": "A real road map has millions of junctions. Searching in every direction like that would be far too slow."
+  },
+  {
+   "t0": 29.2,
+   "t1": 36.41,
+   "scene": "hook",
+   "text": "Now think about how you'd do it. You'd glance at the map, see roughly where the station is, and try roads heading that way first."
+  },
+  {
+   "t0": 37.71,
+   "t1": 44.41,
+   "scene": "hook",
+   "text": "That glance is a heuristic: a rule of thumb that guesses which way the goal lies. Today, we give one to the computer."
+  },
+  {
+   "t0": 45.86,
+   "t1": 48.2,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 48.7,
+   "t1": 52.01,
+   "scene": "objectives",
+   "text": "explain what a heuristic is, using straight-line distance;"
+  },
+  {
+   "t0": 52.51,
+   "t1": 57.16,
+   "scene": "objectives",
+   "text": "run greedy best-first search by hand, and explain why it can miss the best route;"
+  },
+  {
+   "t0": 57.66,
+   "t1": 62.05,
+   "scene": "objectives",
+   "text": "run A star search by hand, adding the distance so far to the guess;"
+  },
+  {
+   "t0": 62.55,
+   "t1": 67.35,
+   "scene": "objectives",
+   "text": "and describe how heuristics help route planners, puzzles and schedules."
+  },
+  {
+   "t0": 68.8,
+   "t1": 74.2,
+   "scene": "recap",
+   "text": "A quick reminder. Search keeps a to-do list of places it has reached, but not yet explored."
+  },
+  {
+   "t0": 74.7,
+   "t1": 80.36,
+   "scene": "recap",
+   "text": "Each round, it takes one place off the list. And the big question is always the same: which one?"
+  },
+  {
+   "t0": 80.86,
+   "t1": 87.88,
+   "scene": "recap",
+   "text": "Breadth-first takes the oldest. Depth-first takes the newest. Uniform cost takes the one closest to home so far."
+  },
+  {
+   "t0": 88.38,
+   "t1": 94.69,
+   "scene": "recap",
+   "text": "All three look only backwards, at the road behind them. None of them has any idea where the station is."
+  },
+  {
+   "t0": 96.14,
+   "t1": 101.4,
+   "scene": "heuristic",
+   "text": "Here's the clue we'll give it: the straight-line distance to the station. As the crow flies."
+  },
+  {
+   "t0": 101.9,
+   "t1": 108.51,
+   "scene": "heuristic",
+   "text": "From the library, the station is three kilometres away in a straight line. From home, six. From the bank, seven."
+  },
+  {
+   "t0": 109.01,
+   "t1": 117.06,
+   "scene": "heuristic",
+   "text": "Those guesses are now on the map, in gold, next to every place. They're quick to work out. You just measure. No searching needed."
+  },
+  {
+   "t0": 117.56,
+   "t1": 125.2,
+   "scene": "heuristic",
+   "text": "But they're only guesses of the real trip. Roads bend and wind. The road from the library to the station is four kilometres, not three."
+  },
+  {
+   "t0": 125.7,
+   "t1": 135.76,
+   "scene": "heuristic",
+   "text": "And one thing about this guess is very useful. A road can never be shorter than a straight line. So the straight-line distance never overestimates the real distance."
+  },
+  {
+   "t0": 136.26,
+   "t1": 140.27,
+   "scene": "heuristic",
+   "text": "Keep that in mind. It's the secret ingredient of the best method in this lesson."
+  },
+  {
+   "t0": 141.72,
+   "t1": 149.3,
+   "scene": "greedy",
+   "text": "The first idea is the simplest. Always explore the place that looks closest to the goal. It's called greedy best-first search."
+  },
+  {
+   "t0": 149.8,
+   "t1": 155.17,
+   "scene": "greedy",
+   "text": "Greedy, because it grabs whatever looks best right now, and never looks back at what the trip has cost."
+  },
+  {
+   "t0": 155.67,
+   "t1": 165.8,
+   "scene": "greedy",
+   "text": "Let's run it. Take home off the list, and add its neighbours. The bank is seven kilometres from the station as the crow flies. The market is four. The park is five."
+  },
+  {
+   "t0": 166.3,
+   "t1": 169.14,
+   "scene": "greedy",
+   "text": "The market looks closest. Take it, and add the station."
+  },
+  {
+   "t0": 169.64,
+   "t1": 174.65,
+   "scene": "greedy",
+   "text": "The station's straight-line distance is zero, so it comes off the list next. Goal!"
+  },
+  {
+   "t0": 175.15,
+   "t1": 183.1,
+   "scene": "greedy",
+   "text": "That was fast: only two places explored before the station. But the route is home, market, station. Eleven kilometres."
+  },
+  {
+   "t0": 183.6,
+   "t1": 191.34,
+   "scene": "greedy",
+   "text": "Greedy was fooled. The market looked close, but the road from it is long. Looking only ahead is as risky as looking only behind."
+  },
+  {
+   "t0": 192.79,
+   "t1": 198.63,
+   "scene": "astar",
+   "text": "So let's look both ways at once. This is A star search, one of the most famous ideas in AI."
+  },
+  {
+   "t0": 199.13,
+   "t1": 207.7,
+   "scene": "astar",
+   "text": "For each place on the list, add two numbers. The distance travelled so far, from home. And the guess of the distance still to go."
+  },
+  {
+   "t0": 208.2,
+   "t1": 215.21,
+   "scene": "astar",
+   "text": "The total estimates the whole trip, if you go through that place. A star always explores the place with the smallest total."
+  },
+  {
+   "t0": 215.71,
+   "t1": 224.54,
+   "scene": "astar",
+   "text": "Let's run it. From home, the park is two plus five: seven. The bank is three plus seven: ten. The market is five plus four: nine."
+  },
+  {
+   "t0": 225.04,
+   "t1": 233.07,
+   "scene": "astar",
+   "text": "The park has the smallest total. Take it, and add the library. Two plus two travelled is four, plus three to go: seven."
+  },
+  {
+   "t0": 233.57,
+   "t1": 241.68,
+   "scene": "astar",
+   "text": "Take the library. Add the school: seven plus four, eleven. And add the station: eight travelled, plus zero to go. Eight."
+  },
+  {
+   "t0": 242.18,
+   "t1": 249.76,
+   "scene": "astar",
+   "text": "The smallest total on the list is now the station's, eight. Goal! The route is home, park, library, station."
+  },
+  {
+   "t0": 250.26,
+   "t1": 257.88,
+   "scene": "astar",
+   "text": "Eight kilometres: the shortest route. And A star explored only three places before the station. Uniform cost search needed seven."
+  },
+  {
+   "t0": 259.33,
+   "t1": 264.31,
+   "scene": "why",
+   "text": "Why can A star stop at eight, and be sure? Look at the places still on the list."
+  },
+  {
+   "t0": 264.81,
+   "t1": 274.64,
+   "scene": "why",
+   "text": "The market's total is nine, the bank's ten, the school's eleven. Because the guess never overestimates, each total is the least a trip through that place could cost."
+  },
+  {
+   "t0": 275.14,
+   "t1": 281.91,
+   "scene": "why",
+   "text": "So every other route costs at least nine. None can beat eight. That's why the guess must never overestimate."
+  },
+  {
+   "t0": 282.41,
+   "t1": 284.36,
+   "scene": "why",
+   "text": "Watch what happens with a guess that does."
+  },
+  {
+   "t0": 284.86,
+   "t1": 290.99,
+   "scene": "why",
+   "text": "Imagine a bad guess that says the park is ten kilometres from the station. By road, it's only six."
+  },
+  {
+   "t0": 291.49,
+   "t1": 300.28,
+   "scene": "why",
+   "text": "Now the park's total is twelve. A star tries the market and the bank first, and the station comes off the list at eleven, before the park is ever explored."
+  },
+  {
+   "t0": 300.78,
+   "t1": 308.67,
+   "scene": "why",
+   "text": "And if the guess is zero everywhere, A star becomes uniform cost search. Always right, but it explores seven places."
+  },
+  {
+   "t0": 309.17,
+   "t1": 317.53,
+   "scene": "why",
+   "text": "So the best guess is close to the real distance, but never over it. The closer it gets, the less A star has to explore."
+  },
+  {
+   "t0": 318.98,
+   "t1": 320.96,
+   "scene": "compare",
+   "text": "Let's put the three methods side by side."
+  },
+  {
+   "t0": 321.46,
+   "t1": 328.31,
+   "scene": "compare",
+   "text": "Uniform cost looks only behind. It's sure to find the shortest route, but it explores the most: seven places."
+  },
+  {
+   "t0": 328.81,
+   "t1": 335.31,
+   "scene": "compare",
+   "text": "Greedy looks only ahead. It's quick, just two places. But its route can be long: eleven kilometres."
+  },
+  {
+   "t0": 335.81,
+   "t1": 343.79,
+   "scene": "compare",
+   "text": "A star looks both ways. With a guess that never overestimates, it's sure to find the shortest route, and here it explored just three places."
+  },
+  {
+   "t0": 344.29,
+   "t1": 350.52,
+   "scene": "compare",
+   "text": "In a small town, the saving is small. On a map with millions of junctions, it's enormous."
+  },
+  {
+   "t0": 351.97,
+   "t1": 354.37,
+   "scene": "satnav",
+   "text": "This is the spirit of how route planners work."
+  },
+  {
+   "t0": 354.87,
+   "t1": 362.59,
+   "scene": "satnav",
+   "text": "A sat nav's states are junctions, and its actions are stretches of road. Its path cost is usually time, not distance."
+  },
+  {
+   "t0": 363.09,
+   "t1": 372.53,
+   "scene": "satnav",
+   "text": "For time, a safe guess is the straight-line distance divided by the highest speed allowed. No trip can be quicker than that, so the guess never overestimates."
+  },
+  {
+   "t0": 373.03,
+   "t1": 382.67,
+   "scene": "satnav",
+   "text": "Real route planners add more tricks. They prepare shortcuts in advance, and update travel times with live traffic. But at heart, it's search, guided by a good guess."
+  },
+  {
+   "t0": 383.17,
+   "t1": 392.37,
+   "scene": "satnav",
+   "text": "A star was published in nineteen sixty eight by Peter Hart, Nils Nilsson and Bertram Raphael. They were working on Shakey, a robot that had to plan its own moves."
+  },
+  {
+   "t0": 393.82,
+   "t1": 403.17,
+   "scene": "puzzle",
+   "text": "Heuristics aren't only for maps. Here's a sliding tile puzzle. Eight numbered tiles and one gap. Slide tiles into the gap until they're in order."
+  },
+  {
+   "t0": 403.67,
+   "t1": 409.52,
+   "scene": "puzzle",
+   "text": "A simple guess of how far you are from solved: count the tiles that are out of place. Here, that's five."
+  },
+  {
+   "t0": 410.02,
+   "t1": 418.11,
+   "scene": "puzzle",
+   "text": "Every misplaced tile needs at least one move, so this guess never overestimates either. The real answer for this board is ten moves."
+  },
+  {
+   "t0": 418.61,
+   "t1": 426.06,
+   "scene": "puzzle",
+   "text": "The puzzle has over one hundred and eighty thousand arrangements you can reach. To solve this board, breadth-first search looks at more than five hundred of them."
+  },
+  {
+   "t0": 426.56,
+   "t1": 434.03,
+   "scene": "puzzle",
+   "text": "A star, guided by the simple count, looks at fewer than sixty. Same shortest answer, a tiny fraction of the work."
+  },
+  {
+   "t0": 435.48,
+   "t1": 439.28,
+   "scene": "everyday",
+   "text": "Many everyday plans use heuristics too. Often greedy ones."
+  },
+  {
+   "t0": 439.78,
+   "t1": 446.21,
+   "scene": "everyday",
+   "text": "A delivery driver might always drive to the nearest stop not yet visited. It's quick to work out, and usually decent."
+  },
+  {
+   "t0": 446.71,
+   "t1": 451.92,
+   "scene": "everyday",
+   "text": "But here, nearest first gives fifteen kilometres. Going the other way first gives twelve."
+  },
+  {
+   "t0": 452.42,
+   "t1": 463.69,
+   "scene": "everyday",
+   "text": "Hospitals, airlines and schools build timetables with rules of thumb, like: schedule the most urgent job first. Good answers, quickly, when perfect ones would take far too long."
+  },
+  {
+   "t0": 464.19,
+   "t1": 473.65,
+   "scene": "everyday",
+   "text": "That's the trade-off. Some heuristics, like the straight-line distance we used today, keep the promise of the best answer. Others give it up, in return for speed."
+  },
+  {
+   "t0": 475.1,
+   "t1": 476.5,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 477.0,
+   "t1": 485.98,
+   "scene": "myths",
+   "text": "Myth one: a heuristic is just a guess, so the answer can't be trusted. With A star and a guess that never overestimates, the route found is the shortest."
+  },
+  {
+   "t0": 486.48,
+   "t1": 493.8,
+   "scene": "myths",
+   "text": "Myth two: heading straight for the goal is always best. Greedy did just that, and took eleven kilometres instead of eight."
+  },
+  {
+   "t0": 494.3,
+   "t1": 502.95,
+   "scene": "myths",
+   "text": "Myth three: a heuristic has to be exact to help. Even a rough guess, the straight line, cut the places explored from seven to three."
+  },
+  {
+   "t0": 504.4,
+   "t1": 506.8,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 507.3,
+   "t1": 511.11,
+   "scene": "practice",
+   "text": "Question one. In your own words, what is a heuristic?"
+  },
+  {
+   "t0": 516.61,
+   "t1": 522.72,
+   "scene": "practice",
+   "text": "A rule of thumb. A quick guess of how far a state is from the goal, used to decide what to explore next."
+  },
+  {
+   "t0": 523.22,
+   "t1": 527.91,
+   "scene": "practice",
+   "text": "Question two. Greedy best-first search always takes the place with the smallest what?"
+  },
+  {
+   "t0": 533.41,
+   "t1": 538.18,
+   "scene": "practice",
+   "text": "The smallest guess of the distance still to go. It ignores the distance already travelled."
+  },
+  {
+   "t0": 538.68,
+   "t1": 547.24,
+   "scene": "practice",
+   "text": "Question three. A place is four kilometres from home by road. Its straight-line distance to the goal is three. What's its A star total?"
+  },
+  {
+   "t0": 553.74,
+   "t1": 556.33,
+   "scene": "practice",
+   "text": "Seven. Four travelled, plus three to go."
+  },
+  {
+   "t0": 556.83,
+   "t1": 565.81,
+   "scene": "practice",
+   "text": "Question four. A guess says a place is ten kilometres from the goal, but the real trip from there is six. Is that guess safe for A star?"
+  },
+  {
+   "t0": 572.31,
+   "t1": 576.6,
+   "scene": "practice",
+   "text": "No. It overestimates, so A star might miss the shortest route."
+  },
+  {
+   "t0": 577.1,
+   "t1": 582.24,
+   "scene": "practice",
+   "text": "Question five. Why can a straight-line distance never be longer than the distance by road?"
+  },
+  {
+   "t0": 588.74,
+   "t1": 595.04,
+   "scene": "practice",
+   "text": "Because a straight line is the shortest way between two points. Roads can only bend, and add distance."
+  },
+  {
+   "t0": 596.49,
+   "t1": 597.31,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 597.81,
+   "t1": 603.82,
+   "scene": "summary",
+   "text": "A heuristic is a quick guess of the distance to the goal. Straight-line distance is the classic example."
+  },
+  {
+   "t0": 604.32,
+   "t1": 611.4,
+   "scene": "summary",
+   "text": "Greedy best-first follows the guess alone. It's fast, but it can be fooled: eleven kilometres instead of eight."
+  },
+  {
+   "t0": 611.9,
+   "t1": 616.73,
+   "scene": "summary",
+   "text": "A star adds the distance so far to the guess, and explores the smallest total first."
+  },
+  {
+   "t0": 617.23,
+   "t1": 623.26,
+   "scene": "summary",
+   "text": "If the guess never overestimates, A star is sure to find the best route, while exploring far less."
+  },
+  {
+   "t0": 623.76,
+   "t1": 627.83,
+   "scene": "summary",
+   "text": "Route planners, puzzle solvers and schedulers all rely on heuristics."
+  },
+  {
+   "t0": 629.27,
+   "t1": 633.92,
+   "scene": "outro",
+   "text": "Well done. You can now guide a search with a heuristic, and run A star by hand."
+  },
+  {
+   "t0": 634.42,
+   "t1": 641.33,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: how computers play games, from the simplest grid game to chess and Go."
+  },
+  {
+   "t0": 641.83,
+   "t1": 646.93,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 647.43,
+   "t1": 650.68,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we teach a search to aim for the goal, instead of searching blindly."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Searching blindly (0:08)",
+   "t0": 8.076,
+   "text": "Last time, uniform cost search found the shortest route across our little town: eight kilometres. But to be sure, it explored seven places before it reached the station. It spread out in every direction, even away from the station. A real road map has millions of junctions. Searching in every direction like that would be far too slow. Now think about how you'd do it. You'd glance at the map, see roughly where the station is, and try roads heading that way first. That glance is a heuristic: a rule of thumb that guesses which way the goal lies. Today, we give one to the computer."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:45)",
+   "t0": 45.508,
+   "text": "By the end of this lesson, you'll be able to: explain what a heuristic is, using straight-line distance; run greedy best-first search by hand, and explain why it can miss the best route; run A star search by hand, adding the distance so far to the guess; and describe how heuristics help route planners, puzzles and schedules."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Which place next? (1:08)",
+   "t0": 68.446,
+   "text": "A quick reminder. Search keeps a to-do list of places it has reached, but not yet explored. Each round, it takes one place off the list. And the big question is always the same: which one? Breadth-first takes the oldest. Depth-first takes the newest. Uniform cost takes the one closest to home so far. All three look only backwards, at the road behind them. None of them has any idea where the station is."
+  },
+  {
+   "id": "video:heuristic",
+   "kind": "video",
+   "title": "Video, A heuristic (1:35)",
+   "t0": 95.793,
+   "text": "Here's the clue we'll give it: the straight-line distance to the station. As the crow flies. From the library, the station is three kilometres away in a straight line. From home, six. From the bank, seven. Those guesses are now on the map, in gold, next to every place. They're quick to work out. You just measure. No searching needed. But they're only guesses of the real trip. Roads bend and wind. The road from the library to the station is four kilometres, not three. And one thing about this guess is very useful. A road can never be shorter than a straight line. So the straight-line distance never overestimates the real distance. Keep that in mind. It's the secret ingredient of the best method in this lesson."
+  },
+  {
+   "id": "video:greedy",
+   "kind": "video",
+   "title": "Video, Greedy best-first search (2:21)",
+   "t0": 141.371,
+   "text": "The first idea is the simplest. Always explore the place that looks closest to the goal. It's called greedy best-first search. Greedy, because it grabs whatever looks best right now, and never looks back at what the trip has cost. Let's run it. Take home off the list, and add its neighbours. The bank is seven kilometres from the station as the crow flies. The market is four. The park is five. The market looks closest. Take it, and add the station. The station's straight-line distance is zero, so it comes off the list next. Goal! That was fast: only two places explored before the station. But the route is home, market, station. Eleven kilometres. Greedy was fooled. The market looked close, but the road from it is long. Looking only ahead is as risky as looking only behind."
+  },
+  {
+   "id": "video:astar",
+   "kind": "video",
+   "title": "Video, A* search (3:12)",
+   "t0": 192.439,
+   "text": "So let's look both ways at once. This is A star search, one of the most famous ideas in AI. For each place on the list, add two numbers. The distance travelled so far, from home. And the guess of the distance still to go. The total estimates the whole trip, if you go through that place. A star always explores the place with the smallest total. Let's run it. From home, the park is two plus five: seven. The bank is three plus seven: ten. The market is five plus four: nine. The park has the smallest total. Take it, and add the library. Two plus two travelled is four, plus three to go: seven. Take the library. Add the school: seven plus four, eleven. And add the station: eight travelled, plus zero to go. Eight. The smallest total on the list is now the station's, eight. Goal! The route is home, park, library, station. Eight kilometres: the shortest route. And A star explored only three places before the station. Uniform cost search needed seven."
+  },
+  {
+   "id": "video:why",
+   "kind": "video",
+   "title": "Video, Why A* can be sure (4:18)",
+   "t0": 258.979,
+   "text": "Why can A star stop at eight, and be sure? Look at the places still on the list. The market's total is nine, the bank's ten, the school's eleven. Because the guess never overestimates, each total is the least a trip through that place could cost. So every other route costs at least nine. None can beat eight. That's why the guess must never overestimate. Watch what happens with a guess that does. Imagine a bad guess that says the park is ten kilometres from the station. By road, it's only six. Now the park's total is twelve. A star tries the market and the bank first, and the station comes off the list at eleven, before the park is ever explored. And if the guess is zero everywhere, A star becomes uniform cost search. Always right, but it explores seven places. So the best guess is close to the real distance, but never over it. The closer it gets, the less A star has to explore."
+  },
+  {
+   "id": "video:compare",
+   "kind": "video",
+   "title": "Video, Three methods compared (5:18)",
+   "t0": 318.626,
+   "text": "Let's put the three methods side by side. Uniform cost looks only behind. It's sure to find the shortest route, but it explores the most: seven places. Greedy looks only ahead. It's quick, just two places. But its route can be long: eleven kilometres. A star looks both ways. With a guess that never overestimates, it's sure to find the shortest route, and here it explored just three places. In a small town, the saving is small. On a map with millions of junctions, it's enormous."
+  },
+  {
+   "id": "video:satnav",
+   "kind": "video",
+   "title": "Video, Route planners (5:51)",
+   "t0": 351.617,
+   "text": "This is the spirit of how route planners work. A sat nav's states are junctions, and its actions are stretches of road. Its path cost is usually time, not distance. For time, a safe guess is the straight-line distance divided by the highest speed allowed. No trip can be quicker than that, so the guess never overestimates. Real route planners add more tricks. They prepare shortcuts in advance, and update travel times with live traffic. But at heart, it's search, guided by a good guess. A star was published in nineteen sixty eight by Peter Hart, Nils Nilsson and Bertram Raphael. They were working on Shakey, a robot that had to plan its own moves."
+  },
+  {
+   "id": "video:puzzle",
+   "kind": "video",
+   "title": "Video, Puzzles (6:33)",
+   "t0": 393.473,
+   "text": "Heuristics aren't only for maps. Here's a sliding tile puzzle. Eight numbered tiles and one gap. Slide tiles into the gap until they're in order. A simple guess of how far you are from solved: count the tiles that are out of place. Here, that's five. Every misplaced tile needs at least one move, so this guess never overestimates either. The real answer for this board is ten moves. The puzzle has over one hundred and eighty thousand arrangements you can reach. To solve this board, breadth-first search looks at more than five hundred of them. A star, guided by the simple count, looks at fewer than sixty. Same shortest answer, a tiny fraction of the work."
+  },
+  {
+   "id": "video:everyday",
+   "kind": "video",
+   "title": "Video, Schedules and deliveries (7:15)",
+   "t0": 435.127,
+   "text": "Many everyday plans use heuristics too. Often greedy ones. A delivery driver might always drive to the nearest stop not yet visited. It's quick to work out, and usually decent. But here, nearest first gives fifteen kilometres. Going the other way first gives twelve. Hospitals, airlines and schools build timetables with rules of thumb, like: schedule the most urgent job first. Good answers, quickly, when perfect ones would take far too long. That's the trade-off. Some heuristics, like the straight-line distance we used today, keep the promise of the best answer. Others give it up, in return for speed."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (7:54)",
+   "t0": 474.75,
+   "text": "Let's clear up three myths. Myth one: a heuristic is just a guess, so the answer can't be trusted. With A star and a guess that never overestimates, the route found is the shortest. Myth two: heading straight for the goal is always best. Greedy did just that, and took eleven kilometres instead of eight. Myth three: a heuristic has to be exact to help. Even a rough guess, the straight line, cut the places explored from seven to three."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (8:24)",
+   "t0": 504.054,
+   "text": "Your turn. Pause whenever you need more time. Question one. In your own words, what is a heuristic? A rule of thumb. A quick guess of how far a state is from the goal, used to decide what to explore next. Question two. Greedy best-first search always takes the place with the smallest what? The smallest guess of the distance still to go. It ignores the distance already travelled. Question three. A place is four kilometres from home by road. Its straight-line distance to the goal is three. What's its A star total? Seven. Four travelled, plus three to go. Question four. A guess says a place is ten kilometres from the goal, but the real trip from there is six. Is that guess safe for A star? No. It overestimates, so A star might miss the shortest route. Question five. Why can a straight-line distance never be longer than the distance by road? Because a straight line is the shortest way between two points. Roads can only bend, and add distance."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (9:56)",
+   "t0": 596.137,
+   "text": "Let's recap. A heuristic is a quick guess of the distance to the goal. Straight-line distance is the classic example. Greedy best-first follows the guess alone. It's fast, but it can be fooled: eleven kilometres instead of eight. A star adds the distance so far to the guess, and explores the smallest total first. If the guess never overestimates, A star is sure to find the best route, while exploring far less. Route planners, puzzle solvers and schedulers all rely on heuristics."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:28)",
+   "t0": 628.925,
+   "text": "Well done. You can now guide a search with a heuristic, and run A star by hand. Next in AI Foundations for Everyone: how computers play games, from the simplest grid game to chess and Go. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Searching with a clue",
+   "text": "The searches of the last lesson (breadth-first, depth-first, uniform cost) are uninformed: they know the map, but nothing about where the goal lies. They decide which place to take off the to-do list by looking only at the list itself or at the distance already travelled. On a big map they spread out in every direction. A heuristic is a rule of thumb that estimates how far a state is from the goal. On a map the classic one is the straight-line distance (as the crow flies). On the illustrative town: Station 0, Library 3, Market 4, School 4, Farm 5, Park 5, Café 6, Home 6, Bank 7 km. It is quick to work out (measure, no search) but it is only a guess: the road from the library to the station is 4 km, the straight line 3 km. A road can never be shorter than the straight line between its ends, so the straight-line distance never overestimates the real distance. A guess with this property is called admissible."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. One loop, three choices",
+   "text": "All the searches in this lesson use the same loop as before: take the best place off the to-do list; stop if it is the goal; otherwise add its neighbours, noting the route. Only the meaning of 'best' changes. Uniform cost: smallest distance so far (g). Greedy best-first: smallest guess to go (h). A*: smallest total f = g + h, an estimate of the whole trip through that place. Greedy best-first on the town takes Home, Market, Station: the market looks closest (guess 4), so it is taken first and the station follows. Route Home - Market - Station: 11 km after exploring only 2 places. Fast, but not the shortest. A* on the town: after home, the list holds Park 2 + 5 = 7, Market 5 + 4 = 9, Bank 3 + 7 = 10. It takes the park, adds the library (4 + 3 = 7), takes the library, adds the school (7 + 4 = 11) and the station (8 + 0 = 8), then takes the station: route Home - Park - Library - Station, 8 km, after exploring 3 places (uniform cost: 7)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Why A* can stop, and when it cannot",
+   "text": "When the station comes off the list with total 8, every other entry has a total of at least 9 (Market 5 + 4 = 9, Bank 3 + 7 = 10, School 7 + 4 = 11). With an admissible guess each total is a lower bound on any route through that place, so no other route can cost less than 9: the route found is the cheapest. If the guess overestimates, this argument breaks. With a bad guess of 10 for the park (true road distance 6), the park's total becomes 12; A* takes the market (9) and the bank (10) and then the station at 11: route Home - Market - Station, 11 km, the park never explored. With a guess of 0 everywhere, A* is exactly uniform cost search (7 places explored). Among admissible guesses, the larger (closer to the truth) the guess, the fewer places A* has to explore. A slightly stronger property, consistency (the guess never drops by more than the length of a road), means a place never needs to be explored twice; straight-line distance is consistent."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Heuristics in the real world",
+   "text": "Route planners: states are junctions, actions are stretches of road, the path cost is usually travel time. A safe guess for time is the straight-line distance divided by the highest speed possible on the network. Real planners add precomputed shortcuts (for example 'contraction hierarchies' and landmark-based guesses) and live traffic, but the core idea is A*-style search guided by a lower bound. Puzzles: for the sliding 8-puzzle, the number of tiles out of place is admissible (each misplaced tile needs at least one move). On the lesson's board it is 5, the true answer 10 moves. Breadth-first search takes at least 537 of the 181,440 reachable arrangements before reaching the goal; A* with the tile count at most 59. Schedules and deliveries: many practical heuristics are greedy rules of thumb, such as 'nearest stop next' or 'most urgent job first'. They are fast and usually reasonable, but give up the guarantee: on the illustrative number line, nearest-first drives 2 + 4 + 9 = 15 km, the best order 3 + 5 + 4 = 12 km."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Manhattan distance: a better guess for the 8-puzzle",
+   "text": "Add up, for every tile, how many rows plus columns it is from its home square. Each move shifts one tile by one square, so this never overestimates either, and it is never smaller than the misplaced-tiles count. For the lesson's board it is 10 (true answer 10). With it, A* can only ever take arrangements whose 'so far + guess' is at most 10: at most 20 of them, against 59 with the tile count."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Weighted A*: speed for a small loss",
+   "text": "Multiplying the guess by a weight greater than 1 makes A* behave more like greedy search: it explores less but may return a longer route. On the town, with total = so far + 2 x guess, it takes Home, Park, Library, Station and happens to return the same Home - Park - Library - Station (8 km) after exploring 3 places. But a doubled guess can overestimate, so the guarantee is gone: in general the route found is only promised to cost at most weight x the best (here at most 2 x 8 = 16 km). On big maps the saving in effort can be large, and many practical planners accept this trade-off."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Greedy is not always wrong, A* is not always fast",
+   "text": "Greedy best-first search often finds good routes quickly, especially on open maps; it fails when the place that looks closest leads to a long detour or a dead end. A* is guaranteed to find the cheapest route with an admissible guess, but if the guess is weak (close to zero) it explores almost as much as uniform cost, and it must remember every place on its list, which can exhaust memory on huge problems."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Designing a heuristic: relax the rules",
+   "text": "A reliable way to invent an admissible guess is to solve an easier version of the problem. Ignore the roads and fly straight: straight-line distance. Allow any tile to jump to its home square: misplaced tiles. Allow tiles to slide over each other: Manhattan distance. The easier problem can never need more steps than the real one, so its answer never overestimates."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "A* was published in 1968 by Peter Hart, Nils Nilsson and Bertram Raphael at the Stanford Research Institute (now SRI International). They needed it for Shakey, one of the first mobile robots that planned its own actions. Their paper proved that the method finds a cheapest path whenever the estimate never overestimates. A* and its descendants are still used in games, robotics and route planning."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: greedy best-first search on the town",
+   "text": "Problem: Take the place with the smallest guess (straight-line km to the station); check the goal when a place comes off the list. Solution: Take Home: list now Market (guess 4), Park (guess 5), Bank (guess 7). Take Market: list now Station (guess 0), Park (guess 5), Bank (guess 7). Take the station: goal. Route Home - Market - Station: 5 + 6 = 11 km, 2 places explored first. The shortest route is 8 km."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: A* search on the town",
+   "text": "Problem: Total = distance so far + guess; take the smallest total. Solution: Take Home: list now Park 2 + 5 = 7, Market 5 + 4 = 9, Bank 3 + 7 = 10. Take Park: list now Library 4 + 3 = 7, Market 5 + 4 = 9, Bank 3 + 7 = 10. Take Library: list now Station 8 + 0 = 8, Market 5 + 4 = 9, Bank 3 + 7 = 10, School 7 + 4 = 11. Take the station (total 8): goal. Route Home - Park - Library - Station: 2 + 2 + 4 = 8 km, 3 places explored first."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: when the guess overestimates",
+   "text": "Problem: Same town, but the park's guess is 10 instead of 5 (its true road distance is 6). Solution: Take Home: list now Market 5 + 4 = 9, Bank 3 + 7 = 10, Park 2 + 10 = 12. Take Market: list now Bank 3 + 7 = 10, Station 11 + 0 = 11, Park 2 + 10 = 12. Take Bank: list now Station 11 + 0 = 11, Café 6 + 6 = 12, Park 2 + 10 = 12. Take the station at 11: route Home - Market - Station, 11 km. The park (total 12) was never explored, so the 8 km route was missed."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: A* on a small map",
+   "text": "Problem: Map S-A 2, S-B 3, A-G 6, B-C 2, C-G 2 (km); guesses S 4, A 2, B 4, C 2, G 0. Solution: From S: A 2 + 2 = 4, B 3 + 4 = 7. Take A: add G 8 + 0 = 8. Take B (7): add C 5 + 2 = 7. Take C (7): G improves to 7 + 0 = 7. Take G at 7. A* order S, A, B, C, G; route S-B-C-G, 7 km. Greedy takes S, A, G and returns S-A-G, 8 km."
+  },
+  {
+   "id": "misc:29",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a heuristic is just a guess so the answer can't be trusted"
+  },
+  {
+   "id": "misc:30",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "heading towards the goal is always best"
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a heuristic has to be exact to help. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is a heuristic, in plain words?",
+   "text": "A heuristic is a rule of thumb: a quick guess of how far a state is from the goal, used to decide what to explore next. On our made-up town, the guess is the straight-line distance to the station, as the crow flies: the library is 3 km away in a straight line, home 6 km, the bank 7 km. You get these numbers just by measuring, with no searching at all. They are only guesses of the real trip, because roads bend and wind: the road from the library to the station is 4 km, not 3."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why does it matter that the straight-line distance never overestimates?",
+   "text": "Because a road can never be shorter than a straight line, the straight-line distance is always less than or equal to the real distance by road. A guess with this property never overestimates (textbooks call it admissible). It is the secret ingredient that lets A* stop with confidence: when the station comes off the list at 8 km, every other place on the list has a total of at least 9, and since no total is too high, no other route can beat 8 km."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How does greedy best-first search work, and why was it fooled?",
+   "text": "Greedy best-first search always explores the place that looks closest to the goal, the one with the smallest guess, and never looks back at what the trip has cost. From home it sees the bank (guess 7), the market (4) and the park (5), so it takes the market, adds the station (guess 0) and stops there. It explored only 2 places before the station, but its route home, market, station is 11 km. The market looked close, but the roads to and from it are long. The shortest route is 8 km."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "How do I work out an A* total?",
+   "text": "Add two numbers: the distance travelled so far from the start, and the guess of the distance still to go. The total estimates the whole trip if you go through that place, and A* always explores the place with the smallest total. From home on the town: the park is 2 + 5 = 7, the market 5 + 4 = 9, the bank 3 + 7 = 10. So the park comes first. Then the library is 4 so far + 3 to go = 7, and later the station is 8 + 0 = 8."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Can you walk me through A* on the town map?",
+   "text": "Start with home on the list. Take home and add the park (2 + 5 = 7), the market (5 + 4 = 9) and the bank (3 + 7 = 10). Take the park, the smallest, and add the library (4 + 3 = 7). Take the library and add the school (7 + 4 = 11) and the station (8 + 0 = 8). The smallest total is now the station's, 8, so it comes off the list: goal. The route is home, park, library, station, 8 km, the shortest, after exploring only 3 places. Uniform cost search needed 7."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What goes wrong if the guess overestimates?",
+   "text": "In the lesson we imagined a bad guess saying the park is 10 km from the station, when by road it is only 6. The park's total becomes 2 + 10 = 12. A* then takes the market (9) and the bank (10), and the station comes off the list at 11 before the park is ever explored. It returns home, market, station: 11 km instead of 8. The guarantee only holds when every guess is at or below the real distance, so the totals are never too high."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "If the guess is zero everywhere, what happens?",
+   "text": "Then the total is just the distance so far, and A* becomes exactly uniform cost search from the last lesson. It is still always right, because zero never overestimates, but it has no clue about direction, so it explores every place closer than the goal: 7 places on the town before the station. The straight-line guess cut that to 3. In general, the closer a guess gets to the real distance without going over it, the less A* has to explore."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Which is better, greedy or A*?",
+   "text": "It depends on what you need. Uniform cost looks only behind: sure to find the shortest route, but it explored the most, 7 places. Greedy looks only ahead: very quick, just 2 places, but its route was 11 km instead of 8 km. A* looks both ways: with a guess that never overestimates it is sure to find the shortest route, and here it explored just 3 places. When a bad answer is costly, A* is the safer choice; greedy rules are used when speed matters more than the best answer."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How do sat navs use this idea?",
+   "text": "In a sat nav the states are junctions, the actions are stretches of road and the path cost is usually time, not distance. A safe guess for time is the straight-line distance divided by the highest speed allowed: no trip can be quicker than that, so it never overestimates. Real route planners add more tricks, such as shortcuts prepared in advance and live traffic updates, but at heart it is search guided by a good guess. A* itself was published in 1968 for Shakey, a robot that planned its own moves."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How does a heuristic help with the sliding tile puzzle?",
+   "text": "In the sliding tile puzzle, eight numbered tiles and one gap, a simple guess is to count the tiles that are out of place. Every misplaced tile needs at least one move, so it never overestimates. For the lesson's board the count is five, and the real answer is ten moves. The puzzle has 181,440 reachable arrangements. To solve this board, breadth-first search looks at more than five hundred of them; A* guided by the count looks at fewer than sixty, for the same shortest answer."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Are everyday rules of thumb heuristics too?",
+   "text": "Yes, and many are greedy. A delivery driver who always goes to the nearest stop not yet visited is using one. In the lesson's example, with stops 2 km east, 3 km west and 6 km east of the depot, nearest first drives 2 + 4 + 9 = 15 km, while going west first gives 3 + 5 + 4 = 12 km. Timetables often use rules like 'most urgent job first'. These give good answers quickly when perfect ones would take far too long, but they give up the promise of the best answer."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A heuristic in search is: (a) the exact distance to the goal (b) a quick estimate of the distance to the goal (c) the list of places to explore",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the straight-line distance to a place can be longer than the shortest road distance.",
+   "answer": "False: a straight line is the shortest way between two points, so roads can only be equal or longer.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "What does it mean for a guess to 'never overestimate'? Give the lesson's example.",
+   "answer": "The guess is always less than or equal to the true remaining cost; straight-line distance never exceeds road distance (library: guess 3, road 4).",
+   "steps": [
+    "meaning (1); example (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "On the town, the park's straight-line distance to the station is 5 km and its shortest road distance is 6 km. By how much does the guess underestimate?",
+   "answer": "1 km",
+   "steps": [
+    "answer (2)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "An 8-puzzle board reads 1 2 3 / 7 _ 8 / 6 4 5 (goal 1 2 3 / 4 5 6 / 7 8 _). How many tiles are out of place, and why can that number never be more than the moves needed?",
+   "answer": "5 (7, 8, 6, 4, 5); each misplaced tile must move at least once.",
+   "steps": [
+    "count (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Which of these guesses for travel time never overestimates: (a) straight-line distance divided by the highest speed allowed (b) road distance divided by the lowest speed? Explain.",
+   "answer": "(a): no trip can be quicker than flying straight at top speed. (b) can be far too large when roads are fast.",
+   "steps": [
+    "choice (1); reason (3)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, invent a heuristic for a problem of your choice (e.g. finding a room in a building, a word puzzle) and argue whether it never overestimates. Use the idea of solving an easier version of the problem.",
+   "answer": "Model: clear problem and goal; guess defined precisely; derived from a relaxed (easier) problem; argument that the relaxed answer cannot exceed the true cost; comment on how close it is and how quick to compute.",
+   "steps": [
+    "Problem and guess (2); relaxation argument (3); never-over check (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Greedy best-first search takes from the to-do list the place with the smallest: (a) distance so far (b) guess to go (c) distance so far + guess",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "On the town, after home is explored, the list holds the bank (guess 7), the market (4) and the park (5). Which does greedy take, and what happens next?",
+   "answer": "The market (smallest guess); it adds the station (guess 0), which comes off next: route home-market-station.",
+   "steps": [
+    "market (1); station next (1)"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How long is the route greedy found on the town, and how much longer is it than the shortest route?",
+   "answer": "11 km; 3 km longer than 8 km.",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Map S-A 2, S-B 3, A-G 6, B-C 2, C-G 2; guesses S 4, A 2, B 4, C 2, G 0. Run greedy best-first from S to G: order taken off, route and length.",
+   "answer": "Order S, A, G; route S-A-G, 8 km.",
+   "steps": [
+    "order (2); route and length (2)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why was greedy 'fooled' on the town? What information did it ignore?",
+   "answer": "It ignored the distance already travelled and the length of the road it would still need: the market looked close (4 km straight) but the road from it is 6 km, and home to market is 5.",
+   "steps": [
+    "ignores so far (2); market example (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give one advantage and one disadvantage of greedy best-first search.",
+   "answer": "Advantage: very quick, explores few places (2 on the town). Disadvantage: no guarantee of the best route (11 km vs 8 km); can be led into dead ends.",
+   "steps": [
+    "each 2"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain step by step how greedy best-first search ran on the town, including the guesses on the list, and why its answer was not the shortest.",
+   "answer": "Model: list [home 6]; take home, add bank 7, market 4, park 5; take market (4), add station 0; take station: goal; route home-market-station 11 km after 2 explored; ignores the 5 + 6 road lengths; shortest is 8 km via park and library.",
+   "steps": [
+    "Steps with guesses (4); route and length (1); why not shortest (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In A*, the total for a place is: (a) guess x 2 (b) distance so far + guess (c) distance so far - guess",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "A place is 4 km from home by road and its guess is 3 km. What is its A* total?",
+   "answer": "7",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "On the town, after home is explored, what are the A* totals of the bank, the market and the park? Which is taken next?",
+   "answer": "Bank 3 + 7 = 10, market 5 + 4 = 9, park 2 + 5 = 7; the park.",
+   "steps": [
+    "totals (1); choice (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "What does A* become if every guess is 0? How many places did that explore on the town?",
+   "answer": "Uniform cost search; 7 places before the station.",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Map S-A 2, S-B 3, A-G 6, B-C 2, C-G 2; guesses S 4, A 2, B 4, C 2, G 0. Run A* from S to G: order taken off, route and length.",
+   "answer": "Order S, A, B, C, G; route S-B-C-G, 7 km (G is first reached at 8 via A, then improved to 7 via C).",
+   "steps": [
+    "order (2); route and length (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "When the station came off A*'s list at 8, the market's total was 9, the bank's 10 and the school's 11. Explain why A* could be sure 8 km was the shortest.",
+   "answer": "Each total is the least a route through that place could cost, because the guess never overestimates; all are at least 9 > 8, so no other route can beat 8.",
+   "steps": [
+    "lower bound (2); comparison (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain what goes wrong when a guess overestimates, using the lesson's park example (guess 10, real 6), and why that makes the guarantee disappear.",
+   "answer": "Model: park total 2 + 10 = 12; A* takes market 9, bank 10, station 11; returns 11 km; park never explored; the stopping argument needs totals to be lower bounds; an overestimate can hide the best route.",
+   "steps": [
+    "Totals and run (3); result (1); reason guarantee fails (3); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "For a sat nav, the path cost is usually: (a) the number of junctions (b) travel time (c) the straight-line distance",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Delivery stops on a straight road: depot 0, stop A at +2 km, stop B at -3 km, stop C at +6 km. How far does 'nearest stop next' drive (no return to the depot)?",
+   "answer": "2 + 4 + 9 = 15 km (A, then C, then B).",
+   "steps": [
+    "order (1); total (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Same stops as Q23. What is the shortest order, and how long is it?",
+   "answer": "B, A, C: 3 + 5 + 4 = 12 km.",
+   "steps": [
+    "order (1); total (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Name two greedy rules of thumb used in schedules or deliveries and say what each gains and what it gives up.",
+   "answer": "Nearest stop next / most urgent job first / shortest job first: quick and simple; no guarantee of the best plan.",
+   "steps": [
+    "two rules (2); gain and loss (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Besides A*, name two things real route planners add, and why.",
+   "answer": "Shortcuts prepared in advance (to search huge networks fast), live traffic (travel times change), time-based costs, turn restrictions.",
+   "steps": [
+    "two additions with reasons, 2 each"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "For the 8-puzzle board in Q05, breadth-first search takes at least 537 arrangements before the goal and A* with the tile count at most 59. Roughly how many times less work is A*?",
+   "answer": "At least about 9 times (537 / 59).",
+   "steps": [
+    "division (2); interpretation (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare a heuristic that keeps the promise of the best answer with one that gives it up for speed. Use one example of each from the lesson and say when you would choose each.",
+   "answer": "Model: A* + straight-line distance (admissible): best route guaranteed, more effort than greedy; greedy / nearest first / urgent first: fast, no guarantee (11 vs 8 km; 15 vs 12 km); choose guaranteed when cost of a bad answer is high and time allows, fast when problems are huge or answers needed instantly.",
+   "steps": [
+    "Guaranteed example (2); fast example (2); choice criteria (3); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a heuristic, in plain words?",
+   "a": "A heuristic is a rule of thumb: a quick guess of how far a state is from the goal, used to decide what to explore next. On our made-up town, the guess is the straight-line distance to the station, as the crow flies: the library is 3 km away in a straight line, home 6 km, the bank 7 km. You get these numbers just by measuring, with no searching at all. They are only guesses of the real trip, because roads bend and wind: the road from the library to the station is 4 km, not 3."
+  },
+  {
+   "q": "Why does it matter that the straight-line distance never overestimates?",
+   "a": "Because a road can never be shorter than a straight line, the straight-line distance is always less than or equal to the real distance by road. A guess with this property never overestimates (textbooks call it admissible). It is the secret ingredient that lets A* stop with confidence: when the station comes off the list at 8 km, every other place on the list has a total of at least 9, and since no total is too high, no other route can beat 8 km."
+  },
+  {
+   "q": "How does greedy best-first search work, and why was it fooled?",
+   "a": "Greedy best-first search always explores the place that looks closest to the goal, the one with the smallest guess, and never looks back at what the trip has cost. From home it sees the bank (guess 7), the market (4) and the park (5), so it takes the market, adds the station (guess 0) and stops there. It explored only 2 places before the station, but its route home, market, station is 11 km. The market looked close, but the roads to and from it are long. The shortest route is 8 km."
+  },
+  {
+   "q": "How do I work out an A* total?",
+   "a": "Add two numbers: the distance travelled so far from the start, and the guess of the distance still to go. The total estimates the whole trip if you go through that place, and A* always explores the place with the smallest total. From home on the town: the park is 2 + 5 = 7, the market 5 + 4 = 9, the bank 3 + 7 = 10. So the park comes first. Then the library is 4 so far + 3 to go = 7, and later the station is 8 + 0 = 8."
+  },
+  {
+   "q": "Can you walk me through A* on the town map?",
+   "a": "Start with home on the list. Take home and add the park (2 + 5 = 7), the market (5 + 4 = 9) and the bank (3 + 7 = 10). Take the park, the smallest, and add the library (4 + 3 = 7). Take the library and add the school (7 + 4 = 11) and the station (8 + 0 = 8). The smallest total is now the station's, 8, so it comes off the list: goal. The route is home, park, library, station, 8 km, the shortest, after exploring only 3 places. Uniform cost search needed 7."
+  },
+  {
+   "q": "What goes wrong if the guess overestimates?",
+   "a": "In the lesson we imagined a bad guess saying the park is 10 km from the station, when by road it is only 6. The park's total becomes 2 + 10 = 12. A* then takes the market (9) and the bank (10), and the station comes off the list at 11 before the park is ever explored. It returns home, market, station: 11 km instead of 8. The guarantee only holds when every guess is at or below the real distance, so the totals are never too high."
+  },
+  {
+   "q": "If the guess is zero everywhere, what happens?",
+   "a": "Then the total is just the distance so far, and A* becomes exactly uniform cost search from the last lesson. It is still always right, because zero never overestimates, but it has no clue about direction, so it explores every place closer than the goal: 7 places on the town before the station. The straight-line guess cut that to 3. In general, the closer a guess gets to the real distance without going over it, the less A* has to explore."
+  },
+  {
+   "q": "Which is better, greedy or A*?",
+   "a": "It depends on what you need. Uniform cost looks only behind: sure to find the shortest route, but it explored the most, 7 places. Greedy looks only ahead: very quick, just 2 places, but its route was 11 km instead of 8 km. A* looks both ways: with a guess that never overestimates it is sure to find the shortest route, and here it explored just 3 places. When a bad answer is costly, A* is the safer choice; greedy rules are used when speed matters more than the best answer."
+  },
+  {
+   "q": "How do sat navs use this idea?",
+   "a": "In a sat nav the states are junctions, the actions are stretches of road and the path cost is usually time, not distance. A safe guess for time is the straight-line distance divided by the highest speed allowed: no trip can be quicker than that, so it never overestimates. Real route planners add more tricks, such as shortcuts prepared in advance and live traffic updates, but at heart it is search guided by a good guess. A* itself was published in 1968 for Shakey, a robot that planned its own moves."
+  },
+  {
+   "q": "How does a heuristic help with the sliding tile puzzle?",
+   "a": "In the sliding tile puzzle, eight numbered tiles and one gap, a simple guess is to count the tiles that are out of place. Every misplaced tile needs at least one move, so it never overestimates. For the lesson's board the count is five, and the real answer is ten moves. The puzzle has 181,440 reachable arrangements. To solve this board, breadth-first search looks at more than five hundred of them; A* guided by the count looks at fewer than sixty, for the same shortest answer."
+  },
+  {
+   "q": "Are everyday rules of thumb heuristics too?",
+   "a": "Yes, and many are greedy. A delivery driver who always goes to the nearest stop not yet visited is using one. In the lesson's example, with stops 2 km east, 3 km west and 6 km east of the depot, nearest first drives 2 + 4 + 9 = 15 km, while going west first gives 3 + 5 + 4 = 12 km. Timetables often use rules like 'most urgent job first'. These give good answers quickly when perfect ones would take far too long, but they give up the promise of the best answer."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Shortcuts That Work: Heuristics and Route Planning! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
