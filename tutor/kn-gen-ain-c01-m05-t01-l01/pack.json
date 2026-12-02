@@ -1,0 +1,1362 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T09:28:38",
+ "code": "KN-GEN-AIN-C01-M05-T01-L01",
+ "title": "How Computers See: Images, Filters and Convolutional Networks",
+ "video_title": "How Computers See: Filters and Convolutional Networks | AI for Beginners, Module 5",
+ "summary": "To a computer, a photo is just a grid of numbers. So how does it find a cat? Run the key step of a convolutional neural network yourself: slide a 3 x 3 edge filter over a tiny picture, multiply and add, and read the feature map. See how convolution, the switch (ReLU) and pooling stack up from edges to parts to whole objects, why the 2012 image contest result (15.3% vs 26.2% top-5 error) started the deep learning boom, how object detection boxes many things at once, and how face recognition compares lists of numbers against a limit, with false matches, false non-matches and unequal error rates between groups.",
+ "course": "AI Foundations for Everyone",
+ "module": "Deep Learning: Seeing, Hearing and Understanding Language",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages from Module 2)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain how a picture is stored as numbers (grey and colour pixels) and why comparing pictures number by number fails when objects move or the lighting changes."
+  },
+  {
+   "id": "O2",
+   "text": "Apply a 3 x 3 filter to a small picture by hand (multiply and add), build the feature map, and interpret large, zero and negative answers."
+  },
+  {
+   "id": "O3",
+   "text": "Describe the layers of a convolutional network (convolution, the switch / ReLU, pooling, final scoring layers), how its filters are learned, and why weight sharing matters."
+  },
+  {
+   "id": "O4",
+   "text": "Explain object detection and face recognition (boxes, confidence and cut-offs; distances and limits; false matches and false non-matches), and their limits and risks."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T01-L01 (pixels as numbers), M01-T03-L01 (neurons, weights, the switch, back-propagation), M01-T02-L01 (two kinds of error) and M01-T05-L01 (bias). Arithmetic: multiplying and adding small whole numbers, negative numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M05-T02-L01 \"How Voice Assistants Hear and Speak\". Blueprint note (objectives CO7, CO4): pixels (callback M02-T01), an edge filter by hand on a 5 x 5 grid, feature maps, CNN layers, object detection, face recognition limits. Running example (ILLUSTRATIVE, SIMPLIFIED brightness 0 dark .. 10 bright instead of 0 .. 255): a 5 x 5 picture, dark on the left (columns 1-2 = 0), bright on the right (columns 3-5 = 10). Edge filter (3 x 3): left column -1, middle 0, right column +1.",
+ "misconceptions": [
+  "the computer sees the picture the way you do",
+  "programmers write the filters",
+  "face recognition is equally accurate for everyone. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. The 5 x 5 picture, the 4 x 4 pooling map, the class scores, the street-scene detections and the two-number face points are ILLUSTRATIVE (invented for teaching); every result about them is computed in scenes.py and checked in facts.py. No institution or company names are spoken (narration says \"a yearly contest\", \"a United States standards agency\"); system names appear only here and in the learner notes' history section.\n1. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Ch. 21 \"Deep Learning\" (21.3 convolutional networks, pooling), ch. 25 \"Computer Vision\" (image formation, edges, classification, object detection, ethics of face recognition). Course benchmark of KN-GEN-AIN-C01. Chapter and section numbers checked 2 Dec 2026 (verification, session B) at https://aima.cs.berkeley.edu/ and https://aima.cs.berkeley.edu/contents.html : ch. 21 Deep Learning (p. 750), 21.3 Convolutional Networks, 21.3.1 Pooling and downsampling; ch. 25 Computer Vision (p. 881), 25.3.1 Edges, 25.4 Classifying Images (25.4.1 image classification with CNNs), 25.5 Detecting Objects. [FLAG RESOLVED]\n2. Goodfellow, I., Bengio, Y. & Courville, A. (2016). *Deep Learning*. MIT Press. Ch. 9 \"Convolutional Networks\" (convolution as used in CNNs is cross-correlation without kernel flipping; sparse interactions, parameter sharing, equivariance to translation; pooling). https://www.deeplearningbook.org/contents/convnets.html . Supports: sliding window multiply-and-add; parameter sharing; \"valid\" output size n - k + 1; max pooling.\n3. Krizhevsky, A., Sutskever, I. & Hinton, G. E. (2012). ImageNet classification with deep convolutional neural networks. *Advances in Neural Information Processing Systems 25* (NIPS 2012), 1097-1105. https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks . Checked 2 Dec 2026 (PDF via https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf and the NeurIPS metadata): abstract \"winning top-5 test error rate of 15.3%, compared to 26.2% achieved by the second-best entry\" (ILSVRC-2012); 60 million parameters; five convolutional layers; 1000 classes; full text: 1.2 million training images; trained on two GPUs; first layer 96 kernels of 11 x 11 x 3. Narration rounds: \"about twenty six percent\", \"about fifteen percent\", \"about one point two million\", \"about sixty million weights\". Reprinted in CACM 60(6) 2017.\n4. LeCun, Y., Bottou, L., Bengio, Y. & Haffner, P. (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE*, 86(11), 2278-2324. Citation checked 2 Dec 2026 at https://bottou.org/_export/xhtml/papers/lecun-98h ; abstract text checked via https://www.academia.edu/8932919/Gradient_Based_Learning_Applied_to_Document_Recognition : \"A graph transformer network for reading a bank check is also described. It is dep",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.291
+  },
+  {
+   "name": "hook",
+   "title": "From numbers to 'cat'",
+   "start": 9.291,
+   "end": 44.155
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 44.155,
+   "end": 65.995
+  },
+  {
+   "name": "pixels",
+   "title": "Why seeing is hard",
+   "start": 65.995,
+   "end": 116.254
+  },
+  {
+   "name": "filter",
+   "title": "An edge filter by hand",
+   "start": 116.254,
+   "end": 190.095
+  },
+  {
+   "name": "featuremap",
+   "title": "Feature maps",
+   "start": 190.095,
+   "end": 258.609
+  },
+  {
+   "name": "learned",
+   "title": "Filters are learned",
+   "start": 258.609,
+   "end": 314.605
+  },
+  {
+   "name": "layers",
+   "title": "Layers of a convolutional network",
+   "start": 314.605,
+   "end": 390.952
+  },
+  {
+   "name": "contest",
+   "title": "The 2012 breakthrough",
+   "start": 390.952,
+   "end": 438.155
+  },
+  {
+   "name": "detect",
+   "title": "Object detection",
+   "start": 438.155,
+   "end": 494.151
+  },
+  {
+   "name": "faces",
+   "title": "Face recognition",
+   "start": 494.151,
+   "end": 581.033
+  },
+  {
+   "name": "limits",
+   "title": "Limits and risks",
+   "start": 581.033,
+   "end": 627.659
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 627.659,
+   "end": 657.486
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 657.486,
+   "end": 761.439
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 761.439,
+   "end": 800.924
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 800.924,
+   "end": 824.806
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.59,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how a computer can find a cat in a photo, using nothing but numbers."
+  },
+  {
+   "t0": 9.64,
+   "t1": 17.3,
+   "scene": "hook",
+   "text": "Your phone unlocks when it sees your face. Your photo app finds every picture of your dog. A car can spot a person stepping into the road."
+  },
+  {
+   "t0": 17.8,
+   "t1": 25.84,
+   "scene": "hook",
+   "text": "But remember module two. To a computer, a photo is just a grid of numbers. One number for each tiny dot of brightness."
+  },
+  {
+   "t0": 26.34,
+   "t1": 29.43,
+   "scene": "hook",
+   "text": "So how do you get from a grid of numbers to the word cat?"
+  },
+  {
+   "t0": 30.73,
+   "t1": 43.05,
+   "scene": "hook",
+   "text": "For decades, nobody could do it well. Then, in twenty twelve, one kind of neural network suddenly did it far better than anything before. Today you'll see how it works, and you'll run its key step yourself, by hand."
+  },
+  {
+   "t0": 44.51,
+   "t1": 47.09,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 47.59,
+   "t1": 51.02,
+   "scene": "objectives",
+   "text": "explain why recognising pictures is hard for a computer;"
+  },
+  {
+   "t0": 51.52,
+   "t1": 54.39,
+   "scene": "objectives",
+   "text": "apply an edge filter to a small picture, by hand;"
+  },
+  {
+   "t0": 54.89,
+   "t1": 58.82,
+   "scene": "objectives",
+   "text": "describe the layers of a convolutional network, and how it learns;"
+  },
+  {
+   "t0": 59.32,
+   "t1": 64.89,
+   "scene": "objectives",
+   "text": "and explain how computers find objects and recognise faces, and where they go wrong."
+  },
+  {
+   "t0": 66.34,
+   "t1": 76.34,
+   "scene": "pixels",
+   "text": "Let's start with what the computer actually gets. A grey picture is a grid of pixels. Each pixel is one number: zero for black, two hundred and fifty five for white."
+  },
+  {
+   "t0": 76.84,
+   "t1": 84.07,
+   "scene": "pixels",
+   "text": "A colour picture has three numbers per pixel: red, green and blue. An ordinary phone photo has millions of them."
+  },
+  {
+   "t0": 84.57,
+   "t1": 92.42,
+   "scene": "pixels",
+   "text": "Here's why that's hard. Take a tiny picture of a bright line, five pixels by five. Now move the line one step to the right."
+  },
+  {
+   "t0": 92.92,
+   "t1": 99.24,
+   "scene": "pixels",
+   "text": "To you, it's the same line. But ten of the twenty five numbers have changed. That's forty percent of the picture."
+  },
+  {
+   "t0": 99.74,
+   "t1": 107.07,
+   "scene": "pixels",
+   "text": "Change the lighting, turn the cat, zoom in, and almost every number changes. Yet it's still a cat."
+  },
+  {
+   "t0": 107.57,
+   "t1": 115.15,
+   "scene": "pixels",
+   "text": "So comparing pictures number by number doesn't work. We need to look for patterns, like edges and shapes, wherever they appear."
+  },
+  {
+   "t0": 116.6,
+   "t1": 121.93,
+   "scene": "filter",
+   "text": "The simplest pattern is an edge: a place where the picture suddenly changes from dark to bright."
+  },
+  {
+   "t0": 122.43,
+   "t1": 134.34,
+   "scene": "filter",
+   "text": "Here's a picture, five pixels by five. To keep the sums easy, we'll use zero for dark and ten for bright. The left two columns are dark, the rest are bright. So there's an edge running down the middle."
+  },
+  {
+   "t0": 134.84,
+   "t1": 144.61,
+   "scene": "filter",
+   "text": "To find it, we use a filter. A filter is a small grid of numbers, three by three. This one has minus ones down the left, zeros in the middle, and ones down the right."
+  },
+  {
+   "t0": 145.11,
+   "t1": 152.58,
+   "scene": "filter",
+   "text": "Place the filter over the top left corner of the picture. Multiply each pixel by the filter number on top of it, then add everything up."
+  },
+  {
+   "t0": 153.08,
+   "t1": 165.94,
+   "scene": "filter",
+   "text": "Row by row: zero times minus one, plus zero times zero, plus ten times one. That's ten. The other two rows are the same. Ten, plus ten, plus ten: thirty."
+  },
+  {
+   "t0": 166.44,
+   "t1": 171.83,
+   "scene": "filter",
+   "text": "A big number means the filter found its pattern: dark on the left, bright on the right. An edge."
+  },
+  {
+   "t0": 172.33,
+   "t1": 181.38,
+   "scene": "filter",
+   "text": "Now try a window that's all bright. Ten times minus one, plus ten times zero, plus ten times one. That's zero. No edge here."
+  },
+  {
+   "t0": 181.88,
+   "t1": 189.0,
+   "scene": "filter",
+   "text": "Here's the key idea. The filter asks one question, again and again: does this small patch look like my pattern?"
+  },
+  {
+   "t0": 190.44,
+   "t1": 195.85,
+   "scene": "featuremap",
+   "text": "Now slide the filter across the whole picture, one step at a time, and write down every answer."
+  },
+  {
+   "t0": 196.35,
+   "t1": 202.02,
+   "scene": "featuremap",
+   "text": "A three by three filter fits in three places across, and three places down. That's nine answers."
+  },
+  {
+   "t0": 202.52,
+   "t1": 208.29,
+   "scene": "featuremap",
+   "text": "Together they make a new, smaller grid, called a feature map. It's a map of where the pattern was found."
+  },
+  {
+   "t0": 208.79,
+   "t1": 215.26,
+   "scene": "featuremap",
+   "text": "Ours shows thirty, thirty, zero in every row. The bright stripe sits exactly where the edge is."
+  },
+  {
+   "t0": 215.76,
+   "t1": 226.07,
+   "scene": "featuremap",
+   "text": "Now move the picture one step to the right, and slide the filter again. The thirties move too. The filter finds the edge wherever it is. That solves our moving line problem."
+  },
+  {
+   "t0": 226.57,
+   "t1": 236.19,
+   "scene": "featuremap",
+   "text": "Different filters find different patterns. A filter turned on its side looks for edges running across. On our picture, it finds nothing: every answer is zero."
+  },
+  {
+   "t0": 236.69,
+   "t1": 249.5,
+   "scene": "featuremap",
+   "text": "And if the edge goes the other way, from bright to dark, our filter gives minus thirty. Networks usually keep only positive answers. Negatives become zero. That's the same kind of switch you met with neurons in module one."
+  },
+  {
+   "t0": 250.0,
+   "t1": 257.51,
+   "scene": "featuremap",
+   "text": "Sliding a filter like this, multiplying and adding, has a name: convolution. That's where convolutional networks get their name."
+  },
+  {
+   "t0": 258.96,
+   "t1": 267.05,
+   "scene": "learned",
+   "text": "So who writes the numbers in the filters? In the past, engineers designed them by hand. In a convolutional network, nobody does."
+  },
+  {
+   "t0": 267.55,
+   "t1": 277.13,
+   "scene": "learned",
+   "text": "The filter numbers are weights, just like the weights of the neurons in module one. They start random. Training adjusts them, a little at a time, until the network's answers get better."
+  },
+  {
+   "t0": 277.63,
+   "t1": 283.66,
+   "scene": "learned",
+   "text": "And the network often ends up with edge filters of its own, because edges are useful. Nobody told it to."
+  },
+  {
+   "t0": 284.16,
+   "t1": 292.58,
+   "scene": "learned",
+   "text": "There's a second trick. The same filter is used at every position. So a three by three filter needs only nine weights, however big the picture is."
+  },
+  {
+   "t0": 293.08,
+   "t1": 303.62,
+   "scene": "learned",
+   "text": "Compare that with an ordinary neuron wired to every pixel of a small digit picture: seven hundred and eighty four weights, just for one neuron. Sharing makes convolutional networks far more efficient."
+  },
+  {
+   "t0": 304.12,
+   "t1": 313.5,
+   "scene": "learned",
+   "text": "This idea is older than you might think. By the late nineteen nineties, convolutional networks were reading handwritten numbers on bank cheques, several million cheques a day."
+  },
+  {
+   "t0": 314.95,
+   "t1": 321.6,
+   "scene": "layers",
+   "text": "A real network uses many filters at once, and stacks them in layers. Let's walk through one round."
+  },
+  {
+   "t0": 322.1,
+   "t1": 328.9,
+   "scene": "layers",
+   "text": "First, a convolution layer. Dozens of filters slide over the picture. Each one makes its own feature map."
+  },
+  {
+   "t0": 329.4,
+   "t1": 334.93,
+   "scene": "layers",
+   "text": "Next, a switch turns the negative answers into zero, just like the neuron switch from module one."
+  },
+  {
+   "t0": 335.43,
+   "t1": 341.66,
+   "scene": "layers",
+   "text": "Then pooling shrinks each map. Split it into blocks of two by two, and keep only the biggest number in each block."
+  },
+  {
+   "t0": 342.16,
+   "t1": 352.44,
+   "scene": "layers",
+   "text": "In this four by four map, the blocks give four, two, two and seven. Sixteen numbers become four. The strong signals survive, and the map gets smaller and quicker to work with."
+  },
+  {
+   "t0": 352.94,
+   "t1": 368.6,
+   "scene": "layers",
+   "text": "Then the whole thing repeats. And here's the magic. The first layer finds edges. The next layer combines edges into corners and textures. Deeper layers find parts, like eyes, ears and wheels. The deepest layers respond to whole objects."
+  },
+  {
+   "t0": 369.1,
+   "t1": 381.15,
+   "scene": "layers",
+   "text": "Finally, an ordinary neural network turns all those features into a score for each category. Cat, point eight six. Dog, point one. Fox, point zero four. The highest score wins."
+  },
+  {
+   "t0": 381.65,
+   "t1": 389.85,
+   "scene": "layers",
+   "text": "Notice what you just saw. A picture goes in, simple patterns are combined into more complex ones, and a label comes out. That's deep learning for vision."
+  },
+  {
+   "t0": 391.3,
+   "t1": 393.04,
+   "scene": "contest",
+   "text": "So what happened in twenty twelve?"
+  },
+  {
+   "t0": 393.54,
+   "t1": 403.97,
+   "scene": "contest",
+   "text": "Researchers ran a yearly contest. Programs had to name what was in a photo, choosing from a thousand categories. They could learn from about one point two million labelled photos."
+  },
+  {
+   "t0": 404.47,
+   "t1": 409.96,
+   "scene": "contest",
+   "text": "Each program could give five guesses. If the right answer wasn't among them, that counted as an error."
+  },
+  {
+   "t0": 410.46,
+   "t1": 418.59,
+   "scene": "contest",
+   "text": "The best older methods were wrong about twenty six percent of the time. A deep convolutional network was wrong only about fifteen percent of the time."
+  },
+  {
+   "t0": 419.09,
+   "t1": 427.98,
+   "scene": "contest",
+   "text": "It had about sixty million weights, and it was trained on graphics chips, the kind made for video games, which can do huge numbers of multiplications at once."
+  },
+  {
+   "t0": 428.48,
+   "t1": 437.06,
+   "scene": "contest",
+   "text": "Within a few years, almost every top entry used deep convolutional networks. That result helped start the deep learning boom you live in today."
+  },
+  {
+   "t0": 438.5,
+   "t1": 448.33,
+   "scene": "detect",
+   "text": "Naming one thing in a photo is called classification. But a street has many things in it. Finding each object, and where it is, is called object detection."
+  },
+  {
+   "t0": 448.83,
+   "t1": 454.88,
+   "scene": "detect",
+   "text": "A detector draws a box around each object it finds. Each box gets a label and a confidence score."
+  },
+  {
+   "t0": 455.38,
+   "t1": 462.65,
+   "scene": "detect",
+   "text": "In this street scene, it finds a person, at point nine seven, a bicycle, at point nine one, and a car, at point eight eight."
+  },
+  {
+   "t0": 463.15,
+   "t1": 471.88,
+   "scene": "detect",
+   "text": "It also thinks there might be a dog, but only at point four two. With a cut-off of point five, that box isn't shown. Three objects are reported."
+  },
+  {
+   "t0": 472.38,
+   "t1": 485.73,
+   "scene": "detect",
+   "text": "Detection helps cars and robots avoid obstacles, lets cameras focus on faces, counts products on shelves, and sorts rubbish for recycling. In hospitals, similar networks can flag areas of a scan for a doctor to check."
+  },
+  {
+   "t0": 486.23,
+   "t1": 493.05,
+   "scene": "detect",
+   "text": "Some systems go further, and label every single pixel. That's how a phone can blur the background behind you in a video call."
+  },
+  {
+   "t0": 494.5,
+   "t1": 504.29,
+   "scene": "faces",
+   "text": "Now, faces. Face recognition doesn't store your photo and compare pixels. A network turns each face into a list of numbers, a kind of face fingerprint."
+  },
+  {
+   "t0": 504.79,
+   "t1": 510.92,
+   "scene": "faces",
+   "text": "Real systems use a hundred or more numbers. Let's use just two, so we can draw them as points on a map."
+  },
+  {
+   "t0": 511.42,
+   "t1": 521.36,
+   "scene": "faces",
+   "text": "Your stored face sits here. A new photo of you lands very close: a distance of about point zero six. A stranger lands far away: about point seven one."
+  },
+  {
+   "t0": 521.86,
+   "t1": 528.39,
+   "scene": "faces",
+   "text": "The system needs a rule. If the distance is below point two, it's a match. You're in. The stranger is out."
+  },
+  {
+   "t0": 528.89,
+   "t1": 537.98,
+   "scene": "faces",
+   "text": "But your sister looks a lot like you. Her photo lands at about point one six. That's below the limit, so she unlocks your phone. That's a false match."
+  },
+  {
+   "t0": 538.48,
+   "t1": 550.02,
+   "scene": "faces",
+   "text": "Make the limit stricter, point one, and she's rejected. But so is a dim photo of you, at point one five. That's a false non-match. Tightening one error loosens the other."
+  },
+  {
+   "t0": 550.52,
+   "t1": 568.44,
+   "scene": "faces",
+   "text": "And these errors aren't shared equally. In twenty nineteen, a United States standards agency tested one hundred and eighty nine face recognition programs. For many of them, false matches were ten to a hundred times more common for some groups of people than for others. The size of the gap depended on the program."
+  },
+  {
+   "t0": 568.94,
+   "t1": 579.93,
+   "scene": "faces",
+   "text": "You met a similar problem in module one, where face analysis systems made far more errors on darker-skinned women. When a false match can mean a wrongful arrest, those gaps really matter."
+  },
+  {
+   "t0": 581.38,
+   "t1": 586.9,
+   "scene": "limits",
+   "text": "Vision networks are powerful. But they don't see the way you do. Here are three limits to remember."
+  },
+  {
+   "t0": 587.4,
+   "t1": 597.07,
+   "scene": "limits",
+   "text": "First, they can be fooled. Researchers have shown that tiny, carefully chosen changes to a picture, invisible to people, can make a network give a completely wrong label."
+  },
+  {
+   "t0": 597.57,
+   "t1": 606.13,
+   "scene": "limits",
+   "text": "Second, they learn shortcuts. In one research demonstration, a model told wolves from huskies by looking for snow in the background, not at the animal."
+  },
+  {
+   "t0": 606.63,
+   "t1": 615.4,
+   "scene": "limits",
+   "text": "Third, they only know what they were trained on. Show a network something new, and it will still pick the closest label it knows, often with high confidence."
+  },
+  {
+   "t0": 615.9,
+   "t1": 626.56,
+   "scene": "limits",
+   "text": "And there's privacy. You can change a password. You can't change your face. That's why many countries limit how face recognition may be used. You'll look at those rules in module seven."
+  },
+  {
+   "t0": 628.01,
+   "t1": 629.66,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 630.16,
+   "t1": 638.53,
+   "scene": "myths",
+   "text": "Myth one: the computer sees a picture the way you do. It doesn't. It finds patterns in numbers, and it can fail in ways no person would."
+  },
+  {
+   "t0": 639.03,
+   "t1": 647.37,
+   "scene": "myths",
+   "text": "Myth two: programmers write the filters that find eyes and wheels. In a convolutional network, the filters are learned from labelled examples."
+  },
+  {
+   "t0": 647.87,
+   "t1": 656.39,
+   "scene": "myths",
+   "text": "Myth three: face recognition is equally accurate for everyone. Tests show the error rates can differ a lot between groups, and between programs."
+  },
+  {
+   "t0": 657.84,
+   "t1": 660.11,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 660.61,
+   "t1": 671.61,
+   "scene": "practice",
+   "text": "Question one. One row of a window holds zero, ten, ten. The filter row is minus one, zero, one. What does that row give? And what do three such rows give?"
+  },
+  {
+   "t0": 678.11,
+   "t1": 685.76,
+   "scene": "practice",
+   "text": "Zero times minus one, plus ten times zero, plus ten times one, is ten. Three rows give thirty: an edge."
+  },
+  {
+   "t0": 686.26,
+   "t1": 693.31,
+   "scene": "practice",
+   "text": "Question two. A two by two block holds two, eight, five and one. What does max pooling keep?"
+  },
+  {
+   "t0": 698.81,
+   "t1": 701.13,
+   "scene": "practice",
+   "text": "Eight, the biggest number in the block."
+  },
+  {
+   "t0": 701.63,
+   "t1": 708.97,
+   "scene": "practice",
+   "text": "Question three. A three by three filter slides over a picture six pixels by six. How many answers are in the feature map?"
+  },
+  {
+   "t0": 715.47,
+   "t1": 722.15,
+   "scene": "practice",
+   "text": "Sixteen. It fits four places across and four places down, and four times four is sixteen."
+  },
+  {
+   "t0": 722.65,
+   "t1": 729.98,
+   "scene": "practice",
+   "text": "Question four. A shop wants to count how many cars are in its car park from one camera picture. Classification or detection?"
+  },
+  {
+   "t0": 735.48,
+   "t1": 740.32,
+   "scene": "practice",
+   "text": "Detection. It needs to find every car and where it is, not just name the picture."
+  },
+  {
+   "t0": 740.82,
+   "t1": 747.87,
+   "scene": "practice",
+   "text": "Question five. For a phone's face unlock, which error is more dangerous: a false match, or a false non-match?"
+  },
+  {
+   "t0": 753.37,
+   "t1": 760.34,
+   "scene": "practice",
+   "text": "A false match, because a stranger gets into your phone. A false non-match is only annoying: you type your code instead."
+  },
+  {
+   "t0": 761.79,
+   "t1": 762.63,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 763.13,
+   "t1": 768.97,
+   "scene": "summary",
+   "text": "A picture is a grid of numbers, and those numbers change completely when the object moves or the light changes."
+  },
+  {
+   "t0": 769.47,
+   "t1": 774.96,
+   "scene": "summary",
+   "text": "A filter slides over the picture, multiplying and adding, and makes a feature map of where its pattern appears."
+  },
+  {
+   "t0": 775.46,
+   "t1": 785.0,
+   "scene": "summary",
+   "text": "A convolutional network stacks convolution, switch and pooling layers, from edges to parts to objects. Its filters are learned, not written."
+  },
+  {
+   "t0": 785.5,
+   "t1": 791.73,
+   "scene": "summary",
+   "text": "Detection finds and boxes many objects. Face recognition compares lists of numbers against a limit."
+  },
+  {
+   "t0": 792.23,
+   "t1": 799.82,
+   "scene": "summary",
+   "text": "Every limit trades false matches against false non-matches, errors can be unequal between groups, and networks can be fooled."
+  },
+  {
+   "t0": 801.27,
+   "t1": 807.14,
+   "scene": "outro",
+   "text": "Well done. You've run a convolution by hand, and you know how machines see, and where they don't."
+  },
+  {
+   "t0": 807.64,
+   "t1": 812.56,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: how voice assistants hear and speak."
+  },
+  {
+   "t0": 813.06,
+   "t1": 818.55,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 819.05,
+   "t1": 821.91,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how a computer can find a cat in a photo, using nothing but numbers."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, From numbers to 'cat' (0:09)",
+   "t0": 9.291,
+   "text": "Your phone unlocks when it sees your face. Your photo app finds every picture of your dog. A car can spot a person stepping into the road. But remember module two. To a computer, a photo is just a grid of numbers. One number for each tiny dot of brightness. So how do you get from a grid of numbers to the word cat? For decades, nobody could do it well. Then, in twenty twelve, one kind of neural network suddenly did it far better than anything before. Today you'll see how it works, and you'll run its key step yourself, by hand."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:44)",
+   "t0": 44.155,
+   "text": "By the end of this lesson, you'll be able to: explain why recognising pictures is hard for a computer; apply an edge filter to a small picture, by hand; describe the layers of a convolutional network, and how it learns; and explain how computers find objects and recognise faces, and where they go wrong."
+  },
+  {
+   "id": "video:pixels",
+   "kind": "video",
+   "title": "Video, Why seeing is hard (1:05)",
+   "t0": 65.995,
+   "text": "Let's start with what the computer actually gets. A grey picture is a grid of pixels. Each pixel is one number: zero for black, two hundred and fifty five for white. A colour picture has three numbers per pixel: red, green and blue. An ordinary phone photo has millions of them. Here's why that's hard. Take a tiny picture of a bright line, five pixels by five. Now move the line one step to the right. To you, it's the same line. But ten of the twenty five numbers have changed. That's forty percent of the picture. Change the lighting, turn the cat, zoom in, and almost every number changes. Yet it's still a cat. So comparing pictures number by number doesn't work. We need to look for patterns, like edges and shapes, wherever they appear."
+  },
+  {
+   "id": "video:filter",
+   "kind": "video",
+   "title": "Video, An edge filter by hand (1:56)",
+   "t0": 116.254,
+   "text": "The simplest pattern is an edge: a place where the picture suddenly changes from dark to bright. Here's a picture, five pixels by five. To keep the sums easy, we'll use zero for dark and ten for bright. The left two columns are dark, the rest are bright. So there's an edge running down the middle. To find it, we use a filter. A filter is a small grid of numbers, three by three. This one has minus ones down the left, zeros in the middle, and ones down the right. Place the filter over the top left corner of the picture. Multiply each pixel by the filter number on top of it, then add everything up. Row by row: zero times minus one, plus zero times zero, plus ten times one. That's ten. The other two rows are the same. Ten, plus ten, plus ten: thirty. A big number means the filter found its pattern: dark on the left, bright on the right. An edge. Now try a window that's all bright. Ten times minus one, plus ten times zero, plus ten times one. That's zero. No edge here. Here's the key idea. The filter asks one question, again and again: does this small patch look like my pattern?"
+  },
+  {
+   "id": "video:featuremap",
+   "kind": "video",
+   "title": "Video, Feature maps (3:10)",
+   "t0": 190.095,
+   "text": "Now slide the filter across the whole picture, one step at a time, and write down every answer. A three by three filter fits in three places across, and three places down. That's nine answers. Together they make a new, smaller grid, called a feature map. It's a map of where the pattern was found. Ours shows thirty, thirty, zero in every row. The bright stripe sits exactly where the edge is. Now move the picture one step to the right, and slide the filter again. The thirties move too. The filter finds the edge wherever it is. That solves our moving line problem. Different filters find different patterns. A filter turned on its side looks for edges running across. On our picture, it finds nothing: every answer is zero. And if the edge goes the other way, from bright to dark, our filter gives minus thirty. Networks usually keep only positive answers. Negatives become zero. That's the same kind of switch you met with neurons in module one. Sliding a filter like this, multiplying and adding, has a name: convolution. That's where convolutional networks get their name."
+  },
+  {
+   "id": "video:learned",
+   "kind": "video",
+   "title": "Video, Filters are learned (4:18)",
+   "t0": 258.609,
+   "text": "So who writes the numbers in the filters? In the past, engineers designed them by hand. In a convolutional network, nobody does. The filter numbers are weights, just like the weights of the neurons in module one. They start random. Training adjusts them, a little at a time, until the network's answers get better. And the network often ends up with edge filters of its own, because edges are useful. Nobody told it to. There's a second trick. The same filter is used at every position. So a three by three filter needs only nine weights, however big the picture is. Compare that with an ordinary neuron wired to every pixel of a small digit picture: seven hundred and eighty four weights, just for one neuron. Sharing makes convolutional networks far more efficient. This idea is older than you might think. By the late nineteen nineties, convolutional networks were reading handwritten numbers on bank cheques, several million cheques a day."
+  },
+  {
+   "id": "video:layers",
+   "kind": "video",
+   "title": "Video, Layers of a convolutional network (5:14)",
+   "t0": 314.605,
+   "text": "A real network uses many filters at once, and stacks them in layers. Let's walk through one round. First, a convolution layer. Dozens of filters slide over the picture. Each one makes its own feature map. Next, a switch turns the negative answers into zero, just like the neuron switch from module one. Then pooling shrinks each map. Split it into blocks of two by two, and keep only the biggest number in each block. In this four by four map, the blocks give four, two, two and seven. Sixteen numbers become four. The strong signals survive, and the map gets smaller and quicker to work with. Then the whole thing repeats. And here's the magic. The first layer finds edges. The next layer combines edges into corners and textures. Deeper layers find parts, like eyes, ears and wheels. The deepest layers respond to whole objects. Finally, an ordinary neural network turns all those features into a score for each category. Cat, point eight six. Dog, point one. Fox, point zero four. The highest score wins. Notice what you just saw. A picture goes in, simple patterns are combined into more complex ones, and a label comes out. That's deep learning for vision."
+  },
+  {
+   "id": "video:contest",
+   "kind": "video",
+   "title": "Video, The 2012 breakthrough (6:30)",
+   "t0": 390.952,
+   "text": "So what happened in twenty twelve? Researchers ran a yearly contest. Programs had to name what was in a photo, choosing from a thousand categories. They could learn from about one point two million labelled photos. Each program could give five guesses. If the right answer wasn't among them, that counted as an error. The best older methods were wrong about twenty six percent of the time. A deep convolutional network was wrong only about fifteen percent of the time. It had about sixty million weights, and it was trained on graphics chips, the kind made for video games, which can do huge numbers of multiplications at once. Within a few years, almost every top entry used deep convolutional networks. That result helped start the deep learning boom you live in today."
+  },
+  {
+   "id": "video:detect",
+   "kind": "video",
+   "title": "Video, Object detection (7:18)",
+   "t0": 438.155,
+   "text": "Naming one thing in a photo is called classification. But a street has many things in it. Finding each object, and where it is, is called object detection. A detector draws a box around each object it finds. Each box gets a label and a confidence score. In this street scene, it finds a person, at point nine seven, a bicycle, at point nine one, and a car, at point eight eight. It also thinks there might be a dog, but only at point four two. With a cut-off of point five, that box isn't shown. Three objects are reported. Detection helps cars and robots avoid obstacles, lets cameras focus on faces, counts products on shelves, and sorts rubbish for recycling. In hospitals, similar networks can flag areas of a scan for a doctor to check. Some systems go further, and label every single pixel. That's how a phone can blur the background behind you in a video call."
+  },
+  {
+   "id": "video:faces",
+   "kind": "video",
+   "title": "Video, Face recognition (8:14)",
+   "t0": 494.151,
+   "text": "Now, faces. Face recognition doesn't store your photo and compare pixels. A network turns each face into a list of numbers, a kind of face fingerprint. Real systems use a hundred or more numbers. Let's use just two, so we can draw them as points on a map. Your stored face sits here. A new photo of you lands very close: a distance of about point zero six. A stranger lands far away: about point seven one. The system needs a rule. If the distance is below point two, it's a match. You're in. The stranger is out. But your sister looks a lot like you. Her photo lands at about point one six. That's below the limit, so she unlocks your phone. That's a false match. Make the limit stricter, point one, and she's rejected. But so is a dim photo of you, at point one five. That's a false non-match. Tightening one error loosens the other. And these errors aren't shared equally. In twenty nineteen, a United States standards agency tested one hundred and eighty nine face recognition programs. For many of them, false matches were ten to a hundred times more common for some groups of people than for others. The size of the gap depended on the program. You met a similar problem in module one, where face analysis systems made far more errors on darker-skinned women. When a false match can mean a wrongful arrest, those gaps really matter."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Limits and risks (9:41)",
+   "t0": 581.033,
+   "text": "Vision networks are powerful. But they don't see the way you do. Here are three limits to remember. First, they can be fooled. Researchers have shown that tiny, carefully chosen changes to a picture, invisible to people, can make a network give a completely wrong label. Second, they learn shortcuts. In one research demonstration, a model told wolves from huskies by looking for snow in the background, not at the animal. Third, they only know what they were trained on. Show a network something new, and it will still pick the closest label it knows, often with high confidence. And there's privacy. You can change a password. You can't change your face. That's why many countries limit how face recognition may be used. You'll look at those rules in module seven."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (10:27)",
+   "t0": 627.659,
+   "text": "Let's clear up three myths. Myth one: the computer sees a picture the way you do. It doesn't. It finds patterns in numbers, and it can fail in ways no person would. Myth two: programmers write the filters that find eyes and wheels. In a convolutional network, the filters are learned from labelled examples. Myth three: face recognition is equally accurate for everyone. Tests show the error rates can differ a lot between groups, and between programs."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:57)",
+   "t0": 657.486,
+   "text": "Your turn. Pause whenever you need more time. Question one. One row of a window holds zero, ten, ten. The filter row is minus one, zero, one. What does that row give? And what do three such rows give? Zero times minus one, plus ten times zero, plus ten times one, is ten. Three rows give thirty: an edge. Question two. A two by two block holds two, eight, five and one. What does max pooling keep? Eight, the biggest number in the block. Question three. A three by three filter slides over a picture six pixels by six. How many answers are in the feature map? Sixteen. It fits four places across and four places down, and four times four is sixteen. Question four. A shop wants to count how many cars are in its car park from one camera picture. Classification or detection? Detection. It needs to find every car and where it is, not just name the picture. Question five. For a phone's face unlock, which error is more dangerous: a false match, or a false non-match? A false match, because a stranger gets into your phone. A false non-match is only annoying: you type your code instead."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:41)",
+   "t0": 761.439,
+   "text": "Let's recap. A picture is a grid of numbers, and those numbers change completely when the object moves or the light changes. A filter slides over the picture, multiplying and adding, and makes a feature map of where its pattern appears. A convolutional network stacks convolution, switch and pooling layers, from edges to parts to objects. Its filters are learned, not written. Detection finds and boxes many objects. Face recognition compares lists of numbers against a limit. Every limit trades false matches against false non-matches, errors can be unequal between groups, and networks can be fooled."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:20)",
+   "t0": 800.924,
+   "text": "Well done. You've run a convolution by hand, and you know how machines see, and where they don't. Next in AI Foundations for Everyone: how voice assistants hear and speak. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Pictures are grids of numbers",
+   "text": "A grey picture is a grid of pixels; each pixel holds one number for brightness, usually from 0 (black) to 255 (white). A colour picture holds three numbers per pixel: red, green and blue. A small 28 x 28 digit picture is therefore 784 numbers; a full-HD colour photo (1,920 x 1,080 pixels) is about 6.2 million numbers. The difficulty is that the numbers depend on exactly where things are and how they are lit. Move a bright vertical line in a 5 x 5 picture one column to the right and 10 of the 25 numbers change (40%), although a person sees the same line. Turn, zoom or re-light a cat and nearly every number changes. Comparing pictures number by number is therefore hopeless; the system must look for patterns such as edges and shapes, wherever they occur."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Filters: multiply and add",
+   "text": "A filter (also called a kernel) is a small grid of numbers, typically 3 x 3. Place it over a patch of the picture, multiply each pixel by the filter number on top of it and add the nine products. The answer measures how much the patch looks like the filter's pattern. Edge example (brightness simplified to 0 dark and 10 bright). Picture rows: 0 0 10 10 10. Filter rows: -1 0 +1. A window over the edge gives, per row, 0 x (-1) + 0 x 0 + 10 x 1 = 10, so 30 for three rows: an edge. An all-bright window gives 10 x (-1) + 10 x 0 + 10 x 1 = 0: no edge. A large positive answer means 'my pattern is here'; zero means 'nothing here'; a large negative answer means 'the opposite pattern is here' (for our filter, an edge from bright to dark)."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Feature maps and convolution",
+   "text": "Slide the filter one step at a time over the whole picture and record every answer. A 3 x 3 filter fits 3 places across and 3 down a 5 x 5 picture (9 answers). In general an n x n picture and a k x k filter give (n - k + 1) x (n - k + 1) answers. The grid of answers is a feature map: a map of where the pattern was found. Ours is 30 30 0 / 30 30 0 / 30 30 0. Shift the picture one column right and the map becomes 0 30 30 / 0 30 30 / 0 30 30: the pattern moved and the filter still found it. A filter turned on its side (rows -1 -1 -1 / 0 0 0 / +1 +1 +1) finds edges running across; on our picture it gives all zeros. This sliding multiply-and-add is called convolution (strictly, CNNs compute what mathematicians call cross-correlation, without flipping the filter; the name stuck)."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Layers of a convolutional network",
+   "text": "A convolution layer applies many filters (dozens or hundreds), each producing its own feature map. The switch from Module 1, usually ReLU (rectified linear unit), then replaces negative answers with 0. A pooling layer shrinks each map: max pooling with 2 x 2 blocks keeps the largest value in each block. Pooling example: the map 1 3 0 2 / 4 2 1 0 / 0 1 5 6 / 2 0 7 1 gives 4 2 / 2 7; 16 numbers become 4. The strong signals survive, the map gets smaller (faster to process), and small shifts matter even less. These layers repeat. Early layers respond to edges, later ones to corners and textures, then to parts (eyes, ears, wheels), and the deepest ones to whole objects (a simplified but well-supported picture of what trained networks learn). Finally ordinary, fully connected layers turn the features into a score per category; the highest score is the answer (e.g. cat 0.86, dog 0.10, fox 0.04)."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Learned filters and weight sharing",
+   "text": "Nobody writes the filter numbers of a convolutional network: they are weights, initialised randomly and adjusted by training with back-propagation (Module 1) on many labelled pictures. Trained networks often learn edge-like filters in their first layer without being told to. Because the same filter is used at every position (weight sharing), a 3 x 3 filter has only 9 weights however big the picture is. One ordinary neuron connected to every pixel of a 28 x 28 digit would need 784 weights; on a colour full-HD photo it would need 6,220,800. Sharing makes convolutional networks practical and lets a pattern learned in one place be recognised everywhere."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Detection, segmentation and faces",
+   "text": "Classification names one thing per picture. Object detection finds each object, draws a box and attaches a label and a confidence score; boxes below a cut-off are dropped (street scene: person 0.97, bicycle 0.91, car 0.88, dog 0.42; cut-off 0.5 -> 3 objects). Segmentation labels every pixel (e.g. person vs background, used to blur video-call backgrounds). Face recognition turns each face into a list of numbers (an embedding, often 128 or more numbers) and compares distances. With two numbers per face (simplified): you 0.06, stranger 0.71, sister 0.16, dim photo of you 0.15. With limit 0.2 the sister is wrongly accepted (false match); with limit 0.1 she is rejected but so is the dim photo (false non-match). Moving the limit trades one error for the other. Error rates are not equal for everyone: a 2019 test of 189 algorithms from 99 developers found false-match rates often 10 to 100 times higher for some demographic groups, depending on the algorithm. Networks can also be fooled by tiny deliberate changes, learn shortcuts (snow instead of wolf), and always answer with a known label even for things they have never seen."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Output size, padding and stride",
+   "text": "Rule: (n + 2p - k) / s + 1 positions per side, for picture size n, filter size k, padding p (rings of zeros added round the edge) and stride s (step size). Without padding, a 3 x 3 filter turns 5 x 5 into 3 x 3, 6 x 6 into 4 x 4, and 28 x 28 into 26 x 26 (a 5 x 5 filter: 24 x 24). With one ring of padding, 5 x 5 stays 5 x 5; with stride 2, a 7 x 7 picture gives 3 x 3."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Other filters: blur and sharpen",
+   "text": "A filter of nine ones adds up each 3 x 3 neighbourhood; dividing by 9 gives the average, which blurs. On a 5 x 5 picture that is black except for one pixel of 9 in the centre, every window contains that pixel, so all 9 sums are 9 and the averages are 1: the bright dot is spread out. A sharpening filter (centre 5, its four neighbours -1) does the opposite. Photo apps use exactly this kind of arithmetic."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Colour filters and counting weights",
+   "text": "On a colour picture a filter has a 3 x 3 patch for each of red, green and blue: 3 x 3 x 3 = 27 weights (plus one bias). A first layer of 16 such filters has 16 x (27 + 1) = 448 learnable numbers. The 2012 contest network's first layer used 96 filters of 11 x 11 x 3, that is 34,848 weights, out of about 60 million in the whole network."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, How far can a layer 'see'? The receptive field",
+   "text": "Each answer in a first-layer map depends on a 3 x 3 patch. An answer in a second 3 x 3 layer depends on 3 x 3 first-layer answers, which together cover a 5 x 5 patch of the picture; a third layer sees 7 x 7 (each layer adds 2). Pooling enlarges the view faster. This is why deeper layers can respond to larger things such as whole faces."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Making the most of data: augmentation",
+   "text": "Vision networks need many labelled pictures. Training sets are stretched by data augmentation: flipping, cropping, rotating slightly and changing brightness, so the network learns that these changes do not alter the label. The 2012 contest network used cropping, flipping and colour changes. Augmentation also reduces overfitting (Module 1) but cannot add situations that never appear in the data."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Verification versus identification",
+   "text": "Face verification is one-to-one: is this the person they claim to be (phone unlock)? Face identification is one-to-many: who, among thousands or millions of stored faces, is this (searching a database)? Identification has many more chances for a false match, so limits must be stricter and human checking is essential. Laws in many countries treat face data as especially sensitive; the rules are covered in Module 7 (general education, not legal advice)."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history of machine vision",
+   "text": "1960s-2000s: hand-designed features (edges, corners, histograms of gradients) fed to classifiers. 1989-1998: convolutional networks learn to read handwritten digits; by 1998 a system read several million cheques a day. 2009: a labelled collection of millions of photos (Module 2) makes large-scale training possible. 2012: a deep convolutional network trained on graphics chips wins the contest with a top-5 error of 15.3%, against 26.2% for the next-best entry (which used older methods). Since then: much deeper networks, real-time detectors, segmentation, and newer designs (vision transformers) that compare patches of a picture with each other; convolution is still widely used."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: one filter answer by hand",
+   "text": "Problem: Picture rows 0 0 10 10 10 (5 rows); vertical-edge filter rows -1 0 +1. Solution: Row 1: 0 x (-1) + 0 x (0) + 10 x (1) = 10. Row 2: 0 x (-1) + 0 x (0) + 10 x (1) = 10. Row 3: 0 x (-1) + 0 x (0) + 10 x (1) = 10. Total for the top-left (edge) window: 30. Row 1: 10 x (-1) + 10 x (0) + 10 x (1) = 0. Row 2: 10 x (-1) + 10 x (0) + 10 x (1) = 0. Row 3: 10 x (-1) + 10 x (0) + 10 x (1) = 0. Total for the top-right (all bright) window: 0. Interpretation: 30 = the dark-to-bright pattern is present; 0 = flat area, no edge."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the whole feature map, and a shifted picture",
+   "text": "Problem: Same filter; then the picture moved one column right (rows 0 0 0 10 10). Solution: Positions: (5 - 3 + 1) x (5 - 3 + 1) = 9. Map of the original picture: 30 30 0 / 30 30 0 / 30 30 0. Map of the shifted picture: 0 30 30 / 0 30 30 / 0 30 30: the 30s moved one place right with the edge. Horizontal-edge filter on the original: 0 0 0 / 0 0 0 / 0 0 0 (no edges running across). On a picture with dark top rows and bright bottom rows it gives 30 30 30 / 30 30 30 / 0 0 0, while the vertical filter gives 0 0 0 / 0 0 0 / 0 0 0."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: the switch and max pooling",
+   "text": "Problem: A bright-to-dark edge (rows 10 10 10 0 0), then a 4 x 4 map. Solution: Vertical filter on the flipped picture: 0 -30 -30 / 0 -30 -30 / 0 -30 -30 (negative = opposite edge). After the switch (ReLU): 0 0 0 / 0 0 0 / 0 0 0. Max pooling 1 3 0 2 / 4 2 1 0 / 0 1 5 6 / 2 0 7 1 in 2 x 2 blocks: top-left max(1,3,4,2) = 4, top-right max(0,2,1,0) = 2, bottom-left max(0,1,2,0) = 2, bottom-right max(5,6,7,1) = 7 -> 4 2 / 2 7. Second map 3 0 1 4 / 2 6 0 1 / 5 1 2 2 / 0 3 8 1 -> 6 4 / 5 8."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: face distances and limits",
+   "text": "Problem: Stored face (0.30, 0.70); simplified two-number face lists. Solution: You (0.34, 0.66): distance = sqrt(0.04^2 + 0.04^2) = 0.06. Stranger (0.80, 0.20): sqrt(0.5^2 + 0.5^2) = 0.71. Sister (0.42, 0.60): sqrt(0.12^2 + 0.10^2) = 0.16. Dim photo of you (0.21, 0.82): sqrt(0.09^2 + 0.12^2) = 0.15. Limit 0.2: matches = dim photo of you, sister, you (sister = false match). Limit 0.1: matches = you (dim photo = false non-match)."
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the computer sees the picture the way you do"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "programmers write the filters"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "face recognition is equally accurate for everyone. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Why can't a computer just compare two photos pixel by pixel?",
+   "text": "Because the numbers change even when the picture means the same thing. In the lesson, a bright line in a 5 by 5 picture moved one step to the right, and 10 of the 25 pixel numbers changed: 40 percent of the picture. To you it was the same line. Change the lighting, turn the object or zoom in, and almost every number changes. So a computer that compared numbers one by one would think it was looking at a completely different picture. Vision systems instead look for small patterns, like edges, wherever they appear."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What exactly is a filter?",
+   "text": "A filter is a small grid of numbers, usually 3 by 3. In the lesson's edge filter, the left column was minus one, the middle column zero and the right column plus one. You place it over a patch of the picture, multiply each pixel by the filter number on top of it, and add everything up. A big answer means the patch looks like the filter's pattern; zero means it doesn't. Our filter answered 30 on a dark-to-bright edge and 0 on a patch that was bright all over."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How did the edge window give 30?",
+   "text": "The window covered three rows, and each row of pixels was 0, 0, 10. Multiply by the filter row minus one, zero, plus one: 0 times minus one is 0, 0 times zero is 0, and 10 times one is 10. So each row gives 10, and three rows give 10 plus 10 plus 10, which is 30. On an all-bright window each row is 10, 10, 10: minus 10, plus 0, plus 10 gives 0. That difference, 30 versus 0, is how the filter tells an edge from a flat area."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is a feature map?",
+   "text": "It is the grid of answers you get when you slide a filter over the whole picture. A 3 by 3 filter fits in 3 places across and 3 places down a 5 by 5 picture, so there are 9 answers. For our picture every row of the map read 30, 30, 0: the 30s sit exactly where the edge is. When the picture was moved one step to the right, the map became 0, 30, 30. The pattern moved, and the filter still found it. That is why filters handle moving objects well."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Who decides the numbers inside the filters?",
+   "text": "In a convolutional network, nobody writes them. The filter numbers are weights, like the weights of the neurons in Module 1. They start random, and training adjusts them a little at a time until the network's answers improve, using back-propagation. Networks trained on photos often end up with edge filters similar to ours, because edges are useful, even though no one asked for them. Engineers used to design filters by hand; learning them from labelled examples works much better."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Why does sharing a filter save so much?",
+   "text": "Because the same small filter is used at every position. A 3 by 3 filter has only 9 weights, whether the picture is 25 pixels or millions of pixels. Compare an ordinary neuron wired to every pixel of a 28 by 28 digit picture: it needs 784 weights, and that is just one neuron. Sharing means far fewer numbers to learn, less data needed, and a pattern learned in one corner of the picture is automatically recognised in every other corner too."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What do pooling and the switch do?",
+   "text": "After a convolution layer, the switch from Module 1, often called ReLU, turns negative answers into zero, so only 'pattern found' signals pass on. Pooling then shrinks each feature map. In max pooling you split the map into 2 by 2 blocks and keep only the biggest number in each. The lesson's 4 by 4 map gave blocks with maxima 4, 2, 2 and 7, so 16 numbers became 4. The strongest signals survive, and the map becomes smaller and quicker to work with."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What happened in 2012 that mattered so much?",
+   "text": "A yearly contest asked programs to name what was in photos, choosing from 1,000 categories, after learning from about 1.2 million labelled photos. Each program could make five guesses. The best older methods were wrong 26.2 percent of the time; a deep convolutional network was wrong only 15.3 percent of the time. It had about 60 million weights and was trained on graphics chips. Within a few years almost every top entry used deep convolutional networks, and the deep learning boom took off."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is the difference between classification and detection?",
+   "text": "Classification gives one label for a whole picture, such as cat. Detection finds each object, draws a box around it, and gives each box a label and a confidence score. In the lesson's street scene the detector found a person at 0.97, a bicycle at 0.91 and a car at 0.88. It also suspected a dog at only 0.42; with a cut-off of 0.5 that box was not shown, so three objects were reported. Counting cars in a car park needs detection, not classification."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How does face recognition decide it's you?",
+   "text": "A network turns each face into a list of numbers, and the system measures the distance between your stored list and the new one. In the lesson's simplified two-number map, a new photo of you was 0.06 away, a stranger 0.71 and your sister 0.16. With a limit of 0.2, your sister was wrongly accepted: a false match. With a stricter limit of 0.1 she was rejected, but so was a dim photo of you at 0.15: a false non-match. Tightening one error loosens the other."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Is face recognition equally accurate for everyone?",
+   "text": "No. In 2019 a United States standards agency tested 189 face recognition programs from 99 developers. For many of them, false matches in one-to-one checks were 10 to 100 times more common for some demographic groups than for others, and the size of the gap depended on the program. In Module 1 you met a 2018 study where face analysis systems had error rates up to 34.7 percent for darker-skinned women but at most 0.8 percent for lighter-skinned men. When a false match could mean a wrongful arrest, these gaps matter."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a grey picture, a pixel value of 0 means: (a) white (b) black (c) missing",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "How many numbers describe a colour picture of 4 x 4 pixels?",
+   "answer": "48 (16 pixels x 3 colour numbers).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A bright vertical line in a 5 x 5 picture moves one column. How many of the 25 pixel numbers change, and what percentage is that?",
+   "answer": "10; 40%.",
+   "steps": [
+    "count (1); percentage (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give two everyday changes to a photo that change almost every pixel number but not what the photo shows.",
+   "answer": "Any two: different lighting, moving or turning the object, zooming in or out, a different camera position.",
+   "steps": [
+    "each change (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why a program that compares two photos pixel by pixel would fail to recognise your cat in a new photo.",
+   "answer": "The numbers depend on exact position, lighting and size; a new photo of the same cat has very different numbers, so a pixel-by-pixel comparison says the pictures are different. Patterns such as edges and shapes must be found wherever they appear.",
+   "steps": [
+    "why numbers change (2); what is needed instead (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A full-HD colour photo is 1,920 x 1,080 pixels. How many numbers does it contain?",
+   "answer": "6,220,800 (2,073,600 pixels x 3).",
+   "steps": [
+    "pixels (2); x 3 (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend why recognising objects in photos was hard for computers for decades, using pixels and the moving-line example.",
+   "answer": "Model: pictures as grids of numbers (grey and colour); numbers change with position and light (10 of 25 = 40% for a one-step move); pixel matching fails; solution is to find patterns wherever they are (filters).",
+   "steps": [
+    "Pixels (2); moving-line example (2); why matching fails (2); clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Applying a filter to a window means: (a) adding the pixels (b) multiplying each pixel by the filter number on top of it and adding (c) taking the biggest pixel",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "One window row is 0, 10, 10 and the filter row is -1, 0, +1. What does the row give?",
+   "answer": "10.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A 3 x 3 filter slides over a 6 x 6 picture without padding. How many answers are in the feature map?",
+   "answer": "16 (4 x 4).",
+   "steps": [
+    "4 per side (1); 16 (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Window rows are all 10, 10, 10; the filter rows are -1, 0, +1. What is the total, and what does it mean?",
+   "answer": "0: a flat area, no edge.",
+   "steps": [
+    "value (1); meaning (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Picture rows are 0 0 0 10 10 (five rows). Using the -1 0 +1 filter, write the feature map.",
+   "answer": "0 30 30 / 0 30 30 / 0 30 30.",
+   "steps": [
+    "positions (1); values (2); layout (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The edge filter gives -30 on a picture that is bright on the left and dark on the right. What does the negative sign mean, and what does the switch (ReLU) do to it?",
+   "answer": "Negative = the opposite pattern (a bright-to-dark edge). The switch turns negatives into 0, so this filter only reports dark-to-bright edges; another filter can learn the other direction.",
+   "steps": [
+    "meaning (2); switch (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Work through, with all arithmetic, the horizontal-edge filter (rows -1 -1 -1 / 0 0 0 / +1 +1 +1) on a 5 x 5 picture whose top two rows are 0 and bottom three rows are 10. Give the whole feature map and interpret it.",
+   "answer": "Map 30 30 30 / 30 30 30 / 0 0 0: windows straddling the dark-bright boundary give 3 x 10 = 30; windows entirely in the bright area give -30 + 30 = 0. The 30s mark the horizontal edge.",
+   "steps": [
+    "Method (2); arithmetic (3); map (2); interpretation (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Max pooling on the block 2, 8, 5, 1 keeps: (a) 16 (b) 4 (c) 8",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "In a convolutional network, programmers write the numbers in every filter by hand.",
+   "answer": "False: the filter numbers are weights learned in training.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Apply 2 x 2 max pooling to the map 3 0 1 4 / 2 6 0 1 / 5 1 2 2 / 0 3 8 1.",
+   "answer": "6 4 / 5 8.",
+   "steps": [
+    "each block (0.5)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many weights does one 3 x 3 filter have, and how many does one ordinary neuron connected to every pixel of a 28 x 28 picture have?",
+   "answer": "9 and 784.",
+   "steps": [
+    "each (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Put these in the order they usually happen in one round of a convolutional network, and say what each does: pooling, convolution, switch (ReLU).",
+   "answer": "Convolution (filters make feature maps) -> switch (negatives to 0) -> pooling (keep the biggest in each block, shrink the map).",
+   "steps": [
+    "order (1); each role (1 each)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A colour filter is 3 x 3 x 3. A first layer has 16 such filters, each with one bias. How many learnable numbers does the layer have?",
+   "answer": "448 (16 x 28).",
+   "steps": [
+    "per filter 28 (2); total (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a convolutional network goes from pixels to the answer 'cat', including how its filters are learned and why sharing filters matters.",
+   "answer": "Model: convolution layers with many filters -> switch -> pooling, repeated; edges -> textures -> parts -> objects; final layers give scores; filters are weights learned by back-propagation from labelled photos; sharing = few weights, pattern found anywhere.",
+   "steps": [
+    "Layers (2); hierarchy (2); learning (2); sharing and clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Finding every car in a picture and drawing a box round each is: (a) classification (b) detection (c) pooling",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Name the two kinds of error a face recognition system can make.",
+   "answer": "False match (accepting the wrong person) and false non-match (rejecting the right person).",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A detector scores person 0.97, bicycle 0.91, car 0.88 and dog 0.42. How many boxes are shown with a cut-off of 0.4? With 0.9?",
+   "answer": "4 (person, bicycle, car, dog); 2 (person, bicycle).",
+   "steps": [
+    "each (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A stored face is (0.30, 0.70) and a new photo gives (0.33, 0.68) (simplified). What is the distance, and is it a match with limit 0.20?",
+   "answer": "0.04; yes (below 0.20).",
+   "steps": [
+    "distance (1); decision (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A company makes its face-unlock limit stricter. Which error becomes rarer, which becomes more common, and who is affected by each?",
+   "answer": "False matches become rarer (fewer strangers get in); false non-matches become more common (the owner is rejected more often, e.g. in dim light).",
+   "steps": [
+    "each error (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A 2019 test of 189 face recognition programs found false-match rates often 10 to 100 times higher for some groups. Why does this matter more for police identification than for unlocking a phone?",
+   "answer": "A false match in a police search can lead to a wrongful stop or arrest of an innocent person, and identification compares against many faces, multiplying chances of error; on a phone the cost is smaller and limited to one device.",
+   "steps": [
+    "consequence (2); one-to-many / scale (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, evaluate whether a school should use face recognition to take attendance. Use false matches, false non-matches, unequal error rates and privacy.",
+   "answer": "Model: benefits (speed); false non-matches mark present pupils absent, false matches mark absent pupils present; unequal error rates could burden some groups; faces can't be changed like passwords, consent and law (Module 7); alternatives and human checks; a reasoned conclusion.",
+   "steps": [
+    "Errors (2); fairness (2); privacy (2); conclusion and clarity (2). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why can't a computer just compare two photos pixel by pixel?",
+   "a": "Because the numbers change even when the picture means the same thing. In the lesson, a bright line in a 5 by 5 picture moved one step to the right, and 10 of the 25 pixel numbers changed: 40 percent of the picture. To you it was the same line. Change the lighting, turn the object or zoom in, and almost every number changes. So a computer that compared numbers one by one would think it was looking at a completely different picture. Vision systems instead look for small patterns, like edges, wherever they appear."
+  },
+  {
+   "q": "What exactly is a filter?",
+   "a": "A filter is a small grid of numbers, usually 3 by 3. In the lesson's edge filter, the left column was minus one, the middle column zero and the right column plus one. You place it over a patch of the picture, multiply each pixel by the filter number on top of it, and add everything up. A big answer means the patch looks like the filter's pattern; zero means it doesn't. Our filter answered 30 on a dark-to-bright edge and 0 on a patch that was bright all over."
+  },
+  {
+   "q": "How did the edge window give 30?",
+   "a": "The window covered three rows, and each row of pixels was 0, 0, 10. Multiply by the filter row minus one, zero, plus one: 0 times minus one is 0, 0 times zero is 0, and 10 times one is 10. So each row gives 10, and three rows give 10 plus 10 plus 10, which is 30. On an all-bright window each row is 10, 10, 10: minus 10, plus 0, plus 10 gives 0. That difference, 30 versus 0, is how the filter tells an edge from a flat area."
+  },
+  {
+   "q": "What is a feature map?",
+   "a": "It is the grid of answers you get when you slide a filter over the whole picture. A 3 by 3 filter fits in 3 places across and 3 places down a 5 by 5 picture, so there are 9 answers. For our picture every row of the map read 30, 30, 0: the 30s sit exactly where the edge is. When the picture was moved one step to the right, the map became 0, 30, 30. The pattern moved, and the filter still found it. That is why filters handle moving objects well."
+  },
+  {
+   "q": "Who decides the numbers inside the filters?",
+   "a": "In a convolutional network, nobody writes them. The filter numbers are weights, like the weights of the neurons in Module 1. They start random, and training adjusts them a little at a time until the network's answers improve, using back-propagation. Networks trained on photos often end up with edge filters similar to ours, because edges are useful, even though no one asked for them. Engineers used to design filters by hand; learning them from labelled examples works much better."
+  },
+  {
+   "q": "Why does sharing a filter save so much?",
+   "a": "Because the same small filter is used at every position. A 3 by 3 filter has only 9 weights, whether the picture is 25 pixels or millions of pixels. Compare an ordinary neuron wired to every pixel of a 28 by 28 digit picture: it needs 784 weights, and that is just one neuron. Sharing means far fewer numbers to learn, less data needed, and a pattern learned in one corner of the picture is automatically recognised in every other corner too."
+  },
+  {
+   "q": "What do pooling and the switch do?",
+   "a": "After a convolution layer, the switch from Module 1, often called ReLU, turns negative answers into zero, so only 'pattern found' signals pass on. Pooling then shrinks each feature map. In max pooling you split the map into 2 by 2 blocks and keep only the biggest number in each. The lesson's 4 by 4 map gave blocks with maxima 4, 2, 2 and 7, so 16 numbers became 4. The strongest signals survive, and the map becomes smaller and quicker to work with."
+  },
+  {
+   "q": "What happened in 2012 that mattered so much?",
+   "a": "A yearly contest asked programs to name what was in photos, choosing from 1,000 categories, after learning from about 1.2 million labelled photos. Each program could make five guesses. The best older methods were wrong 26.2 percent of the time; a deep convolutional network was wrong only 15.3 percent of the time. It had about 60 million weights and was trained on graphics chips. Within a few years almost every top entry used deep convolutional networks, and the deep learning boom took off."
+  },
+  {
+   "q": "What is the difference between classification and detection?",
+   "a": "Classification gives one label for a whole picture, such as cat. Detection finds each object, draws a box around it, and gives each box a label and a confidence score. In the lesson's street scene the detector found a person at 0.97, a bicycle at 0.91 and a car at 0.88. It also suspected a dog at only 0.42; with a cut-off of 0.5 that box was not shown, so three objects were reported. Counting cars in a car park needs detection, not classification."
+  },
+  {
+   "q": "How does face recognition decide it's you?",
+   "a": "A network turns each face into a list of numbers, and the system measures the distance between your stored list and the new one. In the lesson's simplified two-number map, a new photo of you was 0.06 away, a stranger 0.71 and your sister 0.16. With a limit of 0.2, your sister was wrongly accepted: a false match. With a stricter limit of 0.1 she was rejected, but so was a dim photo of you at 0.15: a false non-match. Tightening one error loosens the other."
+  },
+  {
+   "q": "Is face recognition equally accurate for everyone?",
+   "a": "No. In 2019 a United States standards agency tested 189 face recognition programs from 99 developers. For many of them, false matches in one-to-one checks were 10 to 100 times more common for some demographic groups than for others, and the size of the gap depended on the program. In Module 1 you met a 2018 study where face analysis systems had error rates up to 34.7 percent for darker-skinned women but at most 0.8 percent for lighter-skinned men. When a false match could mean a wrongful arrest, these gaps matter."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at How Computers See: Images, Filters and Convolutional Networks. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
