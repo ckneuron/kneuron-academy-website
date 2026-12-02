@@ -1,0 +1,1396 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T05:28:36",
+ "code": "KN-GEN-AIN-C01-M04-T03-L01",
+ "title": "How Computers Play Games: From Noughts and Crosses to Go",
+ "video_title": "How Computers Play Games: Minimax, Alpha-Beta, Deep Blue and AlphaGo | AI for Beginners, Module 4",
+ "summary": "How did Deep Blue beat Kasparov in 1997, and AlphaGo beat Lee Sedol in 2016? Start with noughts and crosses: describe the game as a search problem, build a game tree and work out the best move by hand with minimax (you take the largest score, your opponent the smallest). See why noughts and crosses is a draw with perfect play (255,168 possible games), why chess and Go are far too big to search to the end, and how programs cope with a depth limit, an evaluation function and alpha-beta pruning. Finally, compare Deep Blue's fast search and hand-written knowledge with AlphaGo's learned networks guiding a smarter search.",
+ "course": "AI Foundations for Everyone",
+ "module": "Problem Solving, Search and Reasoning",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; comparing small numbers, adding and subtracting small whole numbers)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe a two-player game as a search problem (states, moves, end test, score from one player's point of view) and draw a small game tree."
+  },
+  {
+   "id": "O2",
+   "text": "Work out the best move by hand with minimax (largest at your turn, smallest at the opponent's) and explain why it assumes the opponent plays well."
+  },
+  {
+   "id": "O3",
+   "text": "Explain why big games cannot be searched to the end and how programs cope: a depth limit, an evaluation function (a heuristic for positions) and alpha-beta pruning."
+  },
+  {
+   "id": "O4",
+   "text": "Explain how Deep Blue (fast search with a hand-written evaluation) and AlphaGo (neural networks learned from human games and self-play, guiding the search) chose their moves, and what such programs cannot do."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M04-T01-L01 (states, actions, search trees, the explosion of states) and M04-T02-L01 (heuristics); M03-T05-L01 (reinforcement learning) and supervised learning from Modules 2-3 for objective O4. Arithmetic: comparing and adding small whole numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M04-T04-L01 \"Rules, Logic and Expert Systems\". Blueprint note (objectives CO6, CO4): game tree, minimax on noughts and crosses, pruning named; Deep Blue (1997) and AlphaGo (2016) combining search with learned evaluation.",
+ "misconceptions": [
+  "computers win by trying every move",
+  "a program that beats the champion can never lose",
+  "a game program understands the game like a person, or is clever at everything. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. The pruning trees' scores are ILLUSTRATIVE (invented for teaching); all noughts-and-crosses numbers are computed.\n1. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Ch. 5 \"Adversarial Search and Games\" (game formulation, minimax, alpha-beta pruning and move ordering, heuristic evaluation functions and cutoffs, the horizon effect, Monte Carlo tree search, stochastic games). https://aima.cs.berkeley.edu/ (course benchmark of KN-GEN-AIN-C01). Chapter confirmed 2 Dec 2026 against the official table of contents https://aima.cs.berkeley.edu/contents.html: ch. 5 \"Adversarial Search and Games\", 5.2.1 minimax, 5.2.3 alpha-beta pruning, 5.2.4 move ordering, 5.3.1 evaluation functions, 5.3.2 cutting off search, 5.4 Monte Carlo tree search, 5.5 stochastic games.\n2. Shannon, C. E. (1950). Programming a computer for playing chess. *Philosophical Magazine*, Ser. 7, 41(314), 256-275. (minimax with an evaluation function; material values 1/3/3/5/9; estimate of about 10^120 games). Checked 2 Dec 2026 against the paper's text (https://fermatslibrary.com/s/programming-a-computer-for-playing-chess): Phil. Mag. Ser. 7, vol. 41, no. 314, March 1950; \"10^120 variations to be calculated from the initial position\"; queen, rook, bishop, knight, pawn \"about 9, 5, 3, 3, 1\".\n3. Campbell, M., Hoane, A. J. & Hsu, F.-h. (2002). Deep Blue. *Artificial Intelligence*, 134(1-2), 57-83. Checked 2 Dec 2026 (author copy: https://www.cefns.nau.edu/~edo/Classes/CS470-570_WWW/Readings/Campbell2002.pdf): 30-node RS/6000 SP, 480 single-chip chess search engines; May 1997 rematch won 3.5-2.5; average 126 million positions per second in searches longer than one minute, maximum sustained 330 million; about 8,000 evaluation features.\n4. Silver, D., Huang, A. et al. (2016). Mastering the game of Go with deep neural networks and tree search. *Nature*, 529, 484-489. https://doi.org/10.1038/nature16961. Checked 2 Dec 2026 (https://www.cs.princeton.edu/courses/archive/spring16/cos598F/Google-go-nature16.pdf): chess b ~ 35, d ~ 80; Go b ~ 250, d ~ 150; SL policy network trained on 30 million positions from the KGS Go Server; RL policy by self-play; value network predicts the winner; Monte Carlo tree search; Fan Hui 5-0 (5-9 Oct 2015); \"evaluated thousands of times fewer positions than Deep Blue did\".\n5. AlphaGo vs Lee Sedol, Seoul, March 2016, AlphaGo won 4-1 (Lee Sedol won game 4). Google blog \"What we learned in Seoul with AlphaGo\" https://blog.google/technology/ai/what-we-learned-in-seoul-with-alphago/ ; NPR 15 Mar 2016 https://www.npr.org/sections/thetwo-way/2016/03/15/470500441/achievement-unlocked-google-alphago-a-i-wins-go-series-4-1 (found 2 Dec 2026).\n6. Silver, D. et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. *Science*, 362(6419), 1140-1144 (AlphaZero; preprint arXiv:1712.01815, Dec 2017). http",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.845
+  },
+  {
+   "name": "hook",
+   "title": "Champions beaten",
+   "start": 8.845,
+   "end": 47.854
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 47.854,
+   "end": 68.809
+  },
+  {
+   "name": "opponent",
+   "title": "Search with an opponent",
+   "start": 68.809,
+   "end": 108.041
+  },
+  {
+   "name": "ingredients",
+   "title": "A game as a search problem",
+   "start": 108.041,
+   "end": 146.361
+  },
+  {
+   "name": "tree",
+   "title": "The game tree",
+   "start": 146.361,
+   "end": 188.185
+  },
+  {
+   "name": "minimax",
+   "title": "Minimax",
+   "start": 188.185,
+   "end": 250.193
+  },
+  {
+   "name": "solved",
+   "title": "A solved game",
+   "start": 250.193,
+   "end": 284.28
+  },
+  {
+   "name": "explosion",
+   "title": "Too big to search",
+   "start": 284.28,
+   "end": 329.553
+  },
+  {
+   "name": "evaluation",
+   "title": "Evaluation functions",
+   "start": 329.553,
+   "end": 397.245
+  },
+  {
+   "name": "pruning",
+   "title": "Alpha-beta pruning",
+   "start": 397.245,
+   "end": 457.741
+  },
+  {
+   "name": "deepblue",
+   "title": "Deep Blue",
+   "start": 457.741,
+   "end": 493.749
+  },
+  {
+   "name": "alphago",
+   "title": "AlphaGo",
+   "start": 493.749,
+   "end": 564.117
+  },
+  {
+   "name": "compare",
+   "title": "Three ways to play",
+   "start": 564.117,
+   "end": 589.136
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 589.136,
+   "end": 622.84
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 622.84,
+   "end": 729.563
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 729.563,
+   "end": 761.461
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 761.461,
+   "end": 785.426
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.14,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we find out how computers play games, and how they beat world champions."
+  },
+  {
+   "t0": 9.2,
+   "t1": 15.77,
+   "scene": "hook",
+   "text": "In May nineteen ninety seven, a computer called Deep Blue beat the world chess champion, Garry Kasparov."
+  },
+  {
+   "t0": 16.27,
+   "t1": 24.76,
+   "scene": "hook",
+   "text": "Nineteen years later, a program called AlphaGo beat Lee Sedol, one of the best players of the ancient board game Go, by four games to one."
+  },
+  {
+   "t0": 25.26,
+   "t1": 31.91,
+   "scene": "hook",
+   "text": "How does a computer choose a move? It doesn't get nervous, and it doesn't have hunches. So what does it actually do?"
+  },
+  {
+   "t0": 33.21,
+   "t1": 39.55,
+   "scene": "hook",
+   "text": "Here's a clue. Think about how you play a game. If I go here, what will they do? And then what will I do?"
+  },
+  {
+   "t0": 40.05,
+   "t1": 46.75,
+   "scene": "hook",
+   "text": "That's search again, just like in the last two lessons. But now, someone on the other side is trying to stop you."
+  },
+  {
+   "t0": 48.2,
+   "t1": 50.41,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 50.91,
+   "t1": 54.52,
+   "scene": "objectives",
+   "text": "describe a game as a search problem, and draw a game tree;"
+  },
+  {
+   "t0": 55.02,
+   "t1": 58.86,
+   "scene": "objectives",
+   "text": "work out the best move by hand, with a method called minimax;"
+  },
+  {
+   "t0": 59.36,
+   "t1": 63.95,
+   "scene": "objectives",
+   "text": "explain why big games need a depth limit, a scoring rule and pruning;"
+  },
+  {
+   "t0": 64.45,
+   "t1": 67.71,
+   "scene": "objectives",
+   "text": "and explain how Deep Blue and AlphaGo chose their moves."
+  },
+  {
+   "t0": 69.16,
+   "t1": 76.02,
+   "scene": "opponent",
+   "text": "In the last two lessons, you planned routes across a town. The roads stayed put. Nobody moved the station while you searched."
+  },
+  {
+   "t0": 76.52,
+   "t1": 82.98,
+   "scene": "opponent",
+   "text": "A game is different. You make a move, then your opponent makes one. And your opponent wants the opposite of what you want."
+  },
+  {
+   "t0": 83.48,
+   "t1": 89.19,
+   "scene": "opponent",
+   "text": "AI researchers call this adversarial search. An adversary is simply an opponent."
+  },
+  {
+   "t0": 89.69,
+   "t1": 96.56,
+   "scene": "opponent",
+   "text": "We'll learn it on the simplest game there is: noughts and crosses. In some countries it's called tic-tac-toe."
+  },
+  {
+   "t0": 97.06,
+   "t1": 106.94,
+   "scene": "opponent",
+   "text": "Two players take turns on a three by three grid. One plays crosses, the other noughts. Three in a row, across, down or diagonally, wins."
+  },
+  {
+   "t0": 108.39,
+   "t1": 111.39,
+   "scene": "ingredients",
+   "text": "Let's describe the game the way a search problem needs it."
+  },
+  {
+   "t0": 111.89,
+   "t1": 118.79,
+   "scene": "ingredients",
+   "text": "A state is a position: what's on the board, and whose turn it is. The actions are the moves: any empty square."
+  },
+  {
+   "t0": 119.29,
+   "t1": 126.02,
+   "scene": "ingredients",
+   "text": "Instead of a goal test, there's an end test. The game is over when someone has three in a row, or the board is full."
+  },
+  {
+   "t0": 126.52,
+   "t1": 136.4,
+   "scene": "ingredients",
+   "text": "And instead of a path cost, each finished game gets a score. From the crosses player's point of view, a win is plus one, a draw is zero, and a loss is minus one."
+  },
+  {
+   "t0": 136.9,
+   "t1": 145.26,
+   "scene": "ingredients",
+   "text": "The crosses player aims for the highest score possible. The noughts player aims for the lowest. One player pushes up, the other pushes down."
+  },
+  {
+   "t0": 146.71,
+   "t1": 152.24,
+   "scene": "tree",
+   "text": "Here's a game in progress. You're playing crosses, and it's your move. Three squares are still empty."
+  },
+  {
+   "t0": 152.74,
+   "t1": 154.44,
+   "scene": "tree",
+   "text": "Take a moment. Where would you go?"
+  },
+  {
+   "t0": 156.14,
+   "t1": 165.24,
+   "scene": "tree",
+   "text": "Let's build a game tree. At the top is the position now. Below it, one branch for each of your three moves: the centre, the bottom middle, and the bottom-right corner."
+  },
+  {
+   "t0": 165.74,
+   "t1": 172.58,
+   "scene": "tree",
+   "text": "Under each of those, your opponent has two possible replies. And under those, you'd fill the last square."
+  },
+  {
+   "t0": 173.08,
+   "t1": 179.15,
+   "scene": "tree",
+   "text": "Some games end early. If you don't take the centre, noughts can take it, and that's three in a row, corner to corner."
+  },
+  {
+   "t0": 179.65,
+   "t1": 187.09,
+   "scene": "tree",
+   "text": "At the bottom of the tree are the finished games. Each one gets its score: plus one if crosses won, minus one if noughts won."
+  },
+  {
+   "t0": 188.53,
+   "t1": 194.11,
+   "scene": "minimax",
+   "text": "Now the clever part. We work out a score for every position in the tree, from the bottom up."
+  },
+  {
+   "t0": 194.61,
+   "t1": 200.34,
+   "scene": "minimax",
+   "text": "Where it's the noughts player's turn, we assume they pick the reply that's worst for you: the smallest score."
+  },
+  {
+   "t0": 200.84,
+   "t1": 211.99,
+   "scene": "minimax",
+   "text": "Take the bottom middle. Noughts could blunder into the corner, and you'd win. Or noughts could take the centre and win. A good player takes the centre. So that move is worth minus one."
+  },
+  {
+   "t0": 212.49,
+   "t1": 218.05,
+   "scene": "minimax",
+   "text": "The bottom-right corner is just the same. Noughts takes the centre and wins. Minus one again."
+  },
+  {
+   "t0": 218.55,
+   "t1": 230.31,
+   "scene": "minimax",
+   "text": "Now the centre. Your cross blocks the diagonal, and it makes two lines of two at once. Noughts can only block one of them. Both replies score plus one, so the smallest is plus one."
+  },
+  {
+   "t0": 230.81,
+   "t1": 236.37,
+   "scene": "minimax",
+   "text": "Finally, at your turn, you pick the largest: plus one, for the centre. That's the best move."
+  },
+  {
+   "t0": 236.87,
+   "t1": 242.5,
+   "scene": "minimax",
+   "text": "This method is called minimax. You maximise your score, assuming your opponent will minimise it."
+  },
+  {
+   "t0": 243.0,
+   "t1": 249.09,
+   "scene": "minimax",
+   "text": "It plans for the opponent's best reply, not their mistakes. If they do slip up, you can only do better."
+  },
+  {
+   "t0": 250.54,
+   "t1": 254.28,
+   "scene": "solved",
+   "text": "A computer can do this for the whole game, starting from the empty board."
+  },
+  {
+   "t0": 254.78,
+   "t1": 264.88,
+   "scene": "solved",
+   "text": "Noughts and crosses has two hundred and fifty five thousand, one hundred and sixty eight possible games. That sounds like a lot, but a computer checks them all easily."
+  },
+  {
+   "t0": 265.38,
+   "t1": 272.2,
+   "scene": "solved",
+   "text": "And minimax gives the empty board a score of zero. With perfect play from both sides, every game is a draw."
+  },
+  {
+   "t0": 272.7,
+   "t1": 280.9,
+   "scene": "solved",
+   "text": "When we know the result of perfect play, we say the game is solved. Noughts and crosses is solved. That's why it gets boring once you know the tricks."
+  },
+  {
+   "t0": 281.4,
+   "t1": 283.18,
+   "scene": "solved",
+   "text": "So why not do the same for chess?"
+  },
+  {
+   "t0": 284.63,
+   "t1": 286.94,
+   "scene": "explosion",
+   "text": "Because the tree grows far too fast."
+  },
+  {
+   "t0": 287.44,
+   "t1": 296.99,
+   "scene": "explosion",
+   "text": "In chess, a player usually has about thirty five moves to choose from, and a game lasts about eighty moves. That's thirty five choices, eighty times over."
+  },
+  {
+   "t0": 297.49,
+   "t1": 307.31,
+   "scene": "explosion",
+   "text": "Multiply that out, and you get more than a one followed by one hundred and twenty three zeros. Claude Shannon, a pioneer of computing, made a similar estimate in nineteen fifty."
+  },
+  {
+   "t0": 307.81,
+   "t1": 317.39,
+   "scene": "explosion",
+   "text": "In Go, players choose from about two hundred and fifty moves, over about one hundred and fifty turns. That's more than a one followed by three hundred and fifty nine zeros."
+  },
+  {
+   "t0": 317.89,
+   "t1": 328.45,
+   "scene": "explosion",
+   "text": "For comparison, the number of atoms in the observable universe is estimated at about a one followed by eighty zeros. No computer will ever search these trees to the end."
+  },
+  {
+   "t0": 329.9,
+   "t1": 337.47,
+   "scene": "evaluation",
+   "text": "So real programs stop early. They look a few moves ahead, then stop, and score the positions they've reached, even though the game isn't over."
+  },
+  {
+   "t0": 337.97,
+   "t1": 346.55,
+   "scene": "evaluation",
+   "text": "The scoring rule is called an evaluation function. It's a heuristic, like the straight-line guess in the last lesson: a quick estimate of how good a position is."
+  },
+  {
+   "t0": 347.05,
+   "t1": 355.08,
+   "scene": "evaluation",
+   "text": "Here's a simple one for noughts and crosses. Count the lines that crosses could still complete, and subtract the lines that noughts could still complete."
+  },
+  {
+   "t0": 355.58,
+   "t1": 365.68,
+   "scene": "evaluation",
+   "text": "Start from the empty board. Try each first move for crosses, look one reply ahead, and score with this rule. Once again, noughts picks the reply that's worst for crosses."
+  },
+  {
+   "t0": 366.18,
+   "t1": 377.23,
+   "scene": "evaluation",
+   "text": "A corner scores minus one. An edge scores minus two. The centre scores plus one: five open lines for crosses, against four for noughts. So the centre looks best."
+  },
+  {
+   "t0": 377.73,
+   "t1": 386.93,
+   "scene": "evaluation",
+   "text": "In chess, a classic starting point is to count the pieces. A pawn is worth one point, a knight or a bishop three, a rook five, and a queen nine."
+  },
+  {
+   "t0": 387.43,
+   "t1": 396.14,
+   "scene": "evaluation",
+   "text": "Real programs add much more, like the safety of the king. A better evaluation function means better moves, without searching any deeper."
+  },
+  {
+   "t0": 397.6,
+   "t1": 404.81,
+   "scene": "pruning",
+   "text": "There's one more trick, and it saves a lot of work. It's called pruning: cutting off branches that can't change the decision."
+  },
+  {
+   "t0": 405.31,
+   "t1": 412.37,
+   "scene": "pruning",
+   "text": "Here's a small tree with made-up scores. You have three moves. Under each one, your opponent has three replies."
+  },
+  {
+   "t0": 412.87,
+   "t1": 419.53,
+   "scene": "pruning",
+   "text": "Check the first move. The opponent's best reply leaves you five. So you know you can get at least five."
+  },
+  {
+   "t0": 420.03,
+   "t1": 430.65,
+   "scene": "pruning",
+   "text": "Now the second move. The first reply you check leaves you only two. Stop right there. Your opponent can hold you to two or less, and you already have five. The other replies don't matter."
+  },
+  {
+   "t0": 431.15,
+   "t1": 439.33,
+   "scene": "pruning",
+   "text": "The third move. The first reply gives seven, which looks fine. But the next one gives three. That's less than five, so stop again."
+  },
+  {
+   "t0": 439.83,
+   "t1": 445.52,
+   "scene": "pruning",
+   "text": "The best move is still the first, worth five. And three of the nine positions were never even looked at."
+  },
+  {
+   "t0": 446.02,
+   "t1": 456.64,
+   "scene": "pruning",
+   "text": "This is called alpha-beta pruning. It never changes the answer minimax would give. And with good moves tried first, it lets a program look about twice as far ahead in the same time."
+  },
+  {
+   "t0": 458.09,
+   "t1": 461.23,
+   "scene": "deepblue",
+   "text": "Now we can see how Deep Blue beat Kasparov."
+  },
+  {
+   "t0": 461.73,
+   "t1": 468.32,
+   "scene": "deepblue",
+   "text": "It ran minimax with alpha-beta pruning on special chess chips. Four hundred and eighty of them, working together."
+  },
+  {
+   "t0": 468.82,
+   "t1": 476.19,
+   "scene": "deepblue",
+   "text": "During the nineteen ninety seven match, it searched about one hundred and twenty six million positions every second, on average."
+  },
+  {
+   "t0": 476.69,
+   "t1": 484.36,
+   "scene": "deepblue",
+   "text": "Its evaluation function was written by people. It weighed about eight thousand features of a position, tuned with help from chess grandmasters."
+  },
+  {
+   "t0": 484.86,
+   "t1": 492.65,
+   "scene": "deepblue",
+   "text": "It won the six-game match by three and a half points to two and a half. Huge speed, plus expert knowledge written by hand."
+  },
+  {
+   "t0": 494.1,
+   "t1": 504.14,
+   "scene": "alphago",
+   "text": "Go was a much harder problem. More moves, longer games, and something else: it's very hard to write down why one Go position is better than another."
+  },
+  {
+   "t0": 504.64,
+   "t1": 509.07,
+   "scene": "alphago",
+   "text": "AlphaGo's answer was to learn that judgement from data, with neural networks."
+  },
+  {
+   "t0": 509.57,
+   "t1": 520.73,
+   "scene": "alphago",
+   "text": "One network, the policy network, suggests which moves look promising. It learned first by copying strong human players, from thirty million positions. That's supervised learning."
+  },
+  {
+   "t0": 521.23,
+   "t1": 529.66,
+   "scene": "alphago",
+   "text": "Then it improved by playing against itself, over and over, and learning from wins and losses. That's reinforcement learning, from module three."
+  },
+  {
+   "t0": 530.16,
+   "t1": 537.11,
+   "scene": "alphago",
+   "text": "A second network, the value network, looks at a position and estimates who's winning. It's a learned evaluation function."
+  },
+  {
+   "t0": 537.61,
+   "t1": 546.38,
+   "scene": "alphago",
+   "text": "The two networks guide the search. Instead of checking every move, AlphaGo explores mainly the promising ones, with a method called Monte Carlo tree search."
+  },
+  {
+   "t0": 546.88,
+   "t1": 555.47,
+   "scene": "alphago",
+   "text": "In its first match against a professional, AlphaGo looked at thousands of times fewer positions than Deep Blue had. It searched less, but it searched smarter."
+  },
+  {
+   "t0": 555.97,
+   "t1": 563.02,
+   "scene": "alphago",
+   "text": "A later program, AlphaZero, learned chess and Go purely by playing against itself, with no human games at all."
+  },
+  {
+   "t0": 564.47,
+   "t1": 566.81,
+   "scene": "compare",
+   "text": "So here are three ways a computer can play."
+  },
+  {
+   "t0": 567.31,
+   "t1": 571.66,
+   "scene": "compare",
+   "text": "Noughts and crosses: search the whole tree. The answer is exact."
+  },
+  {
+   "t0": 572.16,
+   "t1": 578.43,
+   "scene": "compare",
+   "text": "Deep Blue: search very deep and very fast, and score positions with rules written by experts."
+  },
+  {
+   "t0": 578.93,
+   "t1": 588.04,
+   "scene": "compare",
+   "text": "AlphaGo: learn what good moves and good positions look like, and use that to search less, but smarter. Search and learning, working together."
+  },
+  {
+   "t0": 589.49,
+   "t1": 590.97,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 591.47,
+   "t1": 602.74,
+   "scene": "myths",
+   "text": "Myth one: computers win by trying every possible move. Even Deep Blue searched only a tiny part of the chess tree. It stopped early, scored positions, and pruned."
+  },
+  {
+   "t0": 603.24,
+   "t1": 612.51,
+   "scene": "myths",
+   "text": "Myth two: a program that beats the champion can never lose. Lee Sedol won the fourth game against AlphaGo. And chess still isn't solved."
+  },
+  {
+   "t0": 613.01,
+   "t1": 621.74,
+   "scene": "myths",
+   "text": "Myth three: a game program understands the game the way a person does, and is clever at everything. Deep Blue could do nothing but play chess."
+  },
+  {
+   "t0": 623.19,
+   "t1": 625.94,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 626.44,
+   "t1": 631.7,
+   "scene": "practice",
+   "text": "Question one. In a game tree, what do the branches under a position stand for?"
+  },
+  {
+   "t0": 637.2,
+   "t1": 642.21,
+   "scene": "practice",
+   "text": "The possible moves from that position. Each branch leads to the position after that move."
+  },
+  {
+   "t0": 642.71,
+   "t1": 653.04,
+   "scene": "practice",
+   "text": "Question two. It's your opponent's turn. Their three replies would leave you scores of plus one, zero and minus one. With minimax, what is this position worth to you?"
+  },
+  {
+   "t0": 659.54,
+   "t1": 665.31,
+   "scene": "practice",
+   "text": "It's worth minus one to you. Minimax assumes your opponent picks the reply that's worst for you."
+  },
+  {
+   "t0": 665.81,
+   "t1": 672.95,
+   "scene": "practice",
+   "text": "Question three. Why can't a computer play chess the way it plays noughts and crosses, by searching to the end of every game?"
+  },
+  {
+   "t0": 679.45,
+   "t1": 686.95,
+   "scene": "practice",
+   "text": "There are far too many possible games. So programs look a few moves ahead, then score positions with an evaluation function."
+  },
+  {
+   "t0": 687.45,
+   "t1": 695.82,
+   "scene": "practice",
+   "text": "Question four. Your first move is worth at least five. For your second move, the first reply you check leaves you three. Do you need to check the other replies?"
+  },
+  {
+   "t0": 702.32,
+   "t1": 709.15,
+   "scene": "practice",
+   "text": "No. Your opponent can already hold you to three or less, which is worse than five. That branch can be pruned."
+  },
+  {
+   "t0": 709.65,
+   "t1": 713.91,
+   "scene": "practice",
+   "text": "Question five. What did AlphaGo learn, that Deep Blue had written for it by hand?"
+  },
+  {
+   "t0": 720.41,
+   "t1": 728.46,
+   "scene": "practice",
+   "text": "How good a position is, and which moves look promising. Its neural networks learned them from human games and from playing itself."
+  },
+  {
+   "t0": 729.91,
+   "t1": 730.78,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 731.28,
+   "t1": 735.99,
+   "scene": "summary",
+   "text": "A game is a search problem with an opponent: positions, moves, an end test and a score."
+  },
+  {
+   "t0": 736.49,
+   "t1": 741.68,
+   "scene": "summary",
+   "text": "Minimax works up the game tree. You take the largest score, and your opponent takes the smallest."
+  },
+  {
+   "t0": 742.18,
+   "t1": 748.03,
+   "scene": "summary",
+   "text": "Small games like noughts and crosses can be searched to the end. With perfect play, it's a draw."
+  },
+  {
+   "t0": 748.53,
+   "t1": 752.81,
+   "scene": "summary",
+   "text": "Big games need a depth limit, an evaluation function, and pruning."
+  },
+  {
+   "t0": 753.31,
+   "t1": 760.36,
+   "scene": "summary",
+   "text": "Deep Blue used fast search and hand-written knowledge. AlphaGo used learned networks to guide a smarter search."
+  },
+  {
+   "t0": 761.81,
+   "t1": 767.36,
+   "scene": "outro",
+   "text": "Well done. You can now run minimax by hand, and you know how game programs think ahead."
+  },
+  {
+   "t0": 767.86,
+   "t1": 772.83,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: rules, logic and expert systems."
+  },
+  {
+   "t0": 773.33,
+   "t1": 778.7,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 779.2,
+   "t1": 782.53,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we find out how computers play games, and how they beat world champions."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Champions beaten (0:08)",
+   "t0": 8.845,
+   "text": "In May nineteen ninety seven, a computer called Deep Blue beat the world chess champion, Garry Kasparov. Nineteen years later, a program called AlphaGo beat Lee Sedol, one of the best players of the ancient board game Go, by four games to one. How does a computer choose a move? It doesn't get nervous, and it doesn't have hunches. So what does it actually do? Here's a clue. Think about how you play a game. If I go here, what will they do? And then what will I do? That's search again, just like in the last two lessons. But now, someone on the other side is trying to stop you."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:47)",
+   "t0": 47.854,
+   "text": "By the end of this lesson, you'll be able to: describe a game as a search problem, and draw a game tree; work out the best move by hand, with a method called minimax; explain why big games need a depth limit, a scoring rule and pruning; and explain how Deep Blue and AlphaGo chose their moves."
+  },
+  {
+   "id": "video:opponent",
+   "kind": "video",
+   "title": "Video, Search with an opponent (1:08)",
+   "t0": 68.809,
+   "text": "In the last two lessons, you planned routes across a town. The roads stayed put. Nobody moved the station while you searched. A game is different. You make a move, then your opponent makes one. And your opponent wants the opposite of what you want. AI researchers call this adversarial search. An adversary is simply an opponent. We'll learn it on the simplest game there is: noughts and crosses. In some countries it's called tic-tac-toe. Two players take turns on a three by three grid. One plays crosses, the other noughts. Three in a row, across, down or diagonally, wins."
+  },
+  {
+   "id": "video:ingredients",
+   "kind": "video",
+   "title": "Video, A game as a search problem (1:48)",
+   "t0": 108.041,
+   "text": "Let's describe the game the way a search problem needs it. A state is a position: what's on the board, and whose turn it is. The actions are the moves: any empty square. Instead of a goal test, there's an end test. The game is over when someone has three in a row, or the board is full. And instead of a path cost, each finished game gets a score. From the crosses player's point of view, a win is plus one, a draw is zero, and a loss is minus one. The crosses player aims for the highest score possible. The noughts player aims for the lowest. One player pushes up, the other pushes down."
+  },
+  {
+   "id": "video:tree",
+   "kind": "video",
+   "title": "Video, The game tree (2:26)",
+   "t0": 146.361,
+   "text": "Here's a game in progress. You're playing crosses, and it's your move. Three squares are still empty. Take a moment. Where would you go? Let's build a game tree. At the top is the position now. Below it, one branch for each of your three moves: the centre, the bottom middle, and the bottom-right corner. Under each of those, your opponent has two possible replies. And under those, you'd fill the last square. Some games end early. If you don't take the centre, noughts can take it, and that's three in a row, corner to corner. At the bottom of the tree are the finished games. Each one gets its score: plus one if crosses won, minus one if noughts won."
+  },
+  {
+   "id": "video:minimax",
+   "kind": "video",
+   "title": "Video, Minimax (3:08)",
+   "t0": 188.185,
+   "text": "Now the clever part. We work out a score for every position in the tree, from the bottom up. Where it's the noughts player's turn, we assume they pick the reply that's worst for you: the smallest score. Take the bottom middle. Noughts could blunder into the corner, and you'd win. Or noughts could take the centre and win. A good player takes the centre. So that move is worth minus one. The bottom-right corner is just the same. Noughts takes the centre and wins. Minus one again. Now the centre. Your cross blocks the diagonal, and it makes two lines of two at once. Noughts can only block one of them. Both replies score plus one, so the smallest is plus one. Finally, at your turn, you pick the largest: plus one, for the centre. That's the best move. This method is called minimax. You maximise your score, assuming your opponent will minimise it. It plans for the opponent's best reply, not their mistakes. If they do slip up, you can only do better."
+  },
+  {
+   "id": "video:solved",
+   "kind": "video",
+   "title": "Video, A solved game (4:10)",
+   "t0": 250.193,
+   "text": "A computer can do this for the whole game, starting from the empty board. Noughts and crosses has two hundred and fifty five thousand, one hundred and sixty eight possible games. That sounds like a lot, but a computer checks them all easily. And minimax gives the empty board a score of zero. With perfect play from both sides, every game is a draw. When we know the result of perfect play, we say the game is solved. Noughts and crosses is solved. That's why it gets boring once you know the tricks. So why not do the same for chess?"
+  },
+  {
+   "id": "video:explosion",
+   "kind": "video",
+   "title": "Video, Too big to search (4:44)",
+   "t0": 284.28,
+   "text": "Because the tree grows far too fast. In chess, a player usually has about thirty five moves to choose from, and a game lasts about eighty moves. That's thirty five choices, eighty times over. Multiply that out, and you get more than a one followed by one hundred and twenty three zeros. Claude Shannon, a pioneer of computing, made a similar estimate in nineteen fifty. In Go, players choose from about two hundred and fifty moves, over about one hundred and fifty turns. That's more than a one followed by three hundred and fifty nine zeros. For comparison, the number of atoms in the observable universe is estimated at about a one followed by eighty zeros. No computer will ever search these trees to the end."
+  },
+  {
+   "id": "video:evaluation",
+   "kind": "video",
+   "title": "Video, Evaluation functions (5:29)",
+   "t0": 329.553,
+   "text": "So real programs stop early. They look a few moves ahead, then stop, and score the positions they've reached, even though the game isn't over. The scoring rule is called an evaluation function. It's a heuristic, like the straight-line guess in the last lesson: a quick estimate of how good a position is. Here's a simple one for noughts and crosses. Count the lines that crosses could still complete, and subtract the lines that noughts could still complete. Start from the empty board. Try each first move for crosses, look one reply ahead, and score with this rule. Once again, noughts picks the reply that's worst for crosses. A corner scores minus one. An edge scores minus two. The centre scores plus one: five open lines for crosses, against four for noughts. So the centre looks best. In chess, a classic starting point is to count the pieces. A pawn is worth one point, a knight or a bishop three, a rook five, and a queen nine. Real programs add much more, like the safety of the king. A better evaluation function means better moves, without searching any deeper."
+  },
+  {
+   "id": "video:pruning",
+   "kind": "video",
+   "title": "Video, Alpha-beta pruning (6:37)",
+   "t0": 397.245,
+   "text": "There's one more trick, and it saves a lot of work. It's called pruning: cutting off branches that can't change the decision. Here's a small tree with made-up scores. You have three moves. Under each one, your opponent has three replies. Check the first move. The opponent's best reply leaves you five. So you know you can get at least five. Now the second move. The first reply you check leaves you only two. Stop right there. Your opponent can hold you to two or less, and you already have five. The other replies don't matter. The third move. The first reply gives seven, which looks fine. But the next one gives three. That's less than five, so stop again. The best move is still the first, worth five. And three of the nine positions were never even looked at. This is called alpha-beta pruning. It never changes the answer minimax would give. And with good moves tried first, it lets a program look about twice as far ahead in the same time."
+  },
+  {
+   "id": "video:deepblue",
+   "kind": "video",
+   "title": "Video, Deep Blue (7:37)",
+   "t0": 457.741,
+   "text": "Now we can see how Deep Blue beat Kasparov. It ran minimax with alpha-beta pruning on special chess chips. Four hundred and eighty of them, working together. During the nineteen ninety seven match, it searched about one hundred and twenty six million positions every second, on average. Its evaluation function was written by people. It weighed about eight thousand features of a position, tuned with help from chess grandmasters. It won the six-game match by three and a half points to two and a half. Huge speed, plus expert knowledge written by hand."
+  },
+  {
+   "id": "video:alphago",
+   "kind": "video",
+   "title": "Video, AlphaGo (8:13)",
+   "t0": 493.749,
+   "text": "Go was a much harder problem. More moves, longer games, and something else: it's very hard to write down why one Go position is better than another. AlphaGo's answer was to learn that judgement from data, with neural networks. One network, the policy network, suggests which moves look promising. It learned first by copying strong human players, from thirty million positions. That's supervised learning. Then it improved by playing against itself, over and over, and learning from wins and losses. That's reinforcement learning, from module three. A second network, the value network, looks at a position and estimates who's winning. It's a learned evaluation function. The two networks guide the search. Instead of checking every move, AlphaGo explores mainly the promising ones, with a method called Monte Carlo tree search. In its first match against a professional, AlphaGo looked at thousands of times fewer positions than Deep Blue had. It searched less, but it searched smarter. A later program, AlphaZero, learned chess and Go purely by playing against itself, with no human games at all."
+  },
+  {
+   "id": "video:compare",
+   "kind": "video",
+   "title": "Video, Three ways to play (9:24)",
+   "t0": 564.117,
+   "text": "So here are three ways a computer can play. Noughts and crosses: search the whole tree. The answer is exact. Deep Blue: search very deep and very fast, and score positions with rules written by experts. AlphaGo: learn what good moves and good positions look like, and use that to search less, but smarter. Search and learning, working together."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:49)",
+   "t0": 589.136,
+   "text": "Let's clear up three myths. Myth one: computers win by trying every possible move. Even Deep Blue searched only a tiny part of the chess tree. It stopped early, scored positions, and pruned. Myth two: a program that beats the champion can never lose. Lee Sedol won the fourth game against AlphaGo. And chess still isn't solved. Myth three: a game program understands the game the way a person does, and is clever at everything. Deep Blue could do nothing but play chess."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:22)",
+   "t0": 622.84,
+   "text": "Your turn. Pause whenever you need more time. Question one. In a game tree, what do the branches under a position stand for? The possible moves from that position. Each branch leads to the position after that move. Question two. It's your opponent's turn. Their three replies would leave you scores of plus one, zero and minus one. With minimax, what is this position worth to you? It's worth minus one to you. Minimax assumes your opponent picks the reply that's worst for you. Question three. Why can't a computer play chess the way it plays noughts and crosses, by searching to the end of every game? There are far too many possible games. So programs look a few moves ahead, then score positions with an evaluation function. Question four. Your first move is worth at least five. For your second move, the first reply you check leaves you three. Do you need to check the other replies? No. Your opponent can already hold you to three or less, which is worse than five. That branch can be pruned. Question five. What did AlphaGo learn, that Deep Blue had written for it by hand? How good a position is, and which moves look promising. Its neural networks learned them from human games and from playing itself."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:09)",
+   "t0": 729.563,
+   "text": "Let's recap. A game is a search problem with an opponent: positions, moves, an end test and a score. Minimax works up the game tree. You take the largest score, and your opponent takes the smallest. Small games like noughts and crosses can be searched to the end. With perfect play, it's a draw. Big games need a depth limit, an evaluation function, and pruning. Deep Blue used fast search and hand-written knowledge. AlphaGo used learned networks to guide a smarter search."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:41)",
+   "t0": 761.461,
+   "text": "Well done. You can now run minimax by hand, and you know how game programs think ahead. Next in AI Foundations for Everyone: rules, logic and expert systems. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. A game as a search problem",
+   "text": "In the last two lessons the world stood still while the computer searched. In a game an opponent moves too, and wants the opposite of what you want. Searching ahead while an opponent replies is called adversarial search. The ingredients change a little. A state is a position: the board and whose turn it is. The actions are the legal moves. Instead of a goal test there is an end test (someone has three in a row, or the board is full), and instead of a path cost each finished game gets a score from one player's point of view: +1 for a crosses win, 0 for a draw, -1 for a noughts win. Crosses tries to push the score up (MAX), noughts tries to push it down (MIN). A game tree has the current position at the top and one branch for every possible move; below each move come the opponent's replies, and so on until the games end. In the lesson's position (X X O / O _ X / O _ _, crosses to move) there are 3 moves, 6 replies and 4 final moves: 6 finished games, 4 won by crosses and 2 by noughts."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Minimax by hand",
+   "text": "Minimax scores every position from the bottom of the tree upwards. A finished game keeps its score. A position where it is MIN's turn gets the smallest score among its children; a position where it is MAX's turn gets the largest. The best move at the top is the one whose child has the largest score. In the lesson's position the three moves score: centre +1, bottom middle -1, bottom-right corner -1. Without the centre, noughts takes the centre and completes the diagonal; with it, crosses blocks that diagonal and makes two lines of two at once (a fork), so whichever line noughts blocks, crosses wins with the other. Minimax assumes the opponent replies as well as possible. That is a safe plan, not a prediction: if the opponent makes a mistake, the result can only be as good or better than the minimax score. It is not always the most ambitious plan (a move that only wins if the opponent blunders scores badly), which is exactly why the bottom middle scored -1 even though it could win after a blunder. Done for the whole game from the empty board, minimax visits all 255,168 possible games (131,184 crosses wins, 77,904 noughts wins, 46,080 draws) and gives the empty board the score 0: with perfect play noughts and crosses is a draw. A game whose result with perfect play is known is called solved."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. When the tree is too big",
+   "text": "Chess offers about 35 moves per turn over about 80 moves; Go about 250 over about 150 turns (rough figures used by Silver et al., 2016). Multiplying these out gives more than 10^123 and 10^359: numbers with more digits than the estimated count of atoms in the observable universe (about 10^80). Shannon estimated about 10^120 chess games in 1950. Such trees can never be searched to the end. Programs therefore search only a few moves ahead (a depth limit) and score the positions they reach with an evaluation function: a quick estimate of how good a position is for MAX. It plays the same role as the straight-line distance in route planning: a heuristic that replaces information we cannot afford to compute. For noughts and crosses a simple evaluation is: lines crosses could still complete minus lines noughts could still complete. Looking one reply ahead from the empty board, a corner scores -1, an edge -2 and the centre +1 (after the centre and a corner reply: 5 - 4). In chess the classic starting point counts material: pawn 1, knight 3, bishop 3, rook 5, queen 9 (the values Shannon used), plus many other features. Alpha-beta pruning skips branches that cannot change the decision. Once one move is known to be worth at least v, any other move for which the opponent has a reply worth v or less can be abandoned at once. On the lesson's illustrative tree it gives the same answer as minimax (move A, worth 5) after looking at 6 of 9 positions."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Deep Blue and AlphaGo",
+   "text": "Deep Blue (IBM) beat world champion Garry Kasparov 3.5-2.5 in a 6-game match in May 1997. It ran alpha-beta search on a 30-processor computer with 480 special chess chips, averaging about 126 million positions per second in the match (up to about 330 million sustained). Its evaluation function, written and tuned by people with grandmasters' help, weighed about 8,000 features of a position. Speed plus hand-written knowledge. Go resisted this approach: more moves, longer games, and good positions are hard to describe in rules. AlphaGo (DeepMind) learned its judgement instead. A policy network, trained first on 30 million positions from strong human games (supervised learning) and then improved by playing against itself (reinforcement learning), suggests promising moves. A value network, trained on positions from self-play games, estimates who is winning: a learned evaluation function. Both guide Monte Carlo tree search, which explores mostly the promising branches. AlphaGo beat Fan Hui 5-0 in October 2015 and Lee Sedol 4-1 in March 2016; in its first match it evaluated thousands of times fewer positions than Deep Blue had. AlphaZero (2017-2018) learned chess, shogi and Go from self-play alone, with no human games. These programs play superbly but only their own game; they do not understand it the way people do, and a program that beats a champion can still lose (Lee Sedol won game 4)."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Alpha and beta: what the names mean",
+   "text": "Alpha is the best score MAX is already sure of along the current path; beta is the best (lowest) score MIN is already sure of. A branch is cut as soon as alpha meets or exceeds beta: one side already has a better option elsewhere, so the opponent would never let play reach this branch. Move order matters. On the lesson's tree, checking the moves in the order C, B, A instead of A, B, C finds the same value (5, move A) but skips only 2 position(s) instead of 3. With the best move always tried first, alpha-beta looks at roughly the square root of the positions plain minimax would, so in the same time it can search about twice as deep (Knuth and Moore, 1975). With 35 moves per turn, six moves deep is about 1,838,265,625 positions for plain minimax, but in the best case alpha-beta needs to look at only 85,749 (35^3 + 35^3 - 1, Knuth and Moore's count), roughly twice the square root (42,875)."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, The horizon effect",
+   "text": "A program that stops at a fixed depth cannot see what happens just beyond it. It may, for example, make pointless delaying moves that push an unavoidable loss past its horizon, so that the loss is invisible to its evaluation. Real programs extend the search in unsettled positions (captures and checks in chess, called quiescence search) before evaluating."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Monte Carlo tree search in plain words",
+   "text": "Instead of trying every move to a fixed depth, Monte Carlo tree search plays many quick imaginary games (playouts) from the current position and keeps statistics on how often each move led to a win. It spends more playouts on moves that have done well so far, while still occasionally trying others (the explore-exploit balance from M03-T05). AlphaGo's networks made this far stronger: the policy network chose which moves to try, and the value network judged positions without playing to the end."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Solved games and games of chance",
+   "text": "Besides noughts and crosses, Connect Four was solved in 1988 (the first player can force a win) and checkers (draughts) in 2007 (perfect play gives a draw; Schaeffer and colleagues). Chess and Go are not solved. Games with dice, like backgammon, add chance nodes to the tree whose value is the average over the dice rolls (expectiminimax); games with hidden cards, like poker, need different methods because players do not know the true state."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "1950: Claude Shannon describes how a computer could play chess with minimax and an evaluation function. 1959: Arthur Samuel's checkers program improves its own evaluation from experience. 1997: Deep Blue beats Kasparov. 2007: checkers is solved. 2016: AlphaGo beats Lee Sedol. 2017-2018: AlphaZero learns chess, shogi and Go by self-play alone. The same ingredients (search, evaluation, learning) now appear in planning, robotics and scheduling."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: minimax on the lesson's position",
+   "text": "Problem: Board X X O / O _ X / O _ _, crosses to move. Score each move, assuming noughts replies as well as possible. Solution: Crosses centre: noughts bottom middle, crosses bottom-right corner: crosses wins (+1); noughts bottom-right corner, crosses bottom middle: crosses wins (+1). Smallest (noughts chooses): +1. Crosses bottom middle: noughts centre: noughts wins (-1); noughts bottom-right corner, crosses centre: crosses wins (+1). Smallest (noughts chooses): -1. Crosses bottom-right corner: noughts centre: noughts wins (-1); noughts bottom middle, crosses centre: crosses wins (+1). Smallest (noughts chooses): -1. At the top crosses takes the largest: +1, the centre."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: choosing a first move with an evaluation function",
+   "text": "Problem: Evaluation = lines crosses could still complete - lines noughts could still complete; look one reply ahead. Solution: Corner first: noughts' best reply is the centre, leaving 4 lines for crosses and 5 for noughts: -1. Edge first: noughts' best reply is the centre, leaving 4 for crosses and 6 for noughts: -2. Centre first: noughts' best reply is a corner, leaving 5 for crosses and 4 for noughts: +1. Crosses takes the largest: the centre. (A different reply, an edge, would leave 6 - 4 = +2, better for crosses, so noughts avoids it.)"
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: alpha-beta on the lesson's illustrative tree",
+   "text": "Problem: Moves A (5, 8, 6), B (2, 9, 7), C (7, 3, 10); you take the largest, the opponent the smallest; check left to right. Solution: Move A: look at 5, 8, 6. The opponent picks 5, so you are sure of at least 5. Move B: the first reply is 2. The opponent can hold you to 2 or less, worse than 5. Skip 9 and 7. Move C: 7 (still possibly better than 5), then 3: now 3 or less, worse than 5. Skip 10. Best move A, worth 5; 3 of 9 positions never looked at. Plain minimax gives the same 5."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: a second tree",
+   "text": "Problem: Moves P (3, 8), Q (9, 6), R (2, 7). Find the minimax value and what alpha-beta skips (left to right). Solution: P: min(3, 8) = 3; you are sure of at least 3. Q: 9, then 6: min = 6, better than 3; now at least 6. R: the first reply is 2, worse than 6: skip 7. Best move Q, worth 6; 1 of 6 positions skipped."
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "computers win by trying every move"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a program that beats the champion can never lose"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a game program understands the game like a person, or is clever at everything. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is a game tree?",
+   "text": "A game tree shows every way a game can continue from a position. The current position sits at the top. Below it there is one branch for each move you could make, then one branch for each reply your opponent could make, and so on until the games end. In the lesson's noughts and crosses position, crosses had three moves: the centre, the bottom middle and the bottom-right corner. Noughts then had two replies to each, and crosses filled the last square, giving six finished games at the bottom of the tree."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How does minimax work, in plain words?",
+   "text": "Minimax gives every position a score, working from the bottom of the game tree upwards. Finished games keep their score: plus one if crosses won, minus one if noughts won, zero for a draw. Where it is your opponent's turn, you assume they pick the reply that is worst for you, the smallest score. Where it is your turn, you pick the largest. In the lesson, the bottom middle and the bottom-right corner were each worth minus one, and the centre plus one, so minimax chose the centre."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why does minimax assume the opponent plays perfectly?",
+   "text": "Because it is the safe way to plan. If you assume a good reply and the opponent makes a mistake instead, you can only do as well or better. In the lesson, playing the bottom middle could win if noughts blundered into the corner, but a good player would take the centre and win, so minimax scored that move minus one. Planning for blunders is hoping; minimax is guaranteeing the best result you can force."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why was the centre the winning move in the lesson's position?",
+   "text": "Noughts was threatening three in a row on the diagonal through the centre, so crosses had to take it. But the centre also gave crosses two lines of two at once: one down the middle column and one on the other diagonal. This is called a fork. Noughts can block only one line, so crosses completes the other and wins. That is why both of noughts' replies scored plus one, and the centre was worth plus one."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What does it mean that noughts and crosses is solved?",
+   "text": "A game is solved when we know the result if both players play perfectly. A computer can check all 255,168 possible games of noughts and crosses, and minimax gives the empty board a score of zero: perfect play from both sides always ends in a draw. That is why the game gets boring once you know the tricks. Chess and Go are not solved, because their game trees are far too big to search to the end."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Why can't a computer search chess to the end?",
+   "text": "Because the tree grows far too fast. A chess player usually has about 35 moves to choose from, and a game lasts about 80 moves. Thirty five choices, eighty times over, gives a number bigger than a one followed by 123 zeros. Go is even worse, with about 250 choices over about 150 turns. The number of atoms in the observable universe is estimated at only about a one followed by 80 zeros, so no computer will ever check every game."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is an evaluation function?",
+   "text": "An evaluation function is a quick estimate of how good a position is, without playing the game to the end. Programs look a few moves ahead, stop, and score the positions they reach with it. It is a heuristic, like the straight-line distance in the route-planning lesson. In noughts and crosses you could count the lines crosses could still complete minus the lines noughts could still complete: one reply ahead, the centre scores plus one, a corner minus one and an edge minus two. In chess, a classic start is counting pieces: pawn 1, knight or bishop 3, rook 5, queen 9."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How does alpha-beta pruning save work without changing the answer?",
+   "text": "It stops looking at moves that can no longer be chosen. In the lesson's made-up tree, your first move was worth 5. For the second move, the first reply you checked left you only 2, so your opponent could hold you to 2 or less, worse than 5, and the other replies did not matter. The same happened on the third move after a reply of 3. Three of nine positions were skipped, and the best move was still the first, worth 5, exactly as plain minimax says."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How did Deep Blue beat Garry Kasparov?",
+   "text": "Deep Blue used minimax with alpha-beta pruning, running on 480 special chess chips. During the May 1997 match it searched about 126 million positions every second on average. Its evaluation function was written by people: it weighed about 8,000 features of a position and was tuned with help from chess grandmasters. It won the six-game match by three and a half points to two and a half. In short: enormous speed plus expert knowledge written by hand."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How was AlphaGo different from Deep Blue?",
+   "text": "Go positions are very hard to judge with written rules, so AlphaGo learned its judgement with neural networks. Its policy network, which suggests promising moves, first copied strong human players from 30 million positions (supervised learning) and then improved by playing against itself (reinforcement learning). Its value network estimates who is winning, a learned evaluation function. Both guide Monte Carlo tree search, which explores mainly the promising moves. AlphaGo examined thousands of times fewer positions than Deep Blue: it searched less, but smarter. It beat Lee Sedol four games to one in 2016."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Does a program that beats the world champion understand the game, and can it ever lose?",
+   "text": "No to both. Lee Sedol won the fourth game against AlphaGo, and chess is still not solved, so even the strongest programs are estimating, not certain. And these programs are specialists: Deep Blue could do nothing but play chess. They do not understand the game the way a person does, explain their ideas, or transfer their skill to other tasks. They combine search with an evaluation, written by hand or learned from data, for one game."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In game playing, a state is: (a) the score at the end (b) the position on the board and whose turn it is (c) the list of moves made",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What does 'adversarial search' mean?",
+   "answer": "Searching ahead when an opponent also moves and wants the opposite outcome (adversary = opponent).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Instead of a goal test and a path cost, what does a game use?",
+   "answer": "An end test (is the game over?) and a score for each finished game (e.g. +1 win, 0 draw, -1 loss from one player's view).",
+   "steps": [
+    "end test (1); score (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A noughts and crosses position has 3 empty squares and no one can win early. How many finished games are in its game tree?",
+   "answer": "3 x 2 x 1 = 6",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the lesson's position (X X O / O _ X / O _ _, crosses to move) the tree has 6 finished games, not more. Explain how many moves, replies and final moves there are and why two games end early.",
+   "answer": "3 moves, 6 replies, 4 final moves; if crosses does not take the centre, noughts can take it and complete the diagonal, ending the game before the last square.",
+   "steps": [
+    "counts (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is a game tree different from the search tree of a route-finding problem?",
+   "answer": "Levels alternate between two players with opposite aims; you cannot choose the opponent's branch, so you must plan for every reply, not pick one path.",
+   "steps": [
+    "alternating players (2); must consider all replies (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, describe a two-player game you know (not noughts and crosses) as a search problem: states, moves, end test, scores. Estimate roughly how big its game tree is and say whether it could be searched to the end.",
+   "answer": "Model: clear state (board + turn) and moves; end test; scores from one player's view; rough branching x length estimate; sensible conclusion (small games yes, chess-like no).",
+   "steps": [
+    "Formulation (3); size estimate (2); conclusion (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In minimax, at the opponent's turn you assume they choose: (a) a random move (b) the move with the smallest score for you (c) the move with the largest score for you",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "It is your turn. Your three moves lead to positions worth -1, 0 and +1. What is your position worth?",
+   "answer": "+1 (you take the largest).",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Opponent's turn: their replies leave you +1, 0 or -1. What is the position worth to you, and why?",
+   "answer": "-1: minimax assumes they pick the reply worst for you.",
+   "steps": [
+    "value (1); reason (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "In the lesson's position, why is the bottom middle worth -1 even though crosses could win if noughts blundered into the corner?",
+   "answer": "Minimax assumes noughts plays well: noughts takes the centre and wins, so the move's value is the smallest reply, -1.",
+   "steps": [
+    "best reply (1); smallest rule (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Moves P (3, 8), Q (9, 6), R (2, 7): the numbers are your scores after each opponent reply. Find each move's value and the best move.",
+   "answer": "P 3, Q 6, R 2; best Q, worth 6.",
+   "steps": [
+    "three mins (3); best (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What does it mean that noughts and crosses is 'solved'? What does minimax say about it?",
+   "answer": "The result with perfect play is known: minimax gives the empty board 0, so perfect play from both sides is always a draw.",
+   "steps": [
+    "meaning (2); draw (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain step by step how minimax chose the centre in the lesson's position, including the fork, and why minimax is a safe rather than a hopeful plan.",
+   "answer": "Model: three moves; replies and leaves; MIN takes smallest at each move (-1, -1, +1); MAX takes largest; centre blocks the diagonal and makes two lines of two; plans for best reply; mistakes only help.",
+   "steps": [
+    "Values and steps (4); fork (1); safe-plan reasoning (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "An evaluation function: (a) plays every game to the end (b) quickly estimates how good a position is (c) lists the legal moves",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Using the classic chess values (pawn 1, knight 3, bishop 3, rook 5, queen 9), what is a queen, a rook and two pawns worth?",
+   "answer": "16",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "White has a queen, a rook and two pawns; Black has a rook, a bishop, a knight and three pawns. Material score for White (White minus Black)?",
+   "answer": "16 - 14 = 2",
+   "steps": [
+    "totals (1); difference (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Noughts and crosses: crosses in the centre, noughts on an edge (top middle). Evaluation = lines crosses could still complete - lines noughts could still complete?",
+   "answer": "6 - 4 = +2",
+   "steps": [
+    "counts (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Use rough numbers to explain why chess cannot be searched to the end: about 35 choices per move, about 80 moves per game.",
+   "answer": "35^80 is more than 10^123, far more than any computer could ever examine (more than the estimated 10^80 atoms in the observable universe).",
+   "steps": [
+    "calculation idea (2); conclusion (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Alpha-beta, left to right: moves P (3, 8), Q (9, 6), R (2, 7). Which positions are skipped, and why?",
+   "answer": "Only R's second reply (7): after Q you are sure of 6; R's first reply 2 is worse, so R cannot be chosen. 1 skipped.",
+   "steps": [
+    "which (2); reason (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how a depth limit, an evaluation function and alpha-beta pruning work together in a chess program, and one weakness of stopping at a fixed depth.",
+   "answer": "Model: search a few moves with minimax; score frontier positions with a heuristic evaluation (material etc.); prune branches that cannot change the choice (same answer, about twice as deep with good ordering); weakness: horizon effect / evaluation errors.",
+   "steps": [
+    "Three parts (5); weakness (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Deep Blue's evaluation function was: (a) learned by a neural network from self-play (b) written and tuned by people (c) not used at all",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name AlphaGo's two networks and say what each one does.",
+   "answer": "Policy network: suggests promising moves. Value network: estimates who is winning (a learned evaluation function).",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Which kinds of learning did AlphaGo's policy network use, and in what order?",
+   "answer": "Supervised learning first (copying strong human players, 30 million positions), then reinforcement learning by playing against itself.",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Deep Blue averaged about 126 million positions per second. Roughly how many positions could it examine in 3 minutes of thinking?",
+   "answer": "126 million x 180 s = about 22,680,000,000 (about 23 billion).",
+   "steps": [
+    "method (2); answer (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why did the Deep Blue approach not work well for Go?",
+   "answer": "Go has many more moves per turn and longer games (tree far bigger), and good positions are very hard to describe with hand-written rules, so a hand-made evaluation function was weak.",
+   "steps": [
+    "size (2); evaluation difficulty (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two reasons why 'a program that beat the champion' does not mean it understands the game like a person or can never lose.",
+   "answer": "Lee Sedol won game 4 against AlphaGo; chess and Go are not solved; Deep Blue could only play chess; programs estimate and can be wrong.",
+   "steps": [
+    "two reasons, 2 each"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare how Deep Blue and AlphaGo chose moves, using the words search, evaluation function, supervised learning and reinforcement learning.",
+   "answer": "Model: both search ahead; Deep Blue: huge fast alpha-beta search, hand-written evaluation (~8,000 features); AlphaGo: policy and value networks learned from human games (supervised) and self-play (reinforcement) guide Monte Carlo tree search, far fewer positions; search + learning.",
+   "steps": [
+    "Deep Blue (3); AlphaGo (3); terms used correctly (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a game tree?",
+   "a": "A game tree shows every way a game can continue from a position. The current position sits at the top. Below it there is one branch for each move you could make, then one branch for each reply your opponent could make, and so on until the games end. In the lesson's noughts and crosses position, crosses had three moves: the centre, the bottom middle and the bottom-right corner. Noughts then had two replies to each, and crosses filled the last square, giving six finished games at the bottom of the tree."
+  },
+  {
+   "q": "How does minimax work, in plain words?",
+   "a": "Minimax gives every position a score, working from the bottom of the game tree upwards. Finished games keep their score: plus one if crosses won, minus one if noughts won, zero for a draw. Where it is your opponent's turn, you assume they pick the reply that is worst for you, the smallest score. Where it is your turn, you pick the largest. In the lesson, the bottom middle and the bottom-right corner were each worth minus one, and the centre plus one, so minimax chose the centre."
+  },
+  {
+   "q": "Why does minimax assume the opponent plays perfectly?",
+   "a": "Because it is the safe way to plan. If you assume a good reply and the opponent makes a mistake instead, you can only do as well or better. In the lesson, playing the bottom middle could win if noughts blundered into the corner, but a good player would take the centre and win, so minimax scored that move minus one. Planning for blunders is hoping; minimax is guaranteeing the best result you can force."
+  },
+  {
+   "q": "Why was the centre the winning move in the lesson's position?",
+   "a": "Noughts was threatening three in a row on the diagonal through the centre, so crosses had to take it. But the centre also gave crosses two lines of two at once: one down the middle column and one on the other diagonal. This is called a fork. Noughts can block only one line, so crosses completes the other and wins. That is why both of noughts' replies scored plus one, and the centre was worth plus one."
+  },
+  {
+   "q": "What does it mean that noughts and crosses is solved?",
+   "a": "A game is solved when we know the result if both players play perfectly. A computer can check all 255,168 possible games of noughts and crosses, and minimax gives the empty board a score of zero: perfect play from both sides always ends in a draw. That is why the game gets boring once you know the tricks. Chess and Go are not solved, because their game trees are far too big to search to the end."
+  },
+  {
+   "q": "Why can't a computer search chess to the end?",
+   "a": "Because the tree grows far too fast. A chess player usually has about 35 moves to choose from, and a game lasts about 80 moves. Thirty five choices, eighty times over, gives a number bigger than a one followed by 123 zeros. Go is even worse, with about 250 choices over about 150 turns. The number of atoms in the observable universe is estimated at only about a one followed by 80 zeros, so no computer will ever check every game."
+  },
+  {
+   "q": "What is an evaluation function?",
+   "a": "An evaluation function is a quick estimate of how good a position is, without playing the game to the end. Programs look a few moves ahead, stop, and score the positions they reach with it. It is a heuristic, like the straight-line distance in the route-planning lesson. In noughts and crosses you could count the lines crosses could still complete minus the lines noughts could still complete: one reply ahead, the centre scores plus one, a corner minus one and an edge minus two. In chess, a classic start is counting pieces: pawn 1, knight or bishop 3, rook 5, queen 9."
+  },
+  {
+   "q": "How does alpha-beta pruning save work without changing the answer?",
+   "a": "It stops looking at moves that can no longer be chosen. In the lesson's made-up tree, your first move was worth 5. For the second move, the first reply you checked left you only 2, so your opponent could hold you to 2 or less, worse than 5, and the other replies did not matter. The same happened on the third move after a reply of 3. Three of nine positions were skipped, and the best move was still the first, worth 5, exactly as plain minimax says."
+  },
+  {
+   "q": "How did Deep Blue beat Garry Kasparov?",
+   "a": "Deep Blue used minimax with alpha-beta pruning, running on 480 special chess chips. During the May 1997 match it searched about 126 million positions every second on average. Its evaluation function was written by people: it weighed about 8,000 features of a position and was tuned with help from chess grandmasters. It won the six-game match by three and a half points to two and a half. In short: enormous speed plus expert knowledge written by hand."
+  },
+  {
+   "q": "How was AlphaGo different from Deep Blue?",
+   "a": "Go positions are very hard to judge with written rules, so AlphaGo learned its judgement with neural networks. Its policy network, which suggests promising moves, first copied strong human players from 30 million positions (supervised learning) and then improved by playing against itself (reinforcement learning). Its value network estimates who is winning, a learned evaluation function. Both guide Monte Carlo tree search, which explores mainly the promising moves. AlphaGo examined thousands of times fewer positions than Deep Blue: it searched less, but smarter. It beat Lee Sedol four games to one in 2016."
+  },
+  {
+   "q": "Does a program that beats the world champion understand the game, and can it ever lose?",
+   "a": "No to both. Lee Sedol won the fourth game against AlphaGo, and chess is still not solved, so even the strongest programs are estimating, not certain. And these programs are specialists: Deep Blue could do nothing but play chess. They do not understand the game the way a person does, explain their ideas, or transfer their skill to other tasks. They combine search with an evaluation, written by hand or learned from data, for one game."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on How Computers Play Games: From Noughts and Crosses to Go! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}

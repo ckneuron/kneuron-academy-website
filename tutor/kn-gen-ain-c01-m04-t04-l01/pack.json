@@ -1,0 +1,1316 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T06:28:35",
+ "code": "KN-GEN-AIN-C01-M04-T04-L01",
+ "title": "Rules, Logic and Expert Systems",
+ "video_title": "Rules, Logic and Expert Systems: How Rule-Based AI Works | AI for Beginners, Module 4",
+ "summary": "In the 1970s a computer adviser built from about 500 if-then rules recommended antibiotics as acceptably as specialists in a blind test, without learning from any data. How? Learn to write knowledge as facts and if-then rules, join conditions with AND, OR and NOT, and run an inference engine by hand: forward chaining from facts to a conclusion, and backward chaining from a question, asking only what it needs. Meet the expert systems of the 1960s to 1980s, see why they were brittle and hard to maintain, how rules learned to say how sure they are, and how today's systems combine hand-written rules with machine learning.",
+ "course": "AI Foundations for Everyone",
+ "module": "Problem Solving, Search and Reasoning",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages from Module 2)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Write knowledge as facts and if-then rules (condition, conclusion) and explain what a knowledge base and an inference engine do."
+  },
+  {
+   "id": "O2",
+   "text": "Use AND, OR and NOT correctly, avoid running a rule backwards, and chain rules forwards (from facts) and backwards (from a goal, asking only what is needed) by hand."
+  },
+  {
+   "id": "O3",
+   "text": "Describe what expert systems were, with real examples (DENDRAL, MYCIN, XCON), and explain why they were brittle and hard to build and maintain."
+  },
+  {
+   "id": "O4",
+   "text": "Explain how rules can express uncertainty (confidence, certainty factors, probability) and compare hand-written (symbolic) AI with learned AI and hybrid systems."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M04-T03-L01 (Deep Blue's hand-written evaluation vs AlphaGo's learned one), M04-T01-L01 (states and search), M02-T04-L01 (probability as a fraction of cases, Bayes' rule) and Module 1 (what AI is). Arithmetic: fractions and percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M04-T05-L01 \"Module 4 Review: How AI Plans and Reasons\". Blueprint note (objectives CO6, CO1): if-then rules, simple logic, expert systems history; brittleness; reasoning under uncertainty (callback M02-T04); symbolic vs learned AI and hybrids. Running example (ILLUSTRATIVE, after the classic 'animal identification' teaching example): a 7-rule animal guesser. R1 IF has fur THEN mammal; R2 IF has feathers THEN bird; R3 IF bird AND NOT flies AND swims THEN penguin; R4 IF mammal AND eats meat THEN carnivore; R5 IF carnivore AND has stripes THEN tiger; R6 IF carnivore AND has spots THEN leopard; R7 IF mammal AND has hooves AND has stripes THEN zebra. Forward chaining from {has fur, eats meat, has stripes}: R1 mammal, R4 carnivore, R5 tiger (3 rules fire, 3 new facts, 3 rounds). Backward chaining, goal penguin: R3 needs bird (R2 -> ask feathers), not flies (ask), swims (ask): 3 questions -> penguin.",
+ "misconceptions": [
+  "rule-based AI is not real AI / is dead",
+  "logical means correct",
+  "learned AI is just rules someone wrote. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. The animal guesser (after the classic 'animal identification' teaching example) and the payment-check scores are ILLUSTRATIVE (invented for teaching); every rule-engine result is computed in scenes.py. No institution or company names appear in narration or on screen (system names MYCIN, DENDRAL, XCON are shown, as Deep Blue / AlphaGo were in M04-T03).\n1. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Ch. 7 \"Logical Agents\" (7.5.4 forward and backward chaining), ch. 8 \"First-Order Logic\", ch. 9 \"Inference in First-Order Logic\" (9.3 forward chaining, 9.4 backward chaining), ch. 10 \"Knowledge Representation\", ch. 12 \"Quantifying Uncertainty\", ch. 13 \"Probabilistic Reasoning\". Chapter and section numbers checked 2 Dec 2026 against https://aima.cs.berkeley.edu/contents.html (course benchmark of KN-GEN-AIN-C01).\n2. Buchanan, B. G. & Shortliffe, E. H. (eds.) (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project*. Addison-Wesley. Author-hosted chapters: https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Contents.pdf . Ch. 31 (meningitis evaluation, reprinting Yu et al. 1979) checked 2 Dec 2026 (https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-31.pdf): 10 meningitis cases; 8 infectious-disease specialists from outside the university rated blind; prescribers compared: 5 faculty members, a fellow, a resident, a student and the actual therapy; MYCIN acceptable in 65% of ratings; faculty 42.5% to 62.5% (mean 55.5%); MYCIN rated higher than any human prescriber; small study.\n3. Yu, V. L., Fagan, L. M., Wraith, S. M. et al. (1979). Antimicrobial selection by a computer: a blinded evaluation by infectious diseases experts. *JAMA*, 242(12), 1279-1282 (21 September 1979). Verified 2 Dec 2026: volume and pages from the ch. 31 source footnote (\"Journal of the American Medical Association 242:1279-1282 (1979)\"); issue 12 and date from the bibliography at https://neonatology.net/biblio/bib106.html . Quotes confirmed in ch. 31: \"Sixty-five percent of MYCIN's prescriptions were rated as acceptable\"; \"five faculty specialists was 55.5% (range, 42.5% to 62.5%)\".\n4. MYCIN rule count and certainty factors, checked 2 Dec 2026 in Buchanan & Shortliffe (1984) (reference 2), replacing the Wikipedia figure: ch. 4 \"The Structure of the MYCIN System\" (from Int. J. Man-Machine Studies 1978): \"The number of rules in the MYCIN system grew to about 500\" (https://people.dbmi.columbia.edu/shortliffe/Buchanan-Shortliffe-1984/Chapter-04.pdf); ch. 5 (Shortliffe 1976) 200 rules in 1975, editor's footnote \"increased to almost 500 by 1978\"; ch. 36 \"MYCIN's knowledge base of 450 rules\". **CORRECTED** in the lesson from \"about 600\" (Wikipedia \"Mycin\", not supported by the book) to \"about 500\". Ch. 11 Shortliffe & Buchanan \"A Model of Inexact Reasoning in Medicine\" (h",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.675
+  },
+  {
+   "name": "hook",
+   "title": "An adviser made of rules",
+   "start": 9.675,
+   "end": 47.024
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 47.024,
+   "end": 68.343
+  },
+  {
+   "name": "rules",
+   "title": "Facts and rules",
+   "start": 68.343,
+   "end": 124.263
+  },
+  {
+   "name": "logic",
+   "title": "AND, OR, NOT",
+   "start": 124.263,
+   "end": 186.692
+  },
+  {
+   "name": "forward",
+   "title": "Forward chaining",
+   "start": 186.692,
+   "end": 240.306
+  },
+  {
+   "name": "backward",
+   "title": "Backward chaining",
+   "start": 240.306,
+   "end": 294.59
+  },
+  {
+   "name": "experts",
+   "title": "Expert systems",
+   "start": 294.59,
+   "end": 346.267
+  },
+  {
+   "name": "brittle",
+   "title": "Brittleness",
+   "start": 346.267,
+   "end": 413.474
+  },
+  {
+   "name": "uncertainty",
+   "title": "Uncertain rules",
+   "start": 413.474,
+   "end": 464.294
+  },
+  {
+   "name": "compare",
+   "title": "Rules or learning?",
+   "start": 464.294,
+   "end": 517.011
+  },
+  {
+   "name": "hybrids",
+   "title": "Hybrids",
+   "start": 517.011,
+   "end": 564.71
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 564.71,
+   "end": 602.516
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 602.516,
+   "end": 709.925
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 709.925,
+   "end": 749.96
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 749.96,
+   "end": 775.326
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.97,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we look at the oldest kind of AI: machines that follow rules written by people."
+  },
+  {
+   "t0": 10.03,
+   "t1": 16.83,
+   "scene": "hook",
+   "text": "In the nineteen seventies, researchers built a computer adviser to help doctors choose antibiotics for serious infections."
+  },
+  {
+   "t0": 17.33,
+   "t1": 23.06,
+   "scene": "hook",
+   "text": "It never learned from data. It followed about five hundred rules, written down with the help of medical experts."
+  },
+  {
+   "t0": 23.56,
+   "t1": 36.94,
+   "scene": "hook",
+   "text": "In a blind test in nineteen seventy nine, outside specialists judged its advice acceptable sixty five percent of the time. The university's own specialists scored between forty two and a half and sixty two and a half percent."
+  },
+  {
+   "t0": 37.44,
+   "t1": 45.12,
+   "scene": "hook",
+   "text": "So how can a pile of if-then rules give expert advice? And if it worked so well, why aren't your doctor's decisions made this way today?"
+  },
+  {
+   "t0": 47.37,
+   "t1": 49.78,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 50.28,
+   "t1": 52.87,
+   "scene": "objectives",
+   "text": "write knowledge as facts and if-then rules;"
+  },
+  {
+   "t0": 53.37,
+   "t1": 57.77,
+   "scene": "objectives",
+   "text": "use simple logic, and chain rules forwards and backwards by hand;"
+  },
+  {
+   "t0": 58.27,
+   "t1": 61.7,
+   "scene": "objectives",
+   "text": "explain what expert systems were, and why they were brittle;"
+  },
+  {
+   "t0": 62.2,
+   "t1": 67.24,
+   "scene": "objectives",
+   "text": "and compare hand-written rules with learned AI, and with systems that use both."
+  },
+  {
+   "t0": 68.69,
+   "t1": 80.99,
+   "scene": "rules",
+   "text": "In the last lesson, Deep Blue judged chess positions with rules written by people. AlphaGo learned its judgement from data. Today we look closely at the first idea: putting human knowledge into a machine, by hand."
+  },
+  {
+   "t0": 81.49,
+   "t1": 89.02,
+   "scene": "rules",
+   "text": "We need two things. Facts are things we know are true right now. This animal has fur. This animal eats meat."
+  },
+  {
+   "t0": 89.52,
+   "t1": 99.42,
+   "scene": "rules",
+   "text": "Rules tell us what follows from facts. They always have the same shape: if something is true, then something else is true. If an animal has fur, then it's a mammal."
+  },
+  {
+   "t0": 99.92,
+   "t1": 104.27,
+   "scene": "rules",
+   "text": "The if part is called the condition. The then part is the conclusion."
+  },
+  {
+   "t0": 104.77,
+   "t1": 111.42,
+   "scene": "rules",
+   "text": "Here's a small animal guesser with seven rules. It's a classic teaching example, much simpler than any real system."
+  },
+  {
+   "t0": 111.92,
+   "t1": 123.16,
+   "scene": "rules",
+   "text": "The rules and facts together are called the knowledge base. The part of the program that uses them to reach new conclusions is called the inference engine. Inference just means working something out."
+  },
+  {
+   "t0": 124.61,
+   "t1": 131.25,
+   "scene": "logic",
+   "text": "Many rules need more than one condition. So we join conditions with three little words: and, or, not."
+  },
+  {
+   "t0": 131.75,
+   "t1": 140.41,
+   "scene": "logic",
+   "text": "And means every condition must be true. Or means at least one must be true. Not flips true into false, and false into true."
+  },
+  {
+   "t0": 140.91,
+   "t1": 146.0,
+   "scene": "logic",
+   "text": "Look at the penguin rule. If it's a bird, and it does not fly, and it swims, then it's a penguin."
+  },
+  {
+   "t0": 146.5,
+   "t1": 155.53,
+   "scene": "logic",
+   "text": "Try it on a duck. It's a bird, and it swims. But it flies, so 'does not fly' is false. One false condition, and the whole rule fails."
+  },
+  {
+   "t0": 156.03,
+   "t1": 164.77,
+   "scene": "logic",
+   "text": "An ostrich? It's a bird, and it doesn't fly. But it doesn't swim. The rule fails again. Only the penguin passes all three tests."
+  },
+  {
+   "t0": 165.27,
+   "t1": 172.06,
+   "scene": "logic",
+   "text": "Here's a trap. Take the rule: if it's a bird, then it lays eggs. A tortoise lays eggs. Is a tortoise a bird?"
+  },
+  {
+   "t0": 173.76,
+   "t1": 185.59,
+   "scene": "logic",
+   "text": "No! The rule only works one way: from the condition to the conclusion. Laying eggs doesn't prove you're a bird. A computer following logic gets this right every time. People often don't."
+  },
+  {
+   "t0": 187.04,
+   "t1": 193.85,
+   "scene": "forward",
+   "text": "Now let's watch the inference engine work. The first method is called forward chaining: start from the facts, and see what follows."
+  },
+  {
+   "t0": 194.35,
+   "t1": 199.24,
+   "scene": "forward",
+   "text": "Our mystery animal has fur, eats meat, and has stripes. Three facts."
+  },
+  {
+   "t0": 199.74,
+   "t1": 206.92,
+   "scene": "forward",
+   "text": "The engine checks every rule. Rule one matches: it has fur, so it's a mammal. That's a new fact, added to the list."
+  },
+  {
+   "t0": 207.42,
+   "t1": 214.54,
+   "scene": "forward",
+   "text": "With that new fact, rule four now matches. A mammal that eats meat is a carnivore. Another new fact."
+  },
+  {
+   "t0": 215.04,
+   "t1": 219.12,
+   "scene": "forward",
+   "text": "And now rule five matches. A carnivore with stripes is a tiger."
+  },
+  {
+   "t0": 219.62,
+   "t1": 228.7,
+   "scene": "forward",
+   "text": "No more rules can fire, so the engine stops. Three rules fired, in a chain, each one using what the last one found. The answer: a tiger."
+  },
+  {
+   "t0": 229.2,
+   "t1": 239.21,
+   "scene": "forward",
+   "text": "And notice what the engine can do next. Ask it why, and it can show you the exact chain of rules it used. That's a big strength of rules: every answer can be explained."
+  },
+  {
+   "t0": 240.66,
+   "t1": 246.86,
+   "scene": "backward",
+   "text": "The second method works the other way round. It's called backward chaining: start from a question, and look for the facts you'd need."
+  },
+  {
+   "t0": 247.36,
+   "t1": 256.43,
+   "scene": "backward",
+   "text": "The question is: is it a penguin? The engine finds the rule that concludes penguin. That rule needs three things: a bird, does not fly, and swims."
+  },
+  {
+   "t0": 256.93,
+   "t1": 267.65,
+   "scene": "backward",
+   "text": "Is it a bird? No fact says so yet. But rule two concludes bird, if the animal has feathers. And nothing in the knowledge base can tell us that. So the engine asks you."
+  },
+  {
+   "t0": 268.15,
+   "t1": 276.07,
+   "scene": "backward",
+   "text": "Does it have feathers? Yes. Does it fly? No. Does it swim? Yes. All three conditions hold. It's a penguin."
+  },
+  {
+   "t0": 276.57,
+   "t1": 283.94,
+   "scene": "backward",
+   "text": "Three questions, and every one was relevant. The engine never asked about fur or stripes, because they couldn't help with this question."
+  },
+  {
+   "t0": 284.44,
+   "t1": 293.49,
+   "scene": "backward",
+   "text": "That's exactly how the antibiotics adviser from the start of the lesson held a conversation. It worked backwards from its goals, and asked only the questions it needed."
+  },
+  {
+   "t0": 294.94,
+   "t1": 302.55,
+   "scene": "experts",
+   "text": "Programs like this are called expert systems: a knowledge base of rules, collected from human experts, plus an inference engine."
+  },
+  {
+   "t0": 303.05,
+   "t1": 309.94,
+   "scene": "experts",
+   "text": "One of the first, from nineteen sixty five, helped chemists work out the structure of molecules from laboratory measurements."
+  },
+  {
+   "t0": 310.44,
+   "t1": 318.42,
+   "scene": "experts",
+   "text": "The antibiotics adviser came in the nineteen seventies. It also attached a number to each conclusion, to say how sure it was. More on that in a moment."
+  },
+  {
+   "t0": 318.92,
+   "t1": 329.32,
+   "scene": "experts",
+   "text": "And in nineteen eighty, a computer company began using a rule-based system to check customers' orders. It worked out which parts each computer needed and how they fitted together."
+  },
+  {
+   "t0": 329.82,
+   "t1": 337.26,
+   "scene": "experts",
+   "text": "By nineteen eighty nine, that system had grown to more than ten thousand rules, and it was saving the company tens of millions of dollars a year."
+  },
+  {
+   "t0": 337.76,
+   "t1": 345.17,
+   "scene": "experts",
+   "text": "In the nineteen eighties, expert systems were the most famous kind of AI. Many companies built them. So what went wrong?"
+  },
+  {
+   "t0": 346.62,
+   "t1": 354.81,
+   "scene": "brittle",
+   "text": "The big problem has a name: brittleness. A brittle system works well inside its rules, and breaks suddenly outside them, like glass."
+  },
+  {
+   "t0": 355.31,
+   "t1": 368.02,
+   "scene": "brittle",
+   "text": "Describe a goldfish to our animal guesser. It has no rule about fish, so it concludes nothing at all. It doesn't say, I don't know. It just has nothing to say. It can't tell that the question is outside its knowledge."
+  },
+  {
+   "t0": 368.52,
+   "t1": 380.74,
+   "scene": "brittle",
+   "text": "Now add a rule that sounds sensible: if it's a bird, then it can fly. Ask about a penguin, and the system will tell you, quite confidently, that penguins fly. Every step is logical. The rule is wrong."
+  },
+  {
+   "t0": 381.24,
+   "t1": 389.18,
+   "scene": "brittle",
+   "text": "Even wording matters. Type striped instead of has stripes, and no rule matches. A person would understand. The rules don't."
+  },
+  {
+   "t0": 389.68,
+   "t1": 400.46,
+   "scene": "brittle",
+   "text": "And real knowledge bases were huge. With ten thousand rules, every new rule might clash with an old one. Keeping them all correct was a full-time job for a team of people."
+  },
+  {
+   "t0": 400.96,
+   "t1": 412.37,
+   "scene": "brittle",
+   "text": "Worst of all, experts often can't explain how they know what they know. Turning their skill into rules was slow and expensive. People called this the knowledge acquisition bottleneck."
+  },
+  {
+   "t0": 413.82,
+   "t1": 420.77,
+   "scene": "uncertainty",
+   "text": "There's another problem. A rule says then, as if the conclusion is certain. But the real world is rarely that tidy."
+  },
+  {
+   "t0": 421.27,
+   "t1": 428.09,
+   "scene": "uncertainty",
+   "text": "Remember the spam emails from module two? Sixteen emails contained the word winner, and twelve of them were spam."
+  },
+  {
+   "t0": 428.59,
+   "t1": 436.38,
+   "scene": "uncertainty",
+   "text": "So the rule, if an email contains winner, then it's spam, is right only twelve times out of sixteen. That's seventy five percent."
+  },
+  {
+   "t0": 436.88,
+   "t1": 443.47,
+   "scene": "uncertainty",
+   "text": "A better rule says how sure it is. If an email contains winner, then it's probably spam: seventy five percent."
+  },
+  {
+   "t0": 443.97,
+   "t1": 454.19,
+   "scene": "uncertainty",
+   "text": "The antibiotics adviser did something like this. Each rule carried a certainty factor, a number from minus one, for definitely false, to plus one, for definitely true."
+  },
+  {
+   "t0": 454.69,
+   "t1": 463.19,
+   "scene": "uncertainty",
+   "text": "Later systems switched to proper probability, the kind you met with Bayes' rule in module two. It gives a careful way to combine many uncertain clues."
+  },
+  {
+   "t0": 464.64,
+   "t1": 469.44,
+   "scene": "compare",
+   "text": "So, rules written by people, or patterns learned from data? Let's compare them."
+  },
+  {
+   "t0": 469.94,
+   "t1": 477.02,
+   "scene": "compare",
+   "text": "Hand-written rules need no training data. They can explain every answer. And they follow the rules exactly, every time."
+  },
+  {
+   "t0": 477.52,
+   "t1": 488.35,
+   "scene": "compare",
+   "text": "But someone has to write them all. They're brittle outside what they cover. And they're poor at messy, everyday things, like recognising a face or understanding speech."
+  },
+  {
+   "t0": 488.85,
+   "t1": 499.95,
+   "scene": "compare",
+   "text": "Learned AI is the opposite. It handles messy data well, and it improves with more examples. But it needs lots of data, it can be hard to explain, and it can fail in strange ways."
+  },
+  {
+   "t0": 500.45,
+   "t1": 507.49,
+   "scene": "compare",
+   "text": "This is the same choice we saw in the last lesson. Deep Blue's judgement was written by people. AlphaGo's was learned."
+  },
+  {
+   "t0": 507.99,
+   "t1": 515.91,
+   "scene": "compare",
+   "text": "AI researchers call the rule-based approach symbolic AI, because it works with symbols, like words and facts, that people can read."
+  },
+  {
+   "t0": 517.36,
+   "t1": 520.26,
+   "scene": "hybrids",
+   "text": "And today, many real systems use both."
+  },
+  {
+   "t0": 520.76,
+   "t1": 533.33,
+   "scene": "hybrids",
+   "text": "Think of a bank checking card payments. A learned model gives each payment a risk score. Then written rules decide what happens: above a certain score, the payment is held and the customer is asked to confirm."
+  },
+  {
+   "t0": 533.83,
+   "t1": 542.54,
+   "scene": "hybrids",
+   "text": "The learned part spots patterns no one could write down. The rules part is clear, fixed and easy to check. That matters when a decision has to be explained."
+  },
+  {
+   "t0": 543.04,
+   "t1": 554.71,
+   "scene": "hybrids",
+   "text": "AlphaGo was a hybrid too: learned networks, guiding a search written by people. And chatbots often follow written rules about what they must not do, or hand a sum to an ordinary calculator."
+  },
+  {
+   "t0": 555.21,
+   "t1": 563.61,
+   "scene": "hybrids",
+   "text": "Rules are still all around you: in tax software, in eligibility checks, in game characters, and in every spreadsheet formula that starts with if."
+  },
+  {
+   "t0": 565.06,
+   "t1": 566.45,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 566.95,
+   "t1": 576.87,
+   "scene": "myths",
+   "text": "Myth one: rule-based systems aren't real AI, and nobody uses them any more. They were the main kind of AI for decades, and rules still run inside many systems today."
+  },
+  {
+   "t0": 577.37,
+   "t1": 589.52,
+   "scene": "myths",
+   "text": "Myth two: if a system follows logic, its answers must be right. Logic only carries forward what you give it. A wrong rule, like birds can fly, gives wrong answers, very confidently."
+  },
+  {
+   "t0": 590.02,
+   "t1": 601.42,
+   "scene": "myths",
+   "text": "Myth three: learned AI is just a big list of rules that someone wrote. It isn't. It learns patterns from examples, and nobody wrote those patterns down. That's why they're hard to explain."
+  },
+  {
+   "t0": 602.87,
+   "t1": 605.14,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 605.64,
+   "t1": 614.35,
+   "scene": "practice",
+   "text": "Question one. The rule says: if an animal has feathers, then it's a bird. A robin has feathers. What can the system conclude?"
+  },
+  {
+   "t0": 619.85,
+   "t1": 626.05,
+   "scene": "practice",
+   "text": "A robin is a bird. A fact matched the condition, so the rule fired and added its conclusion."
+  },
+  {
+   "t0": 626.55,
+   "t1": 634.17,
+   "scene": "practice",
+   "text": "Question two. A duck is a bird, it flies, and it swims. Does the penguin rule fire: bird, and does not fly, and swims?"
+  },
+  {
+   "t0": 640.67,
+   "t1": 647.67,
+   "scene": "practice",
+   "text": "No. The duck flies, so 'does not fly' is false. With and, one false condition is enough to stop the rule."
+  },
+  {
+   "t0": 648.17,
+   "t1": 656.69,
+   "scene": "practice",
+   "text": "Question three. A system starts from the question, is it a tiger, and asks only the questions it needs. Is that forward or backward chaining?"
+  },
+  {
+   "t0": 663.19,
+   "t1": 667.87,
+   "scene": "practice",
+   "text": "Backward chaining. It starts from the goal and works back to the facts it needs."
+  },
+  {
+   "t0": 668.37,
+   "t1": 678.26,
+   "scene": "practice",
+   "text": "Question four. Twenty emails contained the word prize, and fourteen of them were spam. How sure should the rule, if prize then spam, say it is?"
+  },
+  {
+   "t0": 684.76,
+   "t1": 687.78,
+   "scene": "practice",
+   "text": "Fourteen out of twenty, which is seventy percent."
+  },
+  {
+   "t0": 688.28,
+   "t1": 692.58,
+   "scene": "practice",
+   "text": "Question five. Give one strength of hand-written rules, and one weakness."
+  },
+  {
+   "t0": 699.08,
+   "t1": 708.83,
+   "scene": "practice",
+   "text": "Strengths: they can explain every answer, and they need no training data. Weaknesses: they're brittle outside their rules, and slow to write and keep up to date."
+  },
+  {
+   "t0": 710.27,
+   "t1": 711.02,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 711.52,
+   "t1": 718.13,
+   "scene": "summary",
+   "text": "A knowledge base holds facts and if-then rules. An inference engine uses them to reach new conclusions."
+  },
+  {
+   "t0": 718.63,
+   "t1": 724.73,
+   "scene": "summary",
+   "text": "And, or and not join conditions. Rules work one way: from the condition to the conclusion."
+  },
+  {
+   "t0": 725.23,
+   "t1": 731.29,
+   "scene": "summary",
+   "text": "Forward chaining starts from the facts. Backward chaining starts from a question, and asks only what it needs."
+  },
+  {
+   "t0": 731.79,
+   "t1": 739.99,
+   "scene": "summary",
+   "text": "Expert systems put human expertise into rules. They could explain every answer, but they were brittle, and hard to build and maintain."
+  },
+  {
+   "t0": 740.49,
+   "t1": 748.86,
+   "scene": "summary",
+   "text": "Real knowledge is uncertain, so rules gained confidence numbers, then probability. Today, many systems combine rules with learning."
+  },
+  {
+   "t0": 750.31,
+   "t1": 757.22,
+   "scene": "outro",
+   "text": "Well done. You can now chain rules by hand, and you know where rule-based AI shines, and where it breaks."
+  },
+  {
+   "t0": 757.72,
+   "t1": 764.01,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: the module four review, how AI plans and reasons."
+  },
+  {
+   "t0": 764.51,
+   "t1": 768.97,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 769.47,
+   "t1": 772.43,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we look at the oldest kind of AI: machines that follow rules written by people."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, An adviser made of rules (0:09)",
+   "t0": 9.675,
+   "text": "In the nineteen seventies, researchers built a computer adviser to help doctors choose antibiotics for serious infections. It never learned from data. It followed about five hundred rules, written down with the help of medical experts. In a blind test in nineteen seventy nine, outside specialists judged its advice acceptable sixty five percent of the time. The university's own specialists scored between forty two and a half and sixty two and a half percent. So how can a pile of if-then rules give expert advice? And if it worked so well, why aren't your doctor's decisions made this way today?"
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:47)",
+   "t0": 47.024,
+   "text": "By the end of this lesson, you'll be able to: write knowledge as facts and if-then rules; use simple logic, and chain rules forwards and backwards by hand; explain what expert systems were, and why they were brittle; and compare hand-written rules with learned AI, and with systems that use both."
+  },
+  {
+   "id": "video:rules",
+   "kind": "video",
+   "title": "Video, Facts and rules (1:08)",
+   "t0": 68.343,
+   "text": "In the last lesson, Deep Blue judged chess positions with rules written by people. AlphaGo learned its judgement from data. Today we look closely at the first idea: putting human knowledge into a machine, by hand. We need two things. Facts are things we know are true right now. This animal has fur. This animal eats meat. Rules tell us what follows from facts. They always have the same shape: if something is true, then something else is true. If an animal has fur, then it's a mammal. The if part is called the condition. The then part is the conclusion. Here's a small animal guesser with seven rules. It's a classic teaching example, much simpler than any real system. The rules and facts together are called the knowledge base. The part of the program that uses them to reach new conclusions is called the inference engine. Inference just means working something out."
+  },
+  {
+   "id": "video:logic",
+   "kind": "video",
+   "title": "Video, AND, OR, NOT (2:04)",
+   "t0": 124.263,
+   "text": "Many rules need more than one condition. So we join conditions with three little words: and, or, not. And means every condition must be true. Or means at least one must be true. Not flips true into false, and false into true. Look at the penguin rule. If it's a bird, and it does not fly, and it swims, then it's a penguin. Try it on a duck. It's a bird, and it swims. But it flies, so 'does not fly' is false. One false condition, and the whole rule fails. An ostrich? It's a bird, and it doesn't fly. But it doesn't swim. The rule fails again. Only the penguin passes all three tests. Here's a trap. Take the rule: if it's a bird, then it lays eggs. A tortoise lays eggs. Is a tortoise a bird? No! The rule only works one way: from the condition to the conclusion. Laying eggs doesn't prove you're a bird. A computer following logic gets this right every time. People often don't."
+  },
+  {
+   "id": "video:forward",
+   "kind": "video",
+   "title": "Video, Forward chaining (3:06)",
+   "t0": 186.692,
+   "text": "Now let's watch the inference engine work. The first method is called forward chaining: start from the facts, and see what follows. Our mystery animal has fur, eats meat, and has stripes. Three facts. The engine checks every rule. Rule one matches: it has fur, so it's a mammal. That's a new fact, added to the list. With that new fact, rule four now matches. A mammal that eats meat is a carnivore. Another new fact. And now rule five matches. A carnivore with stripes is a tiger. No more rules can fire, so the engine stops. Three rules fired, in a chain, each one using what the last one found. The answer: a tiger. And notice what the engine can do next. Ask it why, and it can show you the exact chain of rules it used. That's a big strength of rules: every answer can be explained."
+  },
+  {
+   "id": "video:backward",
+   "kind": "video",
+   "title": "Video, Backward chaining (4:00)",
+   "t0": 240.306,
+   "text": "The second method works the other way round. It's called backward chaining: start from a question, and look for the facts you'd need. The question is: is it a penguin? The engine finds the rule that concludes penguin. That rule needs three things: a bird, does not fly, and swims. Is it a bird? No fact says so yet. But rule two concludes bird, if the animal has feathers. And nothing in the knowledge base can tell us that. So the engine asks you. Does it have feathers? Yes. Does it fly? No. Does it swim? Yes. All three conditions hold. It's a penguin. Three questions, and every one was relevant. The engine never asked about fur or stripes, because they couldn't help with this question. That's exactly how the antibiotics adviser from the start of the lesson held a conversation. It worked backwards from its goals, and asked only the questions it needed."
+  },
+  {
+   "id": "video:experts",
+   "kind": "video",
+   "title": "Video, Expert systems (4:54)",
+   "t0": 294.59,
+   "text": "Programs like this are called expert systems: a knowledge base of rules, collected from human experts, plus an inference engine. One of the first, from nineteen sixty five, helped chemists work out the structure of molecules from laboratory measurements. The antibiotics adviser came in the nineteen seventies. It also attached a number to each conclusion, to say how sure it was. More on that in a moment. And in nineteen eighty, a computer company began using a rule-based system to check customers' orders. It worked out which parts each computer needed and how they fitted together. By nineteen eighty nine, that system had grown to more than ten thousand rules, and it was saving the company tens of millions of dollars a year. In the nineteen eighties, expert systems were the most famous kind of AI. Many companies built them. So what went wrong?"
+  },
+  {
+   "id": "video:brittle",
+   "kind": "video",
+   "title": "Video, Brittleness (5:46)",
+   "t0": 346.267,
+   "text": "The big problem has a name: brittleness. A brittle system works well inside its rules, and breaks suddenly outside them, like glass. Describe a goldfish to our animal guesser. It has no rule about fish, so it concludes nothing at all. It doesn't say, I don't know. It just has nothing to say. It can't tell that the question is outside its knowledge. Now add a rule that sounds sensible: if it's a bird, then it can fly. Ask about a penguin, and the system will tell you, quite confidently, that penguins fly. Every step is logical. The rule is wrong. Even wording matters. Type striped instead of has stripes, and no rule matches. A person would understand. The rules don't. And real knowledge bases were huge. With ten thousand rules, every new rule might clash with an old one. Keeping them all correct was a full-time job for a team of people. Worst of all, experts often can't explain how they know what they know. Turning their skill into rules was slow and expensive. People called this the knowledge acquisition bottleneck."
+  },
+  {
+   "id": "video:uncertainty",
+   "kind": "video",
+   "title": "Video, Uncertain rules (6:53)",
+   "t0": 413.474,
+   "text": "There's another problem. A rule says then, as if the conclusion is certain. But the real world is rarely that tidy. Remember the spam emails from module two? Sixteen emails contained the word winner, and twelve of them were spam. So the rule, if an email contains winner, then it's spam, is right only twelve times out of sixteen. That's seventy five percent. A better rule says how sure it is. If an email contains winner, then it's probably spam: seventy five percent. The antibiotics adviser did something like this. Each rule carried a certainty factor, a number from minus one, for definitely false, to plus one, for definitely true. Later systems switched to proper probability, the kind you met with Bayes' rule in module two. It gives a careful way to combine many uncertain clues."
+  },
+  {
+   "id": "video:compare",
+   "kind": "video",
+   "title": "Video, Rules or learning? (7:44)",
+   "t0": 464.294,
+   "text": "So, rules written by people, or patterns learned from data? Let's compare them. Hand-written rules need no training data. They can explain every answer. And they follow the rules exactly, every time. But someone has to write them all. They're brittle outside what they cover. And they're poor at messy, everyday things, like recognising a face or understanding speech. Learned AI is the opposite. It handles messy data well, and it improves with more examples. But it needs lots of data, it can be hard to explain, and it can fail in strange ways. This is the same choice we saw in the last lesson. Deep Blue's judgement was written by people. AlphaGo's was learned. AI researchers call the rule-based approach symbolic AI, because it works with symbols, like words and facts, that people can read."
+  },
+  {
+   "id": "video:hybrids",
+   "kind": "video",
+   "title": "Video, Hybrids (8:37)",
+   "t0": 517.011,
+   "text": "And today, many real systems use both. Think of a bank checking card payments. A learned model gives each payment a risk score. Then written rules decide what happens: above a certain score, the payment is held and the customer is asked to confirm. The learned part spots patterns no one could write down. The rules part is clear, fixed and easy to check. That matters when a decision has to be explained. AlphaGo was a hybrid too: learned networks, guiding a search written by people. And chatbots often follow written rules about what they must not do, or hand a sum to an ordinary calculator. Rules are still all around you: in tax software, in eligibility checks, in game characters, and in every spreadsheet formula that starts with if."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:24)",
+   "t0": 564.71,
+   "text": "Let's clear up three myths. Myth one: rule-based systems aren't real AI, and nobody uses them any more. They were the main kind of AI for decades, and rules still run inside many systems today. Myth two: if a system follows logic, its answers must be right. Logic only carries forward what you give it. A wrong rule, like birds can fly, gives wrong answers, very confidently. Myth three: learned AI is just a big list of rules that someone wrote. It isn't. It learns patterns from examples, and nobody wrote those patterns down. That's why they're hard to explain."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:02)",
+   "t0": 602.516,
+   "text": "Your turn. Pause whenever you need more time. Question one. The rule says: if an animal has feathers, then it's a bird. A robin has feathers. What can the system conclude? A robin is a bird. A fact matched the condition, so the rule fired and added its conclusion. Question two. A duck is a bird, it flies, and it swims. Does the penguin rule fire: bird, and does not fly, and swims? No. The duck flies, so 'does not fly' is false. With and, one false condition is enough to stop the rule. Question three. A system starts from the question, is it a tiger, and asks only the questions it needs. Is that forward or backward chaining? Backward chaining. It starts from the goal and works back to the facts it needs. Question four. Twenty emails contained the word prize, and fourteen of them were spam. How sure should the rule, if prize then spam, say it is? Fourteen out of twenty, which is seventy percent. Question five. Give one strength of hand-written rules, and one weakness. Strengths: they can explain every answer, and they need no training data. Weaknesses: they're brittle outside their rules, and slow to write and keep up to date."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:49)",
+   "t0": 709.925,
+   "text": "Let's recap. A knowledge base holds facts and if-then rules. An inference engine uses them to reach new conclusions. And, or and not join conditions. Rules work one way: from the condition to the conclusion. Forward chaining starts from the facts. Backward chaining starts from a question, and asks only what it needs. Expert systems put human expertise into rules. They could explain every answer, but they were brittle, and hard to build and maintain. Real knowledge is uncertain, so rules gained confidence numbers, then probability. Today, many systems combine rules with learning."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:29)",
+   "t0": 749.96,
+   "text": "Well done. You can now chain rules by hand, and you know where rule-based AI shines, and where it breaks. Next in AI Foundations for Everyone: the module four review, how AI plans and reasons. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Facts, rules, knowledge base, inference engine",
+   "text": "Rule-based AI stores knowledge in a form people can read. A fact is something taken as true now ('this animal has fur'). A rule says what follows from facts: IF condition(s) THEN conclusion. The rules and the facts known so far form the knowledge base; the program that applies the rules is the inference engine. Because knowledge and engine are separate, the same engine can be reused with a different set of rules (an 'expert system shell'). The lesson's animal guesser (illustrative and much simpler than any real system) has seven rules: R1: IF has fur THEN mammal; R2: IF has feathers THEN bird; R3: IF bird AND NOT flies AND swims THEN penguin; R4: IF mammal AND eats meat THEN carnivore; R5: IF carnivore AND has stripes THEN tiger; R6: IF carnivore AND has spots THEN leopard; R7: IF mammal AND has hooves AND has stripes THEN zebra. This is the opposite of the learned systems of Modules 2 and 3. There, the knowledge is learned from examples and sits in numbers (weights) that no one wrote; here, every piece of knowledge was written by a person and can be read and checked line by line."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. AND, OR, NOT and the one-way rule",
+   "text": "AND is true only when every part is true (1 of the 4 rows of a two-condition truth table); OR is true when at least one part is true (3 of 4); NOT flips true and false. With three conditions joined by AND there are 8 combinations and only 1 makes the rule fire. The penguin rule (R3) needs bird AND NOT flies AND swims. A duck fails 'NOT flies'; an ostrich fails 'swims'; only the penguin passes all three. NOT is usually read under the closed-world assumption: a fact that is not known is taken as false. That is convenient but risky: if nobody told the system that the animal flies, it will assume it does not. A rule runs one way, from condition to conclusion. 'IF bird THEN lays eggs' plus 'a tortoise lays eggs' does not give 'the tortoise is a bird'. Reasoning backwards from a conclusion to a condition is a classic human error (logicians call it affirming the consequent); an inference engine never makes it, but it is only as good as its rules."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Forward and backward chaining",
+   "text": "Forward chaining (data-driven): repeat until nothing changes: find every rule whose conditions hold and whose conclusion is new, and add the conclusion. From 'has fur, eats meat, has stripes': round 1 R1 gives mammal, round 2 R4 gives carnivore, round 3 R5 gives tiger (3 rules in 3 rounds). It is natural when data arrive and you want to know everything that follows, as in monitoring or configuration. Backward chaining (goal-driven): to prove a goal, find a rule that concludes it and try to prove each condition in turn; a fact that no rule can conclude is asked of the user. For 'penguin?' the engine uses R3, proves 'bird' through R2 and asks 3 questions (has feathers, flies, swims). With a duck's answers it stops after 2 questions, because 'flies' already breaks the rule. It is natural for diagnosis and advice, where there are a few possible answers and the questions should stay relevant. Either way the engine can explain itself: it records which rules fired and why ('tiger because carnivore and stripes; carnivore because mammal and meat; mammal because fur'). Explanation was one of the main selling points of expert systems."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Expert systems: what they were and why they broke",
+   "text": "An expert system is a knowledge base of rules gathered from human experts plus an inference engine. DENDRAL (from 1965) proposed molecular structures from mass-spectrometry data. MYCIN (1970s) advised on antibiotics for blood infections and meningitis with about 500 rules; in a blinded evaluation published in 1979 (10 meningitis cases, 8 outside specialists) its recommendations were rated acceptable in 65% of ratings, against 42.5% to 62.5% for 5 faculty specialists. It was never used in routine care (it ran on its own, needed every answer typed in, and raised questions about responsibility). XCON configured computer orders from 1980; by 1989 it had more than 10,000 rules and was reported to save tens of millions of dollars a year. Brittleness: the system works inside its rules and fails suddenly outside them. It cannot tell that a question is outside its knowledge (the goldfish), it repeats a wrong rule with full confidence ('IF bird THEN can fly' makes a penguin fly), and it needs input in exactly the expected words ('striped' is not 'has stripes'). Maintenance: rules interact. With n rules there are n(n - 1)/2 pairs that might conflict: 21 for the 7-rule guesser, but 49,995,000 for 10,000 rules. Knowledge acquisition: experts often cannot say how they decide, so turning skill into rules (knowledge engineering) was slow and expensive: the knowledge acquisition bottleneck."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Uncertainty, symbolic vs learned, hybrids",
+   "text": "Rules can say how sure they are. A confidence can come from counts: 'IF winner THEN spam' was right 12 times out of 16 (75%). MYCIN attached certainty factors from -1 (definitely false) to +1 (definitely true) and combined two positive ones as cf1 + cf2 x (1 - cf1): 0.6 and 0.5 give 0.8. Later systems moved to probability (Bayes' rule, M02-T04) and Bayesian networks, which combine many uncertain clues in a principled way. Symbolic (hand-written) AI: no training data, every step explainable, exactly repeatable, easy to check against regulations; but every rule must be written and maintained, it is brittle, and it is poor at perception (faces, speech, messy text). Learned AI: copes with messy data and improves with examples; but needs lots of data, is hard to explain and can fail in surprising ways. Hybrids combine both. In the illustrative payment check a learned model scores risk and a written rule holds payments scoring above 80 (here only 'same phone, 3 a.m., abroad'). AlphaGo combined learned networks with a hand-designed search; chatbots follow written policies and call tools such as calculators. Rules remain everywhere: tax software, eligibility checks, game characters, spreadsheet IF formulas."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Conflict resolution: when rules disagree",
+   "text": "Real knowledge bases often have several rules that can fire at once, sometimes with contradictory conclusions. Give the animal guesser 'has fur, eats meat, has stripes, has hooves' and it concludes both tiger and zebra. Rule engines need a conflict-resolution strategy: fire the most specific rule first, the most recently added fact first, or rules in a fixed priority order. A person would immediately doubt the input; the engine needs an extra rule to do so."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Rules in logic notation",
+   "text": "Logicians write a rule as an implication, bird -> lays eggs, and the inference step 'rule plus matching fact gives the conclusion' is called modus ponens. Propositional logic deals with whole statements (true or false); first-order logic adds objects and variables ('for every x, if x is a bird then x lays eggs'), which lets one rule cover many cases. Russell and Norvig (AIMA, chapters 7 to 9) build forward and backward chaining on these ideas; the programming language Prolog runs backward chaining directly."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Combining certainty factors",
+   "text": "MYCIN combined two positive certainty factors for the same conclusion as cf1 + cf2 x (1 - cf1): two independent clues of 0.6 and 0.5 give 0.8, more than either alone but never more than 1. Its designers later noted that the results were not very sensitive to the exact numbers, and the method lacks the clear meaning of probability; that is one reason later systems adopted Bayesian methods."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Knowledge engineering",
+   "text": "Building an expert system meant long interviews: a knowledge engineer watched experts solve cases, wrote candidate rules, ran them on test cases and asked the expert to explain every disagreement. Much expertise is tacit (known but not easily put into words), which is why this was slow. Machine learning sidesteps the interview by learning from examples, but then the knowledge is no longer written in words anyone can read."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Where rules are still used",
+   "text": "Business rules engines (pricing, insurance and loan eligibility), tax and benefits calculators, medical guideline alerts that remind clinicians of checks, safety interlocks in machines, game characters' behaviour, spam and content filters alongside learned models, and the policies that wrap modern chatbots. Rules are preferred wherever a decision must follow a written regulation exactly and be explained afterwards."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "1965: DENDRAL begins (chemistry). 1970s: MYCIN (antibiotics, certainty factors) and the idea of a reusable expert system shell. 1980: XCON goes into use for computer orders. 1980s: an expert-system boom in industry, then disappointment as systems proved brittle and costly to maintain, part of the 'AI winter'. 1990s onwards: probabilistic reasoning (Bayesian networks) and machine learning take the lead; rules survive inside business systems. Today: interest in hybrid 'neuro-symbolic' systems that join learned perception with explicit rules and reasoning."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: forward chaining to 'tiger'",
+   "text": "Problem: Rules R1-R7 (notes section 1); facts: has fur, eats meat, has stripes. Solution: Start: facts has fur, eats meat, has stripes. Round 1: R1: IF has fur THEN mammal matches, add 'mammal'. Round 2: R4: IF mammal AND eats meat THEN carnivore matches, add 'carnivore'. Round 3: R5: IF carnivore AND has stripes THEN tiger matches, add 'tiger'. No rule can add anything new: stop. Answer: tiger."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: forward chaining to 'zebra'",
+   "text": "Problem: Same rules; facts: has fur, has hooves, has stripes. Solution: Start: facts has fur, has hooves, has stripes. Round 1: R1: IF has fur THEN mammal matches, add 'mammal'. Round 2: R7: IF mammal AND has hooves AND has stripes THEN zebra matches, add 'zebra'. No rule can add anything new: stop. Answer: zebra. R4 never fires (no 'eats meat'), so R5 (tiger) cannot fire either: the stripes alone do not make a tiger."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: backward chaining for 'penguin?'",
+   "text": "Problem: Same rules. The user's animal has feathers, does not fly and swims. Solution: Goal penguin: the only rule concluding it is R3, needing bird, NOT flies, swims. Sub-goal bird: R2 concludes bird if 'has feathers'. No rule concludes 'has feathers', so ask: yes. Bird proved. Condition NOT flies: no rule concludes 'flies', so ask 'Does it fly?': no. Condition holds. Condition swims: ask 'Does it swim?': yes. All three hold: penguin. Questions asked: 3. With a duck's answers the engine stops after 2 ('flies' = yes breaks the rule)."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: how sure should a rule be?",
+   "text": "Problem: Counts from a labelled collection of emails. Solution: 'winner': 12 spam out of 16 = 75%. 'prize': 14 out of 20 = 70%. 'meeting': 10 out of 40 = 25%: a weak clue; a rule 'IF meeting THEN spam' would be wrong most of the time. Two independent positive clues with certainty factors 0.6 and 0.5 combine (MYCIN's formula) to 0.6 + 0.5 x (1 - 0.6) = 0.8."
+  },
+  {
+   "id": "misc:31",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "rule-based AI is not real AI / is dead"
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "logical means correct"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "learned AI is just rules someone wrote. Every number shown or spoken is computed in scenes.py or recorded there from the sources, and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is the difference between a fact and a rule?",
+   "text": "A fact is something the system takes as true right now, such as 'this animal has fur'. A rule says what follows from facts, always in the shape 'if something is true, then something else is true': if an animal has fur, then it's a mammal. The if part is the condition and the then part is the conclusion. The lesson's animal guesser had seven rules. Give it the facts 'has fur', 'eats meat' and 'has stripes', and its rules turn those facts into new facts: mammal, then carnivore, then tiger."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What are a knowledge base and an inference engine?",
+   "text": "The knowledge base is the store of knowledge: all the rules plus the facts known so far. The inference engine is the part of the program that uses them. It looks for rules whose conditions match the facts, applies them, and adds their conclusions as new facts. Inference simply means working something out. Keeping the two apart was a key idea of expert systems: the same inference engine could be reused with a different set of rules, for chemistry, medicine or computer orders."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How do AND, OR and NOT work in a rule?",
+   "text": "AND means every condition must be true; OR means at least one must be true; NOT flips true into false and false into true. The penguin rule says: if it's a bird AND it does NOT fly AND it swims, then it's a penguin. A duck flies, so 'does not fly' is false, and with AND one false condition stops the whole rule. An ostrich doesn't swim, so the rule fails again. Only the penguin passes all three tests."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why can't I use the rule 'if bird then lays eggs' backwards?",
+   "text": "A rule only works in one direction, from the condition to the conclusion. 'If it's a bird, then it lays eggs' tells you something about birds. It says nothing about everything else that lays eggs. A tortoise lays eggs, but that doesn't make it a bird. Running a rule backwards like this is a very common human mistake in reasoning. A computer that follows the logic exactly never makes it, which is one real strength of rule-based systems."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What is forward chaining?",
+   "text": "Forward chaining starts from the facts and keeps applying rules to see what follows, until no more rules can fire. In the lesson, the facts were 'has fur', 'eats meat' and 'has stripes'. Rule 1 fired first (mammal), which let rule 4 fire (carnivore), which let rule 5 fire (tiger). Three rules fired in a chain, each using what the last one found. Because the engine records the chain, it can explain its answer: tiger, because carnivore and stripes, because mammal and meat, because fur."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is backward chaining, and why does it ask questions?",
+   "text": "Backward chaining starts from a question, or goal, and works back to the facts it would need. To check 'is it a penguin?', the engine finds the penguin rule, which needs a bird, does not fly, and swims. Bird needs feathers, and no rule can supply that, so the engine asks you. In the lesson it asked three questions: feathers, flying and swimming. It never asked about fur or stripes, because they couldn't help. Old medical advisers held their conversations this way."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Which expert systems were real, and how well did they work?",
+   "text": "In 1965 one of the first, DENDRAL, helped chemists work out molecular structures. In the 1970s MYCIN advised on antibiotics with about 500 rules; in a blind test published in 1979, outside specialists judged its advice acceptable in 65% of their ratings, against 42.5% to 62.5% for five university specialists. From 1980 XCON checked computer orders for a company; by 1989 it had more than 10,000 rules and saved tens of millions of dollars a year. MYCIN itself was never used in routine care."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What does 'brittle' mean for a rule-based system?",
+   "text": "A brittle system works well inside its rules and breaks suddenly outside them. Describe a goldfish to the lesson's animal guesser and no rule fires: it gives no answer and can't tell the question is outside its knowledge. Add the sensible-looking rule 'if bird then can fly', and it confidently says a penguin can fly. Type 'striped' instead of 'has stripes' and it finds mammal and carnivore but no tiger. And with more than 10,000 rules, new rules can clash with old ones."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How can a rule be uncertain?",
+   "text": "Real rules are rarely always right. In module 2, 16 emails contained the word 'winner' and 12 of them were spam, so 'if winner then spam' is right 12 out of 16 times: 75%. A better rule says how sure it is: probably spam, 75%. If 14 out of 20 emails containing 'prize' were spam, the rule should say 70%. MYCIN used certainty factors from -1 (definitely false) to +1 (definitely true); later systems switched to probability and Bayes' rule, which combine many clues more carefully."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Is symbolic AI better or worse than machine learning?",
+   "text": "Neither; they are good at different things. Hand-written rules (symbolic AI) need no training data, can explain every answer and behave exactly the same way every time, but people must write every rule, they are brittle, and they are poor at messy things like faces or speech. Learned AI copes with messy data and improves with more examples, but needs lots of data, is often hard to explain and can fail in strange ways. Deep Blue's judgement was written by people; AlphaGo's was learned."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What is a hybrid AI system?",
+   "text": "A hybrid uses learned parts and written rules together. In the lesson's illustrative bank example, a learned model gives each card payment a risk score, and a written rule says: if the score is above 80, hold the payment and ask the customer. So groceries (12) and a phone bought online (47) go through, while the same phone at 3 a.m. abroad (91) is held. AlphaGo combined learned networks with a search written by people, and chatbots often follow written rules or hand sums to a calculator."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In 'IF an animal has fur THEN it is a mammal', the part 'it is a mammal' is the: (a) condition (b) conclusion (c) fact",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What is the difference between a fact and a rule?",
+   "answer": "A fact is something taken as true now; a rule says what follows from facts (IF condition THEN conclusion).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name the two main parts of an expert system and say what each does.",
+   "answer": "Knowledge base: stores rules and facts. Inference engine: applies the rules to the facts to reach new conclusions.",
+   "steps": [
+    "each part (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Write two if-then rules for deciding whether to take an umbrella, using at least one AND.",
+   "answer": "Example: IF raining THEN take umbrella; IF cloudy AND forecast says rain THEN take umbrella. Any sensible rules with correct IF/THEN form and an AND.",
+   "steps": [
+    "form (1); AND used sensibly (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can the same inference engine be reused for chemistry, medicine or computer orders?",
+   "answer": "Because the knowledge (rules) is kept separate from the engine; only the knowledge base changes (an expert system shell).",
+   "steps": [
+    "separation (2); consequence (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "How is the knowledge in a rule-based system stored differently from the knowledge in a neural network?",
+   "answer": "Rules: written by people in readable form, each can be inspected. Neural network: learned from examples, held in many numbers (weights) nobody wrote or can read directly.",
+   "steps": [
+    "rules (2); network (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, design a small knowledge base (5-8 rules) for a task you know (e.g. choosing a bus or troubleshooting a bicycle). Show the rules, name the facts the user must supply, and run one example.",
+   "answer": "Model: rules in IF/THEN form using AND/NOT; askable facts identified; one example run with the conclusion; sensible scope.",
+   "steps": [
+    "Rules (3); facts identified (2); example run (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "'A AND B' is true when: (a) A is true (b) at least one of A, B is true (c) both A and B are true",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "A duck is a bird, flies and swims. Does 'IF bird AND NOT flies AND swims THEN penguin' fire? Why?",
+   "answer": "No: 'NOT flies' is false, and with AND one false condition stops the rule.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Rule: IF bird THEN lays eggs. A tortoise lays eggs. Can the system conclude the tortoise is a bird?",
+   "answer": "No: rules run from condition to conclusion only; laying eggs does not prove the condition (affirming the consequent).",
+   "steps": [
+    "answer (1); reason (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "With three conditions joined by AND, how many of the true/false combinations make the rule fire? How many combinations are there in total?",
+   "answer": "1 of 8 (2 x 2 x 2).",
+   "steps": [
+    "each (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Using rules R1-R7, run forward chaining on the facts: has fur, has hooves, has stripes. Which rules fire, in what order, and what is the answer?",
+   "answer": "R1, R7: mammal, then zebra. R4/R5 never fire (no 'eats meat').",
+   "steps": [
+    "order (2); answer (1); why not tiger (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Using R1-R7, backward chaining is asked 'is it a tiger?'. Which facts does it ask about, in which order (the animal really is a tiger)?",
+   "answer": "has fur, eats meat, has stripes: R5 needs carnivore (R4: mammal via R1 'has fur', then 'eats meat'), then 'has stripes'.",
+   "steps": [
+    "questions (2); order and reasoning (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare forward and backward chaining: how each works, an example from the animal guesser, and a real task each suits.",
+   "answer": "Model: forward from facts until nothing new (tiger example, 3 rules); backward from a goal, asking only needed facts (penguin, 3 questions); forward suits monitoring/configuration, backward suits diagnosis/advice; both can explain.",
+   "steps": [
+    "Forward (3); backward (3); suitable tasks (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "MYCIN was built to: (a) play chess (b) advise on antibiotics for serious infections (c) configure computer orders",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What does 'brittle' mean when describing an expert system?",
+   "answer": "It works well inside its rules but fails suddenly (and often confidently) outside them.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the 1979 test MYCIN's advice was rated acceptable in 65% of ratings; the faculty specialists ranged from 42.5% to 62.5%. By how many percentage points did MYCIN beat the best specialist?",
+   "answer": "65 - 62.5 = 2.5 percentage points.",
+   "steps": [
+    "subtraction (1); units (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give two reasons MYCIN was never used in routine care, even though it did well in tests.",
+   "answer": "It was a stand-alone program needing all answers typed in (did not fit the hospital workflow); questions about who is responsible for a computer's advice; (also: brittle outside its area).",
+   "steps": [
+    "each (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "With n rules there are n(n - 1)/2 pairs that might conflict. How many pairs for the 7-rule animal guesser, and for 10,000 rules?",
+   "answer": "21; 49,995,000.",
+   "steps": [
+    "each (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is the knowledge acquisition bottleneck, and why did it limit expert systems?",
+   "answer": "Getting knowledge out of experts and into rules was slow and costly because much expertise is tacit; every new area needed long interviews and testing, so systems were expensive to build and keep up to date.",
+   "steps": [
+    "meaning (2); effect (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, describe three different ways the lesson's animal guesser is brittle (use the goldfish, the 'birds fly' rule and the 'striped' typo) and explain what each shows about rule-based AI in general.",
+   "answer": "Model: goldfish: no rule fires, no 'I don't know' (cannot recognise limits); birds fly: wrong rule gives confident wrong answer (logic only as good as rules); typo: rigid matching of words (no understanding); general lesson.",
+   "steps": [
+    "Three cases (2 each = 6); generalisation and clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "MYCIN's certainty factors ran from: (a) 0 to 100 (b) -1 to +1 (c) 1 to 10",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Of 20 emails containing 'prize', 14 were spam. What confidence should 'IF prize THEN spam' carry?",
+   "answer": "14/20 = 70%",
+   "steps": [
+    "fraction (1); percentage (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give one strength of hand-written rules that learned AI usually lacks, and one strength of learned AI that rules lack.",
+   "answer": "Rules: explain every step / need no training data / exactly repeatable. Learned: handles messy data like faces or speech / improves with more examples.",
+   "steps": [
+    "each (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Two independent clues support the same conclusion with certainty factors 0.6 and 0.5. Using MYCIN's rule cf1 + cf2 x (1 - cf1), what is the combined certainty?",
+   "answer": "0.6 + 0.5 x 0.4 = 0.8",
+   "steps": [
+    "method (2); answer (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the payment check the learned scores are 12, 47, 91. Which payments are held if the written rule's limit changes from 80 to 40? What is the trade-off?",
+   "answer": "2 held (new phone online, same phone, 3 a.m., abroad); more fraud caught but more genuine customers bothered.",
+   "steps": [
+    "which (2); trade-off (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why a bank might keep the final decision in a written rule even when a learned model produces the risk score.",
+   "answer": "The rule is clear, fixed and easy to check and explain to customers and regulators; the threshold can be changed deliberately; the learned model supplies pattern-spotting no one could write down.",
+   "steps": [
+    "rule benefits (2); role of model (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare symbolic (rule-based) AI and learned AI, using Deep Blue and AlphaGo or the payment check as an example, and explain why many real systems are hybrids.",
+   "answer": "Model: definitions; strengths/weaknesses of each (explainability, data, brittleness, perception); example used correctly; hybrid combines learned perception/scoring with explicit rules or search.",
+   "steps": [
+    "Symbolic (2); learned (2); example (2); hybrid reasoning and clarity (2). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between a fact and a rule?",
+   "a": "A fact is something the system takes as true right now, such as 'this animal has fur'. A rule says what follows from facts, always in the shape 'if something is true, then something else is true': if an animal has fur, then it's a mammal. The if part is the condition and the then part is the conclusion. The lesson's animal guesser had seven rules. Give it the facts 'has fur', 'eats meat' and 'has stripes', and its rules turn those facts into new facts: mammal, then carnivore, then tiger."
+  },
+  {
+   "q": "What are a knowledge base and an inference engine?",
+   "a": "The knowledge base is the store of knowledge: all the rules plus the facts known so far. The inference engine is the part of the program that uses them. It looks for rules whose conditions match the facts, applies them, and adds their conclusions as new facts. Inference simply means working something out. Keeping the two apart was a key idea of expert systems: the same inference engine could be reused with a different set of rules, for chemistry, medicine or computer orders."
+  },
+  {
+   "q": "How do AND, OR and NOT work in a rule?",
+   "a": "AND means every condition must be true; OR means at least one must be true; NOT flips true into false and false into true. The penguin rule says: if it's a bird AND it does NOT fly AND it swims, then it's a penguin. A duck flies, so 'does not fly' is false, and with AND one false condition stops the whole rule. An ostrich doesn't swim, so the rule fails again. Only the penguin passes all three tests."
+  },
+  {
+   "q": "Why can't I use the rule 'if bird then lays eggs' backwards?",
+   "a": "A rule only works in one direction, from the condition to the conclusion. 'If it's a bird, then it lays eggs' tells you something about birds. It says nothing about everything else that lays eggs. A tortoise lays eggs, but that doesn't make it a bird. Running a rule backwards like this is a very common human mistake in reasoning. A computer that follows the logic exactly never makes it, which is one real strength of rule-based systems."
+  },
+  {
+   "q": "What is forward chaining?",
+   "a": "Forward chaining starts from the facts and keeps applying rules to see what follows, until no more rules can fire. In the lesson, the facts were 'has fur', 'eats meat' and 'has stripes'. Rule 1 fired first (mammal), which let rule 4 fire (carnivore), which let rule 5 fire (tiger). Three rules fired in a chain, each using what the last one found. Because the engine records the chain, it can explain its answer: tiger, because carnivore and stripes, because mammal and meat, because fur."
+  },
+  {
+   "q": "What is backward chaining, and why does it ask questions?",
+   "a": "Backward chaining starts from a question, or goal, and works back to the facts it would need. To check 'is it a penguin?', the engine finds the penguin rule, which needs a bird, does not fly, and swims. Bird needs feathers, and no rule can supply that, so the engine asks you. In the lesson it asked three questions: feathers, flying and swimming. It never asked about fur or stripes, because they couldn't help. Old medical advisers held their conversations this way."
+  },
+  {
+   "q": "Which expert systems were real, and how well did they work?",
+   "a": "In 1965 one of the first, DENDRAL, helped chemists work out molecular structures. In the 1970s MYCIN advised on antibiotics with about 500 rules; in a blind test published in 1979, outside specialists judged its advice acceptable in 65% of their ratings, against 42.5% to 62.5% for five university specialists. From 1980 XCON checked computer orders for a company; by 1989 it had more than 10,000 rules and saved tens of millions of dollars a year. MYCIN itself was never used in routine care."
+  },
+  {
+   "q": "What does 'brittle' mean for a rule-based system?",
+   "a": "A brittle system works well inside its rules and breaks suddenly outside them. Describe a goldfish to the lesson's animal guesser and no rule fires: it gives no answer and can't tell the question is outside its knowledge. Add the sensible-looking rule 'if bird then can fly', and it confidently says a penguin can fly. Type 'striped' instead of 'has stripes' and it finds mammal and carnivore but no tiger. And with more than 10,000 rules, new rules can clash with old ones."
+  },
+  {
+   "q": "How can a rule be uncertain?",
+   "a": "Real rules are rarely always right. In module 2, 16 emails contained the word 'winner' and 12 of them were spam, so 'if winner then spam' is right 12 out of 16 times: 75%. A better rule says how sure it is: probably spam, 75%. If 14 out of 20 emails containing 'prize' were spam, the rule should say 70%. MYCIN used certainty factors from -1 (definitely false) to +1 (definitely true); later systems switched to probability and Bayes' rule, which combine many clues more carefully."
+  },
+  {
+   "q": "Is symbolic AI better or worse than machine learning?",
+   "a": "Neither; they are good at different things. Hand-written rules (symbolic AI) need no training data, can explain every answer and behave exactly the same way every time, but people must write every rule, they are brittle, and they are poor at messy things like faces or speech. Learned AI copes with messy data and improves with more examples, but needs lots of data, is often hard to explain and can fail in strange ways. Deep Blue's judgement was written by people; AlphaGo's was learned."
+  },
+  {
+   "q": "What is a hybrid AI system?",
+   "a": "A hybrid uses learned parts and written rules together. In the lesson's illustrative bank example, a learned model gives each card payment a risk score, and a written rule says: if the score is above 80, hold the payment and ask the customer. So groceries (12) and a phone bought online (47) go through, while the same phone at 3 a.m. abroad (91) is held. AlphaGo combined learned networks with a search written by people, and chatbots often follow written rules or hand sums to a calculator."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Rules, Logic and Expert Systems. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
