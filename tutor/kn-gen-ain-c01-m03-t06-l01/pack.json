@@ -1,0 +1,1484 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T23:28:21",
+ "code": "KN-GEN-AIN-C01-M03-T06-L01",
+ "title": "Case Study: Building and Evaluating a Model End to End",
+ "video_title": "Build and Test an AI Model, Start to Finish: A Worked Case Study | AI for Beginners, Module 3",
+ "summary": "A lender wants an AI that is 90% accurate at spotting loans that won't be repaid, but a model that always says 'repaid' is already 90% accurate and catches nobody. Follow one made-up case through all six stages: frame the question, choose fair features known on the day (and spot the leakage trap), split into training, validation and test, beat simple baselines, grow a small decision tree, pick a flagging rule from the cost of mistakes (400, 307, 260, 220), open the sealed test once (240), check each group (0.75 against the 0.8 rule of thumb), keep people in charge, and watch for data drift after launch. General education, not financial or legal advice.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; percentages, simple fractions, adding and multiplying small whole numbers)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Turn a real need into a clear prediction question (decision, outcome, moment of prediction, kind of learning) and choose features that are fair and known at the time of prediction, avoiding leakage."
+  },
+  {
+   "id": "O2",
+   "text": "Compare a model with simple baselines on validation data, choose a suitable learning method, and choose a flagging rule from the costs of the two kinds of mistake; recognise overfitting."
+  },
+  {
+   "id": "O3",
+   "text": "Test once on sealed data, report recall, precision, accuracy and cost, explain why accuracy alone can mislead, and check results group by group."
+  },
+  {
+   "id": "O4",
+   "text": "Plan how a model is used by people (decision, reasons, challenge, model card, data protection) and how it is monitored after launch; recognise data drift and the feedback loop."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T00-L01 (six stages of an AI project); M01-T02-L01 (training, validation and test sets; recall, precision, error costs; leakage); M01-T05-L01 (checking by group, four-fifths rule of thumb, proxies); M02-T02-L02 (data quality); M03-T01 to T05 (the main learning methods, especially decision trees). Arithmetic: percentages, simple fractions, multiplying and adding whole numbers.",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T07-L01 \"Module 3 Review: Choosing the Right Way to Learn\".",
+ "misconceptions": [],
+ "references": "Google Machine Learning Crash Course and Rules of ML (baselines, splits, monitoring, training-serving skew); Chip Huyen (2022) Designing Machine Learning Systems ch. 1-2, 6, 8 (framing, baselines, evaluation, data distribution shifts and monitoring); Mitchell et al. (2019) Model Cards; Gebru et al. (2021) Datasheets (M02); Quinonero-Candela et al. (2009) Dataset Shift in Machine Learning; CRISP-DM 1.0 (Chapman et al. 2000) for the project life cycle; NIST AI RMF 1.0 (MAP, MEASURE, MANAGE); UK ICO guidance on AI and data protection.\n**Notice:** General education only: the lender, the loans and every number are made up for teaching. This is not financial or legal advice.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.965
+  },
+  {
+   "name": "hook",
+   "title": "A request from a lender",
+   "start": 8.965,
+   "end": 46.107
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 46.107,
+   "end": 72.74
+  },
+  {
+   "name": "stages",
+   "title": "Six stages, one case",
+   "start": 72.74,
+   "end": 95.439
+  },
+  {
+   "name": "frame",
+   "title": "1  The problem",
+   "start": 95.439,
+   "end": 145.77
+  },
+  {
+   "name": "data",
+   "title": "2  The data",
+   "start": 145.77,
+   "end": 203.559
+  },
+  {
+   "name": "split",
+   "title": "Training, validation, test",
+   "start": 203.559,
+   "end": 236.143
+  },
+  {
+   "name": "baseline",
+   "title": "3  Baselines first",
+   "start": 236.143,
+   "end": 278.222
+  },
+  {
+   "name": "choose",
+   "title": "Choosing a method",
+   "start": 278.222,
+   "end": 313.651
+  },
+  {
+   "name": "tree",
+   "title": "A small decision tree",
+   "start": 313.651,
+   "end": 369.937
+  },
+  {
+   "name": "costs",
+   "title": "Choosing by cost",
+   "start": 369.937,
+   "end": 432.81
+  },
+  {
+   "name": "measures",
+   "title": "Recall, precision, accuracy",
+   "start": 432.81,
+   "end": 482.849
+  },
+  {
+   "name": "test",
+   "title": "4  The sealed test",
+   "start": 482.849,
+   "end": 518.404
+  },
+  {
+   "name": "groups",
+   "title": "Checking each group",
+   "start": 518.404,
+   "end": 566.963
+  },
+  {
+   "name": "use",
+   "title": "5  The use",
+   "start": 566.963,
+   "end": 605.03
+  },
+  {
+   "name": "monitor",
+   "title": "6  Monitoring and drift",
+   "start": 605.03,
+   "end": 671.397
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 671.397,
+   "end": 701.093
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 701.093,
+   "end": 807.386
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 807.386,
+   "end": 837.798
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 837.798,
+   "end": 859.866
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.26,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today we build one model from start to finish, and check it honestly at every step."
+  },
+  {
+   "t0": 9.31,
+   "t1": 15.13,
+   "scene": "hook",
+   "text": "A small lender comes to you with a request. We want an AI that predicts which loans won't be repaid."
+  },
+  {
+   "t0": 15.63,
+   "t1": 18.95,
+   "scene": "hook",
+   "text": "And it has to be ninety percent accurate. Can you do it?"
+  },
+  {
+   "t0": 20.65,
+   "t1": 30.99,
+   "scene": "hook",
+   "text": "Here's the surprise. In their records, nine loans in ten are repaid. So a model that always says 'this loan will be repaid' is already ninety percent accurate."
+  },
+  {
+   "t0": 31.49,
+   "t1": 38.93,
+   "scene": "hook",
+   "text": "And it catches nobody. Remember the lazy spam filter from module one? It's back, and this time money is at stake."
+  },
+  {
+   "t0": 39.43,
+   "t1": 45.01,
+   "scene": "hook",
+   "text": "So today, we build a model the careful way, from the question to the checks after launch."
+  },
+  {
+   "t0": 46.46,
+   "t1": 48.9,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 49.4,
+   "t1": 54.76,
+   "scene": "objectives",
+   "text": "turn a real need into a clear prediction question, with fair features that are known in time;"
+  },
+  {
+   "t0": 55.26,
+   "t1": 60.93,
+   "scene": "objectives",
+   "text": "compare a model with simple baselines, and choose a method and a rule from the cost of mistakes;"
+  },
+  {
+   "t0": 61.43,
+   "t1": 67.03,
+   "scene": "objectives",
+   "text": "test once on sealed data, check each group, and explain why accuracy alone can mislead;"
+  },
+  {
+   "t0": 67.53,
+   "t1": 71.64,
+   "scene": "objectives",
+   "text": "and plan how people use the model, and how it's watched after launch."
+  },
+  {
+   "t0": 73.09,
+   "t1": 81.63,
+   "scene": "stages",
+   "text": "In the course introduction, we met the six stages of an AI project. The problem, the data, the model, the test, the use, and monitoring."
+  },
+  {
+   "t0": 82.13,
+   "t1": 88.39,
+   "scene": "stages",
+   "text": "Today we walk through all six, with one case. The lender, the loans and every number are made up for teaching."
+  },
+  {
+   "t0": 88.89,
+   "t1": 94.34,
+   "scene": "stages",
+   "text": "And this is general education about how models are built. It isn't financial or legal advice."
+  },
+  {
+   "t0": 95.79,
+   "t1": 101.28,
+   "scene": "frame",
+   "text": "Stage one: the problem. Before any data, ask what decision the model will help with."
+  },
+  {
+   "t0": 101.78,
+   "t1": 110.11,
+   "scene": "frame",
+   "text": "Here, staff read every loan application. The model's job is to point out the ones that deserve a closer look. A person still decides."
+  },
+  {
+   "t0": 110.61,
+   "t1": 118.77,
+   "scene": "frame",
+   "text": "Next, define the outcome exactly. In this case, a loan counts as a default if three payments in a row are missed within the first year."
+  },
+  {
+   "t0": 119.27,
+   "t1": 126.13,
+   "scene": "frame",
+   "text": "And fix the moment of prediction. The model predicts when someone applies, so it can only use what's known on that day."
+  },
+  {
+   "t0": 126.63,
+   "t1": 137.77,
+   "scene": "frame",
+   "text": "We have past loans, and we know how each one turned out. So this is supervised learning, with two labels: repaid or defaulted. A yes or no question, so it's classification."
+  },
+  {
+   "t0": 138.27,
+   "t1": 144.67,
+   "scene": "frame",
+   "text": "Not clustering, because we do have labels. Not learning from rewards, because the model doesn't act and try again."
+  },
+  {
+   "t0": 146.12,
+   "t1": 153.83,
+   "scene": "data",
+   "text": "Stage two: the data. The lender has two thousand past loans. Two hundred of them defaulted. That's ten percent."
+  },
+  {
+   "t0": 154.33,
+   "t1": 157.51,
+   "scene": "data",
+   "text": "For each loan, we pick features known on the day of the application."
+  },
+  {
+   "t0": 158.01,
+   "t1": 167.26,
+   "scene": "data",
+   "text": "Missed payments on other bills in the past year. The monthly repayment, as a share of monthly income. Months in the current job. And the size of the loan."
+  },
+  {
+   "t0": 167.76,
+   "t1": 174.6,
+   "scene": "data",
+   "text": "Watch for one trap. The records also count the reminder letters sent to each customer. It predicts defaults brilliantly."
+  },
+  {
+   "t0": 175.1,
+   "t1": 185.05,
+   "scene": "data",
+   "text": "But letters are only sent after a loan starts going wrong. On the day someone applies, that number doesn't exist yet. Using it is data leakage, so it goes."
+  },
+  {
+   "t0": 185.55,
+   "t1": 194.74,
+   "scene": "data",
+   "text": "Some information must never be used, such as a person's ethnic group or religion. And watch for stand-ins, like a postcode, that can carry the same information."
+  },
+  {
+   "t0": 195.24,
+   "t1": 202.46,
+   "scene": "data",
+   "text": "Then clean the data, as in module two. Remove duplicate loans before splitting, so the same loan can't end up in two sets."
+  },
+  {
+   "t0": 203.91,
+   "t1": 206.93,
+   "scene": "split",
+   "text": "Now split the loans into three sets, like in module one."
+  },
+  {
+   "t0": 207.43,
+   "t1": 217.43,
+   "scene": "split",
+   "text": "One thousand two hundred loans for training. Four hundred for validation, to compare models and make choices. And four hundred for the final test, sealed away."
+  },
+  {
+   "t0": 217.93,
+   "t1": 227.11,
+   "scene": "split",
+   "text": "Each set keeps the same mix: one loan in ten defaulted. So the validation set holds forty defaults, and three hundred and sixty loans that were repaid."
+  },
+  {
+   "t0": 227.61,
+   "t1": 235.04,
+   "scene": "split",
+   "text": "The rule hasn't changed. Learn on training, choose on validation, and open the test set only once, at the very end."
+  },
+  {
+   "t0": 236.49,
+   "t1": 244.97,
+   "scene": "baseline",
+   "text": "Stage three: the model. But first, baselines. A baseline is a very simple model that any real model has to beat."
+  },
+  {
+   "t0": 245.47,
+   "t1": 255.21,
+   "scene": "baseline",
+   "text": "Baseline one, the lazy model. It says every loan will be repaid. On validation, it's right three hundred and sixty times out of four hundred. Ninety percent accurate."
+  },
+  {
+   "t0": 255.71,
+   "t1": 260.08,
+   "scene": "baseline",
+   "text": "And it catches none of the forty defaults. Its recall is zero."
+  },
+  {
+   "t0": 260.58,
+   "t1": 266.91,
+   "scene": "baseline",
+   "text": "Baseline two is a one question rule. Flag anyone with two or more missed payments in the past year."
+  },
+  {
+   "t0": 267.41,
+   "t1": 277.12,
+   "scene": "baseline",
+   "text": "On validation, it flags fifty applications, and nineteen of them really defaulted. Just under half of the forty. That's not bad for one question."
+  },
+  {
+   "t0": 278.57,
+   "t1": 282.17,
+   "scene": "choose",
+   "text": "Which learning method should we try? Let's look back at this module."
+  },
+  {
+   "t0": 282.67,
+   "t1": 292.65,
+   "scene": "choose",
+   "text": "Clustering needs no labels, but we have labels. Learning from rewards is for an agent that acts. Linear regression predicts a number, and we want a yes or no."
+  },
+  {
+   "t0": 293.15,
+   "t1": 298.53,
+   "scene": "choose",
+   "text": "Nearest neighbours could work. But the features need careful scaling, and each prediction is hard to explain."
+  },
+  {
+   "t0": 299.03,
+   "t1": 307.6,
+   "scene": "choose",
+   "text": "A decision tree fits well. It handles data in tables, and its questions can be read and explained. That matters when a person must give a reason."
+  },
+  {
+   "t0": 308.1,
+   "t1": 312.55,
+   "scene": "choose",
+   "text": "So we'll grow a small tree on the training loans, and keep the others for later."
+  },
+  {
+   "t0": 314.0,
+   "t1": 318.48,
+   "scene": "tree",
+   "text": "Here's the tree grown on the twelve hundred training loans, with just two questions."
+  },
+  {
+   "t0": 318.98,
+   "t1": 327.58,
+   "scene": "tree",
+   "text": "The first question: two or more missed payments last year? One hundred and fifty loans say yes. Sixty of them defaulted. That's forty percent."
+  },
+  {
+   "t0": 328.08,
+   "t1": 333.61,
+   "scene": "tree",
+   "text": "The other one thousand and fifty loans had sixty defaults too. Under six percent."
+  },
+  {
+   "t0": 334.11,
+   "t1": 339.23,
+   "scene": "tree",
+   "text": "The second question, on both sides: is the repayment over forty percent of monthly income?"
+  },
+  {
+   "t0": 339.73,
+   "t1": 347.37,
+   "scene": "tree",
+   "text": "That gives four groups, the leaves. Both warning signs: thirty five defaults in fifty loans, seventy percent."
+  },
+  {
+   "t0": 347.87,
+   "t1": 353.09,
+   "scene": "tree",
+   "text": "Missed payments, but an affordable repayment: twenty five in a hundred, twenty five percent."
+  },
+  {
+   "t0": 353.59,
+   "t1": 358.29,
+   "scene": "tree",
+   "text": "A clean record, but a stretched budget: thirty in one hundred and fifty, twenty percent."
+  },
+  {
+   "t0": 358.79,
+   "t1": 362.91,
+   "scene": "tree",
+   "text": "Neither warning sign: thirty in nine hundred. About three percent."
+  },
+  {
+   "t0": 363.41,
+   "t1": 368.84,
+   "scene": "tree",
+   "text": "Each leaf's rate is the tree's estimate of how likely a new application in that leaf is to default."
+  },
+  {
+   "t0": 370.29,
+   "t1": 374.86,
+   "scene": "costs",
+   "text": "So which leaves should be flagged? That depends on what each mistake costs."
+  },
+  {
+   "t0": 375.36,
+   "t1": 385.17,
+   "scene": "costs",
+   "text": "In this made-up case, a closer look costs the lender one point of staff time. A missed default costs ten points. So a miss is ten times worse."
+  },
+  {
+   "t0": 385.67,
+   "t1": 393.73,
+   "scene": "costs",
+   "text": "Let's add up the cost on the validation loans. Flag nobody: forty missed defaults, at ten points each. Four hundred."
+  },
+  {
+   "t0": 394.23,
+   "t1": 399.53,
+   "scene": "costs",
+   "text": "Flag everybody: four hundred closer looks, and no misses. Four hundred again."
+  },
+  {
+   "t0": 400.03,
+   "t1": 406.64,
+   "scene": "costs",
+   "text": "Flag only the seventy percent leaf: seventeen looks, and twenty nine misses. Three hundred and seven."
+  },
+  {
+   "t0": 407.14,
+   "t1": 415.18,
+   "scene": "costs",
+   "text": "Add the twenty five percent leaf, which is the same as the one question rule: fifty looks and twenty one misses. Two hundred and sixty."
+  },
+  {
+   "t0": 415.68,
+   "t1": 422.23,
+   "scene": "costs",
+   "text": "Add the twenty percent leaf as well: one hundred looks, and only twelve misses. Two hundred and twenty. The lowest cost."
+  },
+  {
+   "t0": 422.73,
+   "t1": 431.71,
+   "scene": "costs",
+   "text": "So the rule is: flag any application whose leaf is twenty percent or more. Notice that we chose it on validation, not on the test set."
+  },
+  {
+   "t0": 433.16,
+   "t1": 436.01,
+   "scene": "measures",
+   "text": "Let's describe that choice with the measures from module one."
+  },
+  {
+   "t0": 436.51,
+   "t1": 440.76,
+   "scene": "measures",
+   "text": "Recall: it catches twenty eight of the forty defaults. Seventy percent."
+  },
+  {
+   "t0": 441.26,
+   "t1": 449.51,
+   "scene": "measures",
+   "text": "Precision: of the one hundred flagged, twenty eight defaulted. Twenty eight percent. Most closer looks find a loan that would have been fine."
+  },
+  {
+   "t0": 450.01,
+   "t1": 456.32,
+   "scene": "measures",
+   "text": "And accuracy? Seventy nine percent. Below the lazy model's ninety. Yet it's far more useful."
+  },
+  {
+   "t0": 456.82,
+   "t1": 463.53,
+   "scene": "measures",
+   "text": "That's why accuracy alone can mislead. When one outcome is rare, look at recall, precision and costs."
+  },
+  {
+   "t0": 464.03,
+   "t1": 469.3,
+   "scene": "measures",
+   "text": "What about a bigger tree? A deep tree that keeps asking questions gets every training loan right."
+  },
+  {
+   "t0": 469.8,
+   "t1": 481.75,
+   "scene": "measures",
+   "text": "But on validation, its cost is two hundred and seventy. The small tree's cost was two hundred and twenty. The deep tree memorised the training loans. That's overfitting again, so we keep the small tree."
+  },
+  {
+   "t0": 483.2,
+   "t1": 489.3,
+   "scene": "test",
+   "text": "Stage four: the test. Now, and only now, we open the sealed four hundred loans."
+  },
+  {
+   "t0": 489.8,
+   "t1": 495.87,
+   "scene": "test",
+   "text": "The tree flags one hundred and ten of them. It catches twenty seven of the forty defaults, and misses thirteen."
+  },
+  {
+   "t0": 496.37,
+   "t1": 504.2,
+   "scene": "test",
+   "text": "The cost: one hundred and ten looks, plus thirteen misses at ten points. Two hundred and forty, against four hundred for the lazy model."
+  },
+  {
+   "t0": 504.7,
+   "t1": 510.06,
+   "scene": "test",
+   "text": "That's close to the two hundred and twenty we saw on validation. Good. Our estimate was honest."
+  },
+  {
+   "t0": 510.56,
+   "t1": 517.3,
+   "scene": "test",
+   "text": "And we don't go back and tweak the tree to improve this number. That would turn the test set into a second validation set."
+  },
+  {
+   "t0": 518.75,
+   "t1": 526.3,
+   "scene": "groups",
+   "text": "One more check before anyone uses it. Who gets flagged? Remember from module one: check each group, not just the total."
+  },
+  {
+   "t0": 526.8,
+   "t1": 535.11,
+   "scene": "groups",
+   "text": "The lender has two areas. In the north, two hundred of two hundred and fifty applicants pass without a closer look. That's eighty percent."
+  },
+  {
+   "t0": 535.61,
+   "t1": 539.63,
+   "scene": "groups",
+   "text": "In the south, it's ninety of a hundred and fifty. Sixty percent."
+  },
+  {
+   "t0": 540.13,
+   "t1": 549.33,
+   "scene": "groups",
+   "text": "Divide the smaller rate by the bigger one. Sixty over eighty is zero point seven five. That's below the zero point eight rule of thumb, so it's a warning sign."
+  },
+  {
+   "t0": 549.83,
+   "t1": 558.77,
+   "scene": "groups",
+   "text": "A warning sign isn't proof of unfairness. More southern loans did default in the past. But a feature could also be acting as a stand-in for where people live."
+  },
+  {
+   "t0": 559.27,
+   "t1": 565.86,
+   "scene": "groups",
+   "text": "So people investigate before launch. They check the features, ask experts, and follow the rules that apply to lending."
+  },
+  {
+   "t0": 567.31,
+   "t1": 571.52,
+   "scene": "use",
+   "text": "Stage five: the use. How does the model fit into people's work?"
+  },
+  {
+   "t0": 572.02,
+   "t1": 580.66,
+   "scene": "use",
+   "text": "It doesn't approve or refuse anybody. It gives staff a flag and a reason. For example: repayment over forty percent of income."
+  },
+  {
+   "t0": 581.16,
+   "t1": 588.33,
+   "scene": "use",
+   "text": "A trained person makes the decision, and can overrule the model. Applicants can ask why, and challenge a decision."
+  },
+  {
+   "t0": 588.83,
+   "t1": 597.11,
+   "scene": "use",
+   "text": "The team also writes a model card. One page saying what the model is for, what data it learned from, how it was tested, and where it shouldn't be used."
+  },
+  {
+   "t0": 597.61,
+   "t1": 603.93,
+   "scene": "use",
+   "text": "And the applicants' data is protected, used only for this purpose, and kept only as long as it's needed."
+  },
+  {
+   "t0": 605.38,
+   "t1": 612.1,
+   "scene": "monitor",
+   "text": "Stage six: monitoring. A model is built on the past, but used in the future. And the world changes."
+  },
+  {
+   "t0": 612.6,
+   "t1": 619.03,
+   "scene": "monitor",
+   "text": "In training, about one applicant in six had a stretched budget, with a repayment over forty percent of income."
+  },
+  {
+   "t0": 619.53,
+   "t1": 626.84,
+   "scene": "monitor",
+   "text": "Months after launch, prices rise. Now ninety of three hundred new applicants are stretched. Thirty percent."
+  },
+  {
+   "t0": 627.34,
+   "t1": 633.21,
+   "scene": "monitor",
+   "text": "The kind of applicant has changed. This is called data drift. The model was never trained for this mix."
+  },
+  {
+   "t0": 633.71,
+   "t1": 643.09,
+   "scene": "monitor",
+   "text": "There's a catch. Whether a loan defaults only shows up months later, like the late rewards in the last lesson. So we watch the inputs first, as an early warning."
+  },
+  {
+   "t0": 643.59,
+   "t1": 650.72,
+   "scene": "monitor",
+   "text": "When the outcomes arrive, a later check finds the tree caught only six of twelve defaults. Fifty percent, not seventy."
+  },
+  {
+   "t0": 651.22,
+   "t1": 660.75,
+   "scene": "monitor",
+   "text": "That sets off an alarm. The team retrains on recent loans, chooses again on validation, tests again on fresh sealed data, and only then switches over."
+  },
+  {
+   "t0": 661.25,
+   "t1": 670.3,
+   "scene": "monitor",
+   "text": "One more trap. Loans that were refused never show whether they'd have been repaid. So the data the model learns from next time is shaped by its own decisions."
+  },
+  {
+   "t0": 671.75,
+   "t1": 673.35,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 673.85,
+   "t1": 682.87,
+   "scene": "myths",
+   "text": "Myth one: high accuracy means a good model. Not when one outcome is rare. The lazy model was ninety percent accurate, and useless."
+  },
+  {
+   "t0": 683.37,
+   "t1": 691.21,
+   "scene": "myths",
+   "text": "Myth two: the model makes the decision. Here it only points. People decide, explain, and answer for the result."
+  },
+  {
+   "t0": 691.71,
+   "t1": 699.99,
+   "scene": "myths",
+   "text": "Myth three: once the model is built, the job is done. Building is the middle of the story. Using and watching it never stop."
+  },
+  {
+   "t0": 701.44,
+   "t1": 704.25,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 704.75,
+   "t1": 714.16,
+   "scene": "practice",
+   "text": "Question one. A shop wants to predict whether a customer will return an item. Which of these features would be leakage: the item's price, or whether a refund was paid?"
+  },
+  {
+   "t0": 720.66,
+   "t1": 724.64,
+   "scene": "practice",
+   "text": "Whether a refund was paid. It's only known after the return happens."
+  },
+  {
+   "t0": 725.14,
+   "t1": 735.26,
+   "scene": "practice",
+   "text": "Question two. A factory has five hundred machines, and twenty five of them will break down this month. What accuracy does a lazy model get by always saying 'no breakdown'?"
+  },
+  {
+   "t0": 741.76,
+   "t1": 748.75,
+   "scene": "practice",
+   "text": "Ninety five percent. Four hundred and seventy five right out of five hundred, and it warns about none of the breakdowns."
+  },
+  {
+   "t0": 749.25,
+   "t1": 758.72,
+   "scene": "practice",
+   "text": "Question three. A closer look costs one point, and a miss costs ten. A rule makes thirty looks and misses five. What's its cost?"
+  },
+  {
+   "t0": 765.22,
+   "t1": 767.88,
+   "scene": "practice",
+   "text": "Eighty. Thirty, plus five times ten."
+  },
+  {
+   "t0": 768.38,
+   "t1": 773.53,
+   "scene": "practice",
+   "text": "Question four. You tried twelve settings and picked the best on the test set. What's wrong?"
+  },
+  {
+   "t0": 779.03,
+   "t1": 785.31,
+   "scene": "practice",
+   "text": "The test set was used to choose, so its score is too hopeful. Choose on validation, and test once."
+  },
+  {
+   "t0": 785.81,
+   "t1": 793.84,
+   "scene": "practice",
+   "text": "Question five. Six months after launch, applicants are much younger than in the training data. What's this called, and what should the team do?"
+  },
+  {
+   "t0": 800.34,
+   "t1": 806.29,
+   "scene": "practice",
+   "text": "Data drift. Check recall and costs as outcomes arrive, and retrain on recent data if they slip."
+  },
+  {
+   "t0": 807.74,
+   "t1": 808.49,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 808.99,
+   "t1": 815.16,
+   "scene": "summary",
+   "text": "Start with the decision. Define the outcome, and use only features that are fair and known in time."
+  },
+  {
+   "t0": 815.66,
+   "t1": 820.67,
+   "scene": "summary",
+   "text": "Split into training, validation and test, and beat simple baselines first."
+  },
+  {
+   "t0": 821.17,
+   "t1": 825.37,
+   "scene": "summary",
+   "text": "Choose the method and the flagging rule on validation, from the cost of mistakes."
+  },
+  {
+   "t0": 825.87,
+   "t1": 830.33,
+   "scene": "summary",
+   "text": "Open the test set once, and check every group. Accuracy alone can mislead."
+  },
+  {
+   "t0": 830.83,
+   "t1": 836.7,
+   "scene": "summary",
+   "text": "People make the decisions. And after launch, watch for drift, and retrain when results slip."
+  },
+  {
+   "t0": 838.15,
+   "t1": 842.4,
+   "scene": "outro",
+   "text": "Well done. You've taken a model all the way from a question to the checks after launch."
+  },
+  {
+   "t0": 842.9,
+   "t1": 848.0,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: the module three review, choosing the right way to learn."
+  },
+  {
+   "t0": 848.5,
+   "t1": 853.35,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 853.85,
+   "t1": 856.97,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today we build one model from start to finish, and check it honestly at every step."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A request from a lender (0:08)",
+   "t0": 8.965,
+   "text": "A small lender comes to you with a request. We want an AI that predicts which loans won't be repaid. And it has to be ninety percent accurate. Can you do it? Here's the surprise. In their records, nine loans in ten are repaid. So a model that always says 'this loan will be repaid' is already ninety percent accurate. And it catches nobody. Remember the lazy spam filter from module one? It's back, and this time money is at stake. So today, we build a model the careful way, from the question to the checks after launch."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:46)",
+   "t0": 46.107,
+   "text": "By the end of this lesson, you'll be able to: turn a real need into a clear prediction question, with fair features that are known in time; compare a model with simple baselines, and choose a method and a rule from the cost of mistakes; test once on sealed data, check each group, and explain why accuracy alone can mislead; and plan how people use the model, and how it's watched after launch."
+  },
+  {
+   "id": "video:stages",
+   "kind": "video",
+   "title": "Video, Six stages, one case (1:12)",
+   "t0": 72.74,
+   "text": "In the course introduction, we met the six stages of an AI project. The problem, the data, the model, the test, the use, and monitoring. Today we walk through all six, with one case. The lender, the loans and every number are made up for teaching. And this is general education about how models are built. It isn't financial or legal advice."
+  },
+  {
+   "id": "video:frame",
+   "kind": "video",
+   "title": "Video, 1  The problem (1:35)",
+   "t0": 95.439,
+   "text": "Stage one: the problem. Before any data, ask what decision the model will help with. Here, staff read every loan application. The model's job is to point out the ones that deserve a closer look. A person still decides. Next, define the outcome exactly. In this case, a loan counts as a default if three payments in a row are missed within the first year. And fix the moment of prediction. The model predicts when someone applies, so it can only use what's known on that day. We have past loans, and we know how each one turned out. So this is supervised learning, with two labels: repaid or defaulted. A yes or no question, so it's classification. Not clustering, because we do have labels. Not learning from rewards, because the model doesn't act and try again."
+  },
+  {
+   "id": "video:data",
+   "kind": "video",
+   "title": "Video, 2  The data (2:25)",
+   "t0": 145.77,
+   "text": "Stage two: the data. The lender has two thousand past loans. Two hundred of them defaulted. That's ten percent. For each loan, we pick features known on the day of the application. Missed payments on other bills in the past year. The monthly repayment, as a share of monthly income. Months in the current job. And the size of the loan. Watch for one trap. The records also count the reminder letters sent to each customer. It predicts defaults brilliantly. But letters are only sent after a loan starts going wrong. On the day someone applies, that number doesn't exist yet. Using it is data leakage, so it goes. Some information must never be used, such as a person's ethnic group or religion. And watch for stand-ins, like a postcode, that can carry the same information. Then clean the data, as in module two. Remove duplicate loans before splitting, so the same loan can't end up in two sets."
+  },
+  {
+   "id": "video:split",
+   "kind": "video",
+   "title": "Video, Training, validation, test (3:23)",
+   "t0": 203.559,
+   "text": "Now split the loans into three sets, like in module one. One thousand two hundred loans for training. Four hundred for validation, to compare models and make choices. And four hundred for the final test, sealed away. Each set keeps the same mix: one loan in ten defaulted. So the validation set holds forty defaults, and three hundred and sixty loans that were repaid. The rule hasn't changed. Learn on training, choose on validation, and open the test set only once, at the very end."
+  },
+  {
+   "id": "video:baseline",
+   "kind": "video",
+   "title": "Video, 3  Baselines first (3:56)",
+   "t0": 236.143,
+   "text": "Stage three: the model. But first, baselines. A baseline is a very simple model that any real model has to beat. Baseline one, the lazy model. It says every loan will be repaid. On validation, it's right three hundred and sixty times out of four hundred. Ninety percent accurate. And it catches none of the forty defaults. Its recall is zero. Baseline two is a one question rule. Flag anyone with two or more missed payments in the past year. On validation, it flags fifty applications, and nineteen of them really defaulted. Just under half of the forty. That's not bad for one question."
+  },
+  {
+   "id": "video:choose",
+   "kind": "video",
+   "title": "Video, Choosing a method (4:38)",
+   "t0": 278.222,
+   "text": "Which learning method should we try? Let's look back at this module. Clustering needs no labels, but we have labels. Learning from rewards is for an agent that acts. Linear regression predicts a number, and we want a yes or no. Nearest neighbours could work. But the features need careful scaling, and each prediction is hard to explain. A decision tree fits well. It handles data in tables, and its questions can be read and explained. That matters when a person must give a reason. So we'll grow a small tree on the training loans, and keep the others for later."
+  },
+  {
+   "id": "video:tree",
+   "kind": "video",
+   "title": "Video, A small decision tree (5:13)",
+   "t0": 313.651,
+   "text": "Here's the tree grown on the twelve hundred training loans, with just two questions. The first question: two or more missed payments last year? One hundred and fifty loans say yes. Sixty of them defaulted. That's forty percent. The other one thousand and fifty loans had sixty defaults too. Under six percent. The second question, on both sides: is the repayment over forty percent of monthly income? That gives four groups, the leaves. Both warning signs: thirty five defaults in fifty loans, seventy percent. Missed payments, but an affordable repayment: twenty five in a hundred, twenty five percent. A clean record, but a stretched budget: thirty in one hundred and fifty, twenty percent. Neither warning sign: thirty in nine hundred. About three percent. Each leaf's rate is the tree's estimate of how likely a new application in that leaf is to default."
+  },
+  {
+   "id": "video:costs",
+   "kind": "video",
+   "title": "Video, Choosing by cost (6:09)",
+   "t0": 369.937,
+   "text": "So which leaves should be flagged? That depends on what each mistake costs. In this made-up case, a closer look costs the lender one point of staff time. A missed default costs ten points. So a miss is ten times worse. Let's add up the cost on the validation loans. Flag nobody: forty missed defaults, at ten points each. Four hundred. Flag everybody: four hundred closer looks, and no misses. Four hundred again. Flag only the seventy percent leaf: seventeen looks, and twenty nine misses. Three hundred and seven. Add the twenty five percent leaf, which is the same as the one question rule: fifty looks and twenty one misses. Two hundred and sixty. Add the twenty percent leaf as well: one hundred looks, and only twelve misses. Two hundred and twenty. The lowest cost. So the rule is: flag any application whose leaf is twenty percent or more. Notice that we chose it on validation, not on the test set."
+  },
+  {
+   "id": "video:measures",
+   "kind": "video",
+   "title": "Video, Recall, precision, accuracy (7:12)",
+   "t0": 432.81,
+   "text": "Let's describe that choice with the measures from module one. Recall: it catches twenty eight of the forty defaults. Seventy percent. Precision: of the one hundred flagged, twenty eight defaulted. Twenty eight percent. Most closer looks find a loan that would have been fine. And accuracy? Seventy nine percent. Below the lazy model's ninety. Yet it's far more useful. That's why accuracy alone can mislead. When one outcome is rare, look at recall, precision and costs. What about a bigger tree? A deep tree that keeps asking questions gets every training loan right. But on validation, its cost is two hundred and seventy. The small tree's cost was two hundred and twenty. The deep tree memorised the training loans. That's overfitting again, so we keep the small tree."
+  },
+  {
+   "id": "video:test",
+   "kind": "video",
+   "title": "Video, 4  The sealed test (8:02)",
+   "t0": 482.849,
+   "text": "Stage four: the test. Now, and only now, we open the sealed four hundred loans. The tree flags one hundred and ten of them. It catches twenty seven of the forty defaults, and misses thirteen. The cost: one hundred and ten looks, plus thirteen misses at ten points. Two hundred and forty, against four hundred for the lazy model. That's close to the two hundred and twenty we saw on validation. Good. Our estimate was honest. And we don't go back and tweak the tree to improve this number. That would turn the test set into a second validation set."
+  },
+  {
+   "id": "video:groups",
+   "kind": "video",
+   "title": "Video, Checking each group (8:38)",
+   "t0": 518.404,
+   "text": "One more check before anyone uses it. Who gets flagged? Remember from module one: check each group, not just the total. The lender has two areas. In the north, two hundred of two hundred and fifty applicants pass without a closer look. That's eighty percent. In the south, it's ninety of a hundred and fifty. Sixty percent. Divide the smaller rate by the bigger one. Sixty over eighty is zero point seven five. That's below the zero point eight rule of thumb, so it's a warning sign. A warning sign isn't proof of unfairness. More southern loans did default in the past. But a feature could also be acting as a stand-in for where people live. So people investigate before launch. They check the features, ask experts, and follow the rules that apply to lending."
+  },
+  {
+   "id": "video:use",
+   "kind": "video",
+   "title": "Video, 5  The use (9:26)",
+   "t0": 566.963,
+   "text": "Stage five: the use. How does the model fit into people's work? It doesn't approve or refuse anybody. It gives staff a flag and a reason. For example: repayment over forty percent of income. A trained person makes the decision, and can overrule the model. Applicants can ask why, and challenge a decision. The team also writes a model card. One page saying what the model is for, what data it learned from, how it was tested, and where it shouldn't be used. And the applicants' data is protected, used only for this purpose, and kept only as long as it's needed."
+  },
+  {
+   "id": "video:monitor",
+   "kind": "video",
+   "title": "Video, 6  Monitoring and drift (10:05)",
+   "t0": 605.03,
+   "text": "Stage six: monitoring. A model is built on the past, but used in the future. And the world changes. In training, about one applicant in six had a stretched budget, with a repayment over forty percent of income. Months after launch, prices rise. Now ninety of three hundred new applicants are stretched. Thirty percent. The kind of applicant has changed. This is called data drift. The model was never trained for this mix. There's a catch. Whether a loan defaults only shows up months later, like the late rewards in the last lesson. So we watch the inputs first, as an early warning. When the outcomes arrive, a later check finds the tree caught only six of twelve defaults. Fifty percent, not seventy. That sets off an alarm. The team retrains on recent loans, chooses again on validation, tests again on fresh sealed data, and only then switches over. One more trap. Loans that were refused never show whether they'd have been repaid. So the data the model learns from next time is shaped by its own decisions."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (11:11)",
+   "t0": 671.397,
+   "text": "Let's clear up three myths. Myth one: high accuracy means a good model. Not when one outcome is rare. The lazy model was ninety percent accurate, and useless. Myth two: the model makes the decision. Here it only points. People decide, explain, and answer for the result. Myth three: once the model is built, the job is done. Building is the middle of the story. Using and watching it never stop."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (11:41)",
+   "t0": 701.093,
+   "text": "Your turn. Pause whenever you need more time. Question one. A shop wants to predict whether a customer will return an item. Which of these features would be leakage: the item's price, or whether a refund was paid? Whether a refund was paid. It's only known after the return happens. Question two. A factory has five hundred machines, and twenty five of them will break down this month. What accuracy does a lazy model get by always saying 'no breakdown'? Ninety five percent. Four hundred and seventy five right out of five hundred, and it warns about none of the breakdowns. Question three. A closer look costs one point, and a miss costs ten. A rule makes thirty looks and misses five. What's its cost? Eighty. Thirty, plus five times ten. Question four. You tried twelve settings and picked the best on the test set. What's wrong? The test set was used to choose, so its score is too hopeful. Choose on validation, and test once. Question five. Six months after launch, applicants are much younger than in the training data. What's this called, and what should the team do? Data drift. Check recall and costs as outcomes arrive, and retrain on recent data if they slip."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (13:27)",
+   "t0": 807.386,
+   "text": "Let's recap. Start with the decision. Define the outcome, and use only features that are fair and known in time. Split into training, validation and test, and beat simple baselines first. Choose the method and the flagging rule on validation, from the cost of mistakes. Open the test set once, and check every group. Accuracy alone can mislead. People make the decisions. And after launch, watch for drift, and retrain when results slip."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:57)",
+   "t0": 837.798,
+   "text": "Well done. You've taken a model all the way from a question to the checks after launch. Next in AI Foundations for Everyone: the module three review, choosing the right way to learn. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. The problem and the data",
+   "text": "Start from the decision, not the algorithm. In the case, staff read every loan application and the model's job is to point out the ones that deserve a closer look; a trained person still decides. Then define the outcome exactly (here, a default = three payments in a row missed within the first year) and fix the moment of prediction (the day of the application). Past loans with known outcomes are labelled examples, so the task is supervised learning; the answer is yes or no, so it is classification. Clustering would ignore the labels we have; learning from rewards suits an agent that acts and tries again. Data (illustrative): 2,000 past loans, 200 defaulted (10%). Features known on the day: missed payments on other bills in the past year, the repayment as a share of monthly income, months in the current job and the loan amount. Leakage: a column that would not exist at prediction time (the number of reminder letters sent) predicts defaults very well because it is a consequence of the default. It must be removed. Protected characteristics such as ethnic group or religion must never be used, and stand-ins (proxies) such as a postcode need checking. Clean first (Module 2) and remove duplicate loans before splitting."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Splits and baselines",
+   "text": "Split 1,200 / 400 / 400 for training, validation and test, keeping the same mix in each (one loan in ten defaulted: 120, 40 and 40 defaults). Learn on training, choose on validation, open the test set once at the end. Baselines are simple models that a real model must beat. The lazy model ('every loan will be repaid') is right 360 times in 400: 90% accurate, recall 0. The one-question rule ('two or more missed payments') flags 50 validation applications, of which 19 defaulted: just under half of the 40 defaults. Method choice: linear regression predicts a number; nearest neighbours needs careful scaling and gives hard-to-explain predictions; a decision tree handles tables and gives readable reasons, which matters when a person must explain a decision."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The tree, the rule and the measures",
+   "text": "The two-question tree grown on the training loans (missed payments 2+? then repayment over 40% of income?) has four leaves: both warning signs 35 of 50 = 70%; missed payments only 25 of 100 = 25%; stretched budget only 30 of 150 = 20%; neither 30 of 900 = about 3%. A leaf's rate is the tree's estimate of the chance that a new application in that leaf defaults. With a closer look costing 1 point and a missed default 10 points, the validation cost of each flagging rule is: nobody 400, 70% leaf 307, 70% + 25% leaves 260, 70% + 25% + 20% leaves 220, everybody 400. The lowest is 220: flag leaves with a rate of 20% or more. For that rule on validation: caught 28, false alarms 72, missed 12, passed and repaid 288. Recall 28/40 = 70%; precision 28/100 = 28%; accuracy 79%, below the lazy model's 90% and yet far more useful. When one outcome is rare, report recall, precision and costs. A deep tree gets every training loan right but costs 270 on validation against 220: it memorised the training loans (overfitting)."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Test, groups, use and monitoring",
+   "text": "Opened once, the sealed test set gives: flagged 110, caught 27 of 40, missed 13; cost 110 + 13 x 10 = 240 against 400 for the lazy model; close to the validation 220, so the estimate was honest. No tweaking afterwards. By area: north 200 of 250 pass without a closer look (80%), south 90 of 150 (60%); ratio 0.75 < 0.8, a warning sign to investigate (not proof): southern loans did default more often (13.3% vs 8%), but a feature may also act as a stand-in for the area. Use: the model gives a flag and a reason; a trained person decides and can overrule it; applicants can ask why and challenge; a model card records purpose, data, testing and limits; personal data is protected, used only for this purpose and kept only as long as needed. Monitoring: about 1 in 6 training applicants were 'stretched' (repayment over 40% of income); after prices rise, 90 of 300 = 30% are (data drift). Outcomes arrive months later, so inputs are watched first; a later check finds 6 of 12 defaults caught (50%, not 70%) -> retrain on recent loans, choose on validation, test on fresh sealed data, then switch. Refused loans never show their outcome, so future training data is shaped by the model's own decisions."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, One number for precision and recall: F1",
+   "text": "The F1 score combines precision P and recall R: F1 = 2 x P x R / (P + R). For the chosen rule: 2 x 0.28 x 0.7 / (0.28 + 0.7) = 0.4. The lazy model's F1 is 0 because its recall is 0. F1 treats a miss and a false alarm as equally bad. When their costs differ, as for the lender, choosing by cost is more honest than choosing by F1."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, When the cost of a miss changes, the best rule changes",
+   "text": "Keep a closer look at 1 point and change the cost of a missed default. Validation costs for the five rules (nobody, 70% leaf, + 25%, + 20%, everybody): miss = 3: 120, 104, 113, 136, 400 (best: 70% leaf) · miss = 10: 400, 307, 260, 220, 400 (best: 70% + 25% + 20% leaves) · miss = 20: 800, 597, 470, 340, 400 (best: 70% + 25% + 20% leaves) · miss = 40: 1600, 1177, 890, 580, 400 (best: everybody). The model is the same in every case; only the rule changes. So the people who know the real costs (here, the lender's staff) must be part of choosing the rule, and the costs should be written down in the model card."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Do the leaf rates hold up? (calibration in plain words)",
+   "text": "A leaf's training rate is a promise: 'about this share of new applications here will default'. Compare it with validation: both warning signs 70% vs 11/17 = 65%; missed payments only 25% vs 8/33 = 24%; stretched budget only 20% vs 9/50 = 18%; neither about 3% vs 12/300 = 4%. The rates are close, so the estimates can be trusted roughly as stated. Small leaves (17 validation loans) wobble more; with few examples, read rates as rough guides."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Workload and drift",
+   "text": "In training and validation the rule flags 25% of applications. When stretched applicants rise from about 1 in 6 to 30%, more applications land in flagged leaves, so the number of closer looks rises even if nothing else changes. Watching the flag rate is a cheap, immediate monitor; recall can only be checked when outcomes arrive. Data drift (the mix of inputs changes) differs from concept drift (the link between inputs and outcomes changes, e.g. the same repayment share becomes riskier when prices rise). Both are reasons to retrain on recent data and to re-check every group."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, The feedback loop of refused loans",
+   "text": "Loans that were refused never show whether they would have been repaid, so the next training set contains only approved loans. A model retrained on that data can grow more confident about the groups it approved and stay ignorant about the ones it refused. Common remedies (named, not taught here): keep careful records of refusals and reasons, review a sample of decisions by hand, and get expert advice before changing policy."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A model card in one page (template)",
+   "text": "Purpose and decision supported; who uses it and who decides. Outcome definition and moment of prediction. Data: source, dates, size, mix, cleaning, features used and features refused (with reasons, including leakage and protected characteristics). Method and settings. Baselines and results on validation and test (recall, precision, accuracy, cost, with the cost assumptions). Group checks and what was done about warnings. Limits and where not to use it. Monitoring plan: what is watched, alarm levels, who acts, retraining steps. Contact and version. Model cards were proposed by Mitchell et al. (2019); datasheets for the data (Module 2) are their partner."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, The project life cycle as a capstone checklist",
+   "text": "Problem: decision, outcome, moment, success measure, costs of mistakes. Data: sources, consent and licence, leakage check, protected characteristics and proxies, cleaning, split. Model: baselines, candidate methods, choice on validation, overfitting check. Test: once, on sealed data, by group. Use: people decide, reasons, challenge, model card, data protection. Monitoring: inputs, outcomes, groups, alarms, retraining, feedback loops. This adds to the questions at each of the six stages introduced in the course introduction; the capstone in Module 8 uses the same checklist."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: costs of the five rules on validation",
+   "text": "Problem: Closer look = 1 point, missed default = 10 points. Use the validation counts of the four leaves. Solution: Leaves (looks, defaults): 17 / 11, 33 / 8, 50 / 9, 300 / 12; 40 defaults in all. Nobody: 0 looks + 40 misses x 10 = 400. 70% leaf: 17 + (40 - 11) x 10 = 307. + 25% leaf: 50 + (40 - 19) x 10 = 260. + 20% leaf: 100 + (40 - 28) x 10 = 220. Everybody: 400 + 0 = 400. Best: 220, flag leaves at 20% or more."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the four boxes and the three measures",
+   "text": "Problem: For the chosen rule on validation, fill in caught, false alarms, missed and passed-and-repaid, then work out recall, precision and accuracy. Solution: Flagged 100 = caught 28 + false alarms 72. Not flagged 300 = missed 12 + passed and repaid 288. Recall 28/40 = 70%; precision 28/100 = 28%; accuracy (28 + 288)/400 = 79%. The lazy model: accuracy 90%, recall 0."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: the sealed test",
+   "text": "Problem: Test leaves (looks / defaults): 20 / 12, 35 / 7, 55 / 8, 290 / 13. Apply the chosen rule once. Solution: Flagged 110 (20 + 35 + 55), caught 27 (12 + 7 + 8), missed 13. Cost 110 + 13 x 10 = 240. Recall 67.5%, precision 27/110 = 24.5%, accuracy 76%. Close to validation (cost 220, recall 70%): an honest estimate. Lazy model: 400."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: the group check",
+   "text": "Problem: North: 250 applicants, 50 flagged. South: 150 applicants, 60 flagged. Compare the share passing without a closer look. Solution: North 200/250 = 80%; south 90/150 = 60%. Ratio smaller / bigger = 0.75 < 0.8: a warning sign. Recall is similar (65% vs 70%); default rates differ (8% vs 13.3%). Investigate the features before launch."
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Why isn't 90% accuracy good enough for the lender?",
+   "text": "Because only one loan in ten defaulted. A lazy model that always says 'this loan will be repaid' is right 360 times out of 400 on the validation loans, which is 90% accurate, and it catches none of the 40 defaults. Its recall is zero. When one outcome is rare, accuracy mostly measures how common the other outcome is. That is why the lesson judged models by recall, precision and, above all, the cost of their mistakes. Our chosen tree is only 79% accurate, yet it catches 70% of the defaults and cuts the cost from 400 points to 220."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is data leakage, and why was the 'reminder letters' column removed?",
+   "text": "Leakage happens when a model learns from information it would not have at the moment it makes a prediction. The lender's model predicts on the day someone applies. Reminder letters are only sent after a loan starts going wrong, so that number does not exist yet on the application day. In the old records it predicts defaults brilliantly, because it is a consequence of the default, not a clue to it. A model trained with it would look excellent in testing and fail in real use. The rule: for every feature, ask 'would I know this on the day of the prediction?'"
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is a baseline, and why build one before the real model?",
+   "text": "A baseline is a very simple model that any real model must beat. The lesson used two. The lazy model, which says every loan will be repaid, is 90% accurate on validation but catches nobody. The one-question rule, 'flag anyone with two or more missed payments last year', flags 50 applications and catches 19 of the 40 defaults, at a cost of 260 points. If a complicated model cannot beat these, it is not worth its extra effort and risk. Baselines also expose misleading numbers early, like the 90% accuracy that sounds impressive."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why did we choose a decision tree?",
+   "text": "We looked back at the module. Clustering needs no labels, but the lender has labelled past loans. Learning from rewards suits an agent that acts and tries again, and this model only points. Linear regression predicts a number, and we need a yes or no. Nearest neighbours could work, but the features would need careful scaling and each prediction is hard to explain. A decision tree handles data in tables and its questions can be read: 'flagged because the repayment is over 40% of income'. That matters when a person must give an applicant a reason."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How were the costs 400, 307, 260, 220 and 400 worked out?",
+   "text": "Each closer look costs 1 point and each missed default costs 10, on the 400 validation loans with 40 defaults. Flag nobody: 40 misses times 10 is 400. Flag only the 70% leaf: 17 looks and 29 misses, so 17 plus 290 is 307. Add the 25% leaf: 50 looks and 21 misses, 50 plus 210 is 260. Add the 20% leaf: 100 looks and 12 misses, 100 plus 120 is 220. Flag everybody: 400 looks and no misses, 400. The lowest is 220, so we flag any leaf at 20% or more."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What do recall 70%, precision 28% and accuracy 79% mean here?",
+   "text": "For the chosen rule on validation, 100 applications are flagged. Recall asks: of the 40 loans that defaulted, how many did we flag? 28, so 70%. Precision asks: of the 100 we flagged, how many defaulted? 28, so 28%. Most closer looks find a loan that would have been fine, which is acceptable because a look is cheap. Accuracy counts every right answer: 28 caught plus 288 correctly passed, out of 400, is 79%. That is below the lazy model's 90%, which shows why accuracy alone can mislead."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why open the test set only once?",
+   "text": "The test set is our honest estimate of how the model will do on loans it has never seen. Every choice, the method, the tree's size and the flagging rule, was made on validation. When we opened the 400 test loans once, the cost was 240, close to the 220 seen on validation, so the estimate held up. If we then changed the tree to improve the test number, we would be choosing with the test set, and its score would become too hopeful. It would turn into a second validation set. For a new honest test, you need fresh sealed data."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What does the ratio 0.75 in the north and south check mean?",
+   "text": "On the test loans, 200 of 250 northern applicants passed without a closer look, which is 80%, and 90 of 150 southern applicants did, which is 60%. Dividing the smaller rate by the bigger gives 60 over 80, or 0.75. That is below the 0.8 rule of thumb from module one, so it is a warning sign. It is not proof of unfairness: southern loans did default more often in the records. But a feature might also act as a stand-in for where people live. So people investigate before launch, check the features, ask experts and follow the rules that apply."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is data drift, and how would the lender notice it?",
+   "text": "Data drift means the kind of inputs the model sees has changed since training. In training, about one applicant in six had a stretched budget, with a repayment over 40% of income. After prices rise, 90 of 300 new applicants are stretched, which is 30%. The model was never trained for that mix. Outcomes only arrive months later, so the team watches the inputs first as an early warning. When outcomes arrive, a later check finds only 6 of 12 defaults caught, 50% instead of 70%. That sets off an alarm: retrain on recent loans, choose again on validation, test on fresh sealed data, then switch."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "If the model is good, why does a person still decide?",
+   "text": "Because the model only estimates a chance from a few features, and it can be wrong. Our tree catches about 70% of defaults and most of its flags turn out to be loans that would have been fine. A trained person can see things the model cannot, explain a decision, and overrule the model. Applicants can ask why and challenge a decision. The team also writes a model card saying what the model is for, what data it learned from, how it was tested, and where it should not be used. People stay responsible for the result."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Past loans with known outcomes, used to predict 'repaid or defaulted', make this task: (a) unsupervised (b) supervised classification (c) learning from rewards",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "A feature that is only known after the loan starts can safely be used to predict defaults at application time.",
+   "answer": "False: it is leakage; it does not exist on the day of prediction.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name the three things to fix before collecting any data, as in the case.",
+   "answer": "The decision the model supports (who decides); the exact outcome definition; the moment of prediction (what is known then).",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "For predicting at application time, mark each as usable or leakage: (a) months in current job (b) number of reminder letters (c) missed payments last year (d) whether the loan was written off",
+   "answer": "(a) usable (b) leakage (c) usable (d) leakage",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The lender deletes the 'area' column. Explain why that may not be enough to stop the model treating areas differently.",
+   "answer": "Other features (postcode, local income levels, job types) can act as stand-ins (proxies) for area; the model can still learn the same pattern; the fix is to test results by group, not only delete the column.",
+   "steps": [
+    "proxies (2); test by group (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A hospital wants to predict missed appointments to offer reminder calls. Describe the decision, an outcome definition, the moment of prediction and one leakage risk.",
+   "answer": "Decision: who gets a reminder call (a person arranges it); outcome: patient did not attend without cancelling; moment: e.g. three days before; leakage: 'appointment marked as no-show' or 'rebooked' fields recorded after the date.",
+   "steps": [
+    "decision (1); outcome (1); moment (1); leakage (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how to choose fair features known in time for a model that flags job applications for a closer look.",
+   "answer": "Model: start from the decision and moment; list information available at application; remove anything recorded later (interview scores, offer accepted); never use protected characteristics; check proxies (postcode, clubs, gaps in work, wording); test outcomes by group; document choices in a model card.",
+   "steps": [
+    "Known in time / leakage (3); protected characteristics and proxies (3); testing by group and documentation (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A baseline is: (a) the final model (b) a very simple model a real model must beat (c) the test set",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "800 past cases, 40 positive. What is the accuracy of a lazy model that always says 'negative'?",
+   "answer": "95% (760/800); it finds none of the 40.",
+   "steps": [
+    "value (1); comment on recall 0 (1)"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A closer look costs 1 point and a miss costs 5. A rule makes 60 looks and misses 9. What is its cost?",
+   "answer": "60 + 9 x 5 = 105",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why is a decision tree a sensible first choice for the lender, compared with linear regression and clustering?",
+   "answer": "Tree: tables, yes/no answers, readable reasons; linear regression predicts a number; clustering ignores the labels we have.",
+   "steps": [
+    "tree (2); regression (1); clustering (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Using the lesson's validation leaves, work out the cost of flagging the 70% and 20% leaves but not the 25% leaf (look 1, miss 10).",
+   "answer": "Looks 17 + 50 = 67; caught 11 + 9 = 20; misses 20; cost 67 + 200 = 267.",
+   "steps": [
+    "looks (1); misses (1); cost (1); compare with 220 (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A deep tree is perfect on training but costs 270 on validation; the small tree costs 220. What is happening and what should you do?",
+   "answer": "Overfitting: it memorised training loans; keep the simpler tree (or limit depth / prune), chosen on validation.",
+   "steps": [
+    "overfitting (2); action (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how the cost of a missed default affects which flagging rule is best, using numbers from the lesson or notes.",
+   "answer": "Model: at miss = 10 the three-leaf rule is best (220); at miss = 3 flagging only the 70% leaf is best (104); at miss = 40 flagging everybody is cheapest (400); the model stays the same, only the rule changes; costs must come from people who know them and be documented.",
+   "steps": [
+    "Correct use of costs (3); at least two worked comparisons (3); who sets costs (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "The test set should be used: (a) to choose settings (b) once, at the end (c) for training",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "A rule catches 30 of 80 defaults. What is its recall?",
+   "answer": "30/80 = 37.5%",
+   "steps": [
+    "1 mark"
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Caught 30, false alarms 20, missed 50, passed 300. Find precision and accuracy.",
+   "answer": "Precision 30/50 = 60%; accuracy (30 + 300)/400 = 82.5%",
+   "steps": [
+    "precision (1); accuracy (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "The chosen rule has accuracy 79% and the lazy model 90%. Why is the chosen rule still better?",
+   "answer": "Defaults are rare, so 'always repaid' scores high accuracy but catches none; the rule catches 70% and cuts the cost from 400 to 220 points.",
+   "steps": [
+    "rare outcome (2); recall or cost (2)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Group A: 150 of 200 pass; group B: 80 of 100 pass. Compute the ratio and say whether it is a warning sign by the 0.8 rule of thumb.",
+   "answer": "A 75%, B 80%; ratio 0.9375 >= 0.8: no warning by this rule (still check other measures).",
+   "steps": [
+    "rates (2); ratio and verdict (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "After the test, a team member changes the tree to improve the test cost and reports the new number. What is wrong and what should they do?",
+   "answer": "The test set has been used to choose, so its result is too hopeful (it became a second validation set); report the first test result, or collect fresh sealed data for a new test.",
+   "steps": [
+    "problem (2); remedy (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain the north/south check in the lesson: the numbers, what they show and what should happen next.",
+   "answer": "Model: pass rates 80% and 60%, ratio 0.75 < 0.8 = warning sign, not proof; recall similar; default rates differ; possible proxy; investigate features, ask experts, follow lending rules, document in the model card before launch.",
+   "steps": [
+    "Numbers (3); interpretation (warning not proof) (2); next steps (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In the case, who makes the decision on an application? (a) the model (b) a trained person (c) the applicant",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Name four things a model card records.",
+   "answer": "Any four: purpose, data used, how it was tested (results), limits / where not to use it, costs assumed, group checks, monitoring plan.",
+   "steps": [
+    "1 mark each (max 4)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In training, 1 applicant in 6 was stretched. This month 45 of 300 are. Is there a sign of drift?",
+   "answer": "15% vs about 16.7%: slightly lower, a small change; keep watching (not alarming on its own).",
+   "steps": [
+    "share (1); judgement (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why can't the lender check recall immediately after launch, and what can it watch instead?",
+   "answer": "Defaults show up months later (delayed outcomes); watch the inputs (mix of applicants, flag rate) as an early warning.",
+   "steps": [
+    "delay (1); inputs (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A later check finds 6 of 12 defaults caught. Give the recall, compare it with validation and list the steps the team should take.",
+   "answer": "50% vs 70%: alarm; retrain on recent loans; choose on validation; test on fresh sealed data; check groups; then switch over; update the model card.",
+   "steps": [
+    "recall and comparison (1); steps (3)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain the feedback loop of refused loans.",
+   "answer": "Refused loans never show whether they would have been repaid, so future training data contains only approved loans; the model learns from data shaped by its own decisions and can miss groups it refused.",
+   "steps": [
+    "missing outcomes (2); effect on retraining (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, write the 'use and monitoring' part of a plan for a model that flags insurance claims for a closer look.",
+   "answer": "Model: model flags with reasons; trained staff decide and can overrule; customers can ask why and challenge; data protection; model card; monitor inputs and flag rate monthly, outcomes when known, groups; alarm levels; retraining and fresh test before switching; watch feedback loops.",
+   "steps": [
+    "Human decision and challenge (2); documentation and data protection (2); monitoring with alarms and retraining (3); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why isn't 90% accuracy good enough for the lender?",
+   "a": "Because only one loan in ten defaulted. A lazy model that always says 'this loan will be repaid' is right 360 times out of 400 on the validation loans, which is 90% accurate, and it catches none of the 40 defaults. Its recall is zero. When one outcome is rare, accuracy mostly measures how common the other outcome is. That is why the lesson judged models by recall, precision and, above all, the cost of their mistakes. Our chosen tree is only 79% accurate, yet it catches 70% of the defaults and cuts the cost from 400 points to 220."
+  },
+  {
+   "q": "What is data leakage, and why was the 'reminder letters' column removed?",
+   "a": "Leakage happens when a model learns from information it would not have at the moment it makes a prediction. The lender's model predicts on the day someone applies. Reminder letters are only sent after a loan starts going wrong, so that number does not exist yet on the application day. In the old records it predicts defaults brilliantly, because it is a consequence of the default, not a clue to it. A model trained with it would look excellent in testing and fail in real use. The rule: for every feature, ask 'would I know this on the day of the prediction?'"
+  },
+  {
+   "q": "What is a baseline, and why build one before the real model?",
+   "a": "A baseline is a very simple model that any real model must beat. The lesson used two. The lazy model, which says every loan will be repaid, is 90% accurate on validation but catches nobody. The one-question rule, 'flag anyone with two or more missed payments last year', flags 50 applications and catches 19 of the 40 defaults, at a cost of 260 points. If a complicated model cannot beat these, it is not worth its extra effort and risk. Baselines also expose misleading numbers early, like the 90% accuracy that sounds impressive."
+  },
+  {
+   "q": "Why did we choose a decision tree?",
+   "a": "We looked back at the module. Clustering needs no labels, but the lender has labelled past loans. Learning from rewards suits an agent that acts and tries again, and this model only points. Linear regression predicts a number, and we need a yes or no. Nearest neighbours could work, but the features would need careful scaling and each prediction is hard to explain. A decision tree handles data in tables and its questions can be read: 'flagged because the repayment is over 40% of income'. That matters when a person must give an applicant a reason."
+  },
+  {
+   "q": "How were the costs 400, 307, 260, 220 and 400 worked out?",
+   "a": "Each closer look costs 1 point and each missed default costs 10, on the 400 validation loans with 40 defaults. Flag nobody: 40 misses times 10 is 400. Flag only the 70% leaf: 17 looks and 29 misses, so 17 plus 290 is 307. Add the 25% leaf: 50 looks and 21 misses, 50 plus 210 is 260. Add the 20% leaf: 100 looks and 12 misses, 100 plus 120 is 220. Flag everybody: 400 looks and no misses, 400. The lowest is 220, so we flag any leaf at 20% or more."
+  },
+  {
+   "q": "What do recall 70%, precision 28% and accuracy 79% mean here?",
+   "a": "For the chosen rule on validation, 100 applications are flagged. Recall asks: of the 40 loans that defaulted, how many did we flag? 28, so 70%. Precision asks: of the 100 we flagged, how many defaulted? 28, so 28%. Most closer looks find a loan that would have been fine, which is acceptable because a look is cheap. Accuracy counts every right answer: 28 caught plus 288 correctly passed, out of 400, is 79%. That is below the lazy model's 90%, which shows why accuracy alone can mislead."
+  },
+  {
+   "q": "Why open the test set only once?",
+   "a": "The test set is our honest estimate of how the model will do on loans it has never seen. Every choice, the method, the tree's size and the flagging rule, was made on validation. When we opened the 400 test loans once, the cost was 240, close to the 220 seen on validation, so the estimate held up. If we then changed the tree to improve the test number, we would be choosing with the test set, and its score would become too hopeful. It would turn into a second validation set. For a new honest test, you need fresh sealed data."
+  },
+  {
+   "q": "What does the ratio 0.75 in the north and south check mean?",
+   "a": "On the test loans, 200 of 250 northern applicants passed without a closer look, which is 80%, and 90 of 150 southern applicants did, which is 60%. Dividing the smaller rate by the bigger gives 60 over 80, or 0.75. That is below the 0.8 rule of thumb from module one, so it is a warning sign. It is not proof of unfairness: southern loans did default more often in the records. But a feature might also act as a stand-in for where people live. So people investigate before launch, check the features, ask experts and follow the rules that apply."
+  },
+  {
+   "q": "What is data drift, and how would the lender notice it?",
+   "a": "Data drift means the kind of inputs the model sees has changed since training. In training, about one applicant in six had a stretched budget, with a repayment over 40% of income. After prices rise, 90 of 300 new applicants are stretched, which is 30%. The model was never trained for that mix. Outcomes only arrive months later, so the team watches the inputs first as an early warning. When outcomes arrive, a later check finds only 6 of 12 defaults caught, 50% instead of 70%. That sets off an alarm: retrain on recent loans, choose again on validation, test on fresh sealed data, then switch."
+  },
+  {
+   "q": "If the model is good, why does a person still decide?",
+   "a": "Because the model only estimates a chance from a few features, and it can be wrong. Our tree catches about 70% of defaults and most of its flags turn out to be loans that would have been fine. A trained person can see things the model cannot, explain a decision, and overrule the model. Applicants can ask why and challenge a decision. The team also writes a model card saying what the model is for, what data it learned from, how it was tested, and where it should not be used. People stay responsible for the result."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Case Study: Building and Evaluating a Model End to End. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
