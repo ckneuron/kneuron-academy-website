@@ -1,0 +1,1350 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T14:28:47",
+ "code": "KN-GEN-AIN-C01-M05-T04-L01",
+ "title": "Data, Chips and Energy: What It Takes to Train a Large Model",
+ "video_title": "What It Takes to Train a Large AI Model: Data, Chips, Energy and Cost | AI for Beginners",
+ "summary": "If everyone on Earth did one sum a second, training one well-known language model would take more than a million years. A building full of chips did it in about two weeks. Learn what parameters, tokens and compute are, count big numbers in powers of ten, estimate training work with the rule 'six times parameters times tokens', see why graphics chips work in parallel and why ten thousand of them still spend much of their time waiting, and weigh published estimates of electricity, carbon and cost. Then find out why bigger has kept getting better, and the limits of data, energy, diminishing returns and fairness.",
+ "course": "AI Foundations for Everyone",
+ "module": "Deep Learning: Seeing, Hearing and Understanding Language",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; multiplication, division, percentages)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what parameters, tokens and compute are, and read, compare and multiply very large numbers using powers of ten and orders of magnitude."
+  },
+  {
+   "id": "O2",
+   "text": "Estimate the computing work of training with the rule of thumb 'about 6 operations per parameter per token', and turn it into time on one or many chips."
+  },
+  {
+   "id": "O3",
+   "text": "Explain why graphics chips (GPUs) suit neural-network training, and why thousands of chips must work together and rarely reach top speed."
+  },
+  {
+   "id": "O4",
+   "text": "Describe the electricity, carbon and money that training takes, using published estimates, and explain scaling, diminishing returns and the limits of scaling (data, energy, cost, fairness)."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T03-L01 (weights, forward pass, back-propagation), M01-T04-L01 (tokens; GPT-3: 175 billion weights, about 300 billion tokens), M05-T01-L01 (graphics chips and the 2012 vision breakthrough), M05-T03-L01 (the 300-number word map). Arithmetic: multiplying, dividing, percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M05-T05-L01 \"Module 5 Review: Deep Learning in the World\". Blueprint note (objectives CO7, CO9): parameters, tokens and compute with orders of magnitude; GPUs and parallel arithmetic; cost and energy (cite published estimates only); scaling and its limits. Running numbers (computed in scenes.py, checked in facts.py): - GPT-3 (Brown et al. 2020): 175 billion parameters, 300 billion training tokens; reported training compute 3.14 x 10^23 operations (also Patterson et al. 2021, Table 4). Rule of thumb about 6 operations per parameter per token (forward 2: multiply + add; backward about 4) (Kaplan et al. 2020): 6 x 175 x 300 = 315,000 -> x 10^18 -> 3.15 x 10^23. - Word map callback (M05-T03): 300 x 3 million = 900 million numbers; GPT-3 = 175 billion / 900 million = 194 -> 'nearly two hundred times'. - Counting one per second: thousand 16.7 min; million 11.6 days; billion 31.7 years; trillion 31,700 years. - 8 billion people (UN 2022) x 1 sum/s: 3.14 x 10^23 / 8 x 10^9 = 3.9 x 10^13 s = 1.24 million years. - Tiny model: 6 x 1,000 x 1,000 = 6 million. - Chip (Patterson et al. 2021, Table 4; a 2017 data-centre graphics chip, not named): peak 125 trillion operations/s; measured 24.6 trillion/s (about a fifth: 19.7%); 10,000 chips (published estimate), 14.8 days. One chip at peak: 2.5 billion s = 79.6 years; 10,000 at peak: 2.9 days; reported 14.8 days = about 5 times longer. - Energy (Patterson et al. 2021): 1,287 MWh = 1,287,000 kWh; average US home 10,791 kWh in 2022 (EIA) -> 119 homes for a year; 552 tonnes CO2e; model + data centre + chip choices can cut carbon up to about 100-1000 times. - Cost (AI Index 2024, published estimates): original transformer 2017 about $900; two of the biggest 2023 models about $78 million and $191 million (not named); 191 million / 900 = 212,222 -> 'more than two hundred thousand times' in about six years. - Scaling (Kaplan et al. 2020): error falls smoothly, as a power law, across more than seven orders of magnitude. SIMPLIFIED picture: each tenfold compute x 0.8: 4 -> 3.2 -> 2.56 -> 2.048; drops 0.8, 0.64, 0.512 (diminishing returns). - Balance (Hoffmann et al. 2022): 70 billion parameters on 1.4 trillion tokens (more than 4 times the 300 billion of the 280-billion model), same compute budget, smaller model wins; double size -> double data; 1.4 trillion / 70 billion = 20 tokens per parameter; GPT-3 300 / 175 = 1.7 tokens per parameter ('under two'). - Limits: Villalobos et al. 2024 (Epoch AI): about 300 trillion tokens of public human text, used up between 2026 and 2032 (80% interval); IEA Energy and AI 2025: data centres 415 TWh in 2024, about 1.5% of world electricity; 945 TWh projected in 2030 (more than double, about Japan's use today).",
+ "misconceptions": [
+  "training happens every time you ask a question",
+  "bigger is always better",
+  "the cloud has no footprint"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. Recorded figures below are published values or published estimates; derived numbers are computed in scenes.py / resources.py and checked in facts.py. ILLUSTRATIVE (invented for teaching): the chat example (Accra), the people grid, the chef / kitchen-helper picture and core counts on screen, the tiny 1,000 x 1,000 model, the SIMPLIFIED scaling curve (error 4, x 0.8 per tenfold compute step), the 128 GB phone, and every practice / question-bank model. No company, product, chip, institution or researcher names are spoken or shown, apart from the model name GPT-3 already taught in M01-T04 (narration: \"a study of that run\", \"one yearly report on AI\", \"two of the biggest models of twenty twenty three\", \"in twenty twenty, researchers found\", \"in twenty twenty two, another team\", \"a twenty twenty four study\", \"an international energy report\"); names appear only here and in the learner notes' history section.\n1. Brown, T. B. et al. (2020). Language Models are Few-Shot Learners. NeurIPS 2020; arXiv:2005.14165 (checked 2 Dec 2026). Abstract: \"an autoregressive language model with 175 billion parameters\"; Table 2.1 caption: all models trained for a total of 300 billion tokens. Narration g2, g3 (also taught in M01-T04). Training compute 3.14E+23 FLOPs is in the paper's Table D.1 [RESOLVED 2 Dec 2026 (verification B): Table D.1, GPT-3 175B: 3.64E+03 PF-days, 3.14E+23 flops, 300 billion training tokens.]\n2. Patterson, D., Gonzalez, J., Le, Q., Liang, C., Munguia, L.-M., Rothchild, D., So, D., Texier, M. & Dean, J. (2021). Carbon Emissions and Large Neural Network Training. arXiv:2104.10350 (checked 2 Dec 2026). Table 4, GPT-3: processor V100 GPU, peak 125 TFLOPS/s per chip, measured 24.6 TFLOPS/s, 10,000 processors (the paper notes the count follows NVIDIA's suggestion), 14.8 training days, total compute 3.14E+23 FLOPs, 1,287 MWh, 552.1 net tCO2e. Abstract: \"the choice of DNN, datacenter, and processor can reduce the carbon footprint up to ~100-1000X\". Narration c8, p6, r1-r5, e3, e5, e6. Consistency check (facts.py): 3.14E+23 / (10,000 x 24.6E+12) s = 14.8 days. [RESOLVED 2 Dec 2026 (verification B): abstract: \"the choice of DNN, datacenter, and processor can reduce the carbon footprint up to ~100-1000X\"; the abstract's datacenter points are efficiency (cloud datacenters ~1.4-2X more energy efficient) and location/energy mix (carbon-free energy fraction changes CO2e ~5-10X); narration e6 (efficient model, chip, data centre where the electricity is cleaner) is a fair paraphrase. Table 4 GPT-3 re-read: V100, 10,000 processors, peak 125, measured 24.6 TFLOPS/s, 14.8 days, 1,287 MWh, 552.1 tCO2e. V100 launched by NVIDIA on 10 May 2017 (GTC 2017; NVIDIA newsroom 'NVIDIA Launches Revolutionary Volta GPU Platform', https://nvidianews.nvidia.com/news/nvidia-launches-revolutionary-volta-gpu-platform-fueling-next-era-of-ai-and-high-performance-computing): 'from twenty seventeen' OK.]\n",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.231
+  },
+  {
+   "name": "hook",
+   "title": "A million-year job in two weeks",
+   "start": 8.231,
+   "end": 36.989
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 36.989,
+   "end": 63.429
+  },
+  {
+   "name": "ingredients",
+   "title": "Parameters, tokens, compute",
+   "start": 63.429,
+   "end": 108.582
+  },
+  {
+   "name": "powers",
+   "title": "Powers of ten",
+   "start": 108.582,
+   "end": 157.513
+  },
+  {
+   "name": "compute",
+   "title": "The rule of six",
+   "start": 157.513,
+   "end": 235.868
+  },
+  {
+   "name": "chips",
+   "title": "Graphics chips",
+   "start": 235.868,
+   "end": 296.421
+  },
+  {
+   "name": "time",
+   "title": "Thousands of chips",
+   "start": 296.421,
+   "end": 347.903
+  },
+  {
+   "name": "energy",
+   "title": "Electricity and carbon",
+   "start": 347.903,
+   "end": 412.662
+  },
+  {
+   "name": "cost",
+   "title": "What it costs",
+   "start": 412.662,
+   "end": 458.444
+  },
+  {
+   "name": "scaling",
+   "title": "Bigger and better?",
+   "start": 458.444,
+   "end": 535.223
+  },
+  {
+   "name": "limits",
+   "title": "Limits of scaling",
+   "start": 535.223,
+   "end": 595.768
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 595.768,
+   "end": 628.448
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 628.448,
+   "end": 750.328
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 750.328,
+   "end": 790.556
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 790.556,
+   "end": 816.349
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 6.53,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: what it really takes to train a large AI model."
+  },
+  {
+   "t0": 8.58,
+   "t1": 13.58,
+   "scene": "hook",
+   "text": "Every answer a chatbot gives you comes from numbers it learned in one giant training run."
+  },
+  {
+   "t0": 14.08,
+   "t1": 23.49,
+   "scene": "hook",
+   "text": "How giant? For one well-known model, if every person on Earth did one sum each second, without stopping, the job would take more than a million years."
+  },
+  {
+   "t0": 23.99,
+   "t1": 27.68,
+   "scene": "hook",
+   "text": "Yet a building full of computer chips finished it in about two weeks."
+  },
+  {
+   "t0": 28.18,
+   "t1": 35.89,
+   "scene": "hook",
+   "text": "Today we'll find out what that took: data, chips, electricity and money. And whether bigger can keep getting better."
+  },
+  {
+   "t0": 37.34,
+   "t1": 39.69,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 40.19,
+   "t1": 46.19,
+   "scene": "objectives",
+   "text": "explain parameters, tokens and compute, and read huge numbers using powers of ten;"
+  },
+  {
+   "t0": 46.69,
+   "t1": 51.76,
+   "scene": "objectives",
+   "text": "estimate the work of training with a simple rule: six, times parameters, times tokens;"
+  },
+  {
+   "t0": 52.26,
+   "t1": 57.01,
+   "scene": "objectives",
+   "text": "explain why graphics chips suit training, and why thousands of them work together;"
+  },
+  {
+   "t0": 57.51,
+   "t1": 62.33,
+   "scene": "objectives",
+   "text": "and describe the energy, cost and limits of scaling, using published estimates."
+  },
+  {
+   "t0": 63.78,
+   "t1": 68.18,
+   "scene": "ingredients",
+   "text": "Training a large model takes three ingredients. Let's name them carefully."
+  },
+  {
+   "t0": 68.68,
+   "t1": 79.36,
+   "scene": "ingredients",
+   "text": "First, parameters. These are the weights you met in module one: the volume knobs that a network turns while it learns. GPT three had a hundred and seventy five billion of them."
+  },
+  {
+   "t0": 79.86,
+   "t1": 86.79,
+   "scene": "ingredients",
+   "text": "Second, tokens: the pieces of text it learns from. GPT three read about three hundred billion tokens."
+  },
+  {
+   "t0": 87.29,
+   "t1": 95.94,
+   "scene": "ingredients",
+   "text": "Third, compute: the total number of simple sums the computer must do. One multiplication, or one addition, counts as one operation."
+  },
+  {
+   "t0": 96.44,
+   "t1": 107.48,
+   "scene": "ingredients",
+   "text": "Remember the word map from the last lesson? Three hundred numbers for each of three million words: nine hundred million numbers. GPT three has nearly two hundred times as many."
+  },
+  {
+   "t0": 108.93,
+   "t1": 116.14,
+   "scene": "powers",
+   "text": "Numbers this big stop meaning anything. So let's make them real, by counting one number every second."
+  },
+  {
+   "t0": 116.64,
+   "t1": 119.26,
+   "scene": "powers",
+   "text": "Counting to a thousand takes about seventeen minutes."
+  },
+  {
+   "t0": 119.76,
+   "t1": 122.66,
+   "scene": "powers",
+   "text": "Counting to a million takes about eleven and a half days."
+  },
+  {
+   "t0": 123.16,
+   "t1": 129.47,
+   "scene": "powers",
+   "text": "A billion takes about thirty two years. And a trillion? Nearly thirty two thousand years."
+  },
+  {
+   "t0": 129.97,
+   "t1": 147.42,
+   "scene": "powers",
+   "text": "Each step is a thousand times bigger than the last. Scientists write this with powers of ten. A thousand is ten to the power three: a one followed by three zeros. A million is ten to the six. A billion, ten to the nine. A trillion, ten to the twelve."
+  },
+  {
+   "t0": 147.92,
+   "t1": 156.41,
+   "scene": "powers",
+   "text": "When a number grows ten times, we say it grew by one order of magnitude. So a thousand times bigger is three orders of magnitude."
+  },
+  {
+   "t0": 157.86,
+   "t1": 162.09,
+   "scene": "compute",
+   "text": "So how many operations does training take? There's a handy rule of thumb."
+  },
+  {
+   "t0": 162.59,
+   "t1": 171.53,
+   "scene": "compute",
+   "text": "For each token the model reads, every parameter takes part in about two operations on the way forward: one multiplication and one addition."
+  },
+  {
+   "t0": 172.03,
+   "t1": 179.15,
+   "scene": "compute",
+   "text": "Then the network learns from its mistake, working backwards. That costs about twice as much again: four more operations."
+  },
+  {
+   "t0": 179.65,
+   "t1": 185.32,
+   "scene": "compute",
+   "text": "Two plus four is six. So training needs about six operations, for every parameter, for every token."
+  },
+  {
+   "t0": 185.82,
+   "t1": 199.04,
+   "scene": "compute",
+   "text": "Let's try a tiny model first. A thousand parameters, reading a thousand tokens. Six times a thousand times a thousand is six million operations. A laptop does that in the blink of an eye."
+  },
+  {
+   "t0": 199.54,
+   "t1": 207.18,
+   "scene": "compute",
+   "text": "Now GPT three. Six, times a hundred and seventy five billion parameters, times three hundred billion tokens."
+  },
+  {
+   "t0": 207.68,
+   "t1": 217.65,
+   "scene": "compute",
+   "text": "Six times a hundred and seventy five is one thousand and fifty. Times three hundred is three hundred and fifteen thousand. And a billion times a billion adds eighteen more zeros."
+  },
+  {
+   "t0": 218.15,
+   "t1": 227.73,
+   "scene": "compute",
+   "text": "That's about three point one five times ten to the twenty three. The team that built it reported almost exactly that: three point one four times ten to the twenty three."
+  },
+  {
+   "t0": 228.23,
+   "t1": 234.77,
+   "scene": "compute",
+   "text": "Divide that among eight billion people, doing one sum a second, and you get the million-year job from the start of this lesson."
+  },
+  {
+   "t0": 236.22,
+   "t1": 243.46,
+   "scene": "chips",
+   "text": "So how did computers finish a million-year job in about two weeks? With the right kind of chip, and lots of them."
+  },
+  {
+   "t0": 243.96,
+   "t1": 253.12,
+   "scene": "chips",
+   "text": "A normal computer processor is like a few brilliant chefs. It has a handful of powerful cores, and each can do complicated jobs, one after another."
+  },
+  {
+   "t0": 253.62,
+   "t1": 260.37,
+   "scene": "chips",
+   "text": "A graphics chip is like a kitchen with thousands of helpers. Each helper is simple, but they all work at the same time."
+  },
+  {
+   "t0": 260.87,
+   "t1": 271.46,
+   "scene": "chips",
+   "text": "Graphics chips were built for video games, where millions of pixels must be coloured at once. Training a network needs the same thing: huge numbers of multiplications that don't depend on each other."
+  },
+  {
+   "t0": 271.96,
+   "t1": 283.84,
+   "scene": "chips",
+   "text": "Look at one layer. Every neuron multiplies its inputs by its weights, and adds them up. Neuron one doesn't need to wait for neuron two. So thousands of helpers can each take a piece, all at once."
+  },
+  {
+   "t0": 284.34,
+   "t1": 295.32,
+   "scene": "chips",
+   "text": "That's why the twenty twelve vision breakthrough was trained on graphics chips. And one data-centre graphics chip from twenty seventeen could do up to a hundred and twenty five trillion operations every second."
+  },
+  {
+   "t0": 296.77,
+   "t1": 302.06,
+   "scene": "time",
+   "text": "Let's see how long GPT three would take on one of those chips, running at top speed the whole time."
+  },
+  {
+   "t0": 302.56,
+   "t1": 311.63,
+   "scene": "time",
+   "text": "Three point one four times ten to the twenty three, divided by a hundred and twenty five trillion, is about two and a half billion seconds. That's about eighty years."
+  },
+  {
+   "t0": 312.13,
+   "t1": 321.51,
+   "scene": "time",
+   "text": "Now share the work across ten thousand chips. A published estimate says that's roughly how many were used. At top speed, they'd finish in about three days."
+  },
+  {
+   "t0": 322.01,
+   "t1": 326.06,
+   "scene": "time",
+   "text": "But the reported run took about fifteen days. Why five times longer?"
+  },
+  {
+   "t0": 328.06,
+   "t1": 339.1,
+   "scene": "time",
+   "text": "Because chips spend a lot of time waiting: for data to arrive, and for each other, since they must keep sharing what they've learned. In this run, each chip averaged about a fifth of its top speed."
+  },
+  {
+   "t0": 339.6,
+   "t1": 346.8,
+   "scene": "time",
+   "text": "So building a large model isn't just buying chips. It means linking them with very fast connections, and keeping them all busy."
+  },
+  {
+   "t0": 348.25,
+   "t1": 353.27,
+   "scene": "energy",
+   "text": "Ten thousand chips running for two weeks use a lot of electricity. Let's measure it."
+  },
+  {
+   "t0": 353.77,
+   "t1": 360.5,
+   "scene": "energy",
+   "text": "Electricity is measured in kilowatt hours. One kilowatt hour is what a one thousand watt heater uses in one hour."
+  },
+  {
+   "t0": 361.0,
+   "t1": 372.5,
+   "scene": "energy",
+   "text": "A study of that run estimated about one thousand two hundred and eighty seven megawatt hours. A megawatt hour is a thousand kilowatt hours, so that's nearly one point three million kilowatt hours."
+  },
+  {
+   "t0": 373.0,
+   "t1": 383.7,
+   "scene": "energy",
+   "text": "An average American home used about ten thousand eight hundred kilowatt hours in a year. So training this one model used about as much electricity as a hundred and twenty homes use in a whole year."
+  },
+  {
+   "t0": 384.2,
+   "t1": 390.77,
+   "scene": "energy",
+   "text": "Making that electricity released about five hundred and fifty tonnes of greenhouse gases, counted as carbon dioxide."
+  },
+  {
+   "t0": 391.27,
+   "t1": 402.34,
+   "scene": "energy",
+   "text": "But that number isn't fixed. The same study found that choosing a more efficient model, chip and data centre, where the electricity is cleaner, can cut the carbon by up to a hundred to a thousand times."
+  },
+  {
+   "t0": 402.84,
+   "t1": 411.56,
+   "scene": "energy",
+   "text": "And training is only the start. Every question you ask a chatbot uses some electricity too, and millions of people ask questions every day."
+  },
+  {
+   "t0": 413.01,
+   "t1": 420.98,
+   "scene": "cost",
+   "text": "Now money. Most of the cost is paying for all that chip time. Companies rarely publish it, so we rely on careful estimates."
+  },
+  {
+   "t0": 421.48,
+   "t1": 428.78,
+   "scene": "cost",
+   "text": "One yearly report on AI estimated that the original transformer, from twenty seventeen, cost about nine hundred dollars to train."
+  },
+  {
+   "t0": 429.28,
+   "t1": 437.73,
+   "scene": "cost",
+   "text": "For two of the biggest models of twenty twenty three, it estimated about seventy eight million dollars, and about a hundred and ninety one million dollars."
+  },
+  {
+   "t0": 438.23,
+   "t1": 445.68,
+   "scene": "cost",
+   "text": "From nine hundred dollars to a hundred and ninety one million is more than two hundred thousand times as much, in about six years."
+  },
+  {
+   "t0": 446.18,
+   "t1": 457.34,
+   "scene": "cost",
+   "text": "That matters for everyone. When only a few very rich organisations can afford the biggest models, they decide what those models learn, which languages they handle well, and who gets to use them."
+  },
+  {
+   "t0": 458.79,
+   "t1": 463.39,
+   "scene": "scaling",
+   "text": "Why spend so much? Because, so far, bigger has kept getting better."
+  },
+  {
+   "t0": 463.89,
+   "t1": 476.38,
+   "scene": "scaling",
+   "text": "In twenty twenty, researchers found a striking pattern. As they gave models more parameters, more data and more compute, the error fell smoothly and predictably, across more than seven orders of magnitude."
+  },
+  {
+   "t0": 476.88,
+   "t1": 490.46,
+   "scene": "scaling",
+   "text": "Here's a simplified picture. Each time compute grows ten times, the error shrinks to eight tenths of what it was. Four, then three point two, then two point five six, then about two point zero five."
+  },
+  {
+   "t0": 490.96,
+   "t1": 503.31,
+   "scene": "scaling",
+   "text": "Now look at the drops: point eight, then point six four, then about point five one. Every tenfold step costs ten times more, but buys a smaller improvement. That's called diminishing returns."
+  },
+  {
+   "t0": 503.81,
+   "t1": 516.84,
+   "scene": "scaling",
+   "text": "Size isn't everything, though. In twenty twenty two, another team trained a model with seventy billion parameters on more than four times as much data, using the same computing budget as a model with two hundred and eighty billion parameters."
+  },
+  {
+   "t0": 517.34,
+   "t1": 527.41,
+   "scene": "scaling",
+   "text": "The smaller, better-fed model won. Their rule: whenever you double the model's size, double the training data too. That works out at about twenty tokens for every parameter."
+  },
+  {
+   "t0": 527.91,
+   "t1": 534.12,
+   "scene": "scaling",
+   "text": "By that rule, GPT three, with fewer than two tokens per parameter, was hungry for more data."
+  },
+  {
+   "t0": 535.57,
+   "t1": 539.41,
+   "scene": "limits",
+   "text": "So can we just keep scaling up? There are at least four limits."
+  },
+  {
+   "t0": 539.91,
+   "t1": 552.59,
+   "scene": "limits",
+   "text": "One: data. A twenty twenty four study estimated that there are around three hundred trillion tokens of public text written by people, and that the largest models could use it all up somewhere between twenty twenty six and twenty thirty two."
+  },
+  {
+   "t0": 553.09,
+   "t1": 567.6,
+   "scene": "limits",
+   "text": "Two: energy. An international energy report estimated that data centres used about one and a half percent of the world's electricity in twenty twenty four. It projected that this could more than double by twenty thirty, to about as much as Japan uses today."
+  },
+  {
+   "t0": 568.1,
+   "t1": 572.63,
+   "scene": "limits",
+   "text": "Three: diminishing returns. Each improvement costs far more than the one before."
+  },
+  {
+   "t0": 573.13,
+   "t1": 581.29,
+   "scene": "limits",
+   "text": "Four: fairness and power. Huge costs put the biggest models in a few hands, while the electricity and carbon affect everyone."
+  },
+  {
+   "t0": 581.79,
+   "t1": 594.67,
+   "scene": "limits",
+   "text": "That's why many researchers are also pushing the other way: smaller, well-trained models, more efficient chips, cleaner electricity, and reusing one trained model for many tasks instead of training a new one each time."
+  },
+  {
+   "t0": 596.12,
+   "t1": 597.67,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 598.17,
+   "t1": 609.05,
+   "scene": "myths",
+   "text": "Myth one: the model trains every time you ask it a question. No. Training happens once, before release. Your question only runs the finished model, though that uses electricity too."
+  },
+  {
+   "t0": 609.55,
+   "t1": 618.18,
+   "scene": "myths",
+   "text": "Myth two: a bigger model is always better. Not if it's starved of data. A smaller model trained on more data can win, on the same budget."
+  },
+  {
+   "t0": 618.68,
+   "t1": 627.35,
+   "scene": "myths",
+   "text": "Myth three: AI lives in the cloud, so it has no footprint. The cloud is real buildings, full of real chips, using real electricity."
+  },
+  {
+   "t0": 628.8,
+   "t1": 631.23,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 631.73,
+   "t1": 641.25,
+   "scene": "practice",
+   "text": "Question one. A model has two billion parameters, and it's trained on ten billion tokens. Using the rule of six, how many operations is that?"
+  },
+  {
+   "t0": 649.75,
+   "t1": 659.8,
+   "scene": "practice",
+   "text": "Six times two times ten is one hundred and twenty. A billion times a billion adds eighteen zeros. So that's one point two times ten to the twenty."
+  },
+  {
+   "t0": 660.3,
+   "t1": 665.32,
+   "scene": "practice",
+   "text": "Question two. How many orders of magnitude bigger is a trillion than a million?"
+  },
+  {
+   "t0": 671.82,
+   "t1": 678.79,
+   "scene": "practice",
+   "text": "Six. A million is ten to the six, and a trillion is ten to the twelve. Twelve minus six is six."
+  },
+  {
+   "t0": 679.29,
+   "t1": 682.95,
+   "scene": "practice",
+   "text": "Question three. Why are graphics chips good at training networks?"
+  },
+  {
+   "t0": 689.45,
+   "t1": 698.4,
+   "scene": "practice",
+   "text": "Because training is mostly huge numbers of separate multiplications and additions, and a graphics chip has thousands of simple cores that do them at the same time."
+  },
+  {
+   "t0": 698.9,
+   "t1": 708.36,
+   "scene": "practice",
+   "text": "Question four. A model with ten billion parameters is trained on fifty billion tokens. By the rule of twenty tokens per parameter, is it well fed?"
+  },
+  {
+   "t0": 715.86,
+   "t1": 722.75,
+   "scene": "practice",
+   "text": "No. It would need about two hundred billion tokens. Fifty billion is only five tokens per parameter."
+  },
+  {
+   "t0": 723.25,
+   "t1": 732.97,
+   "scene": "practice",
+   "text": "Question five. A training run used two thousand megawatt hours. A home uses ten thousand kilowatt hours a year. How many home-years of electricity is that?"
+  },
+  {
+   "t0": 741.47,
+   "t1": 749.23,
+   "scene": "practice",
+   "text": "Two hundred. Two thousand megawatt hours is two million kilowatt hours. Divided by ten thousand, that's two hundred."
+  },
+  {
+   "t0": 750.68,
+   "t1": 751.59,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 752.09,
+   "t1": 758.75,
+   "scene": "summary",
+   "text": "Training a large model takes parameters, tokens and compute, in numbers so big that we count them in powers of ten."
+  },
+  {
+   "t0": 759.25,
+   "t1": 766.86,
+   "scene": "summary",
+   "text": "Compute is about six operations per parameter per token. For GPT three, that's about three times ten to the twenty three."
+  },
+  {
+   "t0": 767.36,
+   "t1": 774.01,
+   "scene": "summary",
+   "text": "Graphics chips do thousands of sums at once, and thousands of chips work together, though they spend much of their time waiting."
+  },
+  {
+   "t0": 774.51,
+   "t1": 782.19,
+   "scene": "summary",
+   "text": "Published estimates put one training run at about a hundred and twenty homes' yearly electricity, and the biggest models at many millions of dollars."
+  },
+  {
+   "t0": 782.69,
+   "t1": 789.46,
+   "scene": "summary",
+   "text": "Bigger has kept getting better, but with diminishing returns, and real limits of data, energy, cost and fairness."
+  },
+  {
+   "t0": 790.91,
+   "t1": 797.56,
+   "scene": "outro",
+   "text": "Well done. You've estimated a million-year job, and seen how ten thousand chips finished it in about two weeks."
+  },
+  {
+   "t0": 798.06,
+   "t1": 804.54,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: the module five review, bringing vision, speech and language together."
+  },
+  {
+   "t0": 805.04,
+   "t1": 809.84,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 810.34,
+   "t1": 813.45,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: what it really takes to train a large AI model."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A million-year job in two weeks (0:08)",
+   "t0": 8.231,
+   "text": "Every answer a chatbot gives you comes from numbers it learned in one giant training run. How giant? For one well-known model, if every person on Earth did one sum each second, without stopping, the job would take more than a million years. Yet a building full of computer chips finished it in about two weeks. Today we'll find out what that took: data, chips, electricity and money. And whether bigger can keep getting better."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:36)",
+   "t0": 36.989,
+   "text": "By the end of this lesson, you'll be able to: explain parameters, tokens and compute, and read huge numbers using powers of ten; estimate the work of training with a simple rule: six, times parameters, times tokens; explain why graphics chips suit training, and why thousands of them work together; and describe the energy, cost and limits of scaling, using published estimates."
+  },
+  {
+   "id": "video:ingredients",
+   "kind": "video",
+   "title": "Video, Parameters, tokens, compute (1:03)",
+   "t0": 63.429,
+   "text": "Training a large model takes three ingredients. Let's name them carefully. First, parameters. These are the weights you met in module one: the volume knobs that a network turns while it learns. GPT three had a hundred and seventy five billion of them. Second, tokens: the pieces of text it learns from. GPT three read about three hundred billion tokens. Third, compute: the total number of simple sums the computer must do. One multiplication, or one addition, counts as one operation. Remember the word map from the last lesson? Three hundred numbers for each of three million words: nine hundred million numbers. GPT three has nearly two hundred times as many."
+  },
+  {
+   "id": "video:powers",
+   "kind": "video",
+   "title": "Video, Powers of ten (1:48)",
+   "t0": 108.582,
+   "text": "Numbers this big stop meaning anything. So let's make them real, by counting one number every second. Counting to a thousand takes about seventeen minutes. Counting to a million takes about eleven and a half days. A billion takes about thirty two years. And a trillion? Nearly thirty two thousand years. Each step is a thousand times bigger than the last. Scientists write this with powers of ten. A thousand is ten to the power three: a one followed by three zeros. A million is ten to the six. A billion, ten to the nine. A trillion, ten to the twelve. When a number grows ten times, we say it grew by one order of magnitude. So a thousand times bigger is three orders of magnitude."
+  },
+  {
+   "id": "video:compute",
+   "kind": "video",
+   "title": "Video, The rule of six (2:37)",
+   "t0": 157.513,
+   "text": "So how many operations does training take? There's a handy rule of thumb. For each token the model reads, every parameter takes part in about two operations on the way forward: one multiplication and one addition. Then the network learns from its mistake, working backwards. That costs about twice as much again: four more operations. Two plus four is six. So training needs about six operations, for every parameter, for every token. Let's try a tiny model first. A thousand parameters, reading a thousand tokens. Six times a thousand times a thousand is six million operations. A laptop does that in the blink of an eye. Now GPT three. Six, times a hundred and seventy five billion parameters, times three hundred billion tokens. Six times a hundred and seventy five is one thousand and fifty. Times three hundred is three hundred and fifteen thousand. And a billion times a billion adds eighteen more zeros. That's about three point one five times ten to the twenty three. The team that built it reported almost exactly that: three point one four times ten to the twenty three. Divide that among eight billion people, doing one sum a second, and you get the million-year job from the start of this lesson."
+  },
+  {
+   "id": "video:chips",
+   "kind": "video",
+   "title": "Video, Graphics chips (3:55)",
+   "t0": 235.868,
+   "text": "So how did computers finish a million-year job in about two weeks? With the right kind of chip, and lots of them. A normal computer processor is like a few brilliant chefs. It has a handful of powerful cores, and each can do complicated jobs, one after another. A graphics chip is like a kitchen with thousands of helpers. Each helper is simple, but they all work at the same time. Graphics chips were built for video games, where millions of pixels must be coloured at once. Training a network needs the same thing: huge numbers of multiplications that don't depend on each other. Look at one layer. Every neuron multiplies its inputs by its weights, and adds them up. Neuron one doesn't need to wait for neuron two. So thousands of helpers can each take a piece, all at once. That's why the twenty twelve vision breakthrough was trained on graphics chips. And one data-centre graphics chip from twenty seventeen could do up to a hundred and twenty five trillion operations every second."
+  },
+  {
+   "id": "video:time",
+   "kind": "video",
+   "title": "Video, Thousands of chips (4:56)",
+   "t0": 296.421,
+   "text": "Let's see how long GPT three would take on one of those chips, running at top speed the whole time. Three point one four times ten to the twenty three, divided by a hundred and twenty five trillion, is about two and a half billion seconds. That's about eighty years. Now share the work across ten thousand chips. A published estimate says that's roughly how many were used. At top speed, they'd finish in about three days. But the reported run took about fifteen days. Why five times longer? Because chips spend a lot of time waiting: for data to arrive, and for each other, since they must keep sharing what they've learned. In this run, each chip averaged about a fifth of its top speed. So building a large model isn't just buying chips. It means linking them with very fast connections, and keeping them all busy."
+  },
+  {
+   "id": "video:energy",
+   "kind": "video",
+   "title": "Video, Electricity and carbon (5:47)",
+   "t0": 347.903,
+   "text": "Ten thousand chips running for two weeks use a lot of electricity. Let's measure it. Electricity is measured in kilowatt hours. One kilowatt hour is what a one thousand watt heater uses in one hour. A study of that run estimated about one thousand two hundred and eighty seven megawatt hours. A megawatt hour is a thousand kilowatt hours, so that's nearly one point three million kilowatt hours. An average American home used about ten thousand eight hundred kilowatt hours in a year. So training this one model used about as much electricity as a hundred and twenty homes use in a whole year. Making that electricity released about five hundred and fifty tonnes of greenhouse gases, counted as carbon dioxide. But that number isn't fixed. The same study found that choosing a more efficient model, chip and data centre, where the electricity is cleaner, can cut the carbon by up to a hundred to a thousand times. And training is only the start. Every question you ask a chatbot uses some electricity too, and millions of people ask questions every day."
+  },
+  {
+   "id": "video:cost",
+   "kind": "video",
+   "title": "Video, What it costs (6:52)",
+   "t0": 412.662,
+   "text": "Now money. Most of the cost is paying for all that chip time. Companies rarely publish it, so we rely on careful estimates. One yearly report on AI estimated that the original transformer, from twenty seventeen, cost about nine hundred dollars to train. For two of the biggest models of twenty twenty three, it estimated about seventy eight million dollars, and about a hundred and ninety one million dollars. From nine hundred dollars to a hundred and ninety one million is more than two hundred thousand times as much, in about six years. That matters for everyone. When only a few very rich organisations can afford the biggest models, they decide what those models learn, which languages they handle well, and who gets to use them."
+  },
+  {
+   "id": "video:scaling",
+   "kind": "video",
+   "title": "Video, Bigger and better? (7:38)",
+   "t0": 458.444,
+   "text": "Why spend so much? Because, so far, bigger has kept getting better. In twenty twenty, researchers found a striking pattern. As they gave models more parameters, more data and more compute, the error fell smoothly and predictably, across more than seven orders of magnitude. Here's a simplified picture. Each time compute grows ten times, the error shrinks to eight tenths of what it was. Four, then three point two, then two point five six, then about two point zero five. Now look at the drops: point eight, then point six four, then about point five one. Every tenfold step costs ten times more, but buys a smaller improvement. That's called diminishing returns. Size isn't everything, though. In twenty twenty two, another team trained a model with seventy billion parameters on more than four times as much data, using the same computing budget as a model with two hundred and eighty billion parameters. The smaller, better-fed model won. Their rule: whenever you double the model's size, double the training data too. That works out at about twenty tokens for every parameter. By that rule, GPT three, with fewer than two tokens per parameter, was hungry for more data."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Limits of scaling (8:55)",
+   "t0": 535.223,
+   "text": "So can we just keep scaling up? There are at least four limits. One: data. A twenty twenty four study estimated that there are around three hundred trillion tokens of public text written by people, and that the largest models could use it all up somewhere between twenty twenty six and twenty thirty two. Two: energy. An international energy report estimated that data centres used about one and a half percent of the world's electricity in twenty twenty four. It projected that this could more than double by twenty thirty, to about as much as Japan uses today. Three: diminishing returns. Each improvement costs far more than the one before. Four: fairness and power. Huge costs put the biggest models in a few hands, while the electricity and carbon affect everyone. That's why many researchers are also pushing the other way: smaller, well-trained models, more efficient chips, cleaner electricity, and reusing one trained model for many tasks instead of training a new one each time."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:55)",
+   "t0": 595.768,
+   "text": "Let's clear up three myths. Myth one: the model trains every time you ask it a question. No. Training happens once, before release. Your question only runs the finished model, though that uses electricity too. Myth two: a bigger model is always better. Not if it's starved of data. A smaller model trained on more data can win, on the same budget. Myth three: AI lives in the cloud, so it has no footprint. The cloud is real buildings, full of real chips, using real electricity."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:28)",
+   "t0": 628.448,
+   "text": "Your turn. Pause whenever you need more time. Question one. A model has two billion parameters, and it's trained on ten billion tokens. Using the rule of six, how many operations is that? Six times two times ten is one hundred and twenty. A billion times a billion adds eighteen zeros. So that's one point two times ten to the twenty. Question two. How many orders of magnitude bigger is a trillion than a million? Six. A million is ten to the six, and a trillion is ten to the twelve. Twelve minus six is six. Question three. Why are graphics chips good at training networks? Because training is mostly huge numbers of separate multiplications and additions, and a graphics chip has thousands of simple cores that do them at the same time. Question four. A model with ten billion parameters is trained on fifty billion tokens. By the rule of twenty tokens per parameter, is it well fed? No. It would need about two hundred billion tokens. Fifty billion is only five tokens per parameter. Question five. A training run used two thousand megawatt hours. A home uses ten thousand kilowatt hours a year. How many home-years of electricity is that? Two hundred. Two thousand megawatt hours is two million kilowatt hours. Divided by ten thousand, that's two hundred."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:30)",
+   "t0": 750.328,
+   "text": "Let's recap. Training a large model takes parameters, tokens and compute, in numbers so big that we count them in powers of ten. Compute is about six operations per parameter per token. For GPT three, that's about three times ten to the twenty three. Graphics chips do thousands of sums at once, and thousands of chips work together, though they spend much of their time waiting. Published estimates put one training run at about a hundred and twenty homes' yearly electricity, and the biggest models at many millions of dollars. Bigger has kept getting better, but with diminishing returns, and real limits of data, energy, cost and fairness."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:10)",
+   "t0": 790.556,
+   "text": "Well done. You've estimated a million-year job, and seen how ten thousand chips finished it in about two weeks. Next in AI Foundations for Everyone: the module five review, bringing vision, speech and language together. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Three ingredients: parameters, tokens and compute",
+   "text": "Parameters are the numbers inside a model, its weights: the volume knobs a network turns while it learns (Module 1). GPT-3 had 175 billion. Tokens are the pieces of text it learns from; GPT-3 read about 300 billion. Compute is the total number of simple operations needed to train it: one multiplication or one addition counts as one operation. For scale: the 2013 word map from the last lesson held 300 numbers for each of 3 million words: 900 million numbers. GPT-3 has about 194 times as many parameters."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Big numbers and powers of ten",
+   "text": "Counting one number a second: to a thousand takes about 17 minutes, to a million about 11.6 days, to a billion about 32 years, and to a trillion about 31,688 years. Each step is a thousand times bigger. Powers of ten: a thousand = 10^3 (a 1 followed by 3 zeros), a million = 10^6, a billion = 10^9, a trillion = 10^12. A factor of ten is one order of magnitude, so a thousand times bigger is three orders of magnitude. To multiply powers of ten, add the powers: 10^9 x 10^9 = 10^18."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The rule of six",
+   "text": "For each token, every parameter takes part in about 2 operations on the forward pass (a multiplication and an addition). Learning from the mistake, working backwards (back-propagation), costs about twice as much: 4 more. Total: about 6 operations per parameter per token, so training compute is about 6 x parameters x tokens. A tiny model, 1,000 parameters and 1,000 tokens: 6 x 1,000 x 1,000 = 6,000,000 operations. GPT-3: 6 x 175 = 1,050; x 300 = 315,000; the two billions add 18 zeros: 3.15 x 10^23. Its builders reported 3.14 x 10^23. Shared out among 8 billion people doing one sum a second, that is about 1.24 million years."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Graphics chips and parallel arithmetic",
+   "text": "A normal processor (CPU) has a handful of powerful cores that each do complicated jobs one after another. A graphics chip (GPU) has thousands of simpler cores working at the same time. GPUs were built to colour millions of pixels at once for video games. Training needs the same kind of work: in one layer, every neuron multiplies its inputs by its weights and adds them up, and no neuron waits for another. So the work can be split across thousands of cores. The 2012 vision breakthrough (lesson 1) was trained on graphics chips; one data-centre graphics chip from 2017 could do up to 125 trillion operations a second."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Thousands of chips, and why they wait",
+   "text": "Time = operations / speed. One such chip at top speed would need 3.14 x 10^23 / 1.25 x 10^14 = about 2.5 billion seconds: about 80 years. A published estimate puts the run at 10,000 chips: at top speed about 2.9 days. The reported run took about 14.8 days, about 5 times longer, because the chips averaged 24.6 trillion operations a second, about 20% of top speed. They wait for data to arrive and for each other, because after each step they must share what they have learned. Fast connections and good scheduling matter as much as the chips."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Electricity and carbon",
+   "text": "One kilowatt hour (kWh) is the energy a 1,000-watt heater uses in one hour; a megawatt hour (MWh) is 1,000 kWh. A study of the GPT-3 run estimated 1,287 MWh = 1,287,000 kWh. An average US home used about 10,791 kWh in 2022, so the run equalled about 119 homes' electricity for a year. Producing that electricity released an estimated 552.1 tonnes of greenhouse gases counted as carbon dioxide (CO2e). The figure depends on choices: the same study found that the choice of model design, data centre and chip (and so the electricity supply) can change the carbon footprint by up to about 100 to 1,000 times. Using a trained model also uses electricity, every time someone asks it something."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Money and who can afford it",
+   "text": "Most of the cost of training is chip time. Companies rarely publish it, so we use careful published estimates. A yearly AI report estimated about $900 for the original transformer (2017), and about $78 million and $191 million for two of the biggest models of 2023. $191 million / $900 = about 212,222 times, about 5.3 orders of magnitude in 6 years. When only a few very rich organisations can train the biggest models, they decide what the models learn, which languages they handle well and who can use them."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Scaling and its limits",
+   "text": "In 2020 researchers found that a language model's error falls smoothly and predictably as parameters, data and compute grow, across more than 7 orders of magnitude (a 'power law'). Simplified picture used in the lesson: each tenfold step in compute multiplies the error by 0.8: 4, 3.2, 2.56, 2.048. The drops shrink (0.8, 0.64, 0.512) while the cost grows tenfold: diminishing returns. In 2022 a team showed that a 70-billion-parameter model trained on 1.4 trillion tokens beat a 280-billion-parameter model trained on 300 billion tokens with the same compute: double the model, double the data; about 20 tokens per parameter. GPT-3 had about 1.7. Limits: data (a 2024 study estimated about 300 trillion tokens of public human-written text, possibly used up between 2026 and 2032); energy (data centres used about 1.5% of the world's electricity in 2024, 415 TWh, projected 945 TWh in 2030, about Japan's use today); diminishing returns; and fairness and power. Responses: smaller well-trained models, more efficient chips, cleaner electricity, and reusing one trained model for many tasks."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Multiplying and dividing with powers of ten",
+   "text": "Split each number into 'a few digits' x 'a power of ten'. 175 billion = 175 x 10^9 and 300 billion = 300 x 10^9. Then 6 x 175 x 300 = 315,000 and 10^9 x 10^9 = 10^18, so the product is 315,000 x 10^18 = 3.15 x 10^23 (moving the decimal point 5 places adds 5 to the power). Dividing subtracts powers: (3.14 x 10^23) / (1.25 x 10^14) = (3.14 / 1.25) x 10^(23 - 14) = 2.512 x 10^9 seconds. Divide by about 3.16 x 10^7 seconds in a year to get about 80 years."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, How much memory a model fills",
+   "text": "If each parameter is stored as a 16-bit number (2 bytes), GPT-3's 175 billion parameters fill about 350 gigabytes, about 2.7 times a 128 GB phone (illustrative). Training needs several times more memory than that, for the learning step's extra numbers, which is another reason the work is spread across many chips."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Chip-hours and the energy per chip",
+   "text": "10,000 chips x 14.8 days x 24 hours = 3,552,000 chip-hours. 1,287,000 kWh / 3,552,000 chip-hours = about 0.36 kW per chip, which covers the chip and its share of the computers, networking and cooling around it. Carbon per kWh: 552.1 tonnes = 552,100 kg; / 1,287,000 kWh = about 0.43 kg CO2e per kWh. With electricity 100 times cleaner per unit of work (the study's lower bound for good choices), the same work would emit about 5.5 tonnes."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Reading a power law on a log scale",
+   "text": "In the simplified picture the error after k tenfold steps is 4 x 0.8^k. Progress is slow: it takes about 3.1 tenfold steps (more than a thousand times the compute) to halve the error, and six steps (a million times the compute) give about 1.05. On a chart whose horizontal axis counts tenfold steps, such curves bend gently; on a log scale in both directions they become straight lines, which is how the 2020 study plotted them."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Compute-optimal sizing with the rule of six",
+   "text": "Combine C = 6 x N x D with the 2022 advice D = 20 x N: C = 6 x 20 x N^2 = 120 x N^2. With a budget of 1.2 x 10^22 operations: N^2 = 10^20, N = about 10 billion parameters, and D = 20 x N = 200 billion tokens. A different choice: 7 billion parameters on 2 trillion tokens needs 6 x 7 x 10^9 x 2 x 10^12 = 8.40 x 10^22 operations, about 286 tokens per parameter. Training a smaller model on extra data costs more compute than the 20:1 rule, but gives a model that is cheaper to run afterwards: a common choice today."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Orders of magnitude in this lesson",
+   "text": "From the tiny model (6,000,000 operations) to GPT-3 (3.15 x 10^23) is about 16.7 orders of magnitude. From the 2017 to the 2023 cost estimates is about 5.3. Data-centre electricity from 2024 to the 2030 projection grows by a factor of about 2.3: less than half an order of magnitude, but on top of an already very large number."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "2012: a vision network trained on two graphics chips wins an image contest (lesson 1), starting the deep-learning boom on GPUs. 2017: the transformer is introduced. 2020: GPT-3 (175 billion parameters) and the scaling-law study of Kaplan and colleagues. 2021: Patterson and colleagues estimate the energy and carbon of several large training runs, including GPT-3. 2022: Hoffmann and colleagues (the 'Chinchilla' study) show many large models were too big for their data. 2024: Epoch AI estimates the stock of public human text; a yearly AI index report publishes training-cost estimates. 2025: an international energy report estimates data-centre electricity demand."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: the rule of six for GPT-3",
+   "text": "Problem: Parameters 175 billion; tokens 300 billion. Solution: Operations per parameter per token: 2 forward + 4 backward = 6. 6 x 175 = 1,050; 1,050 x 300 = 315,000; billion x billion = 10^18. Compute = 315,000 x 10^18 = 3.15 x 10^23, within 1% of the reported 3.14 x 10^23."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: from operations to days",
+   "text": "Problem: Reported compute 3.14 x 10^23; chip top speed 125 trillion a second; 10,000 chips; measured 24.6 trillion a second each. Solution: One chip at top speed: 3.14 x 10^23 / 1.25 x 10^14 = 2.51 x 10^9 s = about 80 years. 10,000 chips at top speed: 251,200 s = about 2.9 days. At the measured speed: 3.14 x 10^23 / (10,000 x 2.46 x 10^13) = 14.8 days, matching the reported 14.8 days; 24.6 / 125 = 19.7% of top speed."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: electricity in homes",
+   "text": "Problem: 1,287 MWh; an average US home 10,791 kWh a year (2022). Solution: 1,287 MWh x 1,000 = 1,287,000 kWh. 1,287,000 / 10,791 = 119.3: about 120 homes for a year. Carbon: 552.1 tonnes CO2e, about 0.43 kg per kWh."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: is the model well fed?",
+   "text": "Problem: Rule of about 20 tokens per parameter. Solution: GPT-3: 300 billion / 175 billion = 1.71 tokens per parameter: hungry for data. The 2022 model: 1.4 trillion / 70 billion = 20: well fed. 10 billion parameters need about 200 billion tokens; with 50 billion it has only 5 per parameter."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "training happens every time you ask a question"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "bigger is always better"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the cloud has no footprint"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is the difference between a parameter and a token?",
+   "text": "A parameter is one of the numbers inside the model: a weight, like the volume knobs you met in Module 1, which the network adjusts while it learns. A token is a piece of text the model learns from, such as a word or part of a word. In the lesson, GPT-3 had 175 billion parameters and was trained on about 300 billion tokens. So parameters are what the model is made of, and tokens are what it reads. Training means reading the tokens and adjusting the parameters, step by step, until its guesses get better."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What does 'compute' mean here?",
+   "text": "Compute is the total amount of arithmetic the computer must do to train the model. We count it in operations: one multiplication or one addition counts as one operation. A tiny model with 1,000 parameters reading 1,000 tokens needs about 6 million operations, which a laptop does in a blink. GPT-3 needed about 3.14 times ten to the power 23 operations, a 3 followed by 23 more digits. Compute is what the chips, the electricity and most of the money are spent on."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why is the rule 'six times parameters times tokens'?",
+   "text": "For every token the model reads, each parameter takes part in about two operations on the way forward: one multiplication and one addition. Then the network learns from its mistake by working backwards, which costs about twice as much again: four more operations. Two plus four is six. So the work is about 6 operations, for every parameter, for every token. For GPT-3: 6 times 175 billion times 300 billion is about 3.15 times ten to the 23, almost exactly the 3.14 times ten to the 23 its builders reported. It is a rule of thumb, not an exact count."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "How do powers of ten work?",
+   "text": "Ten to the power 3 means a 1 followed by 3 zeros: 1,000. A million is ten to the 6, a billion ten to the 9, and a trillion ten to the 12. Each of those steps is a thousand times bigger. To multiply, you add the powers: a billion times a billion is ten to the 9 plus 9, which is ten to the 18. That's why multiplying 315,000 by a billion times a billion gives about 3.15 times ten to the 23. Counting one number a second, a million takes about 11.5 days, but a billion takes about 32 years."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What is an order of magnitude?",
+   "text": "An order of magnitude is a factor of ten. If something grows ten times, it grew by one order of magnitude; a hundred times is two; a thousand times is three. A trillion is six orders of magnitude bigger than a million, because 12 minus 6 is 6. Scientists use the idea to compare very different sizes quickly. In the lesson, the cost of training rose from about $900 for the original transformer in 2017 to about $191 million for a big 2023 model: more than five orders of magnitude in about six years."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Why are graphics chips better than normal processors for training?",
+   "text": "A normal processor has a handful of powerful cores, like a few brilliant chefs who each do complicated jobs one after another. A graphics chip has thousands of simpler cores, like a kitchen full of helpers working at the same time. Training a network is mostly huge numbers of multiplications and additions that don't depend on each other: in one layer, neuron one doesn't need to wait for neuron two. So thousands of cores can each take a piece at once. One 2017 data-centre graphics chip could do up to 125 trillion operations a second."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "If one chip is so fast, why did GPT-3 need thousands?",
+   "text": "Because the job was enormous. At its top speed of 125 trillion operations a second, one chip would need about 2.5 billion seconds for GPT-3's 3.14 times ten to the 23 operations: about 80 years. A published estimate says about 10,000 chips were used. At top speed they would finish in about 3 days, but the reported run took about 15 days. The chips averaged only about a fifth of their top speed, because they kept waiting for data and for each other, as they shared what they had learned."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How much electricity did training use, and is that a lot?",
+   "text": "A study of the GPT-3 training run estimated about 1,287 megawatt hours. One megawatt hour is 1,000 kilowatt hours, so that is 1,287,000 kilowatt hours. An average American home used about 10,791 kilowatt hours in 2022, so the run used about as much as 120 homes use in a whole year. That electricity released about 550 tonnes of greenhouse gases, counted as carbon dioxide. The same study found that choosing a more efficient model, chip and data centre with cleaner electricity can cut the carbon by up to 100 to 1,000 times."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Why do bigger models usually get better, and why not forever?",
+   "text": "In 2020 researchers found that as models got more parameters, more data and more compute, their error fell smoothly across more than seven orders of magnitude. In the lesson's simplified picture, each tenfold step in compute shrinks the error to eight tenths: 4, 3.2, 2.56, about 2.05. The drops get smaller (0.8, 0.64, about 0.51) while the cost grows ten times each step: diminishing returns. Other limits are data running out, electricity, cost, and fairness, since only a few organisations can afford the biggest models."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is the '20 tokens per parameter' rule?",
+   "text": "In 2022 a team trained a model with 70 billion parameters on 1.4 trillion tokens, more than four times as much data as a 280-billion-parameter model trained with the same computing budget. The smaller, better-fed model won. Their advice: whenever you double the model's size, double the training data too. That works out at about 20 tokens for every parameter, since 1.4 trillion divided by 70 billion is 20. GPT-3, with 300 billion tokens for 175 billion parameters, had fewer than 2 tokens per parameter, so by this rule it was hungry for more data."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Does the model train again every time I ask it something?",
+   "text": "No. Training happens once, before the model is released, and it's the expensive part we measured in this lesson: about 3.14 times ten to the 23 operations and about 1,287 megawatt hours for GPT-3. When you ask a question, the finished model only runs forward to produce an answer; nothing is relearned. That still uses some electricity on real computers in real buildings, and because millions of people ask questions every day, it adds up. So the cloud has a footprint too, both when models are trained and when they are used."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a neural network, the parameters are: (a) the pieces of text it reads (b) the weights it adjusts while learning (c) the chips it runs on",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Write a billion as a power of ten.",
+   "answer": "10^9 (a 1 followed by 9 zeros).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many orders of magnitude bigger is a trillion than a thousand?",
+   "answer": "9: 10^12 / 10^3 = 10^9.",
+   "steps": [
+    "powers (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Explain the difference between parameters, tokens and compute, using GPT-3's figures.",
+   "answer": "Parameters: the model's weights (175 billion). Tokens: the text it learned from (about 300 billion). Compute: the total operations to train it (about 3.14 x 10^23).",
+   "steps": [
+    "each term with figure (1 each, max 2)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Counting one number per second without stopping, about how long would it take to count to a billion? Show your working.",
+   "answer": "10^9 s / (365.25 x 86,400 s per year) = about 31.7 years.",
+   "steps": [
+    "seconds per year (1); division (1)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "The 2013 word map had 300 numbers for each of 3,000,000 words. How many numbers is that, and about how many times more parameters does GPT-3 have?",
+   "answer": "900,000,000 (900 million); 175 billion / 900 million = about 194 times.",
+   "steps": [
+    "product (1); ratio (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend why we use powers of ten and orders of magnitude when talking about training large AI models. Use at least two numbers from the lesson.",
+   "answer": "Model: the numbers (175 billion parameters, 300 billion tokens, 3 x 10^23 operations) are far beyond everyday experience; counting shows a billion seconds is about 32 years; powers of ten make such numbers short and easy to compare and multiply (add powers); an order of magnitude is a factor of ten, so we can see that costs grew by more than five orders of magnitude from 2017 to 2023; without this, 'billion' and 'trillion' blur together.",
+   "steps": [
+    "Why big numbers are hard (2); powers of ten explained (2); orders of magnitude explained (2); two lesson numbers used correctly (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Training needs about how many operations per parameter per token? (a) 2 (b) 6 (c) 100",
+   "answer": "(b): 2 forward + 4 backward.",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "A tiny model has 1,000 parameters and reads 1,000 tokens. About how many operations does training take?",
+   "answer": "6 x 1,000 x 1,000 = 6,000,000.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A model has 2 billion parameters and is trained on 10 billion tokens. Estimate the training compute.",
+   "answer": "6 x 2 x 10 = 120, x 10^18 = 1.20 x 10^20.",
+   "steps": [
+    "product (1); power of ten (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Why does the backward (learning) pass cost about twice as much as the forward pass?",
+   "answer": "Learning works backwards through every layer, working out how much each weight contributed to the error and how to change it: roughly two operations for every one used going forward (so 4 vs 2).",
+   "steps": [
+    "backwards through the layers (1); about twice the work, 4 vs 2 (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A training run needs 3.14 x 10^23 operations. One chip does 1.25 x 10^14 operations per second at top speed. How long would one chip take, in years? And 10,000 chips, in days?",
+   "answer": "2.51e+09 s = about 80 years; 10,000 chips: about 2.9 days.",
+   "steps": [
+    "seconds (1); years (1); days (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Use the rule of six for a 7-billion-parameter model trained on 2 trillion tokens. Then estimate the days on 1,000 chips that each average 25 trillion operations a second.",
+   "answer": "8.40 x 10^22 operations; / (1,000 x 2.5 x 10^13) = 3,360,000 s = about 39 days.",
+   "steps": [
+    "compute (1); division (1); days (1)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how the rule of six gives GPT-3's training compute, how close it is to the reported figure, and why it is only a rule of thumb.",
+   "answer": "Model: 2 operations forward (multiply + add) and about 4 backward per parameter per token = 6; 6 x 175 billion x 300 billion = 6 x 175 x 300 = 315,000 x 10^18 = 3.15 x 10^23; reported 3.14 x 10^23, within 1%; a rule of thumb because it ignores some parts of the network (e.g. attention over long texts, embeddings), how numbers are stored, and repeated or wasted work; good for estimates, not exact counts.",
+   "steps": [
+    "Where 6 comes from (2); calculation (2); comparison with reported figure (2); limits of the rule (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "A graphics chip has a few very powerful cores, while a normal processor has thousands of simple ones.",
+   "answer": "False: it is the other way round.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Graphics chips were first built for: (a) video games (b) banking (c) telephones",
+   "answer": "(a): colouring millions of pixels at once.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Why can thousands of cores share the work of one network layer?",
+   "answer": "Each neuron multiplies its inputs by its weights and adds them up independently; no neuron waits for another, so each core can take a piece at the same time.",
+   "steps": [
+    "independent sums (1); done at the same time (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A chip's top speed is 125 trillion operations a second, but it averages 24.6 trillion. What percentage of top speed is that?",
+   "answer": "24.6 / 125 = 19.7%: about a fifth.",
+   "steps": [
+    "division (1); percentage (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The GPT-3 run would take about 3 days on 10,000 chips at top speed, but took about 15. Give two reasons, and say what engineers can do about them.",
+   "answer": "Chips wait for data to arrive (storage, memory) and for each other (sharing what they learned after each step); fixes: very fast connections between chips, better scheduling and splitting of the work, keeping data close to the chips.",
+   "steps": [
+    "two reasons (1 each); one remedy (1)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "GPT-3 has 175 billion parameters stored with 2 bytes each. How many gigabytes is that, and why does this push the work onto many chips?",
+   "answer": "350 GB; more than one chip's memory can hold, and training needs several times more for the learning step, so the model and work are split across chips.",
+   "steps": [
+    "GB (1); reason (1)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a manager why a company cannot speed up training simply by buying a faster normal processor, and what a training system actually needs.",
+   "answer": "Model: training = huge numbers of independent multiply-adds; a CPU does few at once however fast; GPUs do thousands in parallel (2017 chip up to 125 trillion/s); one chip would still take decades for a large model (about 80 years for GPT-3), so thousands of chips are needed; they must be linked by very fast connections, fed data quickly and kept busy (GPT-3 averaged about a fifth of top speed); plus memory, power and cooling.",
+   "steps": [
+    "Nature of the work (2); CPU vs GPU (2); need for many chips (2); connections, data, utilisation (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "How many kilowatt hours are in 1,287 megawatt hours?",
+   "answer": "1,287,000 kWh.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "A chatbot is trained again every time you ask it a question.",
+   "answer": "False: training happens once before release; questions only run the finished model (which still uses some electricity).",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A training run used 2,000 MWh. A home uses 10,000 kWh a year. How many home-years of electricity is that?",
+   "answer": "2,000,000 / 10,000 = 200.",
+   "steps": [
+    "kWh conversion (1); division (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the lesson's simplified picture, each tenfold step in compute multiplies the error by 0.8. Starting at 4, give the error after three steps and the three drops. What do the drops show?",
+   "answer": "2.048; drops 0.8, 0.64, 0.512: each tenfold step buys a smaller improvement (diminishing returns).",
+   "steps": [
+    "errors (1); drops and meaning (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A model with 10 billion parameters is trained on 50 billion tokens. Using about 20 tokens per parameter, how many tokens would it need? How many does it have per parameter? What would you advise?",
+   "answer": "About 200 billion; 5 per parameter; train on more data or use a smaller model for the same budget.",
+   "steps": [
+    "need (1); per parameter (1); advice (1)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "The cost estimates rose from about $900 (2017) to about $191 million (2023). Calculate the factor, and explain one consequence for society.",
+   "answer": "About 212,222 times (about 5.3 orders of magnitude); only a few rich organisations can train the biggest models, so they decide what models learn, which languages they serve well and who can use them.",
+   "steps": [
+    "factor (1); consequence explained (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, advise a government that wants to support a national AI model. Cover energy and carbon, cost, data, and why bigger is not automatically better, using figures from the lesson.",
+   "answer": "Model: training uses large amounts of electricity (GPT-3 about 1,287 MWh, about 120 US homes for a year; about 550 t CO2e) and choices of model, chip, data centre and clean electricity can cut carbon up to 100-1,000x; costs have grown to tens or hundreds of millions of dollars; data: about 300 trillion tokens of public text may be used up by about 2026-2032, so local-language data matters; scaling gives diminishing returns and a smaller model with more data can win (about 20 tokens per parameter); consider adapting an existing model; plan for usage electricity; fairness and access.",
+   "steps": [
+    "Energy and carbon (2); cost (2); data (2); scaling and alternatives (2). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between a parameter and a token?",
+   "a": "A parameter is one of the numbers inside the model: a weight, like the volume knobs you met in Module 1, which the network adjusts while it learns. A token is a piece of text the model learns from, such as a word or part of a word. In the lesson, GPT-3 had 175 billion parameters and was trained on about 300 billion tokens. So parameters are what the model is made of, and tokens are what it reads. Training means reading the tokens and adjusting the parameters, step by step, until its guesses get better."
+  },
+  {
+   "q": "What does 'compute' mean here?",
+   "a": "Compute is the total amount of arithmetic the computer must do to train the model. We count it in operations: one multiplication or one addition counts as one operation. A tiny model with 1,000 parameters reading 1,000 tokens needs about 6 million operations, which a laptop does in a blink. GPT-3 needed about 3.14 times ten to the power 23 operations, a 3 followed by 23 more digits. Compute is what the chips, the electricity and most of the money are spent on."
+  },
+  {
+   "q": "Why is the rule 'six times parameters times tokens'?",
+   "a": "For every token the model reads, each parameter takes part in about two operations on the way forward: one multiplication and one addition. Then the network learns from its mistake by working backwards, which costs about twice as much again: four more operations. Two plus four is six. So the work is about 6 operations, for every parameter, for every token. For GPT-3: 6 times 175 billion times 300 billion is about 3.15 times ten to the 23, almost exactly the 3.14 times ten to the 23 its builders reported. It is a rule of thumb, not an exact count."
+  },
+  {
+   "q": "How do powers of ten work?",
+   "a": "Ten to the power 3 means a 1 followed by 3 zeros: 1,000. A million is ten to the 6, a billion ten to the 9, and a trillion ten to the 12. Each of those steps is a thousand times bigger. To multiply, you add the powers: a billion times a billion is ten to the 9 plus 9, which is ten to the 18. That's why multiplying 315,000 by a billion times a billion gives about 3.15 times ten to the 23. Counting one number a second, a million takes about 11.5 days, but a billion takes about 32 years."
+  },
+  {
+   "q": "What is an order of magnitude?",
+   "a": "An order of magnitude is a factor of ten. If something grows ten times, it grew by one order of magnitude; a hundred times is two; a thousand times is three. A trillion is six orders of magnitude bigger than a million, because 12 minus 6 is 6. Scientists use the idea to compare very different sizes quickly. In the lesson, the cost of training rose from about $900 for the original transformer in 2017 to about $191 million for a big 2023 model: more than five orders of magnitude in about six years."
+  },
+  {
+   "q": "Why are graphics chips better than normal processors for training?",
+   "a": "A normal processor has a handful of powerful cores, like a few brilliant chefs who each do complicated jobs one after another. A graphics chip has thousands of simpler cores, like a kitchen full of helpers working at the same time. Training a network is mostly huge numbers of multiplications and additions that don't depend on each other: in one layer, neuron one doesn't need to wait for neuron two. So thousands of cores can each take a piece at once. One 2017 data-centre graphics chip could do up to 125 trillion operations a second."
+  },
+  {
+   "q": "If one chip is so fast, why did GPT-3 need thousands?",
+   "a": "Because the job was enormous. At its top speed of 125 trillion operations a second, one chip would need about 2.5 billion seconds for GPT-3's 3.14 times ten to the 23 operations: about 80 years. A published estimate says about 10,000 chips were used. At top speed they would finish in about 3 days, but the reported run took about 15 days. The chips averaged only about a fifth of their top speed, because they kept waiting for data and for each other, as they shared what they had learned."
+  },
+  {
+   "q": "How much electricity did training use, and is that a lot?",
+   "a": "A study of the GPT-3 training run estimated about 1,287 megawatt hours. One megawatt hour is 1,000 kilowatt hours, so that is 1,287,000 kilowatt hours. An average American home used about 10,791 kilowatt hours in 2022, so the run used about as much as 120 homes use in a whole year. That electricity released about 550 tonnes of greenhouse gases, counted as carbon dioxide. The same study found that choosing a more efficient model, chip and data centre with cleaner electricity can cut the carbon by up to 100 to 1,000 times."
+  },
+  {
+   "q": "Why do bigger models usually get better, and why not forever?",
+   "a": "In 2020 researchers found that as models got more parameters, more data and more compute, their error fell smoothly across more than seven orders of magnitude. In the lesson's simplified picture, each tenfold step in compute shrinks the error to eight tenths: 4, 3.2, 2.56, about 2.05. The drops get smaller (0.8, 0.64, about 0.51) while the cost grows ten times each step: diminishing returns. Other limits are data running out, electricity, cost, and fairness, since only a few organisations can afford the biggest models."
+  },
+  {
+   "q": "What is the '20 tokens per parameter' rule?",
+   "a": "In 2022 a team trained a model with 70 billion parameters on 1.4 trillion tokens, more than four times as much data as a 280-billion-parameter model trained with the same computing budget. The smaller, better-fed model won. Their advice: whenever you double the model's size, double the training data too. That works out at about 20 tokens for every parameter, since 1.4 trillion divided by 70 billion is 20. GPT-3, with 300 billion tokens for 175 billion parameters, had fewer than 2 tokens per parameter, so by this rule it was hungry for more data."
+  },
+  {
+   "q": "Does the model train again every time I ask it something?",
+   "a": "No. Training happens once, before the model is released, and it's the expensive part we measured in this lesson: about 3.14 times ten to the 23 operations and about 1,287 megawatt hours for GPT-3. When you ask a question, the finished model only runs forward to produce an answer; nothing is relearned. That still uses some electricity on real computers in real buildings, and because millions of people ask questions every day, it adds up. So the cloud has a footprint too, both when models are trained and when they are used."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Data, Chips and Energy: What It Takes to Train a Large Model! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
