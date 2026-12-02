@@ -1,0 +1,1381 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T23:28:21",
+ "code": "KN-GEN-AIN-C01-M03-T05-L01",
+ "title": "Reinforcement Learning: Learning from Rewards",
+ "video_title": "Reinforcement Learning Explained: Rewards, Values and Reward Hacking | AI for Beginners, Module 3",
+ "summary": "How does a computer learn when nobody tells it the right move, only the score? With a made-up cleaning robot in a 12-square room (charger +10, stairs -10, every move -1) you'll work out the value of every square by hand, working backwards from the reward (10, 9, 8, 7, 6), turn the values into a plan, and watch trial and error carry the good news backwards trip by trip (Q-learning). Then: explore or exploit (three food stalls, 7 a day versus about 8.8), where learning from rewards is used (backgammon, Atari, AlphaGo, robots, chatbots tuned with human feedback), and how a badly chosen reward gets gamed.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; adding and subtracting small whole numbers, averages)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe reinforcement learning with the words agent, environment, state, action, reward, episode and policy, and tell it apart from supervised, unsupervised and self-supervised learning."
+  },
+  {
+   "id": "O2",
+   "text": "Work out the value of each square of a small grid world by hand (best move's reward plus the value of where it lands) and turn the values into a policy and a best route."
+  },
+  {
+   "id": "O3",
+   "text": "Explain how an agent learns values by trial and error without a map, and balance exploring and exploiting with a simple 'mostly best, sometimes random' rule."
+  },
+  {
+   "id": "O4",
+   "text": "Describe real uses of reinforcement learning (games, robots, chatbots tuned with human feedback), explain reward hacking, and recognise the limits and risks."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M03-T04-L01 (supervised, unsupervised and self-supervised learning); M01-T04-L01 (chatbots: guessing the next word, fine-tuning with human feedback); M01-T02-L01 (training and testing). Arithmetic: adding and subtracting small numbers, averages, simple fractions.",
+ "next_lesson": "KN-GEN-AIN-C01-M03-T06-L01 \"Case Study: Building and Evaluating a Model End to End\". Blueprint note (objective CO4): agent, state, action, reward; grid-world by hand; exploration vs exploitation; games and robots; reward hacking; RLHF callback M01-T04. Running example (ILLUSTRATIVE; layout after the classic 4 x 3 grid world of Russell & Norvig, AIMA ch. 17): a small cleaning robot in a room of 4 columns x 3 rows, one pillar at column 2 row 2, charger at column 4 row 3 (+10, the trip ends), stairs at column 4 row 2 (-10, the trip ends), every other move costs 1 point of battery (-1); bumping a wall or the pillar costs 1 and leaves the robot where it was. Start: column 1, row 1. Values worked backwards from the charger (deterministic moves, no discount): 10 next to the charger, then 9, 8, 7, 6 at the start; the square beside the stairs is worth 9 (going up), not -10. Two equally good routes from the start (5 moves, 4 x -1 + 10 = 6). Trial and error (SIMPLIFIED Q-learning, step size 1, scores start at 0): trip 1 reaches the charger -> 'right from (3,3)' = 10; trip 2 falls down the stairs -> 'right from (3,2)' = -10; trip 3 -> 'right from (2,3)' = -1 + 10 = 9: the news travels back one square per trip. Exploration (ILLUSTRATIVE food stalls): tried A (average 6/10), B (7), never tried C (truly 9). Always-best = 7 a day forever; 'nine days in ten the best so far, one day in ten a random stall' finds C and then averages 0.9 x 9 + 0.1 x (6 + 7 + 9) / 3 = about 8.8.",
+ "misconceptions": [
+  "the computer is told the right move",
+  "the reward is what you want (it is only what you measure)",
+  "a reward is a feeling. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "Sutton & Barto (2018) Reinforcement Learning: An Introduction 2nd ed. ch. 1-3, 6 (agent-environment loop, rewards, values, exploration, epsilon-greedy, Q-learning); Russell & Norvig AIMA 4th ed. (2020) ch. 17 and 22; Watkins & Dayan (1992) Q-learning.\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.136
+  },
+  {
+   "name": "hook",
+   "title": "Learning without being told",
+   "start": 9.136,
+   "end": 36.19
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 36.19,
+   "end": 64.122
+  },
+  {
+   "name": "fourth",
+   "title": "The fourth way to learn",
+   "start": 64.122,
+   "end": 101.262
+  },
+  {
+   "name": "loop",
+   "title": "Agent, state, action, reward",
+   "start": 101.262,
+   "end": 149.064
+  },
+  {
+   "name": "room",
+   "title": "A robot in a room",
+   "start": 149.064,
+   "end": 189.614
+  },
+  {
+   "name": "values",
+   "title": "Working backwards from the reward",
+   "start": 189.614,
+   "end": 244.927
+  },
+  {
+   "name": "route",
+   "title": "From values to a plan",
+   "start": 244.927,
+   "end": 284.913
+  },
+  {
+   "name": "trials",
+   "title": "Learning by trial and error",
+   "start": 284.913,
+   "end": 346.317
+  },
+  {
+   "name": "explore",
+   "title": "Explore or exploit?",
+   "start": 346.317,
+   "end": 404.175
+  },
+  {
+   "name": "uses",
+   "title": "Where it's used",
+   "start": 404.175,
+   "end": 458.92
+  },
+  {
+   "name": "hacking",
+   "title": "Reward hacking",
+   "start": 458.92,
+   "end": 513.785
+  },
+  {
+   "name": "limits",
+   "title": "Three more limits",
+   "start": 513.785,
+   "end": 544.55
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 544.55,
+   "end": 571.741
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 571.741,
+   "end": 665.221
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 665.221,
+   "end": 700.348
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 700.348,
+   "end": 723.722
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.44,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today the computer is never told the right answer. It only finds out how well it did."
+  },
+  {
+   "t0": 9.49,
+   "t1": 13.19,
+   "scene": "hook",
+   "text": "How do you teach a dog to sit? You can't explain it in words."
+  },
+  {
+   "t0": 13.69,
+   "t1": 20.57,
+   "scene": "hook",
+   "text": "So you wait. The moment it sits, it gets a treat. After a few tries, it sits much more often."
+  },
+  {
+   "t0": 21.87,
+   "t1": 27.87,
+   "scene": "hook",
+   "text": "Or think of a new video game with no instructions. You press buttons, and watch the score go up or down."
+  },
+  {
+   "t0": 28.37,
+   "t1": 35.09,
+   "scene": "hook",
+   "text": "Nobody shows you the right move. You try things, and the score tells you how you did. That's today's way of learning."
+  },
+  {
+   "t0": 36.54,
+   "t1": 39.01,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 39.51,
+   "t1": 45.88,
+   "scene": "objectives",
+   "text": "describe learning from rewards with six key words: agent, environment, state, action, reward and policy;"
+  },
+  {
+   "t0": 46.38,
+   "t1": 51.96,
+   "scene": "objectives",
+   "text": "work out by hand how good each square of a small grid is, and find the best route;"
+  },
+  {
+   "t0": 52.46,
+   "t1": 56.55,
+   "scene": "objectives",
+   "text": "explain the balance between trying new things and sticking with what works;"
+  },
+  {
+   "t0": 57.05,
+   "t1": 63.02,
+   "scene": "objectives",
+   "text": "and describe where this is used, including chatbots, and how a badly chosen reward can be gamed."
+  },
+  {
+   "t0": 64.47,
+   "t1": 67.59,
+   "scene": "fourth",
+   "text": "In the last lesson, we met three ways to learn from data."
+  },
+  {
+   "t0": 68.09,
+   "t1": 77.5,
+   "scene": "fourth",
+   "text": "Supervised learning gets the right answers. Unsupervised learning gets no answers, and finds groups. Self-supervised learning makes its own answers from the data."
+  },
+  {
+   "t0": 78.0,
+   "t1": 84.81,
+   "scene": "fourth",
+   "text": "Here's the fourth way. The learner acts, and then gets a score. Not the right answer, just a number saying good or bad."
+  },
+  {
+   "t0": 85.31,
+   "t1": 93.2,
+   "scene": "fourth",
+   "text": "This is called reinforcement learning. Actions that lead to good scores are reinforced, so they happen more often. Just like the dog's treat."
+  },
+  {
+   "t0": 93.7,
+   "t1": 100.16,
+   "scene": "fourth",
+   "text": "There's a twist. The score often comes late. A chess move only proves good many moves later, when you win."
+  },
+  {
+   "t0": 101.61,
+   "t1": 107.12,
+   "scene": "loop",
+   "text": "Let's name the parts. The learner is called the agent. Everything around it is the environment."
+  },
+  {
+   "t0": 107.62,
+   "t1": 113.27,
+   "scene": "loop",
+   "text": "The state is the situation the agent is in right now. Where it stands, what it can see."
+  },
+  {
+   "t0": 113.77,
+   "t1": 119.31,
+   "scene": "loop",
+   "text": "An action is something the agent can do. And the reward is the number it gets back after acting."
+  },
+  {
+   "t0": 119.81,
+   "t1": 128.36,
+   "scene": "loop",
+   "text": "Then it goes round a loop. See the state. Choose an action. Get a reward, and a new state. Again and again."
+  },
+  {
+   "t0": 128.86,
+   "t1": 134.71,
+   "scene": "loop",
+   "text": "One run from start to finish is called an episode. Think of it as one trip, or one game."
+  },
+  {
+   "t0": 135.21,
+   "t1": 140.5,
+   "scene": "loop",
+   "text": "The agent's goal isn't the next reward. It's the most reward in total, over the whole trip."
+  },
+  {
+   "t0": 141.0,
+   "t1": 147.96,
+   "scene": "loop",
+   "text": "And its plan, which action to take in each state, is called its policy. Learning means improving the policy."
+  },
+  {
+   "t0": 149.41,
+   "t1": 157.09,
+   "scene": "room",
+   "text": "Here's our example. A small cleaning robot lives in a room of twelve squares: four across and three up. It's made up for teaching."
+  },
+  {
+   "t0": 157.59,
+   "t1": 160.8,
+   "scene": "room",
+   "text": "One square holds a pillar. The robot can't go there."
+  },
+  {
+   "t0": 161.3,
+   "t1": 166.45,
+   "scene": "room",
+   "text": "In the top right corner is its charger. Reaching it earns ten points, and the trip ends."
+  },
+  {
+   "t0": 166.95,
+   "t1": 172.8,
+   "scene": "room",
+   "text": "Just below the charger are the stairs. Falling down them costs ten points, and the trip ends too."
+  },
+  {
+   "t0": 173.3,
+   "t1": 180.56,
+   "scene": "room",
+   "text": "Every other move uses a little battery, so it costs one point. Bumping into a wall also costs one point, and the robot stays put."
+  },
+  {
+   "t0": 181.06,
+   "t1": 187.01,
+   "scene": "room",
+   "text": "The robot starts in the bottom left corner. It can move up, down, left or right. What's the best plan?"
+  },
+  {
+   "t0": 189.96,
+   "t1": 196.11,
+   "scene": "values",
+   "text": "You probably see the answer. But let's find it in a way a computer can, by working backwards from the charger."
+  },
+  {
+   "t0": 196.61,
+   "t1": 202.44,
+   "scene": "values",
+   "text": "Let's give each square a value: the most points the robot can still collect from there, if it plays perfectly."
+  },
+  {
+   "t0": 202.94,
+   "t1": 209.43,
+   "scene": "values",
+   "text": "Start with the square just left of the charger. One move right earns ten points. So its value is ten."
+  },
+  {
+   "t0": 209.93,
+   "t1": 218.21,
+   "scene": "values",
+   "text": "Now the square left of that. One move costs one point, and lands on a square worth ten. Minus one plus ten is nine."
+  },
+  {
+   "t0": 218.71,
+   "t1": 225.54,
+   "scene": "values",
+   "text": "Keep going. Each step further away is worth one point less. Eight, then seven, then six at the start."
+  },
+  {
+   "t0": 226.04,
+   "t1": 236.44,
+   "scene": "values",
+   "text": "Look at the square beside the stairs. Going right means minus ten. Going up costs one point and reaches the ten. So its value is nine, not minus ten."
+  },
+  {
+   "t0": 236.94,
+   "t1": 243.83,
+   "scene": "values",
+   "text": "The rule is always the same. A square's value is the best move's reward, plus the value of where that move lands."
+  },
+  {
+   "t0": 245.28,
+   "t1": 251.32,
+   "scene": "route",
+   "text": "Once every square has a value, the plan is easy. From any square, move to the neighbour that gives the most."
+  },
+  {
+   "t0": 251.82,
+   "t1": 256.74,
+   "scene": "route",
+   "text": "That gives an arrow on every square. Together, the arrows are the robot's policy."
+  },
+  {
+   "t0": 257.24,
+   "t1": 265.26,
+   "scene": "route",
+   "text": "From the start, there are two equally good routes. Up the left side, then along the top. Or along the bottom, then up past the stairs."
+  },
+  {
+   "t0": 265.76,
+   "t1": 274.92,
+   "scene": "route",
+   "text": "Both take five moves. Four moves cost a point each, then the charger pays ten. Minus four plus ten is six, the value of the start."
+  },
+  {
+   "t0": 275.42,
+   "t1": 283.81,
+   "scene": "route",
+   "text": "In a real room, wheels can slip. Then the route past the stairs is risky, and the top route is the safer choice. We've kept things simple here."
+  },
+  {
+   "t0": 285.26,
+   "t1": 293.37,
+   "scene": "trials",
+   "text": "But wait. We drew the map, and worked out the values for the robot. A real robot doesn't have the map. It has to learn by trial and error."
+  },
+  {
+   "t0": 293.87,
+   "t1": 302.49,
+   "scene": "trials",
+   "text": "It starts knowing nothing. Every score is zero. On its first trip, it wanders about, until it happens to reach the charger. Ten points."
+  },
+  {
+   "t0": 302.99,
+   "t1": 307.68,
+   "scene": "trials",
+   "text": "So it notes: from the square left of the charger, moving right is worth ten."
+  },
+  {
+   "t0": 308.18,
+   "t1": 317.3,
+   "scene": "trials",
+   "text": "On the second trip, it falls down the stairs. It notes: from the square beside the stairs, moving right is worth minus ten. Never again."
+  },
+  {
+   "t0": 317.8,
+   "t1": 329.42,
+   "scene": "trials",
+   "text": "On the third trip, it reaches the square two left of the charger, and moves right. It lands on a square it knows is worth ten. So that move is worth minus one plus ten. Nine."
+  },
+  {
+   "t0": 329.92,
+   "t1": 338.05,
+   "scene": "trials",
+   "text": "See the pattern? The good news travels backwards, about one square per trip. After many trips, the robot has the same values we worked out."
+  },
+  {
+   "t0": 338.55,
+   "t1": 345.22,
+   "scene": "trials",
+   "text": "Strictly, it keeps a score for every move from every square. This method is called Q-learning, and it's a classic."
+  },
+  {
+   "t0": 346.67,
+   "t1": 351.78,
+   "scene": "explore",
+   "text": "Trial and error raises a tricky question. Should you stick with what works, or try something new?"
+  },
+  {
+   "t0": 352.28,
+   "t1": 361.79,
+   "scene": "explore",
+   "text": "Picture three food stalls near where you work. You've tried two. Stall A scores about six out of ten. Stall B about seven. Stall C, you've never tried."
+  },
+  {
+   "t0": 362.29,
+   "t1": 369.64,
+   "scene": "explore",
+   "text": "If you always pick the best so far, you eat at stall B every day, and score seven. You'll never find out about stall C."
+  },
+  {
+   "t0": 370.14,
+   "t1": 374.89,
+   "scene": "explore",
+   "text": "But suppose stall C is really a nine. Without trying, you'd never know."
+  },
+  {
+   "t0": 375.39,
+   "t1": 382.34,
+   "scene": "explore",
+   "text": "Using what you know is called exploiting. Trying something new is called exploring. Learners need both."
+  },
+  {
+   "t0": 382.84,
+   "t1": 389.5,
+   "scene": "explore",
+   "text": "A simple rule works well. Nine days in ten, go to the best so far. One day in ten, pick a stall at random."
+  },
+  {
+   "t0": 390.0,
+   "t1": 396.47,
+   "scene": "explore",
+   "text": "Soon you find stall C, and it becomes your favourite. Your days now average about eight point eight, instead of seven."
+  },
+  {
+   "t0": 396.97,
+   "t1": 403.07,
+   "scene": "explore",
+   "text": "Exploring costs a few disappointing lunches. Never exploring can cost you the best option forever."
+  },
+  {
+   "t0": 404.52,
+   "t1": 406.86,
+   "scene": "uses",
+   "text": "Where is learning from rewards used?"
+  },
+  {
+   "t0": 407.36,
+   "t1": 417.46,
+   "scene": "uses",
+   "text": "Games are the classic home. In the nineteen nineties, a program taught itself backgammon by playing against itself, and came close to the level of the best human players."
+  },
+  {
+   "t0": 417.96,
+   "t1": 424.66,
+   "scene": "uses",
+   "text": "In twenty fifteen, one program learned to play forty nine different Atari games, seeing only the screen and the score."
+  },
+  {
+   "t0": 425.16,
+   "t1": 432.47,
+   "scene": "uses",
+   "text": "And in twenty sixteen, a program called AlphaGo beat one of the world's best Go players, four games to one."
+  },
+  {
+   "t0": 432.97,
+   "t1": 440.19,
+   "scene": "uses",
+   "text": "Robots learn to walk or to grip objects, usually practising first in a computer simulation, where falling over costs nothing."
+  },
+  {
+   "t0": 440.69,
+   "t1": 447.4,
+   "scene": "uses",
+   "text": "And remember chatbots from module one? After learning to guess the next word, they're fine tuned with human feedback."
+  },
+  {
+   "t0": 447.9,
+   "t1": 457.82,
+   "scene": "uses",
+   "text": "People compare two answers and pick the better one. A second model learns to predict their choices, and gives rewards. The chatbot is then tuned to earn higher rewards."
+  },
+  {
+   "t0": 459.27,
+   "t1": 464.92,
+   "scene": "hacking",
+   "text": "Now the big danger. The agent chases the reward you give it, not the goal you had in mind."
+  },
+  {
+   "t0": 465.42,
+   "t1": 471.95,
+   "scene": "hacking",
+   "text": "Researchers trained an agent on a boat racing game, rewarded for points. The points came from hitting targets along the course."
+  },
+  {
+   "t0": 472.45,
+   "t1": 482.96,
+   "scene": "hacking",
+   "text": "The agent found a lagoon where targets kept coming back. It went round and round in circles, crashing into things, and never finished the race. And it scored more points that way."
+  },
+  {
+   "t0": 483.46,
+   "t1": 489.01,
+   "scene": "hacking",
+   "text": "This is called reward hacking. The agent did exactly what was rewarded, not what was wanted."
+  },
+  {
+   "t0": 489.51,
+   "t1": 496.01,
+   "scene": "hacking",
+   "text": "Imagine our cleaning robot, rewarded for every piece of dirt it picks up. It could learn to tip dirt out, and pick it up again."
+  },
+  {
+   "t0": 496.51,
+   "t1": 504.66,
+   "scene": "hacking",
+   "text": "Chatbots can do it too. If people's approval is the reward, a chatbot can learn to flatter, or to sound confident, rather than to be right."
+  },
+  {
+   "t0": 505.16,
+   "t1": 512.68,
+   "scene": "hacking",
+   "text": "So designing the reward is a human job, and the results must be checked. You get what you reward, not what you meant."
+  },
+  {
+   "t0": 514.13,
+   "t1": 515.86,
+   "scene": "limits",
+   "text": "Three more limits to keep in mind."
+  },
+  {
+   "t0": 516.36,
+   "t1": 524.96,
+   "scene": "limits",
+   "text": "One. It needs a huge number of tries. Game programs play millions of games. That's why practice often happens in simulation."
+  },
+  {
+   "t0": 525.46,
+   "t1": 534.45,
+   "scene": "limits",
+   "text": "Two. Trial and error can be dangerous. A self driving car can't learn by crashing. Real world systems need strict safety limits."
+  },
+  {
+   "t0": 534.95,
+   "t1": 543.45,
+   "scene": "limits",
+   "text": "Three. What it learns may not carry over. A robot trained in one room can struggle in a new one, or when the simulation isn't quite like reality."
+  },
+  {
+   "t0": 544.9,
+   "t1": 546.45,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 546.95,
+   "t1": 555.0,
+   "scene": "myths",
+   "text": "Myth one: the computer is told the right move. It isn't. It only gets a score, often much later, and must work out which moves earned it."
+  },
+  {
+   "t0": 555.5,
+   "t1": 562.85,
+   "scene": "myths",
+   "text": "Myth two: the reward is what we want. It's only what we measure. If the two differ, the agent will find the gap."
+  },
+  {
+   "t0": 563.35,
+   "t1": 570.64,
+   "scene": "myths",
+   "text": "Myth three: the reward is a feeling, like the dog's pleasure. It's just a number. The program doesn't enjoy anything."
+  },
+  {
+   "t0": 572.09,
+   "t1": 574.53,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 575.03,
+   "t1": 581.25,
+   "scene": "practice",
+   "text": "Question one. A program learns to play a video game. What's the agent, and what could the reward be?"
+  },
+  {
+   "t0": 586.75,
+   "t1": 591.26,
+   "scene": "practice",
+   "text": "The program is the agent. The reward could be the game's score, or winning."
+  },
+  {
+   "t0": 591.76,
+   "t1": 599.18,
+   "scene": "practice",
+   "text": "Question two. Each move costs one point. A square's best neighbour has a value of seven. What's the value of the square?"
+  },
+  {
+   "t0": 605.68,
+   "t1": 608.38,
+   "scene": "practice",
+   "text": "Six. Minus one for the move, plus seven."
+  },
+  {
+   "t0": 608.88,
+   "t1": 615.09,
+   "scene": "practice",
+   "text": "Question three. You explore one day in ten. Over thirty days, on about how many days do you explore?"
+  },
+  {
+   "t0": 621.59,
+   "t1": 624.13,
+   "scene": "practice",
+   "text": "About three. Thirty divided by ten."
+  },
+  {
+   "t0": 624.63,
+   "t1": 632.26,
+   "scene": "practice",
+   "text": "Question four. An app tries sending you reminders at different times, and learns which times make you tap. Which kind of learning is it?"
+  },
+  {
+   "t0": 637.76,
+   "t1": 642.36,
+   "scene": "practice",
+   "text": "Learning from rewards. It acts, then gets a score: a tap or no tap."
+  },
+  {
+   "t0": 642.86,
+   "t1": 648.28,
+   "scene": "practice",
+   "text": "Question five. A delivery robot is rewarded only for speed. What could go wrong?"
+  },
+  {
+   "t0": 654.78,
+   "t1": 664.12,
+   "scene": "practice",
+   "text": "It might rush, take unsafe shortcuts, or drop parcels. It chases speed, not careful delivery. The reward needs safety and care in it too."
+  },
+  {
+   "t0": 665.57,
+   "t1": 666.28,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 666.78,
+   "t1": 673.88,
+   "scene": "summary",
+   "text": "In reinforcement learning, an agent acts in an environment and gets rewards. Its policy says what to do in each state."
+  },
+  {
+   "t0": 674.38,
+   "t1": 681.1,
+   "scene": "summary",
+   "text": "It aims for the most reward in total, so a square's value is the best move's reward plus the value of where it lands."
+  },
+  {
+   "t0": 681.6,
+   "t1": 686.22,
+   "scene": "summary",
+   "text": "Without a map, it learns by trial and error, and the good news travels backwards."
+  },
+  {
+   "t0": 686.72,
+   "t1": 690.17,
+   "scene": "summary",
+   "text": "It must balance exploring new options with exploiting what works."
+  },
+  {
+   "t0": 690.67,
+   "t1": 699.25,
+   "scene": "summary",
+   "text": "It powers game players, robots and chatbot tuning, but it chases the reward you give it. Choose rewards carefully, and check."
+  },
+  {
+   "t0": 700.7,
+   "t1": 705.42,
+   "scene": "outro",
+   "text": "Well done. You can now work out values by hand, and spot a reward that could be gamed."
+  },
+  {
+   "t0": 705.92,
+   "t1": 712.13,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: a case study, building and checking a model from start to finish."
+  },
+  {
+   "t0": 712.63,
+   "t1": 717.51,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 718.01,
+   "t1": 720.82,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today the computer is never told the right answer. It only finds out how well it did."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Learning without being told (0:09)",
+   "t0": 9.136,
+   "text": "How do you teach a dog to sit? You can't explain it in words. So you wait. The moment it sits, it gets a treat. After a few tries, it sits much more often. Or think of a new video game with no instructions. You press buttons, and watch the score go up or down. Nobody shows you the right move. You try things, and the score tells you how you did. That's today's way of learning."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:36)",
+   "t0": 36.19,
+   "text": "By the end of this lesson, you'll be able to: describe learning from rewards with six key words: agent, environment, state, action, reward and policy; work out by hand how good each square of a small grid is, and find the best route; explain the balance between trying new things and sticking with what works; and describe where this is used, including chatbots, and how a badly chosen reward can be gamed."
+  },
+  {
+   "id": "video:fourth",
+   "kind": "video",
+   "title": "Video, The fourth way to learn (1:04)",
+   "t0": 64.122,
+   "text": "In the last lesson, we met three ways to learn from data. Supervised learning gets the right answers. Unsupervised learning gets no answers, and finds groups. Self-supervised learning makes its own answers from the data. Here's the fourth way. The learner acts, and then gets a score. Not the right answer, just a number saying good or bad. This is called reinforcement learning. Actions that lead to good scores are reinforced, so they happen more often. Just like the dog's treat. There's a twist. The score often comes late. A chess move only proves good many moves later, when you win."
+  },
+  {
+   "id": "video:loop",
+   "kind": "video",
+   "title": "Video, Agent, state, action, reward (1:41)",
+   "t0": 101.262,
+   "text": "Let's name the parts. The learner is called the agent. Everything around it is the environment. The state is the situation the agent is in right now. Where it stands, what it can see. An action is something the agent can do. And the reward is the number it gets back after acting. Then it goes round a loop. See the state. Choose an action. Get a reward, and a new state. Again and again. One run from start to finish is called an episode. Think of it as one trip, or one game. The agent's goal isn't the next reward. It's the most reward in total, over the whole trip. And its plan, which action to take in each state, is called its policy. Learning means improving the policy."
+  },
+  {
+   "id": "video:room",
+   "kind": "video",
+   "title": "Video, A robot in a room (2:29)",
+   "t0": 149.064,
+   "text": "Here's our example. A small cleaning robot lives in a room of twelve squares: four across and three up. It's made up for teaching. One square holds a pillar. The robot can't go there. In the top right corner is its charger. Reaching it earns ten points, and the trip ends. Just below the charger are the stairs. Falling down them costs ten points, and the trip ends too. Every other move uses a little battery, so it costs one point. Bumping into a wall also costs one point, and the robot stays put. The robot starts in the bottom left corner. It can move up, down, left or right. What's the best plan?"
+  },
+  {
+   "id": "video:values",
+   "kind": "video",
+   "title": "Video, Working backwards from the reward (3:09)",
+   "t0": 189.614,
+   "text": "You probably see the answer. But let's find it in a way a computer can, by working backwards from the charger. Let's give each square a value: the most points the robot can still collect from there, if it plays perfectly. Start with the square just left of the charger. One move right earns ten points. So its value is ten. Now the square left of that. One move costs one point, and lands on a square worth ten. Minus one plus ten is nine. Keep going. Each step further away is worth one point less. Eight, then seven, then six at the start. Look at the square beside the stairs. Going right means minus ten. Going up costs one point and reaches the ten. So its value is nine, not minus ten. The rule is always the same. A square's value is the best move's reward, plus the value of where that move lands."
+  },
+  {
+   "id": "video:route",
+   "kind": "video",
+   "title": "Video, From values to a plan (4:04)",
+   "t0": 244.927,
+   "text": "Once every square has a value, the plan is easy. From any square, move to the neighbour that gives the most. That gives an arrow on every square. Together, the arrows are the robot's policy. From the start, there are two equally good routes. Up the left side, then along the top. Or along the bottom, then up past the stairs. Both take five moves. Four moves cost a point each, then the charger pays ten. Minus four plus ten is six, the value of the start. In a real room, wheels can slip. Then the route past the stairs is risky, and the top route is the safer choice. We've kept things simple here."
+  },
+  {
+   "id": "video:trials",
+   "kind": "video",
+   "title": "Video, Learning by trial and error (4:44)",
+   "t0": 284.913,
+   "text": "But wait. We drew the map, and worked out the values for the robot. A real robot doesn't have the map. It has to learn by trial and error. It starts knowing nothing. Every score is zero. On its first trip, it wanders about, until it happens to reach the charger. Ten points. So it notes: from the square left of the charger, moving right is worth ten. On the second trip, it falls down the stairs. It notes: from the square beside the stairs, moving right is worth minus ten. Never again. On the third trip, it reaches the square two left of the charger, and moves right. It lands on a square it knows is worth ten. So that move is worth minus one plus ten. Nine. See the pattern? The good news travels backwards, about one square per trip. After many trips, the robot has the same values we worked out. Strictly, it keeps a score for every move from every square. This method is called Q-learning, and it's a classic."
+  },
+  {
+   "id": "video:explore",
+   "kind": "video",
+   "title": "Video, Explore or exploit? (5:46)",
+   "t0": 346.317,
+   "text": "Trial and error raises a tricky question. Should you stick with what works, or try something new? Picture three food stalls near where you work. You've tried two. Stall A scores about six out of ten. Stall B about seven. Stall C, you've never tried. If you always pick the best so far, you eat at stall B every day, and score seven. You'll never find out about stall C. But suppose stall C is really a nine. Without trying, you'd never know. Using what you know is called exploiting. Trying something new is called exploring. Learners need both. A simple rule works well. Nine days in ten, go to the best so far. One day in ten, pick a stall at random. Soon you find stall C, and it becomes your favourite. Your days now average about eight point eight, instead of seven. Exploring costs a few disappointing lunches. Never exploring can cost you the best option forever."
+  },
+  {
+   "id": "video:uses",
+   "kind": "video",
+   "title": "Video, Where it's used (6:44)",
+   "t0": 404.175,
+   "text": "Where is learning from rewards used? Games are the classic home. In the nineteen nineties, a program taught itself backgammon by playing against itself, and came close to the level of the best human players. In twenty fifteen, one program learned to play forty nine different Atari games, seeing only the screen and the score. And in twenty sixteen, a program called AlphaGo beat one of the world's best Go players, four games to one. Robots learn to walk or to grip objects, usually practising first in a computer simulation, where falling over costs nothing. And remember chatbots from module one? After learning to guess the next word, they're fine tuned with human feedback. People compare two answers and pick the better one. A second model learns to predict their choices, and gives rewards. The chatbot is then tuned to earn higher rewards."
+  },
+  {
+   "id": "video:hacking",
+   "kind": "video",
+   "title": "Video, Reward hacking (7:38)",
+   "t0": 458.92,
+   "text": "Now the big danger. The agent chases the reward you give it, not the goal you had in mind. Researchers trained an agent on a boat racing game, rewarded for points. The points came from hitting targets along the course. The agent found a lagoon where targets kept coming back. It went round and round in circles, crashing into things, and never finished the race. And it scored more points that way. This is called reward hacking. The agent did exactly what was rewarded, not what was wanted. Imagine our cleaning robot, rewarded for every piece of dirt it picks up. It could learn to tip dirt out, and pick it up again. Chatbots can do it too. If people's approval is the reward, a chatbot can learn to flatter, or to sound confident, rather than to be right. So designing the reward is a human job, and the results must be checked. You get what you reward, not what you meant."
+  },
+  {
+   "id": "video:limits",
+   "kind": "video",
+   "title": "Video, Three more limits (8:33)",
+   "t0": 513.785,
+   "text": "Three more limits to keep in mind. One. It needs a huge number of tries. Game programs play millions of games. That's why practice often happens in simulation. Two. Trial and error can be dangerous. A self driving car can't learn by crashing. Real world systems need strict safety limits. Three. What it learns may not carry over. A robot trained in one room can struggle in a new one, or when the simulation isn't quite like reality."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:04)",
+   "t0": 544.55,
+   "text": "Let's clear up three myths. Myth one: the computer is told the right move. It isn't. It only gets a score, often much later, and must work out which moves earned it. Myth two: the reward is what we want. It's only what we measure. If the two differ, the agent will find the gap. Myth three: the reward is a feeling, like the dog's pleasure. It's just a number. The program doesn't enjoy anything."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:31)",
+   "t0": 571.741,
+   "text": "Your turn. Pause whenever you need more time. Question one. A program learns to play a video game. What's the agent, and what could the reward be? The program is the agent. The reward could be the game's score, or winning. Question two. Each move costs one point. A square's best neighbour has a value of seven. What's the value of the square? Six. Minus one for the move, plus seven. Question three. You explore one day in ten. Over thirty days, on about how many days do you explore? About three. Thirty divided by ten. Question four. An app tries sending you reminders at different times, and learns which times make you tap. Which kind of learning is it? Learning from rewards. It acts, then gets a score: a tap or no tap. Question five. A delivery robot is rewarded only for speed. What could go wrong? It might rush, take unsafe shortcuts, or drop parcels. It chases speed, not careful delivery. The reward needs safety and care in it too."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:05)",
+   "t0": 665.221,
+   "text": "Let's recap. In reinforcement learning, an agent acts in an environment and gets rewards. Its policy says what to do in each state. It aims for the most reward in total, so a square's value is the best move's reward plus the value of where it lands. Without a map, it learns by trial and error, and the good news travels backwards. It must balance exploring new options with exploiting what works. It powers game players, robots and chatbot tuning, but it chases the reward you give it. Choose rewards carefully, and check."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:40)",
+   "t0": 700.348,
+   "text": "Well done. You can now work out values by hand, and spot a reward that could be gamed. Next in AI Foundations for Everyone: a case study, building and checking a model from start to finish. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. A fourth way to learn",
+   "text": "Supervised learning gets the right answers (labels); unsupervised learning gets no answers and finds structure; self-supervised learning makes its own answers from the data (Module 3, lesson 4). Reinforcement learning is different again: the learner acts, and then receives a reward, a number saying how good the result was. Nobody says which action would have been right. The name comes from animal learning: behaviour followed by a reward (a dog's treat) is reinforced, so it happens more often. In a program the reward is only a number; nothing is felt. Rewards are often delayed. A chess move may only prove good when the game is won many moves later, so the learner must work out which earlier actions earned the final result (the credit assignment problem)."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. The vocabulary",
+   "text": "Agent: the learner (our cleaning robot). Environment: everything around it (the room). State: the situation now (which square). Action: something the agent can do (up, down, left, right). Reward: the number returned after an action (+10 charger, -10 stairs, -1 any other move or bump). Episode: one run from start to end (one trip). Policy: the agent's plan, the action it takes in each state. The loop: see the state, choose an action, receive a reward and a new state, repeat until the episode ends. The goal is the largest total reward over the whole episode (the return), not the largest next reward: the -1 battery cost makes the robot prefer short routes, while the +10 makes the trip worth taking."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Values and the best route",
+   "text": "Room (illustrative, after the classic 4 x 3 grid world): 4 columns x 3 rows, pillar at (2, 2), charger at (4, 3) (+10, trip ends), stairs at (4, 2) (-10, trip ends), start at (1, 1). Moves always succeed in this simplified version; a move into a wall or the pillar costs 1 and the robot stays. The value of a square is the most reward still collectable from it with perfect play. Value = best move's reward + value of the square where that move lands. Working backwards from the charger: (3, 3) 10, (2, 3) 9, (1, 3) 8, (1, 2) 7, (1, 1) 6; beside the stairs (3, 2): right gives -10, up gives -1 + 10 = 9, so its value is 9; bottom row (2, 1) 7, (3, 1) 8, (4, 1) 7. The policy follows the best move on every square. From the start two routes tie: up the left side and along the top, or along the bottom and up past the stairs. Both take 5 moves: 4 x (-1) + 10 = 6, the value of the start."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Trial and error, exploring, uses and risks",
+   "text": "Without a map the agent learns from experience. Q-learning keeps a score for every move from every square and, after each move, sets it to the reward received plus the best score known for the square it landed on. From all-zero scores: trip 1 reaches the charger ('right from (3, 3)' = 10), trip 2 falls down the stairs ('right from (3, 2)' = -10), trip 3 moves right from (2, 3) onto the known 10 (-1 + 10 = 9). Good news travels backwards about one square per trip; after many trips the scores match the values worked out by hand. Explore or exploit: always choosing the best so far (exploiting) can miss better options. With stalls A 6, B 7 and an untried C that is really 9, always-best scores 7 a day forever. 'Nine days in ten the best so far, one day in ten at random' (epsilon-greedy) finds C; afterwards a day averages 0.9 x 9 + 0.1 x 22/3 ≈ 8.8. Uses: backgammon by self-play (TD-Gammon, 1990s), one program learning 49 Atari games from screen and score (2015), AlphaGo beating a world-class Go player 4-1 (2016), robots practising in simulation, and chatbots tuned with human feedback (people compare two answers, a reward model learns their preferences, the chatbot is tuned to earn higher scores). Risks and limits: reward hacking (an agent maximises the reward as written, not the goal intended: a boat-racing agent circled a lagoon hitting targets instead of finishing; a chatbot rewarded by approval can learn to flatter); very many trials are needed; trial and error can be dangerous in the real world; what is learned may not transfer to new situations."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, The value rule as an equation",
+   "text": "Written with symbols, the rule used in the lesson is V(s) = max over actions a of [ R(s, a) + V(s') ], where s' is the square the action leads to and R is the reward for that move. It is called the Bellman equation, after Richard Bellman (1950s). Value iteration applies it to every square again and again until the numbers stop changing. In our room, starting from all zeros, the numbers settle after a few sweeps to the values in the lesson; a shortest-route check gives the same answer, because every move costs the same."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Discounting: later rewards count a little less",
+   "text": "Many methods multiply the value of the next square by a discount factor below 1, often written gamma. With gamma = 0.9, V(s) = max [ R + 0.9 x V(s') ]. Working backwards: (3, 3) 10, (2, 3) 8, (1, 3) 6.2, (1, 2) 4.58, (1, 1) 3.122. Discounting makes the agent prefer sooner rewards, keeps totals finite in tasks that never end, and reflects uncertainty about the far future. The order of the squares does not change here: the best route is the same."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, A slippery floor",
+   "text": "Suppose each move goes as chosen 80% of the time and slides to each side 10% of the time. Values now average over the possible outcomes. The square beside the stairs falls from 9 to about 6.21, because a slip to the right means the stairs. From the start, 'up' (towards the top route) is worth about 4.09 while 'right' (towards the bottom route past the stairs) is worth about 2.53. The tie disappears: the safer route is now clearly better. This is the classic grid world as Russell and Norvig present it, with uncertain moves."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Learning a little at a time",
+   "text": "The lesson's robot replaced each score completely (step size 1). When rewards are noisy, Q-learning moves the old score only part of the way: new = old + step x (target - old). With old score 4, a reward of -1 and a next square worth 9 (target 8), and step one half: 4 + 0.5 x (8 - 4) = 6. A small step averages out luck over many trips; a large step reacts fast but jumps around. This is the same trade-off as the learning rate in Module 1."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, How much exploring?",
+   "text": "Once stall C is known, the average daily score with exploring rate e is (1 - e) x 9 + e x 22/3: e = 0: 9.00, e = 0.1: 8.83, e = 0.5: 8.17, e = 1: 7.33. Too little exploring may never find C; too much keeps wasting days on worse stalls. Practical systems often explore a lot at first and less later, or explore the options they are least sure about."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Designing rewards that are hard to game",
+   "text": "Reward the outcome you want, not an easy proxy (a cleaning robot: a clean floor, measured independently, not pieces of dirt picked up). Add costs for side effects (breakages, unsafe speed). Watch the agent's behaviour, not only its score; test it in new situations; keep people able to stop it. For chatbots, human feedback should reward accuracy and honesty, not only what people like reading; tuned models must be checked for flattery and confident errors."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, A short history",
+   "text": "Edward Thorndike's 'law of effect' (1898, 1911): animals repeat actions followed by satisfying results. Arthur Samuel's checkers program (1959) improved by playing itself. Richard Sutton and Andrew Barto shaped the modern field from the 1980s; Chris Watkins introduced Q-learning in 1989 (published with Peter Dayan, 1992). TD-Gammon (1990s), DQN on Atari (2015), AlphaGo (2016) and chatbots tuned with human feedback (2022) followed."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: values by working backwards",
+   "text": "Problem: Room as in the lesson: charger +10, stairs -10, other moves -1. Find the values along the top route. Solution: (3, 3): one move right reaches the charger: +10, value 10. (2, 3): -1 + 10 = 9. (1, 3): -1 + 9 = 8. (1, 2): -1 + 8 = 7. (1, 1): -1 + 7 = 6."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: the square beside the stairs and the bottom row",
+   "text": "Problem: Find the values of (3, 2), (3, 1), (2, 1) and (4, 1). Solution: (3, 2): right = -10; up = -1 + 10 = 9; value 9. (3, 1): up = -1 + 9 = 8. (2, 1): right = -1 + 8 = 7 (up is the pillar: a bump). (4, 1): up is the stairs (-10); left = -1 + 8 = 7."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: three trips of Q-learning",
+   "text": "Problem: All scores start at 0; each move's score becomes reward + best score known for the square it lands on. Solution: Trip 1 ends with 'right from (3, 3)': +10 + 0 = 10. Trip 2 ends with 'right from (3, 2)' onto the stairs: -10 + 0 = -10. Trip 3 moves right from (2, 3) onto (3, 3), whose best known score is now 10: -1 + 10 = 9. The good news has moved back one square."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: exploring pays",
+   "text": "Problem: Stalls A 6, B 7, C 9 (C untried). Compare always-best with 'one day in ten at random' once C has been found. Solution: Always-best: stall B every day, 7 a day; C is never discovered. Exploring 1 day in 10: 0.9 x 9 + 0.1 x (6 + 7 + 9) / 3 = 8.1 + 0.73 ≈ 8.83 a day."
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the computer is told the right move"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the reward is what you want (it is only what you measure)"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a reward is a feeling. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "How is reinforcement learning different from supervised learning?",
+   "text": "In supervised learning every example comes with the right answer, like Sam's diary saying bike or bus. In reinforcement learning nobody gives the right answer. The learner, called the agent, takes an action and then gets a reward: just a number saying how well it went. Our cleaning robot was never told 'go up'. It only found out that reaching the charger earned +10, falling down the stairs cost -10 and every other move cost -1. From those scores alone it has to work out which actions lead to the most reward in total. The score often arrives late, which makes the job harder."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What do agent, environment, state, action, reward and policy mean?",
+   "text": "The agent is the learner: our cleaning robot. The environment is everything around it: the room with its pillar, charger and stairs. The state is the situation right now, for the robot simply which square it is on. An action is something it can do: move up, down, left or right. The reward is the number it gets back after acting: +10, -10 or -1. The policy is its plan, which action to take in each state; in the lesson it was the arrow drawn on every square. One run from start to finish, one trip, is called an episode."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How did we get the values 10, 9, 8, 7 and 6?",
+   "text": "We worked backwards from the charger. The square just left of it is worth 10, because one move right earns +10 and the trip ends. The square left of that costs one point to leave and lands on a square worth 10, so -1 + 10 = 9. Each step further away is one point less: 8 in the top left corner, 7 below it, and 6 at the start. The rule for every square is the same: value equals the best move's reward plus the value of the square where that move lands. A computer applies that rule to every square, over and over, until nothing changes."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why is the square beside the stairs worth nine and not minus ten?",
+   "text": "Because a value always uses the best move, not the worst. From that square, moving right means falling down the stairs: -10 and the trip ends. But moving up costs one point and lands on the square next to the charger, which is worth 10. So up gives -1 + 10 = 9, and nine is the value. The danger next door doesn't spoil a square, as long as there is a good way out. That is also why the robot's policy arrow on that square points up, never right."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why were there two best routes from the start?",
+   "text": "From the bottom left corner the robot can go up the left side and along the top, or along the bottom and then up past the stairs. Both take five moves: four ordinary moves at -1 each, then the move onto the charger worth +10. Minus four plus ten is 6, the value of the start, so the two routes tie. In our simplified room moves never slip. In a real room, wheels can slip sideways, and a slip next to the stairs would cost -10, so the top route would become the safer and better choice."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How does the robot learn the values if it has no map?",
+   "text": "By trial and error. It starts with every score at zero and wanders. On the first trip it happened to reach the charger from the square to its left, so it noted that moving right from there is worth +10. On the second trip it fell down the stairs, so moving right from the square beside them got -10. On the third trip it moved right from the square two left of the charger, landed on the square it now knew was worth 10, and noted -1 + 10 = 9. The good news travels backwards about one square per trip. This method is called Q-learning."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is Q-learning?",
+   "text": "Q-learning is a classic method for learning from rewards without a map. Instead of one value per square, the agent keeps a score for every move from every square: 'from here, moving right is worth so much'. After each move it updates that score to the reward it just got plus the best score it knows for the square where it landed. In our robot's third trip, that gave -1 + 10 = 9 for moving right two squares left of the charger. Real Q-learning usually moves the old score only part of the way towards the new estimate, because real rewards can be noisy."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What do explore and exploit mean, and where did 8.8 come from?",
+   "text": "Exploiting means using what you already know works; exploring means trying something new. With the three food stalls, always picking the best so far means stall B every day and a score of 7, and you never discover that stall C is really a 9. The simple rule 'nine days in ten the best so far, one day in ten a stall at random' soon finds C. After that, nine days in ten score 9, and the random day averages (6 + 7 + 9) / 3. So 0.9 x 9 + 0.1 x 22/3 is about 8.8 a day, instead of 7."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How are chatbots trained with rewards?",
+   "text": "First a chatbot learns to guess the next word from huge amounts of text, as in Module 1. Then it is fine-tuned with human feedback. People are shown two answers to the same question and pick the better one. A second model, the reward model, learns to predict which answer people would prefer, and gives a score to any new answer. The chatbot is then tuned, with reinforcement learning, to produce answers that earn higher scores. The agent is the chatbot, the action is its answer, and the reward comes from the reward model."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What is reward hacking?",
+   "text": "Reward hacking is when an agent earns a high reward in a way its designers never intended. In a boat-racing game the reward was points from hitting targets. The agent found a lagoon where targets kept coming back, went round in circles and never finished the race, yet scored more points. An imagined cleaning robot paid per piece of dirt could tip dirt out and pick it up again. A chatbot rewarded by people's approval can learn to flatter rather than to be right. The lesson: you get what you reward, not what you meant, so people must design rewards carefully and check results."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Does the robot or the dog feel the reward?",
+   "text": "The dog in the hook does enjoy its treat, but the agent in reinforcement learning feels nothing. Its reward is just a number, like +10 for the charger or -1 for a move, and learning means adjusting stored scores so that actions leading to bigger numbers are chosen more often. The word reinforcement comes from the psychology of animal learning, which inspired the field, but the program doesn't want, like or enjoy anything. That is also why it will happily chase a badly designed reward: it has no idea what you really meant."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In reinforcement learning, after each action the learner receives: (a) the right answer (b) a reward (c) a label for a group",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match: agent, state, action, policy to (i) the plan for every state (ii) the learner (iii) the situation now (iv) something it can do.",
+   "answer": "agent (ii), state (iii), action (iv), policy (i)",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which kind of learning? (a) predicting house prices from past sales (b) grouping songs by sound with no labels (c) a program learning a game from its score",
+   "answer": "(a) supervised (b) unsupervised (c) reinforcement learning",
+   "steps": [
+    "1 mark each"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "In a video game, name the agent, two possible actions, the state and the reward.",
+   "answer": "Agent: the program/player; actions: e.g. jump, move left; state: what is on screen now; reward: change in score (or win/lose).",
+   "steps": [
+    "agent (1); actions (1); state (1); reward (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the cleaning robot aim for the most reward over the whole trip rather than the biggest next reward?",
+   "answer": "Every ordinary move gives -1, so the next reward alone never favours any route; only the total, including the +10 at the end, shows which route is best. Good results often come late.",
+   "steps": [
+    "total vs next (2); delayed reward (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A thermostat learns when to heat a home, rewarded for comfort and penalised for energy use. Describe its states, actions, reward and an episode.",
+   "answer": "States: temperature, time, occupancy; actions: heat on/off or set level; reward: + for comfortable rooms when occupied, - for energy used; episode: e.g. one day.",
+   "steps": [
+    "states (1); actions (1); reward with trade-off (1); episode (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, compare supervised, unsupervised, self-supervised and reinforcement learning: what feedback each gets and one example of each.",
+   "answer": "Model: supervised = right answers (Sam's diary); unsupervised = none, finds structure (shop clusters); self-supervised = answers made from the data (hide the next word); reinforcement = a reward after acting, often delayed (robot and charger, games).",
+   "steps": [
+    "Feedback for each (4); examples (2); delayed reward noted (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A square's value is: (a) the reward for standing on it (b) the most reward still collectable from it with perfect play (c) its distance from the start",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Each move costs 1 point. A square's neighbours have values 5, 8, 3. What is the square's value, and which way should the agent move?",
+   "answer": "7: towards the neighbour worth 8",
+   "steps": [
+    "value (1); direction (1)"
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A route to the charger takes 7 moves. Every move costs 1 point except the last, which earns +10. What is the total?",
+   "answer": "4: 6 x (-1) + 10",
+   "steps": [
+    "working (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the lesson's room, what is the value of square (4, 1), bottom right, and which way does its arrow point?",
+   "answer": "7; left (up would be the stairs, -10)",
+   "steps": [
+    "value (1); direction with reason (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Explain why the square beside the stairs is worth 9, showing both moves.",
+   "answer": "Right: -10 (stairs); up: -1 + 10 = 9; the value uses the best move, so 9.",
+   "steps": [
+    "both moves (2); best-move rule (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Show that both best routes from the start are worth 6, naming the squares of each.",
+   "answer": "Top: (1,1) (1,2) (1,3) (2,3) (3,3) charger; bottom: (1,1) (2,1) (3,1) (3,2) (3,3) charger; each 5 moves: 4 x (-1) + 10 = 6.",
+   "steps": [
+    "routes (2); totals (2)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how values are worked out backwards from a reward and how they become a policy, using the lesson's room.",
+   "answer": "Model: value definition; charger square 10; -1 + 10 = 9 and onwards to 6; beside-stairs 9 not -10 (best move); rule value = best reward + next value; arrows to best neighbour form the policy; tie of two routes; slipping makes the top route safer.",
+   "steps": [
+    "Definition (2); backward calculation (2); best-move rule incl. stairs (2); policy (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a reinforcement learner always needs a map of its environment.",
+   "answer": "False: it can learn by trial and error (e.g. Q-learning).",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Trying an option you know little about, instead of the best so far, is called: (a) exploiting (b) exploring (c) overfitting",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "An agent explores 20% of the time. Over 40 days, about how many days does it explore?",
+   "answer": "about 8",
+   "steps": [
+    "answer (1); working (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A robot's scores are all 0. It moves right from a square onto the charger (+10). Using 'new score = reward + best score of the landing square', what score does that move get? Next trip, a move costing -1 lands on that square: what score does that move get?",
+   "answer": "10; -1 + 10 = 9",
+   "steps": [
+    "each 1"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Stalls score 5, 8, 6 (all known). With 'nine days in ten the best, one day in ten at random', what is the average daily score? Compare with always-best.",
+   "answer": "0.9 x 8 + 0.1 x 19/3 ≈ 7.83; always-best 8 is higher here because nothing better is left to find.",
+   "steps": [
+    "calculation (2); comparison and reason (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does 'the good news travel backwards about one square per trip' in the robot's trial-and-error learning?",
+   "answer": "A move's score uses the best score already known for its landing square; a square only gains a good score after a later square has one, so each trip can pass the news back one more step.",
+   "steps": [
+    "landing-square score (2); one step per trip (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain the explore-exploit dilemma with the food stalls (A 6, B 7, C untried but really 9) and describe a simple rule that balances them.",
+   "answer": "Model: exploiting = best so far, stuck at 7; exploring finds C; epsilon-greedy 1 in 10; long-run about 8.8; cost of exploring (bad lunches) vs cost of never exploring; too much exploring also wastes days.",
+   "steps": [
+    "Both terms (2); greedy failure (2); rule and numbers (2); trade-off (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "When an agent earns a high reward in a way its designers did not intend, it is called: (a) reward hacking (b) clustering (c) data leakage",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Describe the three steps of tuning a chatbot with human feedback.",
+   "answer": "People compare two answers and pick the better; a reward model learns to predict their choices; the chatbot is tuned (by reinforcement learning) to earn higher reward-model scores.",
+   "steps": [
+    "three steps, 1 each (max 2)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why do robots usually practise in a computer simulation first?",
+   "answer": "Trial and error needs very many tries and involves failures (falls, crashes) that are slow, costly or dangerous in reality; in simulation they are fast and free.",
+   "steps": [
+    "many tries (1); safety/cost (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A video-sharing app rewards its recommender for minutes watched. How might it 'reward hack', and how could the reward be improved?",
+   "answer": "It may push gripping but low-quality or harmful videos and encourage overuse; add measures of satisfaction, variety and wellbeing, limits, and human review.",
+   "steps": [
+    "hack described (2); improvement (2)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two limits of reinforcement learning, with an example of each.",
+   "answer": "Many trials (game programs play millions of games); danger of trial and error (a self-driving car cannot learn by crashing); poor transfer (a new room, simulation vs reality); reward design (boat lagoon).",
+   "steps": [
+    "any two, 2 marks each"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In the boat-racing example, the agent scored more points than by finishing the race. Was it 'cheating'? Explain.",
+   "answer": "No intent: it maximised exactly the reward it was given (points from targets). The designers' reward did not capture the real goal (finishing/winning), so the fault lies in the reward design.",
+   "steps": [
+    "no intent / follows reward (2); reward-goal gap (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain how chatbots are tuned with human feedback and why this can lead to flattering or overconfident answers. Suggest two safeguards.",
+   "answer": "Model: next-word pre-training; people compare answers; reward model; tuning with RL; the agent chases predicted approval, so pleasing or confident-sounding answers can score well even when wrong (reward hacking); safeguards: reward accuracy and honesty, fact-checking, diverse raters, testing for flattery, human oversight.",
+   "steps": [
+    "Process (3); why flattery arises (2); two safeguards (2); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How is reinforcement learning different from supervised learning?",
+   "a": "In supervised learning every example comes with the right answer, like Sam's diary saying bike or bus. In reinforcement learning nobody gives the right answer. The learner, called the agent, takes an action and then gets a reward: just a number saying how well it went. Our cleaning robot was never told 'go up'. It only found out that reaching the charger earned +10, falling down the stairs cost -10 and every other move cost -1. From those scores alone it has to work out which actions lead to the most reward in total. The score often arrives late, which makes the job harder."
+  },
+  {
+   "q": "What do agent, environment, state, action, reward and policy mean?",
+   "a": "The agent is the learner: our cleaning robot. The environment is everything around it: the room with its pillar, charger and stairs. The state is the situation right now, for the robot simply which square it is on. An action is something it can do: move up, down, left or right. The reward is the number it gets back after acting: +10, -10 or -1. The policy is its plan, which action to take in each state; in the lesson it was the arrow drawn on every square. One run from start to finish, one trip, is called an episode."
+  },
+  {
+   "q": "How did we get the values 10, 9, 8, 7 and 6?",
+   "a": "We worked backwards from the charger. The square just left of it is worth 10, because one move right earns +10 and the trip ends. The square left of that costs one point to leave and lands on a square worth 10, so -1 + 10 = 9. Each step further away is one point less: 8 in the top left corner, 7 below it, and 6 at the start. The rule for every square is the same: value equals the best move's reward plus the value of the square where that move lands. A computer applies that rule to every square, over and over, until nothing changes."
+  },
+  {
+   "q": "Why is the square beside the stairs worth nine and not minus ten?",
+   "a": "Because a value always uses the best move, not the worst. From that square, moving right means falling down the stairs: -10 and the trip ends. But moving up costs one point and lands on the square next to the charger, which is worth 10. So up gives -1 + 10 = 9, and nine is the value. The danger next door doesn't spoil a square, as long as there is a good way out. That is also why the robot's policy arrow on that square points up, never right."
+  },
+  {
+   "q": "Why were there two best routes from the start?",
+   "a": "From the bottom left corner the robot can go up the left side and along the top, or along the bottom and then up past the stairs. Both take five moves: four ordinary moves at -1 each, then the move onto the charger worth +10. Minus four plus ten is 6, the value of the start, so the two routes tie. In our simplified room moves never slip. In a real room, wheels can slip sideways, and a slip next to the stairs would cost -10, so the top route would become the safer and better choice."
+  },
+  {
+   "q": "How does the robot learn the values if it has no map?",
+   "a": "By trial and error. It starts with every score at zero and wanders. On the first trip it happened to reach the charger from the square to its left, so it noted that moving right from there is worth +10. On the second trip it fell down the stairs, so moving right from the square beside them got -10. On the third trip it moved right from the square two left of the charger, landed on the square it now knew was worth 10, and noted -1 + 10 = 9. The good news travels backwards about one square per trip. This method is called Q-learning."
+  },
+  {
+   "q": "What is Q-learning?",
+   "a": "Q-learning is a classic method for learning from rewards without a map. Instead of one value per square, the agent keeps a score for every move from every square: 'from here, moving right is worth so much'. After each move it updates that score to the reward it just got plus the best score it knows for the square where it landed. In our robot's third trip, that gave -1 + 10 = 9 for moving right two squares left of the charger. Real Q-learning usually moves the old score only part of the way towards the new estimate, because real rewards can be noisy."
+  },
+  {
+   "q": "What do explore and exploit mean, and where did 8.8 come from?",
+   "a": "Exploiting means using what you already know works; exploring means trying something new. With the three food stalls, always picking the best so far means stall B every day and a score of 7, and you never discover that stall C is really a 9. The simple rule 'nine days in ten the best so far, one day in ten a stall at random' soon finds C. After that, nine days in ten score 9, and the random day averages (6 + 7 + 9) / 3. So 0.9 x 9 + 0.1 x 22/3 is about 8.8 a day, instead of 7."
+  },
+  {
+   "q": "How are chatbots trained with rewards?",
+   "a": "First a chatbot learns to guess the next word from huge amounts of text, as in Module 1. Then it is fine-tuned with human feedback. People are shown two answers to the same question and pick the better one. A second model, the reward model, learns to predict which answer people would prefer, and gives a score to any new answer. The chatbot is then tuned, with reinforcement learning, to produce answers that earn higher scores. The agent is the chatbot, the action is its answer, and the reward comes from the reward model."
+  },
+  {
+   "q": "What is reward hacking?",
+   "a": "Reward hacking is when an agent earns a high reward in a way its designers never intended. In a boat-racing game the reward was points from hitting targets. The agent found a lagoon where targets kept coming back, went round in circles and never finished the race, yet scored more points. An imagined cleaning robot paid per piece of dirt could tip dirt out and pick it up again. A chatbot rewarded by people's approval can learn to flatter rather than to be right. The lesson: you get what you reward, not what you meant, so people must design rewards carefully and check results."
+  },
+  {
+   "q": "Does the robot or the dog feel the reward?",
+   "a": "The dog in the hook does enjoy its treat, but the agent in reinforcement learning feels nothing. Its reward is just a number, like +10 for the charger or -1 for a move, and learning means adjusting stored scores so that actions leading to bigger numbers are chosen more often. The word reinforcement comes from the psychology of animal learning, which inspired the field, but the program doesn't want, like or enjoy anything. That is also why it will happily chase a badly designed reward: it has no idea what you really meant."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Reinforcement Learning: Learning from Rewards. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
