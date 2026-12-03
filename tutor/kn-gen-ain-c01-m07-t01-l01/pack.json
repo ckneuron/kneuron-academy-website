@@ -1,0 +1,1291 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-03T02:29:07",
+ "code": "KN-GEN-AIN-C01-M07-T01-L01",
+ "title": "AI and Jobs: Tasks, Automation and New Skills",
+ "video_title": "AI and Jobs for Beginners: Tasks, Automation, Augmentation and the Skills to Build",
+ "summary": "Will AI take my job? One study said about 47% of US jobs were at high risk; another, looking at the tasks inside jobs, said about 9%. This lesson explains why AI changes tasks before whole jobs, the difference between automation and augmentation, what studies measured when people worked with AI (faster writing, bigger gains for beginners, and a 'jagged frontier' where AI misleads), how to read a jobs forecast (170 million jobs created, 92 million displaced: gross, net and churn), who gains and who is more exposed, and how to break any job into tasks and plan the skills worth building.",
+ "course": "AI Foundations for Everyone",
+ "module": "AI in Society: Work, Fairness, Safety and Law",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; percentages; 'out of how many?'). Kind: teach."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain why AI changes tasks before it changes whole jobs, and why whole-job and task-based estimates of automation differ."
+  },
+  {
+   "id": "O2",
+   "text": "Distinguish automation from augmentation and summarise what published studies measured about AI help at work, including its limits (the jagged frontier)."
+  },
+  {
+   "id": "O3",
+   "text": "Read a jobs forecast critically: gross and net change, churn, exposure versus loss, surveys versus measurements, and who is affected (fairness)."
+  },
+  {
+   "id": "O4",
+   "text": "Break a job into tasks, estimate how AI could change it, and plan the skills worth building (work with AI, check AI, do what AI does poorly)."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M01-T05-L01 (traffic light for private data; keeping a human in charge), M05-T02-L01 (speech to text), M06-T02..T05 (briefing, grounding and checking AI work). Arithmetic: adding hours, percentages, 'out of how many?'.",
+ "next_lesson": "KN-GEN-AIN-C01-M07-T02-L01 \"AI at Work in Health, Finance, Farming, Education and Transport\". Blueprint note (objectives CO9 + CO10, est 30 min): tasks vs jobs, automation vs augmentation, WEF Future of Jobs Report 2025 as cited evidence, skills to build. Running numbers (computed in scenes.py, checked in facts.py). Recorded figures (sources in references.md): - 2013 whole-job estimate (Frey & Osborne, Oxford Martin): 702 US occupations, about 47% of US employment at high risk. - 2016 task-based estimate (Arntz, Gregory & Zierahn, OECD SEM WP 189): 21 OECD countries, 9% of jobs automatable. - 2025 generative-AI exposure (ILO-NASK global index, May 2025): 25% of global employment (one in four) in occupations with some exposure; clerical highest; transformation more likely than replacement; high-income countries, highest-risk jobs 9.6% of women's employment vs 3.5% of men's. - 2023 writing study (Noy & Zhang, Science): 453 college-educated professionals; ~40% less time, ~18% higher quality. - Customer-support study (Brynjolfsson, Li & Raymond, NBER 2023 / QJE 2025): 5,179 agents; +14% issues resolved per hour; +34% novice and low-skilled; minimal for experienced and highly skilled. - Jagged frontier (Dell'Acqua et al., HBS working paper 2023): 758 consultants; inside the frontier 12.2% more tasks, 25.1% faster, 40% higher quality; outside the frontier 19 percentage points less likely to be correct. - WEF Future of Jobs Report 2025 (Jan 2025): 1,000+ large employers, 55 economies; by 2030 170 million created, 92 million displaced, net 78 million; 41% plan to reduce staff where AI automates tasks; 39% of key skills change; 59 of 100 workers need training, 11 of them unlikely to get it; fastest declining incl. cashiers, administrative assistants, graphic designers; growing incl. farmworkers, delivery drivers, construction workers, nurses, teachers, AI and big data specialists; fastest-growing skills AI and big data, networks and cybersecurity, technological literacy; creative thinking, resilience flexibility and agility, leadership and social influence. Institutions and researchers are not named in narration (described by year and what they did).",
+ "misconceptions": [
+  "AI will take all the jobs",
+  "my job is safe because I don't work in tech",
+  "AI skills are only for programmers"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. Recorded figures below are published values; derived numbers are computed in scenes.py / resources.py and checked in facts.py. ILLUSTRATIVE (written for teaching): Amara the office administrator and her 40-hour week (18 h a lot / 6 h some / 16 h a little; with AI + checking 8 -> 4, 4 -> 2, 6 -> 2 = 10 h saved = 25%), the speech-to-text automation / augmentation example, the jagged-frontier drawing, the primary-school teacher week, the town (300 / 200), the dispatcher (12 / 40), the 500-person company, and all practice / question-bank examples. No company, product, institution or researcher names are spoken or shown (narration: \"in twenty thirteen, one study\", \"three years later, another team\", \"a global labour organisation\", \"a twenty twenty three study\", \"another study ... customer support agents at one company\", \"a third study ... consultants\", \"a global business forum\"); names appear only here and in the learner notes' further-reading section. Work and employment are general education, not careers, financial or legal advice.\n1. Frey, C. B. & Osborne, M. A. (2013). The Future of Employment: How Susceptible Are Jobs to Computerisation? Oxford Martin School working paper, 17 Sep 2013 (published 2017 in Technological Forecasting and Social Change, 114, 254-280). https://www.oxfordmartin.ox.ac.uk/publications/the-future-of-employment (page read 3 Dec 2026): 702 detailed occupations; about 47% of total US employment in the high-risk category. Narration h2, z1; scenes WHOLE_JOB; notes 1; QB Q02, Q03, Q07. [VERIFIED 3 Dec 2026 (session A, PDF read): title page 'September 17, 2013'; '702 detailed occupations'; 'about 47 percent of total US employment is at risk'; high risk = 'potentially automatable over some unspecified number of years, perhaps a decade or two'.]\n2. Arntz, M., Gregory, T. & Zierahn, U. (2016). The Risk of Automation for Jobs in OECD Countries: A Comparative Analysis. OECD Social, Employment and Migration Working Papers, No. 189. OECD Publishing, Paris. https://doi.org/10.1787/5jlz9h56dvq7-en (RePEc/IDEAS abstract read 3 Dec 2026: https://ideas.repec.org/p/oec/elsaab/189-en.html): task-based approach using individual-level task data (PIAAC); on average across the 21 OECD countries 9% of jobs automatable (6% Korea, 12% Austria); occupation-based approach overestimates. Narration h3-h4, z1; scenes TASK_BASED; notes 1.\n3. Gmyrek, P., Berg, J., Kamiński, K., Konopczyński, F., Ładna, A., Nafradi, B., Rosłaniec, K. & Troszyński, M. (2025). Generative AI and Jobs: A Refined Global Index of Occupational Exposure. ILO Working Paper 140 (with NASK, Poland), and research brief 'Generative AI and jobs: A 2025 update', 20 May 2025. https://www.ilo.org/publications/generative-ai-and-jobs-2025-update ; news release https://www.ilo.org/resource/news/one-four-jobs-risk-being-transformed-genai-new-ilo%E2%80%93nask-global-index-shows (both read 3 Dec 2026): 25% of glob",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.556
+  },
+  {
+   "name": "hook",
+   "title": "Will AI take my job?",
+   "start": 9.556,
+   "end": 56.211
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 56.211,
+   "end": 80.467
+  },
+  {
+   "name": "tasks",
+   "title": "A job is a bundle of tasks",
+   "start": 80.467,
+   "end": 156.853
+  },
+  {
+   "name": "exposed",
+   "title": "Which tasks AI reaches first",
+   "start": 156.853,
+   "end": 226.705
+  },
+  {
+   "name": "autoaug",
+   "title": "Automation and augmentation",
+   "start": 226.705,
+   "end": 263.303
+  },
+  {
+   "name": "evidence",
+   "title": "What studies measured",
+   "start": 263.303,
+   "end": 342.887
+  },
+  {
+   "name": "forecast",
+   "title": "Reading a jobs forecast",
+   "start": 342.887,
+   "end": 421.184
+  },
+  {
+   "name": "fairness",
+   "title": "Who gains, who loses",
+   "start": 421.184,
+   "end": 478.637
+  },
+  {
+   "name": "worked",
+   "title": "Worked example: redesigning a week",
+   "start": 478.637,
+   "end": 542.559
+  },
+  {
+   "name": "skills",
+   "title": "Skills worth building",
+   "start": 542.559,
+   "end": 606.286
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 606.286,
+   "end": 642.405
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 642.405,
+   "end": 755.182
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 755.182,
+   "end": 799.431
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 799.431,
+   "end": 824.431
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.86,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: AI and jobs, what really changes at work, and the skills worth building."
+  },
+  {
+   "t0": 9.91,
+   "t1": 17.57,
+   "scene": "hook",
+   "text": "Will AI take my job? It's one of the most asked questions about AI. And researchers have given very different answers."
+  },
+  {
+   "t0": 18.07,
+   "t1": 29.08,
+   "scene": "hook",
+   "text": "In twenty thirteen, one study looked at seven hundred and two occupations in the United States. It estimated that about forty seven percent of jobs there were at high risk of being automated."
+  },
+  {
+   "t0": 29.58,
+   "t1": 36.26,
+   "scene": "hook",
+   "text": "Three years later, another team looked again, across twenty one wealthy countries. Their estimate: about nine percent."
+  },
+  {
+   "t0": 36.76,
+   "t1": 49.06,
+   "scene": "hook",
+   "text": "Same technology, very different answers. So what changed? The question. The first study judged whole jobs. The second looked inside each job, at the separate tasks people actually do."
+  },
+  {
+   "t0": 49.56,
+   "t1": 55.11,
+   "scene": "hook",
+   "text": "And that's the key idea of this lesson. AI doesn't do jobs. It does tasks."
+  },
+  {
+   "t0": 56.56,
+   "t1": 59.35,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 59.85,
+   "t1": 63.84,
+   "scene": "objectives",
+   "text": "explain why AI changes tasks before it changes whole jobs;"
+  },
+  {
+   "t0": 64.34,
+   "t1": 67.74,
+   "scene": "objectives",
+   "text": "tell automation from augmentation, using real evidence;"
+  },
+  {
+   "t0": 68.24,
+   "t1": 73.89,
+   "scene": "objectives",
+   "text": "read a jobs forecast critically, asking what's gross, what's net, and out of how many;"
+  },
+  {
+   "t0": 74.39,
+   "t1": 79.37,
+   "scene": "objectives",
+   "text": "and break a job, maybe your own, into tasks, to plan the skills worth building."
+  },
+  {
+   "t0": 80.82,
+   "t1": 89.44,
+   "scene": "tasks",
+   "text": "Let's meet Amara. She's an office administrator, and she's made up for this lesson. Her job title is one line. But her week is a bundle of tasks."
+  },
+  {
+   "t0": 89.94,
+   "t1": 100.33,
+   "scene": "tasks",
+   "text": "Eight hours answering routine emails. Four typing up meeting notes. Six entering data into spreadsheets. Four booking meetings and rooms. Two ordering supplies."
+  },
+  {
+   "t0": 100.83,
+   "t1": 109.64,
+   "scene": "tasks",
+   "text": "And then: six hours welcoming visitors, six sorting out problems for colleagues, and four training new staff. Forty hours in all."
+  },
+  {
+   "t0": 110.14,
+   "t1": 118.47,
+   "scene": "tasks",
+   "text": "Now sort each task by how much today's AI could help with it. Which tasks belong in the pile where AI helps a lot? Take a moment to decide."
+  },
+  {
+   "t0": 121.97,
+   "t1": 133.51,
+   "scene": "tasks",
+   "text": "Emails, notes and data entry: eighteen hours where AI can help a lot. They're written, routine, and follow patterns. Booking and ordering: six hours where it can help some."
+  },
+  {
+   "t0": 134.01,
+   "t1": 143.26,
+   "scene": "tasks",
+   "text": "Welcoming visitors, solving people's problems and training: sixteen hours where it helps only a little. They need trust, judgement, and reading the room."
+  },
+  {
+   "t0": 143.76,
+   "t1": 155.75,
+   "scene": "tasks",
+   "text": "So even if AI took over every task in the first pile, that's forty five percent of the week. More than half of Amara's job is still there. That's why counting whole jobs gives such scary numbers."
+  },
+  {
+   "t0": 157.2,
+   "t1": 161.06,
+   "scene": "exposed",
+   "text": "So which tasks does AI tend to reach first? Here's a rough guide."
+  },
+  {
+   "t0": 161.56,
+   "t1": 173.77,
+   "scene": "exposed",
+   "text": "Tasks that are digital, routine and repetitive, like sorting forms or drafting standard replies. Tasks with lots of examples to learn from. And tasks where a small mistake is easy to spot and fix."
+  },
+  {
+   "t0": 174.27,
+   "t1": 187.29,
+   "scene": "exposed",
+   "text": "AI reaches less easily into tasks that need skilful hands in messy places, like plumbing or caring for a patient. Tasks built on trust and relationships. And decisions where someone has to take responsibility."
+  },
+  {
+   "t0": 187.79,
+   "t1": 199.5,
+   "scene": "exposed",
+   "text": "Notice something new. Earlier waves of automation mostly reached factory and manual work. Generative AI, from module six, reaches writing, summarising and design. Office work."
+  },
+  {
+   "t0": 200.0,
+   "t1": 215.81,
+   "scene": "exposed",
+   "text": "In twenty twenty five, a global labour organisation estimated that one in four jobs worldwide has some exposure to generative AI. Clerical jobs were the most exposed. But it judged that most of these jobs are more likely to be transformed than replaced."
+  },
+  {
+   "t0": 216.31,
+   "t1": 225.6,
+   "scene": "exposed",
+   "text": "So exposed doesn't mean lost. Exposed means AI could change some of the tasks. What happens next depends on choices that people make."
+  },
+  {
+   "t0": 227.06,
+   "t1": 237.76,
+   "scene": "autoaug",
+   "text": "Those choices come in two broad kinds. Automation: the machine does the task instead of a person. Augmentation: a person does the task with the machine, faster or better."
+  },
+  {
+   "t0": 238.26,
+   "t1": 245.94,
+   "scene": "autoaug",
+   "text": "The same tool can do either. Take speech to text, from module five. A company might use it to replace the person who types up notes."
+  },
+  {
+   "t0": 246.44,
+   "t1": 253.56,
+   "scene": "autoaug",
+   "text": "Or a doctor might use it to write up the visit, so she can look at her patient instead of her keyboard, and then check the notes before signing them."
+  },
+  {
+   "t0": 254.06,
+   "t1": 262.2,
+   "scene": "autoaug",
+   "text": "So the question isn't only what AI can do. It's how people decide to use it. Let's look at what happened when researchers measured augmentation."
+  },
+  {
+   "t0": 263.65,
+   "t1": 272.34,
+   "scene": "evidence",
+   "text": "In a twenty twenty three study, four hundred and fifty three professionals did writing tasks, like cover letters and short plans. Some of them were given a chatbot to use."
+  },
+  {
+   "t0": 272.84,
+   "t1": 279.56,
+   "scene": "evidence",
+   "text": "Those with the chatbot finished about forty percent faster. And independent judges rated their work about eighteen percent better."
+  },
+  {
+   "t0": 280.06,
+   "t1": 290.72,
+   "scene": "evidence",
+   "text": "Another study followed more than five thousand customer support agents at one company, as an AI assistant was brought in. On average, they solved fourteen percent more problems per hour."
+  },
+  {
+   "t0": 291.22,
+   "t1": 303.54,
+   "scene": "evidence",
+   "text": "But look who gained most. The newest and least skilled agents improved by thirty four percent. The most experienced barely changed. The assistant had learned from the best agents' answers, and passed their know-how on."
+  },
+  {
+   "t0": 304.04,
+   "t1": 316.98,
+   "scene": "evidence",
+   "text": "A third study gave seven hundred and fifty eight consultants an AI tool. On tasks the AI was good at, they did twelve percent more tasks, twenty five percent faster, and their work was rated forty percent higher in quality."
+  },
+  {
+   "t0": 317.48,
+   "t1": 328.04,
+   "scene": "evidence",
+   "text": "But on a harder task, just outside what the AI did well, the consultants using AI were nineteen percentage points less likely to get the right answer. They trusted it where they shouldn't have."
+  },
+  {
+   "t0": 328.54,
+   "t1": 341.79,
+   "scene": "evidence",
+   "text": "The researchers called this a jagged frontier. AI is excellent at some tasks and poor at others that look just as hard. The skill is knowing which side of the line you're on, and checking, just as you practised in module six."
+  },
+  {
+   "t0": 343.24,
+   "t1": 354.05,
+   "scene": "forecast",
+   "text": "Now, the future. In January twenty twenty five, a global business forum published a report based on a survey of more than a thousand large employers, in fifty five economies."
+  },
+  {
+   "t0": 354.55,
+   "t1": 362.07,
+   "scene": "forecast",
+   "text": "By twenty thirty, they expect about a hundred and seventy million new jobs to be created, and ninety two million to be displaced."
+  },
+  {
+   "t0": 362.57,
+   "t1": 369.52,
+   "scene": "forecast",
+   "text": "So the net change is a gain of seventy eight million. That sounds like good news. But read it carefully."
+  },
+  {
+   "t0": 370.02,
+   "t1": 383.29,
+   "scene": "forecast",
+   "text": "Net hides the churn. Ninety two million people may still lose the job they have. The new jobs may be in other places and other sectors, and need other skills. A gain on paper doesn't help someone who can't reach it."
+  },
+  {
+   "t0": 383.79,
+   "t1": 392.04,
+   "scene": "forecast",
+   "text": "And it's a survey of what employers expect, not a measurement. Forty one percent of them said they plan to reduce staff where AI automates tasks."
+  },
+  {
+   "t0": 392.54,
+   "t1": 408.79,
+   "scene": "forecast",
+   "text": "Which jobs? Among the fastest declining, the report lists cashiers, administrative assistants, and now graphic designers. Among the growing ones: specialists in AI and data, but also farm workers, delivery drivers, construction workers, nurses and teachers."
+  },
+  {
+   "t0": 409.29,
+   "t1": 420.08,
+   "scene": "forecast",
+   "text": "So here's a forecast checklist. Whole jobs, or tasks? Exposed, or actually lost? Gross, or net? Measured, or expected? And out of how many?"
+  },
+  {
+   "t0": 421.53,
+   "t1": 428.66,
+   "scene": "fairness",
+   "text": "Changes at work don't land evenly. Remember the support study: the biggest gains went to beginners. That could help narrow some gaps."
+  },
+  {
+   "t0": 429.16,
+   "t1": 441.54,
+   "scene": "fairness",
+   "text": "But in that twenty twenty five estimate, in high income countries, the jobs most at risk of automation made up nine point six percent of women's employment, against three point five percent of men's. Many of them are clerical jobs."
+  },
+  {
+   "t0": 442.04,
+   "t1": 450.54,
+   "scene": "fairness",
+   "text": "The forecast also says that out of every hundred workers, fifty nine will need training by twenty thirty. And eleven of those are unlikely to get it."
+  },
+  {
+   "t0": 451.04,
+   "t1": 465.47,
+   "scene": "fairness",
+   "text": "Economists disagree about how fast all this will happen, and how big the gains will be. Some expect a large boost to productivity, and new kinds of work. Others warn that the gains could go mainly to a few, unless training and support keep up."
+  },
+  {
+   "t0": 465.97,
+   "t1": 477.54,
+   "scene": "fairness",
+   "text": "Either way, the outcome isn't fixed by the technology. Employers, workers, governments and schools all make choices: about training, about sharing the gains, and about keeping a human in charge."
+  },
+  {
+   "t0": 478.99,
+   "t1": 485.44,
+   "scene": "worked",
+   "text": "Let's put this to work with Amara's week. Her manager brings in an AI assistant. How could her job change?"
+  },
+  {
+   "t0": 485.94,
+   "t1": 499.05,
+   "scene": "worked",
+   "text": "Start with the tasks where AI helps a lot. A draft for each routine email: eight hours drops to four, because she still reads and checks every one. Meeting notes: four hours down to two. Data entry: six down to two."
+  },
+  {
+   "t0": 499.55,
+   "t1": 506.34,
+   "scene": "worked",
+   "text": "That frees ten hours a week, a quarter of her forty hours. Now the big question: what happens to those ten hours?"
+  },
+  {
+   "t0": 506.84,
+   "t1": 520.03,
+   "scene": "worked",
+   "text": "Path one is automation: cut her hours, or a colleague's job. Path two is augmentation: Amara spends the time on what people value most. Helping visitors, solving problems, training new staff, and learning the new tool."
+  },
+  {
+   "t0": 520.53,
+   "t1": 533.19,
+   "scene": "worked",
+   "text": "And on either path, there are new tasks too. Checking the AI's drafts, because a wrong date in an email is still her mistake. And keeping private data out of tools that aren't approved for it, the traffic light from module one."
+  },
+  {
+   "t0": 533.69,
+   "t1": 541.46,
+   "scene": "worked",
+   "text": "That's a plan anyone can make. List the tasks. Mark where AI helps. Decide what to do with the time. And add the checking."
+  },
+  {
+   "t0": 542.91,
+   "t1": 556.4,
+   "scene": "skills",
+   "text": "So what's worth learning? The same report says technology skills are growing in importance faster than any others. At the top: AI and big data, then networks and cybersecurity, and technological literacy."
+  },
+  {
+   "t0": 556.9,
+   "t1": 568.6,
+   "scene": "skills",
+   "text": "But human skills are rising too: creative thinking; resilience, flexibility and agility; and leadership. Employers expect thirty nine percent of key skills to change by twenty thirty."
+  },
+  {
+   "t0": 569.1,
+   "t1": 578.52,
+   "scene": "skills",
+   "text": "Here's a practical way to sort what to build, in three groups. One: work with AI. Write a clear brief, ground the answer, and know which tasks to hand over."
+  },
+  {
+   "t0": 579.02,
+   "t1": 587.45,
+   "scene": "skills",
+   "text": "Two: check AI. Spot the wrong number, the made-up source, the unfair pattern. You've practised all of these in this course."
+  },
+  {
+   "t0": 587.95,
+   "t1": 596.39,
+   "scene": "skills",
+   "text": "Three: do what AI does poorly. Care for people, build trust, handle the unexpected, and take responsibility for a decision."
+  },
+  {
+   "t0": 596.89,
+   "t1": 605.19,
+   "scene": "skills",
+   "text": "And under all three, one skill matters most: learning how to learn. The tools will keep changing. People who keep learning keep up."
+  },
+  {
+   "t0": 606.64,
+   "t1": 608.26,
+   "scene": "myths",
+   "text": "Three myths to leave behind."
+  },
+  {
+   "t0": 608.76,
+   "t1": 620.74,
+   "scene": "myths",
+   "text": "Myth one: AI will take all the jobs. No. AI does tasks, not whole jobs, and the forecast expects more jobs created than displaced overall, though with real churn."
+  },
+  {
+   "t0": 621.24,
+   "t1": 632.02,
+   "scene": "myths",
+   "text": "Myth two: my job is safe because I don't work in tech. Not necessarily. Generative AI reaches office, writing and design work, and clerical jobs are the most exposed."
+  },
+  {
+   "t0": 632.52,
+   "t1": 641.3,
+   "scene": "myths",
+   "text": "Myth three: AI skills are only for programmers. No. The skills that matter most, like briefing, checking and judgement, are for everyone."
+  },
+  {
+   "t0": 642.75,
+   "t1": 644.96,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 645.46,
+   "t1": 657.55,
+   "scene": "practice",
+   "text": "Question one. A delivery dispatcher works forty hours a week. AI could take over planning routes, six hours, and answering where's my parcel messages, another six. What share of the week is that?"
+  },
+  {
+   "t0": 666.05,
+   "t1": 671.57,
+   "scene": "practice",
+   "text": "Thirty percent. Twelve out of forty hours. Seventy percent of the job is still there."
+  },
+  {
+   "t0": 672.07,
+   "t1": 680.72,
+   "scene": "practice",
+   "text": "Question two. A town expects three hundred new jobs and two hundred lost. What's the net change? And how many people may need to find new work?"
+  },
+  {
+   "t0": 689.22,
+   "t1": 695.33,
+   "scene": "practice",
+   "text": "Net, a gain of a hundred. But two hundred people may still need new jobs. Net hides the churn."
+  },
+  {
+   "t0": 695.83,
+   "t1": 704.18,
+   "scene": "practice",
+   "text": "Question three. A translator uses AI to make a first draft, then checks and improves every line. Automation, or augmentation?"
+  },
+  {
+   "t0": 710.68,
+   "t1": 717.33,
+   "scene": "practice",
+   "text": "Augmentation. The person still does the task, with the machine's help, and stays responsible for the result."
+  },
+  {
+   "t0": 717.83,
+   "t1": 722.65,
+   "scene": "practice",
+   "text": "Question four. In the support study, who gained most from the AI assistant, and why?"
+  },
+  {
+   "t0": 729.15,
+   "t1": 736.02,
+   "scene": "practice",
+   "text": "The newest and least skilled agents, up thirty four percent, because the assistant passed on what the best agents knew."
+  },
+  {
+   "t0": 736.52,
+   "t1": 744.92,
+   "scene": "practice",
+   "text": "Question five. Out of a hundred workers, fifty nine will need training, and eleven of them are unlikely to get it. How many will get the training they need?"
+  },
+  {
+   "t0": 751.42,
+   "t1": 754.08,
+   "scene": "practice",
+   "text": "Forty eight. Fifty nine take away eleven."
+  },
+  {
+   "t0": 755.53,
+   "t1": 756.24,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 756.74,
+   "t1": 765.89,
+   "scene": "summary",
+   "text": "AI does tasks, not jobs. Break a job into tasks before you judge it. That's why estimates ranged from forty seven percent down to nine."
+  },
+  {
+   "t0": 766.39,
+   "t1": 776.54,
+   "scene": "summary",
+   "text": "Automation replaces a task. Augmentation helps a person do it better. In studies, help was biggest for beginners, and AI misled people outside its jagged frontier."
+  },
+  {
+   "t0": 777.04,
+   "t1": 784.08,
+   "scene": "summary",
+   "text": "Read forecasts critically: gross or net, exposed or lost, measured or expected, and out of how many."
+  },
+  {
+   "t0": 784.58,
+   "t1": 790.75,
+   "scene": "summary",
+   "text": "The outcome isn't fixed. Choices about training, fairness and human oversight shape who gains."
+  },
+  {
+   "t0": 791.25,
+   "t1": 798.33,
+   "scene": "summary",
+   "text": "Build skills in three groups: work with AI, check AI, and do what AI does poorly. And keep learning."
+  },
+  {
+   "t0": 799.78,
+   "t1": 804.59,
+   "scene": "outro",
+   "text": "Well done. You can now look at any job, including your own, task by task."
+  },
+  {
+   "t0": 805.09,
+   "t1": 812.32,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: AI at work in health, finance, farming, education and transport."
+  },
+  {
+   "t0": 812.82,
+   "t1": 818.14,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 818.64,
+   "t1": 821.53,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: AI and jobs, what really changes at work, and the skills worth building."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Will AI take my job? (0:09)",
+   "t0": 9.556,
+   "text": "Will AI take my job? It's one of the most asked questions about AI. And researchers have given very different answers. In twenty thirteen, one study looked at seven hundred and two occupations in the United States. It estimated that about forty seven percent of jobs there were at high risk of being automated. Three years later, another team looked again, across twenty one wealthy countries. Their estimate: about nine percent. Same technology, very different answers. So what changed? The question. The first study judged whole jobs. The second looked inside each job, at the separate tasks people actually do. And that's the key idea of this lesson. AI doesn't do jobs. It does tasks."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:56)",
+   "t0": 56.211,
+   "text": "By the end of this lesson, you'll be able to: explain why AI changes tasks before it changes whole jobs; tell automation from augmentation, using real evidence; read a jobs forecast critically, asking what's gross, what's net, and out of how many; and break a job, maybe your own, into tasks, to plan the skills worth building."
+  },
+  {
+   "id": "video:tasks",
+   "kind": "video",
+   "title": "Video, A job is a bundle of tasks (1:20)",
+   "t0": 80.467,
+   "text": "Let's meet Amara. She's an office administrator, and she's made up for this lesson. Her job title is one line. But her week is a bundle of tasks. Eight hours answering routine emails. Four typing up meeting notes. Six entering data into spreadsheets. Four booking meetings and rooms. Two ordering supplies. And then: six hours welcoming visitors, six sorting out problems for colleagues, and four training new staff. Forty hours in all. Now sort each task by how much today's AI could help with it. Which tasks belong in the pile where AI helps a lot? Take a moment to decide. Emails, notes and data entry: eighteen hours where AI can help a lot. They're written, routine, and follow patterns. Booking and ordering: six hours where it can help some. Welcoming visitors, solving people's problems and training: sixteen hours where it helps only a little. They need trust, judgement, and reading the room. So even if AI took over every task in the first pile, that's forty five percent of the week. More than half of Amara's job is still there. That's why counting whole jobs gives such scary numbers."
+  },
+  {
+   "id": "video:exposed",
+   "kind": "video",
+   "title": "Video, Which tasks AI reaches first (2:36)",
+   "t0": 156.853,
+   "text": "So which tasks does AI tend to reach first? Here's a rough guide. Tasks that are digital, routine and repetitive, like sorting forms or drafting standard replies. Tasks with lots of examples to learn from. And tasks where a small mistake is easy to spot and fix. AI reaches less easily into tasks that need skilful hands in messy places, like plumbing or caring for a patient. Tasks built on trust and relationships. And decisions where someone has to take responsibility. Notice something new. Earlier waves of automation mostly reached factory and manual work. Generative AI, from module six, reaches writing, summarising and design. Office work. In twenty twenty five, a global labour organisation estimated that one in four jobs worldwide has some exposure to generative AI. Clerical jobs were the most exposed. But it judged that most of these jobs are more likely to be transformed than replaced. So exposed doesn't mean lost. Exposed means AI could change some of the tasks. What happens next depends on choices that people make."
+  },
+  {
+   "id": "video:autoaug",
+   "kind": "video",
+   "title": "Video, Automation and augmentation (3:46)",
+   "t0": 226.705,
+   "text": "Those choices come in two broad kinds. Automation: the machine does the task instead of a person. Augmentation: a person does the task with the machine, faster or better. The same tool can do either. Take speech to text, from module five. A company might use it to replace the person who types up notes. Or a doctor might use it to write up the visit, so she can look at her patient instead of her keyboard, and then check the notes before signing them. So the question isn't only what AI can do. It's how people decide to use it. Let's look at what happened when researchers measured augmentation."
+  },
+  {
+   "id": "video:evidence",
+   "kind": "video",
+   "title": "Video, What studies measured (4:23)",
+   "t0": 263.303,
+   "text": "In a twenty twenty three study, four hundred and fifty three professionals did writing tasks, like cover letters and short plans. Some of them were given a chatbot to use. Those with the chatbot finished about forty percent faster. And independent judges rated their work about eighteen percent better. Another study followed more than five thousand customer support agents at one company, as an AI assistant was brought in. On average, they solved fourteen percent more problems per hour. But look who gained most. The newest and least skilled agents improved by thirty four percent. The most experienced barely changed. The assistant had learned from the best agents' answers, and passed their know-how on. A third study gave seven hundred and fifty eight consultants an AI tool. On tasks the AI was good at, they did twelve percent more tasks, twenty five percent faster, and their work was rated forty percent higher in quality. But on a harder task, just outside what the AI did well, the consultants using AI were nineteen percentage points less likely to get the right answer. They trusted it where they shouldn't have. The researchers called this a jagged frontier. AI is excellent at some tasks and poor at others that look just as hard. The skill is knowing which side of the line you're on, and checking, just as you practised in module six."
+  },
+  {
+   "id": "video:forecast",
+   "kind": "video",
+   "title": "Video, Reading a jobs forecast (5:42)",
+   "t0": 342.887,
+   "text": "Now, the future. In January twenty twenty five, a global business forum published a report based on a survey of more than a thousand large employers, in fifty five economies. By twenty thirty, they expect about a hundred and seventy million new jobs to be created, and ninety two million to be displaced. So the net change is a gain of seventy eight million. That sounds like good news. But read it carefully. Net hides the churn. Ninety two million people may still lose the job they have. The new jobs may be in other places and other sectors, and need other skills. A gain on paper doesn't help someone who can't reach it. And it's a survey of what employers expect, not a measurement. Forty one percent of them said they plan to reduce staff where AI automates tasks. Which jobs? Among the fastest declining, the report lists cashiers, administrative assistants, and now graphic designers. Among the growing ones: specialists in AI and data, but also farm workers, delivery drivers, construction workers, nurses and teachers. So here's a forecast checklist. Whole jobs, or tasks? Exposed, or actually lost? Gross, or net? Measured, or expected? And out of how many?"
+  },
+  {
+   "id": "video:fairness",
+   "kind": "video",
+   "title": "Video, Who gains, who loses (7:01)",
+   "t0": 421.184,
+   "text": "Changes at work don't land evenly. Remember the support study: the biggest gains went to beginners. That could help narrow some gaps. But in that twenty twenty five estimate, in high income countries, the jobs most at risk of automation made up nine point six percent of women's employment, against three point five percent of men's. Many of them are clerical jobs. The forecast also says that out of every hundred workers, fifty nine will need training by twenty thirty. And eleven of those are unlikely to get it. Economists disagree about how fast all this will happen, and how big the gains will be. Some expect a large boost to productivity, and new kinds of work. Others warn that the gains could go mainly to a few, unless training and support keep up. Either way, the outcome isn't fixed by the technology. Employers, workers, governments and schools all make choices: about training, about sharing the gains, and about keeping a human in charge."
+  },
+  {
+   "id": "video:worked",
+   "kind": "video",
+   "title": "Video, Worked example: redesigning a week (7:58)",
+   "t0": 478.637,
+   "text": "Let's put this to work with Amara's week. Her manager brings in an AI assistant. How could her job change? Start with the tasks where AI helps a lot. A draft for each routine email: eight hours drops to four, because she still reads and checks every one. Meeting notes: four hours down to two. Data entry: six down to two. That frees ten hours a week, a quarter of her forty hours. Now the big question: what happens to those ten hours? Path one is automation: cut her hours, or a colleague's job. Path two is augmentation: Amara spends the time on what people value most. Helping visitors, solving problems, training new staff, and learning the new tool. And on either path, there are new tasks too. Checking the AI's drafts, because a wrong date in an email is still her mistake. And keeping private data out of tools that aren't approved for it, the traffic light from module one. That's a plan anyone can make. List the tasks. Mark where AI helps. Decide what to do with the time. And add the checking."
+  },
+  {
+   "id": "video:skills",
+   "kind": "video",
+   "title": "Video, Skills worth building (9:02)",
+   "t0": 542.559,
+   "text": "So what's worth learning? The same report says technology skills are growing in importance faster than any others. At the top: AI and big data, then networks and cybersecurity, and technological literacy. But human skills are rising too: creative thinking; resilience, flexibility and agility; and leadership. Employers expect thirty nine percent of key skills to change by twenty thirty. Here's a practical way to sort what to build, in three groups. One: work with AI. Write a clear brief, ground the answer, and know which tasks to hand over. Two: check AI. Spot the wrong number, the made-up source, the unfair pattern. You've practised all of these in this course. Three: do what AI does poorly. Care for people, build trust, handle the unexpected, and take responsibility for a decision. And under all three, one skill matters most: learning how to learn. The tools will keep changing. People who keep learning keep up."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (10:06)",
+   "t0": 606.286,
+   "text": "Three myths to leave behind. Myth one: AI will take all the jobs. No. AI does tasks, not whole jobs, and the forecast expects more jobs created than displaced overall, though with real churn. Myth two: my job is safe because I don't work in tech. Not necessarily. Generative AI reaches office, writing and design work, and clerical jobs are the most exposed. Myth three: AI skills are only for programmers. No. The skills that matter most, like briefing, checking and judgement, are for everyone."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:42)",
+   "t0": 642.405,
+   "text": "Your turn. Pause whenever you need more time. Question one. A delivery dispatcher works forty hours a week. AI could take over planning routes, six hours, and answering where's my parcel messages, another six. What share of the week is that? Thirty percent. Twelve out of forty hours. Seventy percent of the job is still there. Question two. A town expects three hundred new jobs and two hundred lost. What's the net change? And how many people may need to find new work? Net, a gain of a hundred. But two hundred people may still need new jobs. Net hides the churn. Question three. A translator uses AI to make a first draft, then checks and improves every line. Automation, or augmentation? Augmentation. The person still does the task, with the machine's help, and stays responsible for the result. Question four. In the support study, who gained most from the AI assistant, and why? The newest and least skilled agents, up thirty four percent, because the assistant passed on what the best agents knew. Question five. Out of a hundred workers, fifty nine will need training, and eleven of them are unlikely to get it. How many will get the training they need? Forty eight. Fifty nine take away eleven."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:35)",
+   "t0": 755.182,
+   "text": "Let's recap. AI does tasks, not jobs. Break a job into tasks before you judge it. That's why estimates ranged from forty seven percent down to nine. Automation replaces a task. Augmentation helps a person do it better. In studies, help was biggest for beginners, and AI misled people outside its jagged frontier. Read forecasts critically: gross or net, exposed or lost, measured or expected, and out of how many. The outcome isn't fixed. Choices about training, fairness and human oversight shape who gains. Build skills in three groups: work with AI, check AI, and do what AI does poorly. And keep learning."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:19)",
+   "t0": 799.431,
+   "text": "Well done. You can now look at any job, including your own, task by task. Next in AI Foundations for Everyone: AI at work in health, finance, farming, education and transport. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Jobs are bundles of tasks",
+   "text": "A job title (office administrator, nurse, teacher) names a bundle of tasks: things a person actually does in a week. AI systems are built for tasks: drafting an email, transcribing speech, spotting a pattern in a table. So the first effect of AI is on tasks, and a job changes when enough of its tasks change. Two famous estimates show why this matters. A study published in 2013 judged whole occupations (702 in the United States) and put about 47% of US employment at high risk of automation. A study published in 2016 looked at the tasks people in each job actually do, across 21 wealthy countries, and found about 9% of jobs automatable: a gap of 38 percentage points from asking a different question. Why the gap? Two people with the same job title often do different mixes of tasks; many 'high-risk' occupations include tasks that machines handle poorly (dealing with people, solving unusual problems). Judging the whole job by its most automatable tasks overstates the risk. Neither study predicted job losses on a date; both estimated what was technically possible."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Which tasks AI reaches first",
+   "text": "AI reaches first into tasks that are digital, routine and repetitive (sorting forms, drafting standard replies), tasks with plenty of examples to learn from, and tasks where a small mistake is easy to spot and fix. It reaches less easily into tasks needing skilful hands in messy places (plumbing, caring for a patient), tasks built on trust and relationships, and decisions someone has to answer for. Generative AI (Module 6) changed the pattern. Earlier automation mostly reached factory and manual work; chatbots and image generators reach writing, summarising, translation and design, so office work is now more exposed than before. In 2025, a global labour organisation estimated that about one in four jobs worldwide (25 in 100) is in an occupation with some exposure to generative AI, that clerical jobs are the most exposed, and that most exposed jobs are more likely to be transformed than replaced. Exposure means AI could change some tasks; it is not a forecast of job loss."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Automation and augmentation",
+   "text": "Automation: a machine does a task instead of a person. Augmentation: a person does the task with a machine, faster or better, and stays responsible for the result. The same tool can do either; what happens depends on how an organisation chooses to use it. Example (illustrative): speech to text (Module 5) can replace the person who types up notes (automation), or let a doctor write up a visit while looking at the patient, then check and sign the notes (augmentation). Most real jobs see both at once: some tasks automated, others augmented, and new tasks added (checking AI output, keeping private data out of unapproved tools, learning new tools)."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. What studies measured",
+   "text": "Writing (2023): 453 college-educated professionals did workplace writing tasks such as cover letters and short plans; some were given a chatbot. They finished about 40% faster and independent graders rated their work about 18% higher. Example: a 60-minute task would take about 36 minutes. Customer support: a study of 5,179 agents at one company, as an AI assistant was introduced, found 14% more issues resolved per hour on average, 34% for novice and less-skilled agents, and little change for the most experienced. The assistant had learned from the best agents' conversations and spread their know-how. Example: an agent solving 10 problems an hour would solve about 11.4 (average) or 13.4 (novice). The jagged frontier: 758 consultants given an AI tool did 12% more tasks, 25% faster, with 40% higher-quality results on tasks inside the AI's capabilities; on a task just outside them, those using AI were 19 percentage points less likely to reach the right answer. AI's abilities are uneven ('jagged'): tasks that look equally hard can fall on either side. Limits: each study covers particular tasks, tools, people and dates; tools have changed since; productivity gains in an experiment don't automatically become higher pay or more jobs. Read each result as 'in this setting', not 'everywhere'."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Reading a jobs forecast",
+   "text": "In January 2025 a global business forum published a report based on a survey of more than 1,000 large employers in 55 economies. By 2030 they expect about 170 million jobs created and 92 million displaced: a net gain of 78 million, but 262 million jobs changing hands. Gross figures count each flow (created, displaced); net subtracts them. Net hides the churn: the 92 million people whose jobs are displaced are not helped by new jobs in other places, sectors or skill levels unless they can reach them. 41% of the employers said they plan to reduce staff where AI automates tasks. It is a survey of expectations, not a measurement. Among the fastest-declining roles it lists cashiers, administrative assistants, graphic designers; among the growing ones AI and data specialists, farm workers, delivery drivers, construction workers, nurses, teachers. Note that many growing jobs are frontline, care and education roles, not only technology. Checklist for any forecast: whole jobs or tasks? exposed or actually lost? gross or net? measured or expected? out of how many, where, and by when? who paid for or ran the study?"
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Fairness: who gains, who is exposed",
+   "text": "Gains can be uneven in helpful ways: in the support study, beginners gained most (34%), which could narrow gaps between new and experienced workers. Exposure can be uneven in worrying ways: in the 2025 estimate for high-income countries, jobs at the highest risk of automation were 9.6% of women's employment against 3.5% of men's (about 2.7 times as high), largely because more women work in clerical roles. Training: out of every 100 workers, 59 are expected to need training by 2030, and 11 of those are unlikely to receive it, so 48 get it. Economists disagree about how fast change will come and how large the gains will be: some expect a large productivity boost and new kinds of work; others warn the gains could go mainly to a few unless training and support keep up. The outcome depends on choices by employers, workers, governments and schools."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Skills worth building",
+   "text": "The same report expects 39% of key skills to change by 2030. Technology skills are rising fastest: AI and big data, networks and cybersecurity, technological literacy. Human skills are rising too: creative thinking, resilience, flexibility and agility, leadership (with analytical thinking and social influence). A practical sort into three groups: (1) work with AI: a clear brief, grounding answers in sources, knowing which tasks to hand over; (2) check AI: wrong numbers, made-up sources, unfair patterns; (3) do what AI does poorly: caring for people, building trust, handling the unexpected, taking responsibility. Underneath all three: learning how to learn. Tools change every year; a habit of trying, checking and reflecting keeps skills current. This course has practised all three groups (Modules 1 and 6 especially)."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Task analysis template (print and use)",
+   "text": "Columns: task | hours per week | AI helps: a lot / some / a little | why (digital? routine? examples? easy to check? trust? hands? responsibility?) | with AI + checking (hours) | new tasks created | risks (errors, privacy, fairness). Steps: list every task in a typical week; check the hours add up; sort into piles; estimate hours with AI including checking time; decide what you would do with time saved; add new tasks (checking, data protection, learning); note what must stay human and why."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, A second worked task analysis: a primary-school teacher (illustrative)",
+   "text": "Week of 45 hours: teaching lessons 22 h (little); planning lessons 6 h (some); marking 6 h (some); writing reports 3 h (lot); emails to parents 3 h (lot); pastoral care 3 h (little); meetings 2 h (little). Piles: a lot 6 h (13.3%), some 12 h (26.7%), a little 27 h (60.0%). The core of the job, teaching and care, sits in the 'a little' pile; AI is most useful for reports and routine messages, which still need checking for accuracy and privacy (pupils' data is red on the traffic light)."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Gross, net and churn: a quick table",
+   "text": "Report: created 170M, displaced 92M, net +78M, churn 262M. Town (illustrative): created 300, lost 200, net +100, churn 500. The same net figure can come from small or huge churn. A net gain of 100 from +300/-200 is very different for the 200 people affected than +100/-0."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Talking about AI changes at work",
+   "text": "Questions to ask an employer or union: which tasks will change? will there be training, in working time? how will AI output be checked, and who is responsible for mistakes? what data will the tool see? how will time saved be used? how will workers be consulted? Keep it practical and calm: bring a task list, not a fear. Agreements and laws on consultation differ by country; this is general information, not legal or careers advice."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, A personal 90-day skills plan",
+   "text": "Days 1-30: list your tasks; try AI on two low-risk ones; log what worked and what you had to fix. Days 31-60: build one 'work with AI' skill (briefing, grounding) and one 'check AI' habit (verify numbers and sources). Days 61-90: invest in one human strength (training others, handling complaints, leading a small project) and one technology skill (data basics, spreadsheets, cybersecurity basics). Review: what changed in your week? what new tasks appeared? what do you want to learn next?"
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Going further",
+   "text": "Read the summary of the 2025 jobs report and note which figures are gross and which are net. Find your country's official labour statistics and compare one occupation over ten years. Try the task analysis for a job you'd like to do in five years' time."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: sorting a job into piles",
+   "text": "Problem: Amara's week (40 hours): answering routine emails 8 h; typing up meeting notes 4 h; entering data into spreadsheets 6 h; booking meetings and rooms 4 h; ordering supplies 2 h; welcoming visitors 6 h; sorting out problems for colleagues 6 h; training new staff 4 h. Solution: A lot: emails 8 + notes 4 + data entry 6 = 18 h. Some: booking 4 + ordering 2 = 6 h. A little: visitors 6 + problems 6 + training 4 = 16 h. Check: 18 + 6 + 16 = 40 h. Shares: 18 / 40 = 45%; 15%; 40%. Even if AI took every 'a lot' task, 55% of the job remains."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: redesigning the week",
+   "text": "Problem: With an AI assistant, and Amara checking every output: emails 8 -> 4 h, notes 4 -> 2 h, data entry 6 -> 2 h. Solution: Hours saved: (8 - 4) + (4 - 2) + (6 - 2) = 10 h. Share of the week: 10 / 40 = 25%. Automation path: fewer hours or fewer staff. Augmentation path: time moves to visitors, problem solving, training and learning the tool. Either way, new tasks: checking drafts and protecting private data."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: gross, net and churn",
+   "text": "Problem: A report expects 170 million jobs created and 92 million displaced by 2030. Solution: Net = 170 - 92 = 78 million (gain). Churn (jobs changing hands) = 170 + 92 = 262 million. So a 'net gain' still means 92 million people may need new work; whether they can reach the new jobs depends on place, sector, skills and training."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: scaling a rate",
+   "text": "Problem: Out of 100 workers, 59 need training and 11 of them are unlikely to get it. Apply this to a company of 500. Solution: Need training: 59 x 5 = 295. Unlikely to get it: 11 x 5 = 55. Get the training: 295 - 55 = 240. Out of how many? The rates are global averages from an employer survey; a real company could be very different."
+  },
+  {
+   "id": "misc:32",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "AI will take all the jobs"
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "my job is safe because I don't work in tech"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "AI skills are only for programmers"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Will AI take my job?",
+   "text": "Probably not in one go, because AI does tasks, not whole jobs. A study published in 2013 judged whole occupations and put about 47% of US jobs at high risk. A 2016 study that looked inside jobs, at the tasks people actually do, found about 9% across 21 wealthy countries. In our made-up example, Amara's 40-hour week, AI could help a lot with 18 hours of tasks, but 55% of her job is still there. What usually happens is that some tasks change, some are added, and the job shifts. A good first step is to list your own tasks and see which ones AI could reach."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is the difference between automation and augmentation?",
+   "text": "Automation means a machine does a task instead of a person. Augmentation means a person does the task with a machine's help, faster or better, and stays responsible for the result. The same tool can do either. Speech to text could replace the person who types up meeting notes, or it could let a doctor write up a visit while looking at the patient, then check the notes before signing them. Which path an organisation takes is a choice people make, not something the technology decides on its own."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Does AI actually make people more productive?",
+   "text": "In several studies, yes, for the tasks tested. In a 2023 study, 453 professionals doing writing tasks with a chatbot finished about 40% faster, and judges rated their work about 18% better. A study of 5,179 customer support agents found 14% more problems solved per hour on average, and 34% for the newest, least skilled agents. But each study covers particular tasks, tools and people, and a gain in an experiment does not automatically mean higher pay or more jobs. Read each result as true in that setting, not everywhere."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is the jagged frontier?",
+   "text": "It's the researchers' name for the uneven edge of what AI does well. In a study of 758 consultants, on tasks inside the AI's abilities they did 12% more tasks, 25% faster, with work rated 40% higher in quality. But on a harder task just outside, those using AI were 19 percentage points less likely to get the right answer, because they trusted it where they shouldn't have. Tasks that look equally hard can fall on either side, so the skill is to test AI on each kind of task and keep checking its work."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why did beginners gain the most in the customer support study?",
+   "text": "The AI assistant had learned from the conversations of the best agents, so its suggestions carried their know-how. Beginners suddenly had good answers at their fingertips, and improved by 34%, while the most experienced agents, who already knew those answers, barely changed. The average gain was 14%. This suggests AI help could narrow some gaps between new and experienced workers. It doesn't mean experience stops mattering: someone still has to judge unusual cases and check that the suggestions fit."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "The report says 170 million jobs created and 92 million displaced. Isn't that good news?",
+   "text": "Partly. The net change is 170 minus 92, a gain of 78 million jobs by 2030, according to a survey of more than 1,000 large employers. But net hides the churn: 92 million people may still lose the job they have, and the new jobs may be in other places and sectors, needing other skills. It's also a survey of what employers expect, not a measurement; 41% said they plan to reduce staff where AI automates tasks. So ask: gross or net, exposed or lost, measured or expected, and out of how many?"
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What does 'exposed to AI' mean? Is an exposed job going to disappear?",
+   "text": "No. Exposed means AI could change some of the tasks in that job. In a 2025 estimate, about one in four jobs worldwide had some exposure to generative AI, and clerical jobs were the most exposed. But the same estimate judged that most exposed jobs are more likely to be transformed than replaced. Think of Amara: AI can help a lot with her emails, notes and data entry, yet welcoming visitors, solving problems and training staff still need her. Exposure is a reason to plan and learn, not to panic."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Why does the lesson say changes won't land evenly?",
+   "text": "Because different people are affected differently. Beginners gained most in the support study, which could help narrow gaps. But in the 2025 estimate for high-income countries, the jobs most at risk of automation made up 9.6% of women's employment against 3.5% of men's, largely because more women work in clerical roles. And out of every 100 workers, 59 are expected to need training by 2030, while 11 of those are unlikely to get it, so 48 do. Choices about training and support decide who gains."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Which skills should I build?",
+   "text": "The 2025 report says technology skills are rising fastest: AI and big data, networks and cybersecurity, and technological literacy. Human skills are rising too: creative thinking; resilience, flexibility and agility; and leadership. Employers expect 39% of key skills to change by 2030. A practical way to sort them is three groups: work with AI (a clear brief, grounding answers), check AI (wrong numbers, made-up sources, unfair patterns), and do what AI does poorly (care, trust, the unexpected, responsibility). Under all three: learning how to learn."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How can I analyse my own job?",
+   "text": "Use the four-step plan from the worked example. List your tasks with the hours each takes in a typical week, and check they add up. Mark where AI could help a lot, some or a little. Decide what you would do with any time saved. And add the checking: reading AI drafts before they go out, because a wrong date in an email is still your mistake, and keeping private data out of tools that aren't approved for it. For Amara, AI saved 10 of her 40 hours, a quarter of her week."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Do I need to learn programming to keep up?",
+   "text": "No. Some specialist jobs in AI and data are growing fast, but the skills that matter most for most people, like briefing an AI tool clearly, checking its answers, and using judgement about people and responsibility, are for everyone. In the forecast, 59 out of every 100 workers are expected to need some training by 2030, across all kinds of work. Many of the fastest-growing jobs, such as farm workers, delivery drivers, construction workers, nurses and teachers, aren't technology jobs at all. Learning how to learn is the habit that helps most."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does AI mostly do, according to the lesson? (a) whole jobs (b) tasks (c) job titles",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the 2013 and 2016 estimates differed mainly because the technology changed in three years.",
+   "answer": "False: they asked different questions (whole occupations vs the tasks inside jobs).",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The estimates were about 47% and 9%. How many percentage points apart are they?",
+   "answer": "38 points.",
+   "steps": [
+    "subtraction (1); units: percentage points (1)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give three features of tasks that AI tends to reach first.",
+   "answer": "Digital, routine, repetitive; many examples to learn from; small mistakes easy to spot and fix.",
+   "steps": [
+    "three features (2)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why judging whole occupations can overstate the risk of automation.",
+   "answer": "Occupations are bundles of tasks; many include tasks AI handles poorly (people, unusual problems, hands-on work); people with the same title do different mixes; a job doesn't vanish because some tasks are automated.",
+   "steps": [
+    "bundle of tasks (1); hard-to-automate tasks inside (1); variation between workers (1)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is office and clerical work more exposed to generative AI than to earlier automation?",
+   "answer": "Earlier automation reached mostly physical, routine factory work; generative AI produces and summarises text and images, the core of many office tasks; clerical jobs were the most exposed in the 2025 estimate.",
+   "steps": [
+    "earlier waves (1); generative AI and text (1); clerical evidence (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "A headline says 'Half of all jobs will vanish within ten years, study finds.' Write a short, evidence-based reply.",
+   "answer": "Check what was measured: whole-job estimates (about 47% 'high risk' in 2013) vs task-based (9% in 2016); technical possibility is not a prediction of losses on a date; exposure means tasks change, often transformed rather than replaced; forecasts show churn with net gains in one survey; ask out of how many and by when.",
+   "steps": [
+    "whole jobs vs tasks with figures (2)",
+    "possible vs predicted (2)",
+    "exposure vs loss (2)",
+    "balanced conclusion (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A bank uses software to approve small refunds automatically, with no person involved. This is: (a) automation (b) augmentation (c) neither",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the same AI tool can be used for automation or augmentation.",
+   "answer": "True: speech to text can replace a note-taker or help a doctor who checks and signs the notes.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "In the writing study people finished about 40% faster. How long would a 60-minute task take?",
+   "answer": "60 x 60% = 36 minutes.",
+   "steps": [
+    "remaining share (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "An agent solves 10 problems an hour. Using the support study's averages, how many after the AI assistant for an average agent and for a beginner?",
+   "answer": "Average: 11.4; beginner: 13.4.",
+   "steps": [
+    "average (1); beginner (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why did beginners gain more than experienced agents in the support study?",
+   "answer": "The assistant learned from the best agents' conversations and suggested their kinds of answers, giving beginners know-how experienced agents already had.",
+   "steps": [
+    "learned from top workers (1); spread know-how (1); experienced already had it (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is the 'jagged frontier', and what does it mean for how you use AI at work?",
+   "answer": "AI is strong on some tasks and weak on others that look just as hard; inside, consultants did better (+40% quality), outside they were 19 points less likely to be right; so test AI on each kind of task and check outputs.",
+   "steps": [
+    "uneven abilities (1); evidence (1); check per task (1)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Your team leader wants to 'let AI write all our customer replies from now on'. Using the evidence, advise them.",
+   "answer": "Distinguish automation (send without review) from augmentation (draft then review); evidence: writing faster and better, support gains largest for beginners; but the jagged frontier means some replies (complaints, unusual cases) may be wrong and trusted wrongly; plan: AI drafts routine replies, staff check and personalise, escalate unusual cases, protect customer data, monitor errors.",
+   "steps": [
+    "automation vs augmentation (2)",
+    "evidence of benefits (2)",
+    "jagged frontier risk (2)",
+    "practical plan with checking and data protection (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Created 170M, displaced 92M. The net change is: (a) +262M (b) +78M (c) -92M",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: 'exposed to generative AI' means the job will be lost.",
+   "answer": "False: exposure means some tasks could change; most exposed jobs are more likely to be transformed.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A town expects 300 new jobs and 200 lost. Give the net change and the churn.",
+   "answer": "Net +100; churn 500.",
+   "steps": [
+    "net (1); churn (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Out of 100 workers, 59 need training and 11 are unlikely to get it. In a company of 500, how many get the training?",
+   "answer": "295 - 55 = 240.",
+   "steps": [
+    "scaling (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why should you treat an employer survey differently from a measurement of jobs actually lost?",
+   "answer": "A survey records what employers expect or plan; plans change, respondents may be large firms only, and expectations can be wrong; a measurement counts what happened. Use surveys as signals, and ask who was asked and out of how many.",
+   "steps": [
+    "expectation vs fact (1); who was asked (1); use as signal (1)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In high-income countries, highest-risk jobs were 9.6% of women's employment and 3.5% of men's. Explain why this is a fairness issue and one action that could help.",
+   "answer": "Women are more exposed largely because more work in clerical roles; changes could widen gaps; actions: targeted training in working time, support to move into growing roles, involving workers in decisions.",
+   "steps": [
+    "ratio/gap explained (1); cause (1); action (1)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "A politician says: 'AI will create 78 million more jobs than it destroys, so nobody needs to worry.' Evaluate the claim.",
+   "answer": "Figure is net from an employer survey (170M created, 92M displaced by 2030); churn 262M; displaced people may not reach new jobs (place, sector, skills); 11 in 100 workers unlikely to get needed training; exposure uneven (women, clerical); expectations not measurements; conclusion: overall growth is possible, but support and training decide who benefits.",
+   "steps": [
+    "net vs gross with figures (2)",
+    "churn and reachability (2)",
+    "fairness and training (2)",
+    "survey limits and balanced conclusion (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which belongs in the 'do what AI does poorly' skills group? (a) writing prompts (b) spotting a made-up source (c) calming an upset customer",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Name the four steps of the task plan from the lesson.",
+   "answer": "List the tasks; mark where AI helps; decide what to do with the time; add the checking.",
+   "steps": [
+    "four steps (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A dispatcher works 40 hours; AI could take over route planning (6 h) and parcel messages (6 h). What share of the week is that, and what share remains?",
+   "answer": "12 / 40 = 30%; 70% remains.",
+   "steps": [
+    "share (1); remainder (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "With AI, emails 8 -> 4 h, notes 4 -> 2 h, data entry 6 -> 2 h, in a 40-hour week. Hours saved and share?",
+   "answer": "10 h; 25%.",
+   "steps": [
+    "hours (1); share (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does a good task plan add new tasks rather than only removing old ones?",
+   "answer": "AI output must be checked (the person is responsible for mistakes); private data must be kept out of unapproved tools; people must learn the tools; time saved needs a purpose.",
+   "steps": [
+    "checking (1); data protection (1); learning or use of time (1)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the lesson call 'learning how to learn' the skill under all three groups?",
+   "answer": "Tools change quickly; 39% of key skills are expected to change by 2030; people who keep learning can adopt new tools and check them; it supports all three groups.",
+   "steps": [
+    "pace of change (1); evidence (1); link to groups (1)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Do a task analysis of a job you know (yours, or one you'd like). Give at least six tasks with hours, sort them, estimate a redesigned week, and list three skills to build.",
+   "answer": "Six or more tasks with hours that add up; piles with reasons; hours with AI including checking; time-use decision; new tasks; skills from each of the three groups; privacy and fairness considered.",
+   "steps": [
+    "tasks and hours that add up (2)",
+    "sorting with reasons (2)",
+    "redesign with checking and new tasks (2)",
+    "skills from three groups (2). Total 8"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will AI take my job?",
+   "a": "Probably not in one go, because AI does tasks, not whole jobs. A study published in 2013 judged whole occupations and put about 47% of US jobs at high risk. A 2016 study that looked inside jobs, at the tasks people actually do, found about 9% across 21 wealthy countries. In our made-up example, Amara's 40-hour week, AI could help a lot with 18 hours of tasks, but 55% of her job is still there. What usually happens is that some tasks change, some are added, and the job shifts. A good first step is to list your own tasks and see which ones AI could reach."
+  },
+  {
+   "q": "What is the difference between automation and augmentation?",
+   "a": "Automation means a machine does a task instead of a person. Augmentation means a person does the task with a machine's help, faster or better, and stays responsible for the result. The same tool can do either. Speech to text could replace the person who types up meeting notes, or it could let a doctor write up a visit while looking at the patient, then check the notes before signing them. Which path an organisation takes is a choice people make, not something the technology decides on its own."
+  },
+  {
+   "q": "Does AI actually make people more productive?",
+   "a": "In several studies, yes, for the tasks tested. In a 2023 study, 453 professionals doing writing tasks with a chatbot finished about 40% faster, and judges rated their work about 18% better. A study of 5,179 customer support agents found 14% more problems solved per hour on average, and 34% for the newest, least skilled agents. But each study covers particular tasks, tools and people, and a gain in an experiment does not automatically mean higher pay or more jobs. Read each result as true in that setting, not everywhere."
+  },
+  {
+   "q": "What is the jagged frontier?",
+   "a": "It's the researchers' name for the uneven edge of what AI does well. In a study of 758 consultants, on tasks inside the AI's abilities they did 12% more tasks, 25% faster, with work rated 40% higher in quality. But on a harder task just outside, those using AI were 19 percentage points less likely to get the right answer, because they trusted it where they shouldn't have. Tasks that look equally hard can fall on either side, so the skill is to test AI on each kind of task and keep checking its work."
+  },
+  {
+   "q": "Why did beginners gain the most in the customer support study?",
+   "a": "The AI assistant had learned from the conversations of the best agents, so its suggestions carried their know-how. Beginners suddenly had good answers at their fingertips, and improved by 34%, while the most experienced agents, who already knew those answers, barely changed. The average gain was 14%. This suggests AI help could narrow some gaps between new and experienced workers. It doesn't mean experience stops mattering: someone still has to judge unusual cases and check that the suggestions fit."
+  },
+  {
+   "q": "The report says 170 million jobs created and 92 million displaced. Isn't that good news?",
+   "a": "Partly. The net change is 170 minus 92, a gain of 78 million jobs by 2030, according to a survey of more than 1,000 large employers. But net hides the churn: 92 million people may still lose the job they have, and the new jobs may be in other places and sectors, needing other skills. It's also a survey of what employers expect, not a measurement; 41% said they plan to reduce staff where AI automates tasks. So ask: gross or net, exposed or lost, measured or expected, and out of how many?"
+  },
+  {
+   "q": "What does 'exposed to AI' mean? Is an exposed job going to disappear?",
+   "a": "No. Exposed means AI could change some of the tasks in that job. In a 2025 estimate, about one in four jobs worldwide had some exposure to generative AI, and clerical jobs were the most exposed. But the same estimate judged that most exposed jobs are more likely to be transformed than replaced. Think of Amara: AI can help a lot with her emails, notes and data entry, yet welcoming visitors, solving problems and training staff still need her. Exposure is a reason to plan and learn, not to panic."
+  },
+  {
+   "q": "Why does the lesson say changes won't land evenly?",
+   "a": "Because different people are affected differently. Beginners gained most in the support study, which could help narrow gaps. But in the 2025 estimate for high-income countries, the jobs most at risk of automation made up 9.6% of women's employment against 3.5% of men's, largely because more women work in clerical roles. And out of every 100 workers, 59 are expected to need training by 2030, while 11 of those are unlikely to get it, so 48 do. Choices about training and support decide who gains."
+  },
+  {
+   "q": "Which skills should I build?",
+   "a": "The 2025 report says technology skills are rising fastest: AI and big data, networks and cybersecurity, and technological literacy. Human skills are rising too: creative thinking; resilience, flexibility and agility; and leadership. Employers expect 39% of key skills to change by 2030. A practical way to sort them is three groups: work with AI (a clear brief, grounding answers), check AI (wrong numbers, made-up sources, unfair patterns), and do what AI does poorly (care, trust, the unexpected, responsibility). Under all three: learning how to learn."
+  },
+  {
+   "q": "How can I analyse my own job?",
+   "a": "Use the four-step plan from the worked example. List your tasks with the hours each takes in a typical week, and check they add up. Mark where AI could help a lot, some or a little. Decide what you would do with any time saved. And add the checking: reading AI drafts before they go out, because a wrong date in an email is still your mistake, and keeping private data out of tools that aren't approved for it. For Amara, AI saved 10 of her 40 hours, a quarter of her week."
+  },
+  {
+   "q": "Do I need to learn programming to keep up?",
+   "a": "No. Some specialist jobs in AI and data are growing fast, but the skills that matter most for most people, like briefing an AI tool clearly, checking its answers, and using judgement about people and responsibility, are for everyone. In the forecast, 59 out of every 100 workers are expected to need some training by 2030, across all kinds of work. Many of the fastest-growing jobs, such as farm workers, delivery drivers, construction workers, nurses and teachers, aren't technology jobs at all. Learning how to learn is the habit that helps most."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at AI and Jobs: Tasks, Automation and New Skills. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
