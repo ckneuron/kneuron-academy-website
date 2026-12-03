@@ -1,0 +1,1324 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T22:29:01",
+ "code": "KN-GEN-AIN-C01-M06-T05-L01",
+ "title": "Deepfakes and Misinformation: Spotting Synthetic Media",
+ "video_title": "Deepfakes and Misinformation for Beginners: How to Spot and Check Synthetic Media",
+ "summary": "A late-night call: your son's voice, crying, asking for money and secrecy. A few seconds of his voice from an online video were enough to copy it. This lesson explains what synthetic media and deepfakes are and how AI makes them, what research shows about how well people tell real faces and voices from fakes (no better than a coin toss for faces), why false stories spread faster than true ones, how voice-clone and video-call scams work, what provenance records, watermarks and detectors can and can't tell you, and why a detector's alarms are often false. You practise lateral reading with four moves (Stop, Investigate the source, Find better coverage, Trace the original) and learn exactly what to do when you're unsure.",
+ "course": "AI Foundations for Everyone",
+ "module": "Generative AI in Practice",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; percentages; 'out of how many?'). Kind: teach."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what synthetic media and deepfakes are (face swap, lip sync, voice clone, fully generated), how AI makes them, and the difference between harmless and deceptive uses."
+  },
+  {
+   "id": "O2",
+   "text": "Explain, using published evidence, why people's eyes and ears are not reliable judges of real and synthetic media, and why false stories spread quickly."
+  },
+  {
+   "id": "O3",
+   "text": "Check suspicious media by lateral reading (SIFT: Stop, Investigate the source, Find better coverage, Trace to the original), treating provenance records, watermarks and detectors as clues rather than proof, including false alarms when fakes are rare."
+  },
+  {
+   "id": "O4",
+   "text": "Respond safely when unsure: recognise the scam pattern, verify through a second trusted channel, don't share unconfirmed media, report harmful fakes, and label your own synthetic media."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M05-T02-L01 (speech as samples and spectrograms; text to speech), M06-T01-L01 (how image generators work; realistic is not true), M06-T03-L01 (a link is a promise), M06-T04-L01 (OK / wrong / added). Arithmetic: percentages; 'out of how many?'.",
+ "next_lesson": "KN-GEN-AIN-C01-M06-T06-L01 \"Module 6 Review: Getting Good Work from Generative AI\". Blueprint note (objectives CO8 + CO9, est 25 min): voice-clone scams, fake images, provenance and watermarks in general terms, lateral reading, what to do when unsure. Running numbers (computed in scenes.py, checked in facts.py). Recorded figures (sources in references.md): - 2022 faces study (Nightingale & Farid, PNAS): 315 people, 48% correct at telling real from AI faces (chance 50%); a new group of 219 with training 59%; in a further test AI faces rated (7.7%) more trustworthy than real ones. - 2023 voices study (Mai et al., PLOS ONE): 529 listeners, English and Mandarin, fake speech spotted 73% of the time -> 27 of 100 fakes missed. - 2018 spread study (Vosoughi, Roy & Aral, Science): about 126,000 stories, 2006-2017 (eleven years); false 70% more likely to be shared; true stories about six times as long to reach 1,500 people; people, not mainly bots. - 2023 US consumer-agency alert (FTC): a short clip is enough to clone a voice; 'don't trust the voice'; hang up and call back on a known number; payments hard to reverse. - 2024 Hong Kong case (police, via news reports): video call where every other participant was a deepfake (incl. the finance chief); 15 transfers, HK$200 million (more than US$25 million at the 7.8 peg: 25.6 million); found out about a week later checking with head office. - Liar's dividend (Chesney & Citron 2019). Lateral reading (Wineburg & McGrew 2019). SIFT (Caulfield). Provenance and watermarks in general terms (C2PA content credentials; NIST AI 100-4, 2024). Not named in narration.",
+ "misconceptions": [
+  "I'd always spot a fake",
+  "no AI label means real",
+  "a real photo means a true story"
+ ],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. Recorded figures below are published values; derived numbers are computed in scenes.py / resources.py and checked in facts.py. ILLUSTRATIVE (written for teaching): the 2 am voice-clone call in the hook, the four 'kind' drawings, the airport flood post (account, 12 posts, 4,000 shares, reverse-search result 3 days earlier, claim tally 1 OK / 3 wrong), the detector example (2,000 clips, 100 fake, catches 90%, false alarm 5% -> 90 + 95 = 185 flagged, 90/185 = 49% fake), the detector reading '82%', the base-rate table, and all practice / question-bank examples. No company, product, model, institution or researcher names are spoken or shown (narration: \"a study published in twenty twenty two\", \"a twenty twenty three study\", \"a study published in twenty eighteen\", \"a consumer protection agency in the United States\", \"police in Hong Kong\", \"in a study of how experts judge websites\", \"four moves, called SIFT\"); names appear only here and in the learner notes' further-reading section. Scams and the law are general information, not legal advice.\n1. Nightingale, S. J. & Farid, H. (2022). AI-synthesized faces are indistinguishable from real faces and more trustworthy. Proceedings of the National Academy of Sciences, 119(8), e2120481119. https://doi.org/10.1073/pnas.2120481119 (EurekAlert news release 14 Feb 2022 read 2 Dec 2026: https://www.eurekalert.org/news-releases/943356; PMC8872790 blocked by a browser check): experiment 1, 315 participants, accuracy 48% (chance 50%); experiment 2, 219 new participants with training and trial-by-trial feedback, 59%; experiment 3, 223 participants rated trustworthiness, synthetic faces on average 7.7% more trustworthy. Narration d2-d4, y2, z2; scenes FACES; notes 3; FAQ. [RESOLVED 2026-12-03 B (verification.md): 119(8) confirmed (Lancaster EPrints, Lancaster release; release gives 315/48%, 219/59%, 223/7.7%). Original flag: volume/issue/article number from memory (DOI pattern); confirm in the paper; the release gives 48% (paper may say 48.2%) and the narration rounds to forty eight; 'slightly more trustworthy' paraphrases 7.7%.]\n2. Mai, K. T., Bray, S., Davies, T. & Griffin, L. D. (2023). Warning: Humans cannot reliably detect speech deepfakes. PLOS ONE, 18(8), e0285333. https://doi.org/10.1371/journal.pone.0285333 (EurekAlert release 2 Aug 2023 read 2 Dec 2026: https://www.eurekalert.org/news-releases/996946; arXiv 2301.07829): 529 participants, English and Mandarin, deepfake speech identified 73% of the time; training had minimal effect. Narration d5-d6, y2, z2, qq1; scenes VOICES; notes 3. [RESOLVED 2026-12-03 B: authors and 18(8) e0285333 confirmed in PMC10395974; 529 = 281 English + 248 Mandarin; 73% is accuracy on deepfake clips (overall unary 70.35%, real clips 67.78%), so '27 of 100 fake clips missed' is correct. Original flag: author list from memory; confirm. The narration says 'they spotted the fakes seventy three percent o",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 9.131
+  },
+  {
+   "name": "hook",
+   "title": "The 2 am phone call",
+   "start": 9.131,
+   "end": 41.259
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 41.259,
+   "end": 66.612
+  },
+  {
+   "name": "what",
+   "title": "What synthetic media and deepfakes are",
+   "start": 66.612,
+   "end": 127.593
+  },
+  {
+   "name": "detect",
+   "title": "Can you spot a fake? The evidence",
+   "start": 127.593,
+   "end": 196.694
+  },
+  {
+   "name": "spread",
+   "title": "How misinformation spreads",
+   "start": 196.694,
+   "end": 242.66
+  },
+  {
+   "name": "scams",
+   "title": "Voice-clone and video-call scams",
+   "start": 242.66,
+   "end": 313.772
+  },
+  {
+   "name": "labels",
+   "title": "Provenance, watermarks and detectors",
+   "start": 313.772,
+   "end": 365.143
+  },
+  {
+   "name": "alarms",
+   "title": "Why detectors raise false alarms",
+   "start": 365.143,
+   "end": 407.311
+  },
+  {
+   "name": "lateral",
+   "title": "Lateral reading: SIFT",
+   "start": 407.311,
+   "end": 467.727
+  },
+  {
+   "name": "worked",
+   "title": "Worked example: the airport flood post",
+   "start": 467.727,
+   "end": 530.083
+  },
+  {
+   "name": "unsure",
+   "title": "What to do when you're unsure",
+   "start": 530.083,
+   "end": 578.124
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 578.124,
+   "end": 610.475
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 610.475,
+   "end": 727.152
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 727.152,
+   "end": 765.07
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 765.07,
+   "end": 788.484
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.43,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: deepfakes, misinformation, and how to check what you see and hear."
+  },
+  {
+   "t0": 9.48,
+   "t1": 17.98,
+   "scene": "hook",
+   "text": "It's late at night. Your phone rings, and it's your son's voice. He's crying. He's had an accident, he needs money right now, and please, don't tell anyone."
+  },
+  {
+   "t0": 18.48,
+   "t1": 25.91,
+   "scene": "hook",
+   "text": "The voice sounds exactly like him. But it isn't him. A few seconds of his voice, from a video he posted online, were enough to copy it."
+  },
+  {
+   "t0": 26.41,
+   "t1": 33.17,
+   "scene": "hook",
+   "text": "So what do you do? You don't argue with the voice. You hang up, and call your son back on the number you already have for him."
+  },
+  {
+   "t0": 33.67,
+   "t1": 40.16,
+   "scene": "hook",
+   "text": "He's at home, safe, and confused. That one call back is the most powerful check in this whole lesson."
+  },
+  {
+   "t0": 41.61,
+   "t1": 44.03,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 44.53,
+   "t1": 48.96,
+   "scene": "objectives",
+   "text": "explain what synthetic media and deepfakes are, and how AI makes them;"
+  },
+  {
+   "t0": 49.46,
+   "t1": 54.09,
+   "scene": "objectives",
+   "text": "explain, with real evidence, why our eyes and ears aren't reliable judges;"
+  },
+  {
+   "t0": 54.59,
+   "t1": 60.05,
+   "scene": "objectives",
+   "text": "check suspicious media by reading laterally, using labels and detectors as clues, not proof;"
+  },
+  {
+   "t0": 60.55,
+   "t1": 65.51,
+   "scene": "objectives",
+   "text": "and know what to do when you're unsure, from stopping a scam to not spreading a fake."
+  },
+  {
+   "t0": 66.96,
+   "t1": 78.0,
+   "scene": "what",
+   "text": "Synthetic media means pictures, sound or video that AI has made, or changed. A deepfake is synthetic media that makes a real person seem to say or do something they never did."
+  },
+  {
+   "t0": 78.5,
+   "t1": 94.32,
+   "scene": "what",
+   "text": "There are four common kinds. A face swap puts one person's face onto someone else. Lip sync changes a mouth to match new words. A voice clone speaks any text in a copied voice. And a fully generated picture or video shows a scene that never happened."
+  },
+  {
+   "t0": 94.82,
+   "t1": 106.59,
+   "scene": "what",
+   "text": "You've met the machinery already. In module five, a voice became a spectrogram that a network can learn and rebuild. In lesson one of this module, a picture grew out of static, guided by words."
+  },
+  {
+   "t0": 107.09,
+   "t1": 120.17,
+   "scene": "what",
+   "text": "Not all synthetic media is harmful. Films are dubbed into other languages. People who lose their voice to illness can speak with a copy of it. The voice you're hearing right now was made by AI too, and we tell you so."
+  },
+  {
+   "t0": 120.67,
+   "t1": 126.49,
+   "scene": "what",
+   "text": "The harm comes from deception: passing something off as real, or as someone it isn't, without their consent."
+  },
+  {
+   "t0": 127.94,
+   "t1": 131.2,
+   "scene": "detect",
+   "text": "So can you simply spot them? Let's look at the evidence."
+  },
+  {
+   "t0": 131.7,
+   "t1": 140.6,
+   "scene": "detect",
+   "text": "In a study published in twenty twenty two, three hundred and fifteen people were shown faces, some real photos and some made by AI, and asked which were which."
+  },
+  {
+   "t0": 141.1,
+   "t1": 145.78,
+   "scene": "detect",
+   "text": "They were right forty eight percent of the time. Tossing a coin would get fifty."
+  },
+  {
+   "t0": 146.28,
+   "t1": 158.27,
+   "scene": "detect",
+   "text": "A new group was trained in what to look for. They reached fifty nine percent. Better, but far from reliable. And in a further test, people rated the AI faces as slightly more trustworthy than the real ones."
+  },
+  {
+   "t0": 158.77,
+   "t1": 171.12,
+   "scene": "detect",
+   "text": "Voices are no easier. In a twenty twenty three study, five hundred and twenty nine people listened to real and cloned speech, in English and in Mandarin. They spotted the fakes seventy three percent of the time."
+  },
+  {
+   "t0": 171.62,
+   "t1": 183.22,
+   "scene": "detect",
+   "text": "That sounds good, until you turn it round. Out of a hundred fake clips, about twenty seven get past you. And that was a test, where people knew fakes were coming. A panicked phone call is much harder."
+  },
+  {
+   "t0": 183.72,
+   "t1": 195.59,
+   "scene": "detect",
+   "text": "Old tips, like odd hands, strange blinking or garbled writing, can still give a fake away. But the tools keep improving. A clue you find is useful. A clue you can't find proves nothing."
+  },
+  {
+   "t0": 197.04,
+   "t1": 208.29,
+   "scene": "spread",
+   "text": "Fakes matter because of how news travels. A study published in twenty eighteen traced about a hundred and twenty six thousand stories, shared on one social network over eleven years."
+  },
+  {
+   "t0": 208.79,
+   "t1": 217.03,
+   "scene": "spread",
+   "text": "False stories were seventy percent more likely to be shared than true ones. True stories took about six times as long to reach fifteen hundred people."
+  },
+  {
+   "t0": 217.53,
+   "t1": 224.3,
+   "scene": "spread",
+   "text": "And it wasn't mainly robots. People did the sharing, because false stories were more surprising, and stirred stronger feelings."
+  },
+  {
+   "t0": 224.8,
+   "t1": 235.62,
+   "scene": "spread",
+   "text": "There's a second harm, too. Once everyone knows fakes exist, people can wave away real evidence by saying: that's just a deepfake. Researchers call this the liar's dividend."
+  },
+  {
+   "t0": 236.12,
+   "t1": 241.56,
+   "scene": "spread",
+   "text": "So the goal isn't to believe nothing. It's to check before you believe, and before you share."
+  },
+  {
+   "t0": 243.01,
+   "t1": 256.13,
+   "scene": "scams",
+   "text": "Now the most direct harm: scams. In twenty twenty three, a consumer protection agency in the United States warned that a scammer needs only a short clip of someone's voice, perhaps from a video posted online, to clone it."
+  },
+  {
+   "t0": 256.63,
+   "t1": 263.43,
+   "scene": "scams",
+   "text": "Its advice was blunt. Don't trust the voice. Hang up, and call the person on a number you know is theirs."
+  },
+  {
+   "t0": 263.93,
+   "t1": 276.45,
+   "scene": "scams",
+   "text": "It works on businesses too. In twenty twenty four, police in Hong Kong reported a case where a finance worker joined a video call with the company's finance chief and several colleagues. Every other person on that call was a deepfake."
+  },
+  {
+   "t0": 276.95,
+   "t1": 289.36,
+   "scene": "scams",
+   "text": "The worker made fifteen transfers, worth two hundred million dollars in Hong Kong money. That's more than twenty five million US dollars. The truth came out about a week later, when the worker checked with head office."
+  },
+  {
+   "t0": 289.86,
+   "t1": 302.8,
+   "scene": "scams",
+   "text": "Notice the pattern. Pressure to act now. A request for secrecy. Money, sent in ways that are hard to reverse. And a strong feeling: fear, love, or wanting to please the boss."
+  },
+  {
+   "t0": 303.3,
+   "t1": 312.67,
+   "scene": "scams",
+   "text": "When you see that pattern, slow down, and check through a second channel you already trust: a number you know, a word face to face, or a family code word agreed in advance."
+  },
+  {
+   "t0": 314.12,
+   "t1": 320.09,
+   "scene": "labels",
+   "text": "What about technology that labels fakes? There are two main ideas, and we'll keep them general."
+  },
+  {
+   "t0": 320.59,
+   "t1": 333.87,
+   "scene": "labels",
+   "text": "The first is provenance: a record of where a file came from and how it was edited, attached to the file and digitally signed, a bit like the stamps in a passport. Some cameras, apps and websites can now add and show these records."
+  },
+  {
+   "t0": 334.37,
+   "t1": 343.31,
+   "scene": "labels",
+   "text": "The second is a watermark: a hidden signal that an AI tool mixes into the picture or sound it makes. You can't see it, but a checker can look for it."
+  },
+  {
+   "t0": 343.81,
+   "t1": 356.43,
+   "scene": "labels",
+   "text": "Both help. Neither settles the question. A screenshot or a re-upload can strip the record away. Watermarks can be weakened. And most content carries neither, so a missing label proves nothing."
+  },
+  {
+   "t0": 356.93,
+   "t1": 364.04,
+   "scene": "labels",
+   "text": "Then there are detectors, which guess whether something is fake. They make mistakes both ways, and here's why that matters."
+  },
+  {
+   "t0": 365.49,
+   "t1": 376.58,
+   "scene": "alarms",
+   "text": "Picture two thousand clips, and a hundred of them are fake. A detector catches ninety percent of fakes. That's ninety. But it also wrongly flags five percent of the real clips."
+  },
+  {
+   "t0": 377.08,
+   "t1": 384.31,
+   "scene": "alarms",
+   "text": "Five percent of nineteen hundred real clips is ninety five. So the detector flags a hundred and eighty five clips in total."
+  },
+  {
+   "t0": 384.81,
+   "t1": 389.15,
+   "scene": "alarms",
+   "text": "How many of the flagged clips are really fake? Have a think."
+  },
+  {
+   "t0": 392.15,
+   "t1": 395.86,
+   "scene": "alarms",
+   "text": "Ninety out of a hundred and eighty five. That's less than half."
+  },
+  {
+   "t0": 396.36,
+   "t1": 406.21,
+   "scene": "alarms",
+   "text": "When fakes are rare, even a good detector raises lots of false alarms. These numbers are made up for teaching, but the effect is real. Always ask: out of how many?"
+  },
+  {
+   "t0": 407.66,
+   "t1": 413.44,
+   "scene": "lateral",
+   "text": "So what actually works? The habit that professional fact checkers use: lateral reading."
+  },
+  {
+   "t0": 413.94,
+   "t1": 428.99,
+   "scene": "lateral",
+   "text": "In a study of how experts judge websites, students, and even historians, stayed on the page, reading it closely. Fact checkers did something different. They left the page almost at once, and opened new tabs to see what others said about the source."
+  },
+  {
+   "t0": 429.49,
+   "t1": 433.87,
+   "scene": "lateral",
+   "text": "Reading across, not down. And they reached better answers, in less time."
+  },
+  {
+   "t0": 434.37,
+   "t1": 443.11,
+   "scene": "lateral",
+   "text": "An easy way to remember it is four moves, called SIFT. Stop. Investigate the source. Find better coverage. Trace it to the original."
+  },
+  {
+   "t0": 443.61,
+   "t1": 452.85,
+   "scene": "lateral",
+   "text": "Stop, before you react or share, especially if it makes you angry or afraid. Investigate the source: who posted it, and what do others say about them?"
+  },
+  {
+   "t0": 453.35,
+   "t1": 466.63,
+   "scene": "lateral",
+   "text": "Find better coverage: are trusted news outlets or fact checkers reporting it? And trace it: find the original picture or clip, with its date and place. A real photo with a false caption misleads just as well as a fake."
+  },
+  {
+   "t0": 468.08,
+   "t1": 477.44,
+   "scene": "worked",
+   "text": "Let's try it. This picture is going round: the city airport under water, with the caption: flooded this morning, all flights cancelled. It's made up for this lesson."
+  },
+  {
+   "t0": 477.94,
+   "t1": 483.14,
+   "scene": "worked",
+   "text": "Stop. It's dramatic, and it's begging to be shared. That's exactly the moment to pause."
+  },
+  {
+   "t0": 483.64,
+   "t1": 491.61,
+   "scene": "worked",
+   "text": "Investigate the source. The account was created last month. It has twelve posts, and every one is a dramatic disaster picture."
+  },
+  {
+   "t0": 492.11,
+   "t1": 498.78,
+   "scene": "worked",
+   "text": "Find better coverage. No news outlet reports a flood. The airport's own website shows flights running normally."
+  },
+  {
+   "t0": 499.28,
+   "t1": 509.52,
+   "scene": "worked",
+   "text": "Trace the original. A reverse image search, where you search with the picture instead of words, finds it three days earlier, on a page that shares AI art, labelled as made by AI."
+  },
+  {
+   "t0": 510.02,
+   "t1": 521.23,
+   "scene": "worked",
+   "text": "So, using the words from the lab: the city airport is real. OK. But flooded, this morning, and all flights cancelled are all wrong. One OK, three wrong."
+  },
+  {
+   "t0": 521.73,
+   "t1": 528.98,
+   "scene": "worked",
+   "text": "Verdict: don't share it. If friends already have, you can kindly reply with what you found, and a link to the airport's own page."
+  },
+  {
+   "t0": 530.43,
+   "t1": 533.96,
+   "scene": "unsure",
+   "text": "And when you can't tell? That's normal. Here's what to do."
+  },
+  {
+   "t0": 534.46,
+   "t1": 540.48,
+   "scene": "unsure",
+   "text": "Don't share it. Waiting costs nothing. If you do mention it, say clearly that it isn't confirmed."
+  },
+  {
+   "t0": 540.98,
+   "t1": 554.12,
+   "scene": "unsure",
+   "text": "If it's a call or message asking for money or details, end it, and contact the person or organisation through a number or website you already trust. If you've already paid, call your bank straight away, and report it to the police."
+  },
+  {
+   "t0": 554.62,
+   "t1": 563.69,
+   "scene": "unsure",
+   "text": "If you see a harmful fake, report it to the platform. And if someone makes a fake of you, save the evidence, report it, and ask for help. It isn't your fault."
+  },
+  {
+   "t0": 564.19,
+   "t1": 577.02,
+   "scene": "unsure",
+   "text": "And when you make synthetic media yourself, label it, and never fake a real person without their consent. In many places, harmful deepfakes are against the law. That's general information, not legal advice."
+  },
+  {
+   "t0": 578.47,
+   "t1": 579.95,
+   "scene": "myths",
+   "text": "Three myths to leave behind."
+  },
+  {
+   "t0": 580.45,
+   "t1": 589.59,
+   "scene": "myths",
+   "text": "Myth one: I'd always spot a fake. No. With faces, people did no better than a coin toss, and they missed about a quarter of fake voices."
+  },
+  {
+   "t0": 590.09,
+   "t1": 598.38,
+   "scene": "myths",
+   "text": "Myth two: if there's no AI label, it's real. No. Most content carries no label at all, and labels can be stripped away."
+  },
+  {
+   "t0": 598.88,
+   "t1": 609.38,
+   "scene": "myths",
+   "text": "Myth three: if the photo is real, the story is true. No. A real photo from another time or place, with a new caption, is one of the commonest kinds of misinformation."
+  },
+  {
+   "t0": 610.83,
+   "t1": 613.46,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 613.96,
+   "t1": 622.63,
+   "scene": "practice",
+   "text": "Question one. Listeners spot seventy three percent of fake voice clips. Out of two hundred fake clips, about how many get past them?"
+  },
+  {
+   "t0": 631.13,
+   "t1": 634.57,
+   "scene": "practice",
+   "text": "Fifty four. Twenty seven percent of two hundred is fifty four."
+  },
+  {
+   "t0": 635.07,
+   "t1": 641.85,
+   "scene": "practice",
+   "text": "Question two. A caller says they're from your bank, and you must move your savings to a safe account today. What do you do?"
+  },
+  {
+   "t0": 648.35,
+   "t1": 655.67,
+   "scene": "practice",
+   "text": "Hang up. Call the number on the back of your card, or on the bank's own website. Pressure to move money is a classic scam sign."
+  },
+  {
+   "t0": 656.17,
+   "t1": 667.32,
+   "scene": "practice",
+   "text": "Question three. A thousand clips, and a hundred are fake. A detector catches eighty of them, and wrongly flags five percent of the real ones. What share of the flagged clips are fake?"
+  },
+  {
+   "t0": 677.82,
+   "t1": 685.64,
+   "scene": "practice",
+   "text": "Five percent of nine hundred is forty five. So eighty out of a hundred and twenty five are fake. That's sixty four percent."
+  },
+  {
+   "t0": 686.14,
+   "t1": 691.34,
+   "scene": "practice",
+   "text": "Question four. A checker finds no watermark in a photo. Does that prove it's real?"
+  },
+  {
+   "t0": 697.84,
+   "t1": 705.1,
+   "scene": "practice",
+   "text": "No. Most pictures, real or fake, carry no watermark, and marks can be weakened. It's one clue, not proof."
+  },
+  {
+   "t0": 705.6,
+   "t1": 714.1,
+   "scene": "practice",
+   "text": "Question five. A real photo of a flood in another country, from twenty nineteen, is shared as today's local news. Is that misinformation?"
+  },
+  {
+   "t0": 720.6,
+   "t1": 726.05,
+   "scene": "practice",
+   "text": "Yes. Nothing was faked, but the context is false. Tracing it to the original catches it."
+  },
+  {
+   "t0": 727.5,
+   "t1": 728.34,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 728.84,
+   "t1": 736.17,
+   "scene": "summary",
+   "text": "Synthetic media is made or changed by AI. A deepfake makes a real person seem to say or do what they didn't."
+  },
+  {
+   "t0": 736.67,
+   "t1": 743.94,
+   "scene": "summary",
+   "text": "Our eyes and ears aren't reliable judges. In tests, faces were a coin toss, and about a quarter of fake voices got through."
+  },
+  {
+   "t0": 744.44,
+   "t1": 750.3,
+   "scene": "summary",
+   "text": "Labels, watermarks and detectors are clues, not proof. A missing label proves nothing."
+  },
+  {
+   "t0": 750.8,
+   "t1": 755.95,
+   "scene": "summary",
+   "text": "Read laterally: stop, investigate the source, find better coverage, and trace the original."
+  },
+  {
+   "t0": 756.45,
+   "t1": 763.97,
+   "scene": "summary",
+   "text": "Under pressure for money or secrecy, hang up, and check through a channel you already trust. When you're unsure, don't share."
+  },
+  {
+   "t0": 765.42,
+   "t1": 770.02,
+   "scene": "outro",
+   "text": "Well done. You can now check what you see and hear, instead of simply trusting it."
+  },
+  {
+   "t0": 770.52,
+   "t1": 776.63,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: the module six review, getting good work from generative AI."
+  },
+  {
+   "t0": 777.13,
+   "t1": 782.0,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 782.5,
+   "t1": 785.58,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: deepfakes, misinformation, and how to check what you see and hear."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, The 2 am phone call (0:09)",
+   "t0": 9.131,
+   "text": "It's late at night. Your phone rings, and it's your son's voice. He's crying. He's had an accident, he needs money right now, and please, don't tell anyone. The voice sounds exactly like him. But it isn't him. A few seconds of his voice, from a video he posted online, were enough to copy it. So what do you do? You don't argue with the voice. You hang up, and call your son back on the number you already have for him. He's at home, safe, and confused. That one call back is the most powerful check in this whole lesson."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:41)",
+   "t0": 41.259,
+   "text": "By the end of this lesson, you'll be able to: explain what synthetic media and deepfakes are, and how AI makes them; explain, with real evidence, why our eyes and ears aren't reliable judges; check suspicious media by reading laterally, using labels and detectors as clues, not proof; and know what to do when you're unsure, from stopping a scam to not spreading a fake."
+  },
+  {
+   "id": "video:what",
+   "kind": "video",
+   "title": "Video, What synthetic media and deepfakes are (1:06)",
+   "t0": 66.612,
+   "text": "Synthetic media means pictures, sound or video that AI has made, or changed. A deepfake is synthetic media that makes a real person seem to say or do something they never did. There are four common kinds. A face swap puts one person's face onto someone else. Lip sync changes a mouth to match new words. A voice clone speaks any text in a copied voice. And a fully generated picture or video shows a scene that never happened. You've met the machinery already. In module five, a voice became a spectrogram that a network can learn and rebuild. In lesson one of this module, a picture grew out of static, guided by words. Not all synthetic media is harmful. Films are dubbed into other languages. People who lose their voice to illness can speak with a copy of it. The voice you're hearing right now was made by AI too, and we tell you so. The harm comes from deception: passing something off as real, or as someone it isn't, without their consent."
+  },
+  {
+   "id": "video:detect",
+   "kind": "video",
+   "title": "Video, Can you spot a fake? The evidence (2:07)",
+   "t0": 127.593,
+   "text": "So can you simply spot them? Let's look at the evidence. In a study published in twenty twenty two, three hundred and fifteen people were shown faces, some real photos and some made by AI, and asked which were which. They were right forty eight percent of the time. Tossing a coin would get fifty. A new group was trained in what to look for. They reached fifty nine percent. Better, but far from reliable. And in a further test, people rated the AI faces as slightly more trustworthy than the real ones. Voices are no easier. In a twenty twenty three study, five hundred and twenty nine people listened to real and cloned speech, in English and in Mandarin. They spotted the fakes seventy three percent of the time. That sounds good, until you turn it round. Out of a hundred fake clips, about twenty seven get past you. And that was a test, where people knew fakes were coming. A panicked phone call is much harder. Old tips, like odd hands, strange blinking or garbled writing, can still give a fake away. But the tools keep improving. A clue you find is useful. A clue you can't find proves nothing."
+  },
+  {
+   "id": "video:spread",
+   "kind": "video",
+   "title": "Video, How misinformation spreads (3:16)",
+   "t0": 196.694,
+   "text": "Fakes matter because of how news travels. A study published in twenty eighteen traced about a hundred and twenty six thousand stories, shared on one social network over eleven years. False stories were seventy percent more likely to be shared than true ones. True stories took about six times as long to reach fifteen hundred people. And it wasn't mainly robots. People did the sharing, because false stories were more surprising, and stirred stronger feelings. There's a second harm, too. Once everyone knows fakes exist, people can wave away real evidence by saying: that's just a deepfake. Researchers call this the liar's dividend. So the goal isn't to believe nothing. It's to check before you believe, and before you share."
+  },
+  {
+   "id": "video:scams",
+   "kind": "video",
+   "title": "Video, Voice-clone and video-call scams (4:02)",
+   "t0": 242.66,
+   "text": "Now the most direct harm: scams. In twenty twenty three, a consumer protection agency in the United States warned that a scammer needs only a short clip of someone's voice, perhaps from a video posted online, to clone it. Its advice was blunt. Don't trust the voice. Hang up, and call the person on a number you know is theirs. It works on businesses too. In twenty twenty four, police in Hong Kong reported a case where a finance worker joined a video call with the company's finance chief and several colleagues. Every other person on that call was a deepfake. The worker made fifteen transfers, worth two hundred million dollars in Hong Kong money. That's more than twenty five million US dollars. The truth came out about a week later, when the worker checked with head office. Notice the pattern. Pressure to act now. A request for secrecy. Money, sent in ways that are hard to reverse. And a strong feeling: fear, love, or wanting to please the boss. When you see that pattern, slow down, and check through a second channel you already trust: a number you know, a word face to face, or a family code word agreed in advance."
+  },
+  {
+   "id": "video:labels",
+   "kind": "video",
+   "title": "Video, Provenance, watermarks and detectors (5:13)",
+   "t0": 313.772,
+   "text": "What about technology that labels fakes? There are two main ideas, and we'll keep them general. The first is provenance: a record of where a file came from and how it was edited, attached to the file and digitally signed, a bit like the stamps in a passport. Some cameras, apps and websites can now add and show these records. The second is a watermark: a hidden signal that an AI tool mixes into the picture or sound it makes. You can't see it, but a checker can look for it. Both help. Neither settles the question. A screenshot or a re-upload can strip the record away. Watermarks can be weakened. And most content carries neither, so a missing label proves nothing. Then there are detectors, which guess whether something is fake. They make mistakes both ways, and here's why that matters."
+  },
+  {
+   "id": "video:alarms",
+   "kind": "video",
+   "title": "Video, Why detectors raise false alarms (6:05)",
+   "t0": 365.143,
+   "text": "Picture two thousand clips, and a hundred of them are fake. A detector catches ninety percent of fakes. That's ninety. But it also wrongly flags five percent of the real clips. Five percent of nineteen hundred real clips is ninety five. So the detector flags a hundred and eighty five clips in total. How many of the flagged clips are really fake? Have a think. Ninety out of a hundred and eighty five. That's less than half. When fakes are rare, even a good detector raises lots of false alarms. These numbers are made up for teaching, but the effect is real. Always ask: out of how many?"
+  },
+  {
+   "id": "video:lateral",
+   "kind": "video",
+   "title": "Video, Lateral reading: SIFT (6:47)",
+   "t0": 407.311,
+   "text": "So what actually works? The habit that professional fact checkers use: lateral reading. In a study of how experts judge websites, students, and even historians, stayed on the page, reading it closely. Fact checkers did something different. They left the page almost at once, and opened new tabs to see what others said about the source. Reading across, not down. And they reached better answers, in less time. An easy way to remember it is four moves, called SIFT. Stop. Investigate the source. Find better coverage. Trace it to the original. Stop, before you react or share, especially if it makes you angry or afraid. Investigate the source: who posted it, and what do others say about them? Find better coverage: are trusted news outlets or fact checkers reporting it? And trace it: find the original picture or clip, with its date and place. A real photo with a false caption misleads just as well as a fake."
+  },
+  {
+   "id": "video:worked",
+   "kind": "video",
+   "title": "Video, Worked example: the airport flood post (7:47)",
+   "t0": 467.727,
+   "text": "Let's try it. This picture is going round: the city airport under water, with the caption: flooded this morning, all flights cancelled. It's made up for this lesson. Stop. It's dramatic, and it's begging to be shared. That's exactly the moment to pause. Investigate the source. The account was created last month. It has twelve posts, and every one is a dramatic disaster picture. Find better coverage. No news outlet reports a flood. The airport's own website shows flights running normally. Trace the original. A reverse image search, where you search with the picture instead of words, finds it three days earlier, on a page that shares AI art, labelled as made by AI. So, using the words from the lab: the city airport is real. OK. But flooded, this morning, and all flights cancelled are all wrong. One OK, three wrong. Verdict: don't share it. If friends already have, you can kindly reply with what you found, and a link to the airport's own page."
+  },
+  {
+   "id": "video:unsure",
+   "kind": "video",
+   "title": "Video, What to do when you're unsure (8:50)",
+   "t0": 530.083,
+   "text": "And when you can't tell? That's normal. Here's what to do. Don't share it. Waiting costs nothing. If you do mention it, say clearly that it isn't confirmed. If it's a call or message asking for money or details, end it, and contact the person or organisation through a number or website you already trust. If you've already paid, call your bank straight away, and report it to the police. If you see a harmful fake, report it to the platform. And if someone makes a fake of you, save the evidence, report it, and ask for help. It isn't your fault. And when you make synthetic media yourself, label it, and never fake a real person without their consent. In many places, harmful deepfakes are against the law. That's general information, not legal advice."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:38)",
+   "t0": 578.124,
+   "text": "Three myths to leave behind. Myth one: I'd always spot a fake. No. With faces, people did no better than a coin toss, and they missed about a quarter of fake voices. Myth two: if there's no AI label, it's real. No. Most content carries no label at all, and labels can be stripped away. Myth three: if the photo is real, the story is true. No. A real photo from another time or place, with a new caption, is one of the commonest kinds of misinformation."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (10:10)",
+   "t0": 610.475,
+   "text": "Your turn. Pause whenever you need more time. Question one. Listeners spot seventy three percent of fake voice clips. Out of two hundred fake clips, about how many get past them? Fifty four. Twenty seven percent of two hundred is fifty four. Question two. A caller says they're from your bank, and you must move your savings to a safe account today. What do you do? Hang up. Call the number on the back of your card, or on the bank's own website. Pressure to move money is a classic scam sign. Question three. A thousand clips, and a hundred are fake. A detector catches eighty of them, and wrongly flags five percent of the real ones. What share of the flagged clips are fake? Five percent of nine hundred is forty five. So eighty out of a hundred and twenty five are fake. That's sixty four percent. Question four. A checker finds no watermark in a photo. Does that prove it's real? No. Most pictures, real or fake, carry no watermark, and marks can be weakened. It's one clue, not proof. Question five. A real photo of a flood in another country, from twenty nineteen, is shared as today's local news. Is that misinformation? Yes. Nothing was faked, but the context is false. Tracing it to the original catches it."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (12:07)",
+   "t0": 727.152,
+   "text": "Let's recap. Synthetic media is made or changed by AI. A deepfake makes a real person seem to say or do what they didn't. Our eyes and ears aren't reliable judges. In tests, faces were a coin toss, and about a quarter of fake voices got through. Labels, watermarks and detectors are clues, not proof. A missing label proves nothing. Read laterally: stop, investigate the source, find better coverage, and trace the original. Under pressure for money or secrecy, hang up, and check through a channel you already trust. When you're unsure, don't share."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (12:45)",
+   "t0": 765.07,
+   "text": "Well done. You can now check what you see and hear, instead of simply trusting it. Next in AI Foundations for Everyone: the module six review, getting good work from generative AI. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Synthetic media and deepfakes",
+   "text": "Synthetic media means pictures, sound or video that AI has made or changed. A deepfake is synthetic media that makes a real person seem to say or do something they never did. The word joins 'deep learning' (the neural networks of Module 5) and 'fake'. Four common kinds: a face swap puts one person's face onto someone else in a photo or video; lip sync changes a mouth to match new words; a voice clone speaks any text in a copied voice; a fully generated picture or video shows a scene that never happened. Not all synthetic media is harmful: films are dubbed into other languages, people who lose their voice to illness can speak with a copy of it, and this course's narration is an AI voice, which we disclose. The harm comes from deception: passing something off as real, or as someone it isn't, without their consent."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. How they are made (the machinery you already know)",
+   "text": "Voice clones: speech becomes numbers and spectrograms (Module 5, Lesson 2); a network learns what makes a voice sound like that person and then produces new speech in that voice. A short clip of someone's voice can be enough to start. Pictures and video: image generators grow a picture out of static, guided by words (Module 6, Lesson 1). Face swaps and lip sync learn a face from many frames and redraw it onto other frames. As the tools improve, the old giveaways (odd hands, strange blinking, garbled writing) appear less often. What has changed is cost and speed: what once needed a studio can now be done on an ordinary computer or phone app. That is why checking habits matter more than spotting tricks."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Can people tell? What the studies found",
+   "text": "Faces: in a study published in 2022, 315 people judged whether faces were real photos or AI-made. Accuracy was 48%, close to the 50% you'd get by tossing a coin. A new group of 219 given training reached 59% (11 percentage points better, still far from reliable). In a further experiment, people rated the AI faces as slightly more trustworthy than real ones. Voices: in a 2023 study, 529 listeners heard real and cloned speech in English and Mandarin and spotted the fakes 73% of the time: about 27 of every 100 fakes got through. Training helped only a little. These were tests where people knew fakes were present; a frightening phone call is harder. The lesson is not that fakes are always perfect, but that our confidence is not evidence. A clue you find is useful; a clue you can't find proves nothing."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. How misinformation spreads, and the liar's dividend",
+   "text": "A study published in 2018 traced about 126,000 stories on one social network from 2006 to 2017 (11 years). False stories were 70% more likely to be shared than true ones, and true stories took about 6 times as long to reach 1,500 people. Removing automated accounts did not change the pattern: people did the sharing, and false stories were more novel and stirred stronger feelings. Deepfakes add a second harm: once everyone knows fakes exist, real evidence can be dismissed as 'just a deepfake'. Researchers call this the liar's dividend. The answer is not to believe nothing, but to check before you believe and before you share."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Scams: voice clones and fake video calls",
+   "text": "In 2023 a US consumer protection agency warned that scammers need only a short audio clip, for example from a video posted online, to clone a voice for a 'family emergency' call. Its advice: don't trust the voice; hang up and call the person on a number you know is theirs; if you can't reach them, check with another family member; be wary of payments that are hard to reverse (wire transfers, cryptocurrency, gift cards). In 2024, police in Hong Kong reported that a finance worker joined a video call in which every other participant, including the company's finance chief, was a deepfake. The worker made 15 transfers totalling HK$ 200 million (about US$ 25.6 million at 7.8 HK$ per US$) and found out about a week later by checking with head office. The scam pattern: pressure to act now; a request for secrecy; money sent in hard-to-reverse ways; a strong feeling (fear, love, wanting to please the boss). The defence: slow down and verify through a second channel you already trust (a number you know, a word face to face, a family code word agreed in advance)."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Provenance, watermarks and detectors (general terms)",
+   "text": "Provenance is a record of where a file came from and how it was edited, attached to the file and digitally signed so that changes can be noticed (like stamps in a passport). Some cameras, editing apps and websites can add and display such records. A watermark is a hidden signal that an AI tool mixes into the picture or sound it makes; you can't see it, but a checker can look for it. Limits: screenshots and re-uploads can strip provenance records, watermarks can be weakened, and most content carries neither, so a missing label proves nothing. Detectors guess whether something is fake and make mistakes both ways. With 2,000 clips of which 100 are fake, a detector that catches 90% of fakes (90) and wrongly flags 5% of the 1,900 real clips (95) flags 185 clips, of which only 90/185 = 49% are fake. When fakes are rare, false alarms dominate: always ask 'out of how many?' (conditional probability)."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Lateral reading and SIFT",
+   "text": "In a study of how people judge websites, students and historians tended to read 'vertically', staying on the page; professional fact checkers read 'laterally', leaving the page quickly to see what other sources said about it, and reached better conclusions in less time. SIFT is a memorable set of moves: Stop (before you react or share, especially if it makes you angry or afraid); Investigate the source (who posted it, what do others say about them?); Find better coverage (are trusted news outlets or fact checkers reporting it?); Trace claims, quotes and media to the original context (first copy, date, place). Worked example (illustrative): a post shows the city airport under water, 'Flooded this morning. All flights cancelled.' The account was created last month with 12 posts, all disasters; no news outlet reports a flood and the airport's site shows flights normal; a reverse image search finds the picture 3 days earlier on a page sharing AI art. Claim by claim: 1 OK (the place), 3 wrong. Don't share; reply kindly with what you found."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. When you're unsure, and your own synthetic media",
+   "text": "Don't share it; waiting costs nothing; if you mention it, say it isn't confirmed. For calls or messages asking for money or details, end the contact and reach the person or organisation through a number or website you already trust. If you've already paid, call your bank straight away and report it to the police. Report harmful fakes to the platform. If someone fakes you, save the evidence, report it and ask for help; it isn't your fault. When you make synthetic media, label it, follow the platform's rules, and never fake a real person without their consent. In many places harmful deepfakes (for example intimate images made without consent, or fraud) are against the law; rules differ by country. This is general information, not legal advice."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, SIFT checklist (print and keep)",
+   "text": "STOP: Do I know this source? Does it make me feel strongly? Am I being rushed? INVESTIGATE: Who posted it? How old is the account? What do other sources say about them (search the name plus 'who is')? FIND: Search the claim in your own words. Are trusted news outlets or fact checkers reporting it, and what do they say? TRACE: Reverse image search; look for the earliest copy, the original date, place and full context; for quotes, find the full original."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Base rates: why false alarms dominate when fakes are rare",
+   "text": "Same detector (catches 90% of fakes, wrongly flags 5% of real clips), 2,000 clips, different numbers of fakes: 20 fakes -> 18 caught, 99 false alarms, 15% of flagged clips are fake; 100 fakes -> 90 caught, 95 false alarms, 49% of flagged clips are fake; 400 fakes -> 360 caught, 80 false alarms, 82% of flagged clips are fake; 1000 fakes -> 900 caught, 50 false alarms, 95% of flagged clips are fake. The detector did not change; only how common fakes are. That is why a detector's 'fake' label is a clue to weigh, not a verdict."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, A family and workplace verification plan",
+   "text": "Family: agree a code word that is never posted online; save known numbers for close relatives; agree that any emergency request for money is checked by calling back; talk to older relatives about voice-clone calls. Workplace: no payment or change of bank details on the strength of a call, video or message alone; verify through a known number or in person; two people approve unusual payments; staff are thanked, not blamed, for checking."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Talking to someone who has shared a fake",
+   "text": "Reply privately if you can, and kindly: they probably shared it because they cared. Share what you found and a link to a better source, not just 'that's fake'. Avoid repeating the false claim in big letters; lead with the true information. If it's in a group chat, a short message with the source helps others who saw it. Don't argue forever; your aim is to give people a better source, not to win."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, If you are targeted",
+   "text": "Scam calls: hang up; call back on a known number; tell someone; if money was sent, call your bank at once and report to the police or your national fraud reporting service. Fakes of you: save copies, links and dates; report to each platform; ask a trusted person for support; seek advice from the police or a support service where you live. None of this is your fault. Scams are designed by professionals to work on careful people."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Going further",
+   "text": "Try a reverse image search on a photo you took yourself and see where else similar pictures appear. Look up your country's official advice on scams. Compare two news reports of the same event and note how each sources its pictures."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: how many fakes get past?",
+   "text": "Problem: Listeners spot 73% of fake voice clips. Out of 500 fake clips, how many get past them? Solution: Missed share = 100% - 73% = 27%. 27% of 500 = 500 x 27 / 100 = 135. So about 135 fakes get through, even in a test where listeners knew fakes were present."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: false alarms",
+   "text": "Problem: 2,000 clips, 100 fake; detector catches 90% of fakes and wrongly flags 5% of real clips. Solution: Fakes caught: 90% of 100 = 90. Real clips: 2,000 - 100 = 1,900; false alarms: 5% of 1,900 = 95. Flagged in total: 90 + 95 = 185. Share of flagged clips that are fake: 90 / 185 = 0.486, about 49%: less than half."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: SIFT on a viral post",
+   "text": "Problem: 'Flooded this morning. All flights cancelled.' with a picture of the city airport under water. Solution: Stop: dramatic, asking to be shared. Investigate: account created last month, 12 posts, all disasters. Find: no news outlet reports a flood; the airport's own site shows flights normal. Trace: reverse image search finds it 3 days earlier on an AI-art page. Claims: the place OK; 'flooded', 'this morning', 'all flights cancelled' wrong (1 OK, 3 wrong). Verdict: don't share; reply kindly with the source."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: the scam pattern",
+   "text": "Problem: A message from 'your manager': 'I'm in a meeting, can't talk. Buy six gift cards now for a client and send me the codes. Keep this between us.' Solution: Pattern: pressure (now), secrecy (between us), hard-to-reverse money (gift card codes), pleasing the boss. Action: don't reply with codes; contact the manager through a known number or in person; tell your IT or finance team. Even if it really were the manager, checking through a second channel costs a minute and is the right habit."
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "I'd always spot a fake"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "no AI label means real"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a real photo means a true story"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is the difference between synthetic media and a deepfake?",
+   "text": "Synthetic media is any picture, sound or video that AI has made or changed. Much of it is harmless: dubbed films, a voice copy for someone who has lost their voice to illness, or an AI narration voice like the one in these lessons, which we tell you about. A deepfake is synthetic media that makes a real person seem to say or do something they never did. The four common kinds are a face swap, lip sync, a voice clone, and a fully generated picture or video. The harm comes from deception: passing something off as real, or as someone it isn't, without their consent."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Can't I just look carefully and tell if a face or voice is fake?",
+   "text": "The research says not reliably. In a study published in 2022, 315 people judged which faces were real photos and which were made by AI. They were right 48% of the time, slightly worse than tossing a coin (50%). A new group given training reached 59%, better but far from reliable, and in a further test people rated the AI faces as slightly more trustworthy. With voices, a 2023 study of 529 listeners found they spotted fakes 73% of the time, so about 27 of every 100 fake clips got past them, even though they knew fakes were coming."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What about odd hands, strange blinking or garbled writing?",
+   "text": "Those old tips can still give a fake away, so if you notice one, it's a useful clue. But the tools keep improving, and many fakes now have none of these faults. The important rule is the one from the lesson: a clue you find is useful, but a clue you can't find proves nothing. So don't decide something is real because it looks clean. Instead, check where it came from, using lateral reading, and for calls or messages asking for money, check through a second channel you already trust."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why does misinformation spread so fast?",
+   "text": "A study published in 2018 traced about 126,000 stories shared on one social network over eleven years. False stories were 70% more likely to be shared than true ones, and true stories took about six times as long to reach 1,500 people. It wasn't mainly automated accounts: people did the sharing, because false stories tended to be more surprising and stirred stronger feelings. That's why the first move of lateral reading is Stop. If something makes you angry, afraid or amazed, that's the moment to pause before you believe it or pass it on."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What is a voice-clone scam, and what should I do if I get a call like that?",
+   "text": "A scammer takes a short clip of someone's voice, perhaps from a video they posted online, and uses AI to make that voice say anything. Then they call a relative with an emergency: an accident, an arrest, an urgent need for money, and a request for secrecy. A US consumer protection agency's advice in 2023 was simple: don't trust the voice. Hang up and call the person back on a number you already know is theirs, or check with another family member. A family code word agreed in advance also helps. Be very wary of payments that are hard to reverse."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Can deepfakes really fool people in a video call at work?",
+   "text": "Yes. In 2024, police in Hong Kong reported a case where a finance worker joined a video call with what looked like the company's finance chief and several colleagues. Every other person on the call was a deepfake. The worker made 15 transfers, HK$200 million in total, which is more than 25 million US dollars. The truth came out about a week later, when the worker checked with head office. The lesson for workplaces is to verify any unusual payment request through a separate, normal channel, such as a number you already know, before any money moves."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What are provenance records and watermarks, and can I rely on them?",
+   "text": "Provenance is a record of where a file came from and how it was edited, attached to the file and digitally signed, a bit like the stamps in a passport. Some cameras, apps and websites can now add and show these records. A watermark is a hidden signal an AI tool mixes into what it makes, which a checker can look for. Both help, but neither settles the question: a screenshot or re-upload can strip the record away, watermarks can be weakened, and most content carries neither. So treat them as clues. A missing label proves nothing."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "If a detector says a clip is fake, is it fake?",
+   "text": "Not necessarily. Detectors make mistakes both ways. In the lesson's made-up example there were 2,000 clips and 100 were fake. A detector caught 90% of the fakes, which is 90, but also wrongly flagged 5% of the 1,900 real clips, which is 95. So it flagged 185 clips, and only 90 out of 185 were really fake: less than half. When fakes are rare, even a good detector raises many false alarms. Always ask: out of how many? A detector's result is one clue to weigh, not a verdict."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is lateral reading, and what does SIFT stand for?",
+   "text": "Lateral reading means leaving the page to check it. In a study of how experts judge websites, students and even historians stayed on the page reading closely, while professional fact checkers quickly opened new tabs to see what others said about the source, and reached better answers in less time. SIFT is an easy way to remember four moves: Stop, Investigate the source, Find better coverage, Trace the claim to the original. In the airport example, the account was a month old, no news outlet reported a flood, and the picture first appeared three days earlier labelled as AI-made."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "A photo is real, so how can it be misinformation?",
+   "text": "Because the caption can lie even when the picture doesn't. A real photo of a flood in another country, taken in 2019, shared today as local news is misinformation: nothing was faked, but the context is false. This is one of the most common kinds of misleading post. The Trace move of SIFT catches it: search with the picture itself (a reverse image search) to find earlier copies, and check the original date and place. In the lesson's language, the place might be OK, while the date and the event are wrong."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "What should I do when I really can't tell whether something is real?",
+   "text": "That's normal, and there's a clear routine. Don't share it; waiting costs nothing, and if you mention it, say it isn't confirmed. If it's a call or message asking for money or details, end it and contact the person or organisation through a number or website you already trust, a number you already know rather than one they gave you. If you've already paid, call your bank straight away and report it to the police. Report harmful fakes to the platform. And if someone fakes you, save the evidence, report it and ask for help: it isn't your fault."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is a deepfake? (a) a dubbed cartoon (b) a video that makes a real politician seem to say words they never said (c) a painting made by a person",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Name the four common kinds of deepfake from the lesson.",
+   "answer": "Face swap, lip sync, voice clone, fully generated picture or video.",
+   "steps": [
+    "four kinds (1)"
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give two harmless or helpful uses of synthetic media.",
+   "answer": "e.g. dubbing films into other languages; a voice copy for someone who has lost their voice; a disclosed AI narration voice; labelled AI art.",
+   "steps": [
+    "two uses (2)"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "In one or two sentences, explain how a voice clone is made.",
+   "answer": "Speech is turned into numbers (samples, spectrograms); a network learns the features of a person's voice from a clip and then produces new speech with those features.",
+   "steps": [
+    "speech as numbers (1); learns voice and generates new speech (1)"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the lesson say 'the harm comes from deception' rather than from the technology itself?",
+   "answer": "The same tools dub films and help people who lost their voice; harm happens when synthetic media is passed off as real or as someone it isn't, without consent, to mislead or defraud.",
+   "steps": [
+    "same tools have good uses (1); deception defined (1); consent (1)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why are old tips such as 'look at the hands' becoming less useful?",
+   "answer": "Generators improve quickly, so many fakes no longer have those faults; a missing clue proves nothing, so checking the source matters more than spotting tricks.",
+   "steps": [
+    "tools improve (1); absence proves nothing (1); shift to source checking (1)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "A friend wants to make a funny video using AI to put a classmate's face on a cartoon character and post it. Advise them.",
+   "answer": "It is synthetic media of a real person: get the classmate's consent first; label it as AI-made; think about whether it could embarrass or harm; follow the platform's and school's rules; if any doubt or no consent, don't post. Laws in many places cover harmful fakes (general information).",
+   "steps": [
+    "identifies real-person synthetic media (2)",
+    "consent (2)",
+    "labelling and rules (2)",
+    "harm and decision (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: in the 2022 study, untrained people identified AI faces much better than chance.",
+   "answer": "False: 48%, about the same as a coin toss (50%).",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In the 2018 study, compared with true stories, false stories were: (a) shared less (b) 70% more likely to be shared (c) shared only by automated accounts",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Listeners spot 73% of fake voice clips. Out of 300 fakes, how many get past them?",
+   "answer": "27% of 300 = 81.",
+   "steps": [
+    "missed share (1); answer (1)"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Untrained accuracy was 48% and trained 59%. By how many percentage points did training help, and how far is 59% from perfect?",
+   "answer": "11 points; 41 points short of 100%.",
+   "steps": [
+    "difference (1); gap to perfect (1)"
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why might people do even worse at spotting a cloned voice in a real phone call than in the study?",
+   "answer": "In the study they knew fakes were present and listened carefully; a real call comes unexpectedly, often with panic, urgency and emotion, on a poor line, so people are less critical.",
+   "steps": [
+    "expectation in tests (1); emotion/urgency (1); conditions (1)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is the liar's dividend, and why is it a harm even if no fake is made?",
+   "answer": "Because fakes exist, people can dismiss real evidence as 'just a deepfake'; trust in genuine recordings falls, so wrongdoing can be denied.",
+   "steps": [
+    "definition (1); real evidence dismissed (1); trust harm (1)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "A news site claims 'most people can easily spot deepfakes'. Write a short reply using the evidence from the lesson.",
+   "answer": "Faces: 48% untrained (chance 50%), 59% trained; voices: 73%, so about 27 in 100 fakes missed, in tests where people expected fakes; real conditions are harder; false stories spread faster (70% more likely shared); so rely on checking sources, not on spotting.",
+   "steps": [
+    "faces evidence with numbers (2)",
+    "voices evidence with numbers (2)",
+    "test vs real-life limits (2)",
+    "conclusion: check sources (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What does the T in SIFT stand for? (a) Trust (b) Trace to the original (c) Tag it",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if a checker finds no watermark, the picture must be real.",
+   "answer": "False: most pictures carry none and marks can be weakened; a missing label proves nothing.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A detector checks 500 clips of which 50 are fake; it catches 80% of fakes and wrongly flags 10% of real clips. How many clips are flagged?",
+   "answer": "Caught 40; false alarms 10% of 450 = 45; flagged 85.",
+   "steps": [
+    "caught (1); false alarms and total (1)"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using your answer to Q17, what share of flagged clips are really fake?",
+   "answer": "40 / 85 = 47%.",
+   "steps": [
+    "fraction (1); percentage (1)"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain the difference between reading vertically and reading laterally, and why fact checkers read laterally.",
+   "answer": "Vertical: staying on the page and judging it by its look and content. Lateral: leaving it to see what other sources say about the source and claim. A page can look professional and still mislead; others' views reveal who is behind it, faster.",
+   "steps": [
+    "vertical (1); lateral (1); why it works (1)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give two reasons why provenance records cannot settle whether a picture is real.",
+   "answer": "Records can be stripped by screenshots or re-uploads; most content carries none, so absence proves nothing; a record shows history, not whether the caption is true.",
+   "steps": [
+    "two reasons (2); clear (1)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "A video of a famous singer endorsing a 'miracle investment' is going round your family chat. Apply SIFT step by step and give a verdict.",
+   "answer": "Stop: strong promise, urgency. Investigate: who posted it, account history, is it the singer's official channel? Find: do trusted news outlets or fact checkers report it; does the singer's own site mention it? Trace: find the original clip (reverse search key frames), compare words and date. Likely a deepfake ad scam: don't share or invest; reply in the chat with what you found.",
+   "steps": [
+    "Stop and Investigate (2)",
+    "Find better coverage (2)",
+    "Trace the original (2)",
+    "verdict and kind reply (2). Total 8"
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A caller with your cousin's voice needs money now and says 'don't tell anyone'. Best first step? (a) send a little money (b) hang up and call your cousin on a number you know (c) ask the caller a question",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "List the four parts of the scam pattern.",
+   "answer": "Pressure to act now; secrecy; hard-to-reverse money; a strong feeling.",
+   "steps": [
+    "four parts (1)"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "What two things should you do straight away if you have already paid a scammer?",
+   "answer": "Call your bank straight away; report it to the police (or the national fraud reporting service).",
+   "steps": [
+    "bank (1); report (1)"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "You're not sure whether a shocking video is real. What should you do about sharing it?",
+   "answer": "Don't share it; waiting costs nothing; if you mention it, say clearly that it isn't confirmed.",
+   "steps": [
+    "don't share (1); say unconfirmed (1)"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is a family code word helpful against voice-clone scams, and what makes a good one?",
+   "answer": "A clone can copy a voice but not a secret the family agreed offline; a good word is memorable, never posted online, and known only to close family.",
+   "steps": [
+    "why it works (1); secret offline (1); not online (1)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A colleague receives a video call from 'the finance chief' asking for an urgent confidential transfer. Using the 2024 case, explain what should happen.",
+   "answer": "Verify through a separate known channel (call the finance chief's known number, ask in person), follow two-person approval, never move money on a call alone; in the 2024 case 15 transfers were made before anyone checked with head office.",
+   "steps": [
+    "second channel (1); process/approval (1); link to case (1)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Write a short plan for your household or workplace to protect against deepfake scams and misinformation.",
+   "answer": "Code word or call-back rule; known numbers saved; payments verified through a second channel with two people; don't share unconfirmed media, use SIFT; report fakes and scams (bank, police, platform); support anyone targeted; label own AI media.",
+   "steps": [
+    "verification rules (2)",
+    "payments and second channel (2)",
+    "sharing and SIFT (2)",
+    "reporting and support (2). Total 8"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between synthetic media and a deepfake?",
+   "a": "Synthetic media is any picture, sound or video that AI has made or changed. Much of it is harmless: dubbed films, a voice copy for someone who has lost their voice to illness, or an AI narration voice like the one in these lessons, which we tell you about. A deepfake is synthetic media that makes a real person seem to say or do something they never did. The four common kinds are a face swap, lip sync, a voice clone, and a fully generated picture or video. The harm comes from deception: passing something off as real, or as someone it isn't, without their consent."
+  },
+  {
+   "q": "Can't I just look carefully and tell if a face or voice is fake?",
+   "a": "The research says not reliably. In a study published in 2022, 315 people judged which faces were real photos and which were made by AI. They were right 48% of the time, slightly worse than tossing a coin (50%). A new group given training reached 59%, better but far from reliable, and in a further test people rated the AI faces as slightly more trustworthy. With voices, a 2023 study of 529 listeners found they spotted fakes 73% of the time, so about 27 of every 100 fake clips got past them, even though they knew fakes were coming."
+  },
+  {
+   "q": "What about odd hands, strange blinking or garbled writing?",
+   "a": "Those old tips can still give a fake away, so if you notice one, it's a useful clue. But the tools keep improving, and many fakes now have none of these faults. The important rule is the one from the lesson: a clue you find is useful, but a clue you can't find proves nothing. So don't decide something is real because it looks clean. Instead, check where it came from, using lateral reading, and for calls or messages asking for money, check through a second channel you already trust."
+  },
+  {
+   "q": "Why does misinformation spread so fast?",
+   "a": "A study published in 2018 traced about 126,000 stories shared on one social network over eleven years. False stories were 70% more likely to be shared than true ones, and true stories took about six times as long to reach 1,500 people. It wasn't mainly automated accounts: people did the sharing, because false stories tended to be more surprising and stirred stronger feelings. That's why the first move of lateral reading is Stop. If something makes you angry, afraid or amazed, that's the moment to pause before you believe it or pass it on."
+  },
+  {
+   "q": "What is a voice-clone scam, and what should I do if I get a call like that?",
+   "a": "A scammer takes a short clip of someone's voice, perhaps from a video they posted online, and uses AI to make that voice say anything. Then they call a relative with an emergency: an accident, an arrest, an urgent need for money, and a request for secrecy. A US consumer protection agency's advice in 2023 was simple: don't trust the voice. Hang up and call the person back on a number you already know is theirs, or check with another family member. A family code word agreed in advance also helps. Be very wary of payments that are hard to reverse."
+  },
+  {
+   "q": "Can deepfakes really fool people in a video call at work?",
+   "a": "Yes. In 2024, police in Hong Kong reported a case where a finance worker joined a video call with what looked like the company's finance chief and several colleagues. Every other person on the call was a deepfake. The worker made 15 transfers, HK$200 million in total, which is more than 25 million US dollars. The truth came out about a week later, when the worker checked with head office. The lesson for workplaces is to verify any unusual payment request through a separate, normal channel, such as a number you already know, before any money moves."
+  },
+  {
+   "q": "What are provenance records and watermarks, and can I rely on them?",
+   "a": "Provenance is a record of where a file came from and how it was edited, attached to the file and digitally signed, a bit like the stamps in a passport. Some cameras, apps and websites can now add and show these records. A watermark is a hidden signal an AI tool mixes into what it makes, which a checker can look for. Both help, but neither settles the question: a screenshot or re-upload can strip the record away, watermarks can be weakened, and most content carries neither. So treat them as clues. A missing label proves nothing."
+  },
+  {
+   "q": "If a detector says a clip is fake, is it fake?",
+   "a": "Not necessarily. Detectors make mistakes both ways. In the lesson's made-up example there were 2,000 clips and 100 were fake. A detector caught 90% of the fakes, which is 90, but also wrongly flagged 5% of the 1,900 real clips, which is 95. So it flagged 185 clips, and only 90 out of 185 were really fake: less than half. When fakes are rare, even a good detector raises many false alarms. Always ask: out of how many? A detector's result is one clue to weigh, not a verdict."
+  },
+  {
+   "q": "What is lateral reading, and what does SIFT stand for?",
+   "a": "Lateral reading means leaving the page to check it. In a study of how experts judge websites, students and even historians stayed on the page reading closely, while professional fact checkers quickly opened new tabs to see what others said about the source, and reached better answers in less time. SIFT is an easy way to remember four moves: Stop, Investigate the source, Find better coverage, Trace the claim to the original. In the airport example, the account was a month old, no news outlet reported a flood, and the picture first appeared three days earlier labelled as AI-made."
+  },
+  {
+   "q": "A photo is real, so how can it be misinformation?",
+   "a": "Because the caption can lie even when the picture doesn't. A real photo of a flood in another country, taken in 2019, shared today as local news is misinformation: nothing was faked, but the context is false. This is one of the most common kinds of misleading post. The Trace move of SIFT catches it: search with the picture itself (a reverse image search) to find earlier copies, and check the original date and place. In the lesson's language, the place might be OK, while the date and the event are wrong."
+  },
+  {
+   "q": "What should I do when I really can't tell whether something is real?",
+   "a": "That's normal, and there's a clear routine. Don't share it; waiting costs nothing, and if you mention it, say it isn't confirmed. If it's a call or message asking for money or details, end it and contact the person or organisation through a number or website you already trust, a number you already know rather than one they gave you. If you've already paid, call your bank straight away and report it to the police. Report harmful fakes to the platform. And if someone fakes you, save the evidence, report it and ask for help: it isn't your fault."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Deepfakes and Misinformation: Spotting Synthetic Media. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
