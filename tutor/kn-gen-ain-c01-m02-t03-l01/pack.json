@@ -1,0 +1,1425 @@
+{
+ "pack_version": 1,
+ "built": "2026-11-30T23:27:45",
+ "code": "KN-GEN-AIN-C01-M02-T03-L01",
+ "title": "Reading Data: Averages, Spread and Correlation",
+ "video_title": "Reading Data for AI: Mean, Median, Spread and Correlation | AI for Beginners, Module 2",
+ "summary": "Two delivery companies both average 30 minutes, but one is always 28 to 32 and the other anywhere from 10 to 50. Learn to read data the way people who build AI do: the mean, median and mode (and why one 116-minute delay moves the mean from 30 to 40 while the median stays 28); spread with the range and the typical distance from the average; fair comparisons with rates (12 late of 300 is 4%, 9 of 150 is 6%) and percentage points; scatter plots and correlation from -1 to +1; and why correlation is not causation, including a real case where a model learned a pattern but missed the reason.",
+ "course": "AI Foundations for Everyone",
+ "module": "Data: the Raw Material of AI",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions and percentages only)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Calculate the mean, median and mode of a small data set and choose the average that fits the data and the question."
+  },
+  {
+   "id": "O2",
+   "text": "Describe how spread out data is using the range and the typical distance from the mean, and explain why the spread matters as much as the average (including for a model's errors)."
+  },
+  {
+   "id": "O3",
+   "text": "Compare groups of different sizes fairly using percentages and rates, and tell a change in percentage points from a percentage change."
+  },
+  {
+   "id": "O4",
+   "text": "Read a scatter plot, describe a correlation by direction and strength (coefficient from -1 to +1), and explain why correlation is not causation and why models learn correlations, not causes."
+  }
+ ],
+ "prerequisites": "KN-GEN-AIN-C01-M02-T02-L02 (data quality; the delivery table and its cleaning); M02-T01-L01 (data as a table of features); M01-T02-L01 (average error, accuracy, precision, recall). Arithmetic: adding, dividing, fractions and percentages.",
+ "next_lesson": "KN-GEN-AIN-C01-M02-T04-L01 \"Chance and Evidence: Probability and Bayes' Rule for AI\". Blueprint note (objective CO3): mean, median, range; percentages and rates; scatter plots; correlation is not causation; deliberate AI-specific reinforcement of shared statistics foundations. Running examples (ILLUSTRATIVE): two couriers with the same average delivery time (30 min) but very different spread; one courier's seven delivery times (mean 30, median 28, mode 25; one 116-minute delay moves the mean to 40, the median stays 28); two depots with 12 late of 300 and 9 late of 150 deliveries (rates 4% and 6%); the nine cleaned deliveries from the previous lesson as a scatter plot (distance vs time r = 0.997; weight vs time r = 0.81, explained by distance: a hidden third factor).",
+ "misconceptions": [
+  "the average is always the typical value",
+  "a bigger count means a bigger problem",
+  "things that move together cause each other. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+ ],
+ "references": "- Illowsky, B. and Dean, S. (2023). Introductory Statistics 2e. OpenStax, Rice University. Ch. 2 (descriptive statistics: mean, median, mode, range, standard deviation) and ch. 12 (linear regression and correlation). https://openstax.org/details/books/introductory-statistics-2e\n- Spiegelhalter, D. (2019). The Art of Statistics: Learning from Data. Pelican Books (summarising data; percentages, relative versus absolute change; correlation and causation).\n- Caruana, R., Lou, Y., Gehrke, J., Koch, P., Sturm, M. and Elhadad, N. (2015). Intelligible Models for HealthCare: Predicting Pneumonia Risk and Hospital 30-day Readmission. Proceedings of KDD 2015, ACM, 1721-1730. https://www.microsoft.com/en-us/research/?p=393368 (the asthma / lower-risk pattern explained by more intensive care; used as general education only).\n- Messerli, F. H. (2012). Chocolate Consumption, Cognitive Function, and Nobel Laureates. New England Journal of Medicine 367(16), 1562-1564 (a published, deliberately striking correlation; used in the notes as a correlation-is-not-causation discussion).\n- Google for Developers (2024). Machine Learning Crash Course: working with numerical data (summary statistics, outliers, scaling). https://developers.google.com/machine-learning/crash-course\n- Russell, S. and Norvig, P. (2020). Artificial Intelligence: A Modern Approach, 4th edition. Pearson, ch. 19-20 (learning from data; models capture statistical regularities, not causes). https://aima.cs.berkeley.edu/\nIllustrative material (the two couriers, the seven delivery times, the depots, the error rates, the parcel sizes, the three shape plots, the quiz and shop examples) was invented for teaching. The nine deliveries come from the illustrative table of KN-GEN-AIN-C01-M02-T02-L02 after cleaning.\nExpert review: the pneumonia / asthma example is medical-adjacent general education (SENSITIVE flag in publish.py); wording to be checked by a reviewer.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.945
+  },
+  {
+   "name": "hook",
+   "title": "Same average?",
+   "start": 8.945,
+   "end": 46.519
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 46.519,
+   "end": 66.614
+  },
+  {
+   "name": "why",
+   "title": "Why read data?",
+   "start": 66.614,
+   "end": 96.984
+  },
+  {
+   "name": "mean",
+   "title": "The mean",
+   "start": 96.984,
+   "end": 127.467
+  },
+  {
+   "name": "median",
+   "title": "The median",
+   "start": 127.467,
+   "end": 180.811
+  },
+  {
+   "name": "mode",
+   "title": "The mode",
+   "start": 180.811,
+   "end": 201.264
+  },
+  {
+   "name": "choose",
+   "title": "Which average?",
+   "start": 201.264,
+   "end": 230.978
+  },
+  {
+   "name": "range",
+   "title": "Spread: the range",
+   "start": 230.978,
+   "end": 263.218
+  },
+  {
+   "name": "spread",
+   "title": "Spread: typical distance",
+   "start": 263.218,
+   "end": 310.999
+  },
+  {
+   "name": "rates",
+   "title": "Rates, not counts",
+   "start": 310.999,
+   "end": 357.771
+  },
+  {
+   "name": "points",
+   "title": "Percentage points",
+   "start": 357.771,
+   "end": 383.637
+  },
+  {
+   "name": "scatter",
+   "title": "Scatter plots",
+   "start": 383.637,
+   "end": 412.489
+  },
+  {
+   "name": "correlation",
+   "title": "Correlation",
+   "start": 412.489,
+   "end": 452.744
+  },
+  {
+   "name": "cause",
+   "title": "Correlation is not causation",
+   "start": 452.744,
+   "end": 497.825
+  },
+  {
+   "name": "ai",
+   "title": "Models learn patterns",
+   "start": 497.825,
+   "end": 539.985
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 539.985,
+   "end": 566.517
+  },
+  {
+   "name": "practice",
+   "title": "Practice",
+   "start": 566.517,
+   "end": 668.452
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 668.452,
+   "end": 700.874
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 700.874,
+   "end": 725.099
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.25,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: how to read a table of numbers, and see what it's really telling you."
+  },
+  {
+   "t0": 9.29,
+   "t1": 14.34,
+   "scene": "hook",
+   "text": "Two delivery companies make you the same promise: our average delivery time is thirty minutes."
+  },
+  {
+   "t0": 14.84,
+   "t1": 17.83,
+   "scene": "hook",
+   "text": "Which one would you choose? It sounds like it doesn't matter."
+  },
+  {
+   "t0": 19.83,
+   "t1": 26.59,
+   "scene": "hook",
+   "text": "Now look at their last five deliveries. Company A: twenty eight, thirty, thirty two, twenty nine, thirty one minutes."
+  },
+  {
+   "t0": 27.09,
+   "t1": 33.08,
+   "scene": "hook",
+   "text": "Company B: ten, fifty, fifteen, forty five, thirty. Both average exactly thirty."
+  },
+  {
+   "t0": 33.58,
+   "t1": 39.28,
+   "scene": "hook",
+   "text": "But with B, you never know if your food arrives hot, or cold. One number hid the most important thing."
+  },
+  {
+   "t0": 39.78,
+   "t1": 45.42,
+   "scene": "hook",
+   "text": "Today you'll learn to read data properly, the way people who build AI do, before they train anything."
+  },
+  {
+   "t0": 46.87,
+   "t1": 49.08,
+   "scene": "objectives",
+   "text": "By the end of this lesson, you'll be able to:"
+  },
+  {
+   "t0": 49.58,
+   "t1": 53.45,
+   "scene": "objectives",
+   "text": "calculate the mean, median and mode, and choose the right one;"
+  },
+  {
+   "t0": 53.95,
+   "t1": 56.06,
+   "scene": "objectives",
+   "text": "describe how spread out data is;"
+  },
+  {
+   "t0": 56.56,
+   "t1": 60.48,
+   "scene": "objectives",
+   "text": "compare groups of different sizes fairly, with percentages and rates;"
+  },
+  {
+   "t0": 60.98,
+   "t1": 65.51,
+   "scene": "objectives",
+   "text": "and read a scatter plot, and explain why correlation is not causation."
+  },
+  {
+   "t0": 66.96,
+   "t1": 69.82,
+   "scene": "why",
+   "text": "Why does this matter for AI? Two reasons."
+  },
+  {
+   "t0": 70.32,
+   "t1": 81.01,
+   "scene": "why",
+   "text": "First, before anyone trains a model, they summarise the data. What's typical? What's unusual? What goes with what? That's how you catch problems like last lesson's typo."
+  },
+  {
+   "t0": 81.51,
+   "t1": 90.3,
+   "scene": "why",
+   "text": "Second, AI results are statistics too. In module one, we judged a model by its average error, and by percentages like accuracy and recall."
+  },
+  {
+   "t0": 90.8,
+   "t1": 95.88,
+   "scene": "why",
+   "text": "So if you can read these few numbers, you can question any claim an AI company makes."
+  },
+  {
+   "t0": 97.33,
+   "t1": 100.19,
+   "scene": "mean",
+   "text": "Let's start with the most famous average: the mean."
+  },
+  {
+   "t0": 100.69,
+   "t1": 105.89,
+   "scene": "mean",
+   "text": "Here are seven delivery times for one courier this week. The numbers are made up for teaching."
+  },
+  {
+   "t0": 106.39,
+   "t1": 110.06,
+   "scene": "mean",
+   "text": "To find the mean, add them all up, then divide by how many there are."
+  },
+  {
+   "t0": 110.56,
+   "t1": 118.76,
+   "scene": "mean",
+   "text": "They add up to two hundred and ten minutes. Two hundred and ten divided by seven is thirty. So the mean is thirty minutes."
+  },
+  {
+   "t0": 119.26,
+   "t1": 126.37,
+   "scene": "mean",
+   "text": "Think of the mean as a fair share. If the total time were shared out equally between the seven deliveries, each would get thirty minutes."
+  },
+  {
+   "t0": 127.82,
+   "t1": 134.77,
+   "scene": "median",
+   "text": "Now, a bad day. One parcel gets stuck in traffic, and takes one hundred and sixteen minutes instead of forty six."
+  },
+  {
+   "t0": 135.27,
+   "t1": 141.19,
+   "scene": "median",
+   "text": "The total jumps to two hundred and eighty. Divided by seven, the mean is now forty minutes."
+  },
+  {
+   "t0": 141.69,
+   "t1": 149.44,
+   "scene": "median",
+   "text": "But six of the seven deliveries took thirty four minutes or less. Forty isn't typical at all. One extreme value dragged the mean up."
+  },
+  {
+   "t0": 149.94,
+   "t1": 155.62,
+   "scene": "median",
+   "text": "That's where the median helps. Sort the values from smallest to largest, and take the one in the middle."
+  },
+  {
+   "t0": 156.12,
+   "t1": 166.43,
+   "scene": "median",
+   "text": "With seven values, the middle one is the fourth: twenty eight minutes. And with the bad day? Still twenty eight. The median ignores how extreme the extremes are."
+  },
+  {
+   "t0": 166.93,
+   "t1": 172.04,
+   "scene": "median",
+   "text": "With an even number of values, there are two in the middle. Take the halfway point between them."
+  },
+  {
+   "t0": 172.54,
+   "t1": 179.71,
+   "scene": "median",
+   "text": "Last lesson's typo did the same thing. It made the mean distance about eighty six times bigger. The median barely moved."
+  },
+  {
+   "t0": 181.16,
+   "t1": 185.03,
+   "scene": "mode",
+   "text": "There's a third average, the mode. It's simply the most common value."
+  },
+  {
+   "t0": 185.53,
+   "t1": 192.94,
+   "scene": "mode",
+   "text": "In our seven times, twenty five appears twice, and every other time once. So the mode is twenty five minutes."
+  },
+  {
+   "t0": 193.44,
+   "t1": 200.16,
+   "scene": "mode",
+   "text": "The mode really shines with categories, where you can't add things up. If most parcels are small, then small is the mode."
+  },
+  {
+   "t0": 201.61,
+   "t1": 205.08,
+   "scene": "choose",
+   "text": "So which average should you use? Here's a simple rule."
+  },
+  {
+   "t0": 205.58,
+   "t1": 211.44,
+   "scene": "choose",
+   "text": "Use the mean when there are no extreme values, or when you need totals, like the fuel for a whole week."
+  },
+  {
+   "t0": 211.94,
+   "t1": 218.82,
+   "scene": "choose",
+   "text": "Use the median when a few values are extreme, like house prices or incomes, where a few very large ones pull the mean up."
+  },
+  {
+   "t0": 219.32,
+   "t1": 224.8,
+   "scene": "choose",
+   "text": "And use the mode for categories, like the most common parcel size or the most common complaint."
+  },
+  {
+   "t0": 225.3,
+   "t1": 229.88,
+   "scene": "choose",
+   "text": "When someone quotes an average, ask: which one? And are there extreme values?"
+  },
+  {
+   "t0": 231.33,
+   "t1": 238.01,
+   "scene": "range",
+   "text": "Back to our two companies. They have the same average. What's different is the spread: how far apart the values are."
+  },
+  {
+   "t0": 238.51,
+   "t1": 243.42,
+   "scene": "range",
+   "text": "The simplest measure of spread is the range: the largest value minus the smallest."
+  },
+  {
+   "t0": 243.92,
+   "t1": 248.95,
+   "scene": "range",
+   "text": "Company A: thirty two minus twenty eight. A range of just four minutes."
+  },
+  {
+   "t0": 249.45,
+   "t1": 254.44,
+   "scene": "range",
+   "text": "Company B: fifty minus ten. A range of forty minutes. Ten times as wide."
+  },
+  {
+   "t0": 254.94,
+   "t1": 262.12,
+   "scene": "range",
+   "text": "The range is quick, but it only looks at the two most extreme values. One strange delivery can stretch it a lot."
+  },
+  {
+   "t0": 263.57,
+   "t1": 268.26,
+   "scene": "spread",
+   "text": "A steadier measure asks: on average, how far is each value from the mean?"
+  },
+  {
+   "t0": 268.76,
+   "t1": 278.65,
+   "scene": "spread",
+   "text": "For company A, the distances from thirty are two, zero, two, one and one. That's six altogether, so one point two minutes on average."
+  },
+  {
+   "t0": 279.15,
+   "t1": 286.43,
+   "scene": "spread",
+   "text": "For company B, they're twenty, twenty, fifteen, fifteen and zero. Seventy altogether, so fourteen minutes on average."
+  },
+  {
+   "t0": 286.93,
+   "t1": 297.62,
+   "scene": "spread",
+   "text": "That's the typical distance from the average. Spreadsheets and AI tools usually report a close cousin called the standard deviation. It's worked out a little differently, but it means the same thing."
+  },
+  {
+   "t0": 298.12,
+   "t1": 309.9,
+   "scene": "spread",
+   "text": "And it matters for AI. A model with an average error of five minutes might always be a little off, or usually spot on and sometimes badly wrong. Always ask about the spread, not just the average."
+  },
+  {
+   "t0": 311.35,
+   "t1": 314.85,
+   "scene": "rates",
+   "text": "Next, comparing groups. A delivery firm has two depots."
+  },
+  {
+   "t0": 315.35,
+   "t1": 321.53,
+   "scene": "rates",
+   "text": "North had twelve late deliveries last month. South had nine. Which depot has the bigger problem?"
+  },
+  {
+   "t0": 324.03,
+   "t1": 329.11,
+   "scene": "rates",
+   "text": "It looks like North. But North made three hundred deliveries, and South only one hundred and fifty."
+  },
+  {
+   "t0": 329.61,
+   "t1": 338.83,
+   "scene": "rates",
+   "text": "So compare rates, not counts. Twelve out of three hundred is four percent. Nine out of one hundred and fifty is six percent. South is worse."
+  },
+  {
+   "t0": 339.33,
+   "t1": 348.63,
+   "scene": "rates",
+   "text": "A rate can be per hundred, which is a percentage, or per thousand. Four percent is forty late deliveries per thousand. Six percent is sixty."
+  },
+  {
+   "t0": 349.13,
+   "t1": 356.67,
+   "scene": "rates",
+   "text": "Whenever groups are different sizes, divide by the size first. That's exactly why we judged models with percentages in module one."
+  },
+  {
+   "t0": 358.12,
+   "t1": 364.44,
+   "scene": "points",
+   "text": "One more trap with percentages. An AI company says: our new model cuts errors by twenty five percent."
+  },
+  {
+   "t0": 364.94,
+   "t1": 370.11,
+   "scene": "points",
+   "text": "Its error rate fell from four percent to three percent. That's a drop of one percentage point."
+  },
+  {
+   "t0": 370.61,
+   "t1": 377.95,
+   "scene": "points",
+   "text": "But one is a quarter of four, so the company can also say twenty five percent. Both are true. Only one sounds impressive."
+  },
+  {
+   "t0": 378.45,
+   "t1": 382.54,
+   "scene": "points",
+   "text": "So when you hear a percentage change, ask: from what, to what?"
+  },
+  {
+   "t0": 383.99,
+   "t1": 388.89,
+   "scene": "scatter",
+   "text": "Now, how do two things relate? For that, we draw a scatter plot."
+  },
+  {
+   "t0": 389.39,
+   "t1": 394.69,
+   "scene": "scatter",
+   "text": "Here are the nine deliveries from last lesson's cleaned table. Each dot is one delivery."
+  },
+  {
+   "t0": 395.19,
+   "t1": 403.81,
+   "scene": "scatter",
+   "text": "Across the bottom is the distance. Up the side is the time it took. A short trip sits low on the left. A long trip sits high on the right."
+  },
+  {
+   "t0": 404.31,
+   "t1": 411.39,
+   "scene": "scatter",
+   "text": "See the pattern? The dots climb from left to right. Longer trips take longer. That pattern is called a correlation."
+  },
+  {
+   "t0": 412.84,
+   "t1": 414.64,
+   "scene": "correlation",
+   "text": "There are three basic shapes."
+  },
+  {
+   "t0": 415.14,
+   "t1": 420.14,
+   "scene": "correlation",
+   "text": "Positive correlation: as one goes up, the other goes up. Like distance and time."
+  },
+  {
+   "t0": 420.64,
+   "t1": 426.06,
+   "scene": "correlation",
+   "text": "Negative correlation: as one goes up, the other goes down. Like a car's age and its price."
+  },
+  {
+   "t0": 426.56,
+   "t1": 431.46,
+   "scene": "correlation",
+   "text": "And no correlation: no pattern at all. Like a parcel's colour and its delivery time."
+  },
+  {
+   "t0": 431.96,
+   "t1": 444.63,
+   "scene": "correlation",
+   "text": "People measure the strength with a number from minus one to plus one, called the correlation coefficient. Plus one is a perfect rising line. Zero is no pattern. Minus one is a perfect falling line."
+  },
+  {
+   "t0": 445.13,
+   "t1": 451.64,
+   "scene": "correlation",
+   "text": "For our deliveries, distance and time give very close to plus one. A strong positive correlation."
+  },
+  {
+   "t0": 453.09,
+   "t1": 457.67,
+   "scene": "cause",
+   "text": "Here's the most important idea in this lesson. Correlation is not causation."
+  },
+  {
+   "t0": 458.17,
+   "t1": 467.26,
+   "scene": "cause",
+   "text": "Look at weight and time in the same table. Heavier parcels took longer too, with a correlation of about zero point eight. Does weight slow the van down?"
+  },
+  {
+   "t0": 467.76,
+   "t1": 478.48,
+   "scene": "cause",
+   "text": "Not really. In this table, the heavier parcels happened to be going further, and distance is what takes the time. Weight just travels along with distance. Distance is a hidden third factor."
+  },
+  {
+   "t0": 478.98,
+   "t1": 486.3,
+   "scene": "cause",
+   "text": "A classic example: ice cream sales and drownings rise together. Ice cream doesn't cause drowning. Hot weather brings both."
+  },
+  {
+   "t0": 486.8,
+   "t1": 496.73,
+   "scene": "cause",
+   "text": "So when two things move together, there are four possibilities. A causes B. B causes A. Something else causes both. Or it's just coincidence."
+  },
+  {
+   "t0": 498.18,
+   "t1": 505.24,
+   "scene": "ai",
+   "text": "Why does this matter so much for AI? Because a model learns correlations. It has no idea what causes what."
+  },
+  {
+   "t0": 505.74,
+   "t1": 513.38,
+   "scene": "ai",
+   "text": "Researchers once described a model that predicted the risk for hospital patients with pneumonia. It learned that patients with asthma were at lower risk."
+  },
+  {
+   "t0": 513.88,
+   "t1": 522.04,
+   "scene": "ai",
+   "text": "The data really showed that. But only because those patients had been given extra intensive care. The model saw the pattern, and missed the reason."
+  },
+  {
+   "t0": 522.54,
+   "t1": 530.1,
+   "scene": "ai",
+   "text": "Used to decide who needs care, it could have sent the most at-risk patients home. That's why people must question what a model has learned."
+  },
+  {
+   "t0": 530.6,
+   "t1": 538.88,
+   "scene": "ai",
+   "text": "In our delivery model, the same danger: a heavy parcel going one kilometre isn't a long trip. A model that leans on weight would get it wrong."
+  },
+  {
+   "t0": 540.34,
+   "t1": 542.05,
+   "scene": "myths",
+   "text": "Let's clear up three myths."
+  },
+  {
+   "t0": 542.55,
+   "t1": 549.64,
+   "scene": "myths",
+   "text": "Myth one: the average is always the typical value. Not when a few values are extreme. Check the median too."
+  },
+  {
+   "t0": 550.14,
+   "t1": 556.83,
+   "scene": "myths",
+   "text": "Myth two: a bigger count means a bigger problem. Not when the groups are different sizes. Compare rates."
+  },
+  {
+   "t0": 557.33,
+   "t1": 565.42,
+   "scene": "myths",
+   "text": "Myth three: if two things move together, one causes the other. Correlation is not causation. Look for a hidden third factor."
+  },
+  {
+   "t0": 566.87,
+   "t1": 569.66,
+   "scene": "practice",
+   "text": "Your turn. Pause whenever you need more time."
+  },
+  {
+   "t0": 570.16,
+   "t1": 578.49,
+   "scene": "practice",
+   "text": "Question one. Five quiz scores: six, seven, seven, eight and twelve. What are the mean, the median and the mode?"
+  },
+  {
+   "t0": 585.99,
+   "t1": 594.15,
+   "scene": "practice",
+   "text": "The mean is eight: forty divided by five. The median is seven, the middle value. And the mode is seven too."
+  },
+  {
+   "t0": 594.65,
+   "t1": 599.34,
+   "scene": "practice",
+   "text": "Question two. Waiting times of five, nine and twenty minutes. What's the range?"
+  },
+  {
+   "t0": 604.84,
+   "t1": 607.2,
+   "scene": "practice",
+   "text": "Fifteen minutes. Twenty minus five."
+  },
+  {
+   "t0": 607.7,
+   "t1": 616.32,
+   "scene": "practice",
+   "text": "Question three. Shop A had thirty complaints from one thousand customers. Shop B had twenty from four hundred. Which has the higher complaint rate?"
+  },
+  {
+   "t0": 623.82,
+   "t1": 628.07,
+   "scene": "practice",
+   "text": "Shop B. Three percent for A, and five percent for B."
+  },
+  {
+   "t0": 628.57,
+   "t1": 637.03,
+   "scene": "practice",
+   "text": "Question four. A model's error rate falls from ten percent to eight percent. How many percentage points is that? And what percentage cut?"
+  },
+  {
+   "t0": 644.53,
+   "t1": 649.27,
+   "scene": "practice",
+   "text": "Two percentage points. And two is a fifth of ten, so a twenty percent cut."
+  },
+  {
+   "t0": 649.77,
+   "t1": 656.1,
+   "scene": "practice",
+   "text": "Question five. Towns with more fire engines have more fires. Should a town sell its fire engines?"
+  },
+  {
+   "t0": 662.6,
+   "t1": 667.35,
+   "scene": "practice",
+   "text": "No. Bigger towns have more of both. Town size is the hidden third factor."
+  },
+  {
+   "t0": 668.8,
+   "t1": 669.62,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 670.12,
+   "t1": 674.63,
+   "scene": "summary",
+   "text": "The mean is the total shared out equally. Extreme values drag it."
+  },
+  {
+   "t0": 675.13,
+   "t1": 680.09,
+   "scene": "summary",
+   "text": "The median is the middle value. The mode is the most common, and works for categories."
+  },
+  {
+   "t0": 680.59,
+   "t1": 685.97,
+   "scene": "summary",
+   "text": "Spread matters as much as the average: use the range, or the typical distance from the average."
+  },
+  {
+   "t0": 686.47,
+   "t1": 690.95,
+   "scene": "summary",
+   "text": "Compare groups of different sizes with rates, and ask: from what, to what?"
+  },
+  {
+   "t0": 691.45,
+   "t1": 694.78,
+   "scene": "summary",
+   "text": "A scatter plot shows correlation, from minus one to plus one."
+  },
+  {
+   "t0": 695.28,
+   "t1": 699.77,
+   "scene": "summary",
+   "text": "And correlation is not causation. Models learn patterns, not reasons."
+  },
+  {
+   "t0": 701.22,
+   "t1": 706.06,
+   "scene": "outro",
+   "text": "Well done. You can now read data, and question the numbers behind AI claims."
+  },
+  {
+   "t0": 706.56,
+   "t1": 712.3,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: chance and evidence, with probability and Bayes' rule."
+  },
+  {
+   "t0": 712.8,
+   "t1": 718.4,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 718.9,
+   "t1": 722.2,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: how to read a table of numbers, and see what it's really telling you."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Same average? (0:08)",
+   "t0": 8.945,
+   "text": "Two delivery companies make you the same promise: our average delivery time is thirty minutes. Which one would you choose? It sounds like it doesn't matter. Now look at their last five deliveries. Company A: twenty eight, thirty, thirty two, twenty nine, thirty one minutes. Company B: ten, fifty, fifteen, forty five, thirty. Both average exactly thirty. But with B, you never know if your food arrives hot, or cold. One number hid the most important thing. Today you'll learn to read data properly, the way people who build AI do, before they train anything."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:46)",
+   "t0": 46.519,
+   "text": "By the end of this lesson, you'll be able to: calculate the mean, median and mode, and choose the right one; describe how spread out data is; compare groups of different sizes fairly, with percentages and rates; and read a scatter plot, and explain why correlation is not causation."
+  },
+  {
+   "id": "video:why",
+   "kind": "video",
+   "title": "Video, Why read data? (1:06)",
+   "t0": 66.614,
+   "text": "Why does this matter for AI? Two reasons. First, before anyone trains a model, they summarise the data. What's typical? What's unusual? What goes with what? That's how you catch problems like last lesson's typo. Second, AI results are statistics too. In module one, we judged a model by its average error, and by percentages like accuracy and recall. So if you can read these few numbers, you can question any claim an AI company makes."
+  },
+  {
+   "id": "video:mean",
+   "kind": "video",
+   "title": "Video, The mean (1:36)",
+   "t0": 96.984,
+   "text": "Let's start with the most famous average: the mean. Here are seven delivery times for one courier this week. The numbers are made up for teaching. To find the mean, add them all up, then divide by how many there are. They add up to two hundred and ten minutes. Two hundred and ten divided by seven is thirty. So the mean is thirty minutes. Think of the mean as a fair share. If the total time were shared out equally between the seven deliveries, each would get thirty minutes."
+  },
+  {
+   "id": "video:median",
+   "kind": "video",
+   "title": "Video, The median (2:07)",
+   "t0": 127.467,
+   "text": "Now, a bad day. One parcel gets stuck in traffic, and takes one hundred and sixteen minutes instead of forty six. The total jumps to two hundred and eighty. Divided by seven, the mean is now forty minutes. But six of the seven deliveries took thirty four minutes or less. Forty isn't typical at all. One extreme value dragged the mean up. That's where the median helps. Sort the values from smallest to largest, and take the one in the middle. With seven values, the middle one is the fourth: twenty eight minutes. And with the bad day? Still twenty eight. The median ignores how extreme the extremes are. With an even number of values, there are two in the middle. Take the halfway point between them. Last lesson's typo did the same thing. It made the mean distance about eighty six times bigger. The median barely moved."
+  },
+  {
+   "id": "video:mode",
+   "kind": "video",
+   "title": "Video, The mode (3:00)",
+   "t0": 180.811,
+   "text": "There's a third average, the mode. It's simply the most common value. In our seven times, twenty five appears twice, and every other time once. So the mode is twenty five minutes. The mode really shines with categories, where you can't add things up. If most parcels are small, then small is the mode."
+  },
+  {
+   "id": "video:choose",
+   "kind": "video",
+   "title": "Video, Which average? (3:21)",
+   "t0": 201.264,
+   "text": "So which average should you use? Here's a simple rule. Use the mean when there are no extreme values, or when you need totals, like the fuel for a whole week. Use the median when a few values are extreme, like house prices or incomes, where a few very large ones pull the mean up. And use the mode for categories, like the most common parcel size or the most common complaint. When someone quotes an average, ask: which one? And are there extreme values?"
+  },
+  {
+   "id": "video:range",
+   "kind": "video",
+   "title": "Video, Spread: the range (3:50)",
+   "t0": 230.978,
+   "text": "Back to our two companies. They have the same average. What's different is the spread: how far apart the values are. The simplest measure of spread is the range: the largest value minus the smallest. Company A: thirty two minus twenty eight. A range of just four minutes. Company B: fifty minus ten. A range of forty minutes. Ten times as wide. The range is quick, but it only looks at the two most extreme values. One strange delivery can stretch it a lot."
+  },
+  {
+   "id": "video:spread",
+   "kind": "video",
+   "title": "Video, Spread: typical distance (4:23)",
+   "t0": 263.218,
+   "text": "A steadier measure asks: on average, how far is each value from the mean? For company A, the distances from thirty are two, zero, two, one and one. That's six altogether, so one point two minutes on average. For company B, they're twenty, twenty, fifteen, fifteen and zero. Seventy altogether, so fourteen minutes on average. That's the typical distance from the average. Spreadsheets and AI tools usually report a close cousin called the standard deviation. It's worked out a little differently, but it means the same thing. And it matters for AI. A model with an average error of five minutes might always be a little off, or usually spot on and sometimes badly wrong. Always ask about the spread, not just the average."
+  },
+  {
+   "id": "video:rates",
+   "kind": "video",
+   "title": "Video, Rates, not counts (5:10)",
+   "t0": 310.999,
+   "text": "Next, comparing groups. A delivery firm has two depots. North had twelve late deliveries last month. South had nine. Which depot has the bigger problem? It looks like North. But North made three hundred deliveries, and South only one hundred and fifty. So compare rates, not counts. Twelve out of three hundred is four percent. Nine out of one hundred and fifty is six percent. South is worse. A rate can be per hundred, which is a percentage, or per thousand. Four percent is forty late deliveries per thousand. Six percent is sixty. Whenever groups are different sizes, divide by the size first. That's exactly why we judged models with percentages in module one."
+  },
+  {
+   "id": "video:points",
+   "kind": "video",
+   "title": "Video, Percentage points (5:57)",
+   "t0": 357.771,
+   "text": "One more trap with percentages. An AI company says: our new model cuts errors by twenty five percent. Its error rate fell from four percent to three percent. That's a drop of one percentage point. But one is a quarter of four, so the company can also say twenty five percent. Both are true. Only one sounds impressive. So when you hear a percentage change, ask: from what, to what?"
+  },
+  {
+   "id": "video:scatter",
+   "kind": "video",
+   "title": "Video, Scatter plots (6:23)",
+   "t0": 383.637,
+   "text": "Now, how do two things relate? For that, we draw a scatter plot. Here are the nine deliveries from last lesson's cleaned table. Each dot is one delivery. Across the bottom is the distance. Up the side is the time it took. A short trip sits low on the left. A long trip sits high on the right. See the pattern? The dots climb from left to right. Longer trips take longer. That pattern is called a correlation."
+  },
+  {
+   "id": "video:correlation",
+   "kind": "video",
+   "title": "Video, Correlation (6:52)",
+   "t0": 412.489,
+   "text": "There are three basic shapes. Positive correlation: as one goes up, the other goes up. Like distance and time. Negative correlation: as one goes up, the other goes down. Like a car's age and its price. And no correlation: no pattern at all. Like a parcel's colour and its delivery time. People measure the strength with a number from minus one to plus one, called the correlation coefficient. Plus one is a perfect rising line. Zero is no pattern. Minus one is a perfect falling line. For our deliveries, distance and time give very close to plus one. A strong positive correlation."
+  },
+  {
+   "id": "video:cause",
+   "kind": "video",
+   "title": "Video, Correlation is not causation (7:32)",
+   "t0": 452.744,
+   "text": "Here's the most important idea in this lesson. Correlation is not causation. Look at weight and time in the same table. Heavier parcels took longer too, with a correlation of about zero point eight. Does weight slow the van down? Not really. In this table, the heavier parcels happened to be going further, and distance is what takes the time. Weight just travels along with distance. Distance is a hidden third factor. A classic example: ice cream sales and drownings rise together. Ice cream doesn't cause drowning. Hot weather brings both. So when two things move together, there are four possibilities. A causes B. B causes A. Something else causes both. Or it's just coincidence."
+  },
+  {
+   "id": "video:ai",
+   "kind": "video",
+   "title": "Video, Models learn patterns (8:17)",
+   "t0": 497.825,
+   "text": "Why does this matter so much for AI? Because a model learns correlations. It has no idea what causes what. Researchers once described a model that predicted the risk for hospital patients with pneumonia. It learned that patients with asthma were at lower risk. The data really showed that. But only because those patients had been given extra intensive care. The model saw the pattern, and missed the reason. Used to decide who needs care, it could have sent the most at-risk patients home. That's why people must question what a model has learned. In our delivery model, the same danger: a heavy parcel going one kilometre isn't a long trip. A model that leans on weight would get it wrong."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:59)",
+   "t0": 539.985,
+   "text": "Let's clear up three myths. Myth one: the average is always the typical value. Not when a few values are extreme. Check the median too. Myth two: a bigger count means a bigger problem. Not when the groups are different sizes. Compare rates. Myth three: if two things move together, one causes the other. Correlation is not causation. Look for a hidden third factor."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Practice (9:26)",
+   "t0": 566.517,
+   "text": "Your turn. Pause whenever you need more time. Question one. Five quiz scores: six, seven, seven, eight and twelve. What are the mean, the median and the mode? The mean is eight: forty divided by five. The median is seven, the middle value. And the mode is seven too. Question two. Waiting times of five, nine and twenty minutes. What's the range? Fifteen minutes. Twenty minus five. Question three. Shop A had thirty complaints from one thousand customers. Shop B had twenty from four hundred. Which has the higher complaint rate? Shop B. Three percent for A, and five percent for B. Question four. A model's error rate falls from ten percent to eight percent. How many percentage points is that? And what percentage cut? Two percentage points. And two is a fifth of ten, so a twenty percent cut. Question five. Towns with more fire engines have more fires. Should a town sell its fire engines? No. Bigger towns have more of both. Town size is the hidden third factor."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:08)",
+   "t0": 668.452,
+   "text": "Let's recap. The mean is the total shared out equally. Extreme values drag it. The median is the middle value. The mode is the most common, and works for categories. Spread matters as much as the average: use the range, or the typical distance from the average. Compare groups of different sizes with rates, and ask: from what, to what? A scatter plot shows correlation, from minus one to plus one. And correlation is not causation. Models learn patterns, not reasons."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:40)",
+   "t0": 700.874,
+   "text": "Well done. You can now read data, and question the numbers behind AI claims. Next in AI Foundations for Everyone: chance and evidence, with probability and Bayes' rule. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Averages: mean, median and mode",
+   "text": "The mean is the total shared out equally: add the values and divide by how many there are. Seven delivery times (28, 22, 34, 25, 46, 30, 25 minutes) add up to 210; 210 / 7 = 30 minutes. The median is the middle value after sorting. Sorted: 22, 25, 25, 28, 30, 34, 46; the 4th of 7 is 28. If one delivery takes 116 instead of 46 minutes, the mean jumps to 280 / 7 = 40 but the median stays 28: extreme values drag the mean, not the median. With an even count, take the halfway point between the two middle values (10, 20, 30, 50: (20 + 30) / 2 = 25). The mode is the most common value (25 appears twice). It is the only average for categories: parcel sizes small 12, medium 7, large 3: the mode is 'small'. Choosing: the mean when there are no extreme values or you need totals; the median when a few values are extreme (house prices, incomes, waiting times); the mode for categories. When you hear 'the average', ask which one, and whether there are extreme values."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Spread",
+   "text": "Two couriers both average 30 minutes: A = 28, 30, 32, 29, 31; B = 10, 50, 15, 45, 30. The average hides that B is unpredictable. The range is largest minus smallest: A 32 - 28 = 4; B 50 - 10 = 40, 10 times as wide. It uses only the two most extreme values, so one strange value stretches it. The typical distance from the mean (mean absolute deviation): A's distances from 30 are 2, 0, 2, 1, 1, average 1.2 minutes; B's are 20, 20, 15, 15, 0, average 14 minutes. Spreadsheets and AI tools usually report the standard deviation instead, a close cousin (extra section below). For AI: two models can share an average error of 5 minutes, one always a little off (4, 5, 6, 5, 5), the other usually perfect and sometimes badly wrong (0, 0, 0, 0, 25). Ask about the spread of errors, not just the average."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Percentages, rates and percentage points",
+   "text": "Counts mislead when groups differ in size. North: 12 late of 300 = 4%; South: 9 late of 150 = 6%. South is worse despite the smaller count. As rates per 1,000: 40 and 60. A change from 4% to 3% is a fall of 1 percentage point, and also a 25% relative cut (1 is a quarter of 4). Both are true; ask 'from what, to what?'. This is how module 1's accuracy, precision and recall should be read too."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Scatter plots and correlation",
+   "text": "A scatter plot shows one dot per example, with one feature across and another up. The nine cleaned deliveries of the previous lesson climb from left to right: distance and time are positively correlated (r = 0.997). Positive correlation: both rise together; negative: one rises as the other falls (a car's age and its price); none: no pattern. The correlation coefficient r runs from -1 (perfect falling line) through 0 (no straight-line pattern) to +1 (perfect rising line). Correlation is not causation. Weight and time also correlate (r = 0.81), but only because heavier parcels in this table were going further (weight and distance r = 0.81): distance is a hidden third factor. Four explanations for any correlation: A causes B, B causes A, something else causes both, or coincidence. Models learn correlations, not causes. Caruana et al. (2015) describe a pneumonia-risk model that learned asthma patients were at lower risk, because those patients had received more intensive care; used to decide who needs care, it could have harmed the very patients it rated as safe. People must question what a model has learned (general education, not medical advice)."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, The standard deviation by hand",
+   "text": "Square each distance from the mean, average the squares, then take the square root. Company A: squares 4, 0, 4, 1, 1, average 2, square root 1.41 minutes. Company B: squares 400, 400, 225, 225, 0, average 250, square root 15.81 minutes. Squaring gives large distances more weight, which is why B's standard deviation (15.8) is above its typical distance (14). Spreadsheets' STDEV (or STDEV.S) divides by n - 1 instead of n when the data are a sample from a larger group: A 1.58, B 17.68. Both versions mean 'a typical distance from the mean'."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Quartiles and the interquartile range",
+   "text": "Sort the data and cut it into four equal parts. For eleven delivery times (19, 22, 25, 25, 27, 28, 30, 31, 33, 34, 46) the quartiles are Q1 = 25, median Q2 = 28, Q3 = 32 (inclusive method; other methods give slightly different values). The interquartile range Q3 - Q1 = 7 minutes is the spread of the middle half. Unlike the range (46 - 19 = 27), it ignores the most extreme values. A box plot draws exactly these numbers."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Rates per 100,000",
+   "text": "For rare events, percentages get awkward, so rates are often given per 100,000. A town with 18 cases in 60,000 people: 30 per 100,000; a city with 150 cases in 1,200,000: 12.5 per 100,000. The city has more cases but a lower rate."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Simpson's paradox",
+   "text": "A trend can reverse when groups are combined. Two drivers' on-time deliveries (illustrative): Ade: short 90/100 = 90%, long 10/20 = 50%; Bea: short 19/20 = 95%, long 60/100 = 60%. Bea is better on short routes (95% vs 90%) and on long routes (60% vs 50%), yet overall Ade looks better (100/120 = 83% vs 79/120 = 66%), because Bea drives mostly the hard long routes. Route type is the hidden factor: compare like with like."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Reading a correlation coefficient carefully",
+   "text": "One outlier can change r a lot: adding a single 1 km delivery that took 90 minutes to the nine deliveries moves r from 0.997 to 0.10. Always look at the plot, not just the number. r measures straight-line patterns only. For the perfectly regular U-shaped curve y = x × x (x from -3 to 3), r = 0 although y depends completely on x."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A famous correlation",
+   "text": "Messerli (2012) reported a strong correlation between a country's chocolate consumption and its number of Nobel laureates per head. Richer countries tend to have both more chocolate and more research funding: a likely hidden third factor. The paper is often used to teach that correlation is not causation."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: mean, median and mode",
+   "text": "Problem: Seven delivery times: 28, 22, 34, 25, 46, 30, 25 minutes. Find the mean, median and mode, then repeat with 46 replaced by 116. Solution: Mean = 28 + 22 + 34 + 25 + 46 + 30 + 25 = 210; 210 / 7 = 30. Sorted: 22, 25, 25, 28, 30, 34, 46. Median = 4th value = 28. Mode = 25 (twice). Bad day: total 280, mean 40; sorted 22, 25, 25, 28, 30, 34, 116, median still 28; mode still 25. Report the median as the typical time."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: spread of two couriers",
+   "text": "Problem: A = 28, 30, 32, 29, 31; B = 10, 50, 15, 45, 30. Compare range and typical distance from the mean. Solution: Both means: 30. Ranges: 4 and 40. Distances from 30: A 2, 0, 2, 1, 1 -> 6 / 5 = 1.2; B 20, 20, 15, 15, 0 -> 70 / 5 = 14. Standard deviations (divide by n): A 1.41, B 15.81. B's times are about 12 times as spread out (typical distance)."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: rates and percentage points",
+   "text": "Problem: North: 12 late of 300; South: 9 of 150. Then a model's error rate falls from 4% to 3%. Solution: North 12 / 300 = 4% (40 per 1,000); South 9 / 150 = 6% (60 per 1,000). South is worse. Error rate: 4 - 3 = 1 percentage point; 1 / 4 = 25% relative cut. State both."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: is it causation?",
+   "text": "Problem: In the delivery table, weight and time correlate (r = 0.81). Should the company predict time from weight? Solution: Check other features: distance and time r = 0.997; weight and distance r = 0.81. Heavier parcels happened to travel further; distance takes the time. Weight is a stand-in for distance in this table, not a cause. A model using weight would fail for a heavy parcel going 1 km. Use distance (the plausible cause), and test on new data where weight and distance are not linked."
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the average is always the typical value"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a bigger count means a bigger problem"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "things that move together cause each other. Every number shown or spoken is computed in scenes.py and checked in facts.py"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "How do I work out the mean?",
+   "text": "Add all the values, then divide by how many there are. In the lesson, one courier's seven delivery times were 28, 22, 34, 25, 46, 30 and 25 minutes. They add up to 210 minutes, and 210 divided by 7 is 30, so the mean is 30 minutes. A helpful way to picture it: if the total time were shared out equally between the seven deliveries, each would get 30 minutes. That's why the mean is useful when totals matter, such as planning a week's fuel."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why didn't the median change when one delivery took 116 minutes?",
+   "text": "The median only cares about which value is in the middle after sorting, not how far away the extremes are. Sorted, the seven times were 22, 25, 25, 28, 30, 34 and 46; the middle (fourth) value is 28. When 46 became 116, the list became 22, 25, 25, 28, 30, 34, 116, and the middle value is still 28. The mean, though, jumped from 30 to 40, because the total rose from 210 to 280. That's why the median is safer when a few values are extreme."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What if there's an even number of values?",
+   "text": "Then there are two values in the middle, so the median is halfway between them. For example, with 10, 20, 30 and 50, the two middle values are 20 and 30, so the median is (20 + 30) divided by 2, which is 25. Always sort the values first. With an odd number of values, like the seven delivery times in the lesson, there's exactly one middle value: the fourth, which was 28 minutes."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "When should I use the mode?",
+   "text": "Use the mode when you want the most common value, and especially for categories, where you can't add things up. In the lesson's seven delivery times, 25 minutes appeared twice and every other time once, so the mode was 25 minutes. For parcel sizes, if most parcels are small, the mode is 'small'. You can't take a mean of 'small', 'medium' and 'large', so the mode is the only average that works there."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "The two companies had the same average. Why does spread matter?",
+   "text": "Because the average hides how predictable things are. Company A's last five times were 28, 30, 32, 29 and 31 minutes; Company B's were 10, 50, 15, 45 and 30. Both average 30. But A's range is 32 minus 28, just 4 minutes, while B's is 50 minus 10, which is 40 minutes. On average, A's times are only 1.2 minutes from the mean, and B's are 14 minutes away. If you need your food hot, you'd choose A."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is the standard deviation?",
+   "text": "It's a common measure of spread that spreadsheets and AI tools report. Like the 'typical distance from the mean' in the lesson, it tells you how far values usually are from the average. For Company A, the typical distance was 1.2 minutes; for Company B, 14 minutes. The standard deviation is worked out a little differently (it squares the distances first, which gives big distances more weight), so its numbers differ slightly, but its meaning is the same: small means steady, large means spread out."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Why compare rates instead of counts?",
+   "text": "Because groups are often different sizes. North depot had 12 late deliveries and South had 9, so North looks worse. But North made 300 deliveries and South only 150. As rates, that's 12 of 300 = 4% for North and 9 of 150 = 6% for South, so South is actually worse. As rates per thousand, that's 40 and 60. Whenever groups differ in size, divide by the size first. That's why module one judged models with percentages like accuracy and recall."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What's the difference between a percentage point and a percent?",
+   "text": "A percentage point is the plain difference between two percentages; a percent change compares that difference with where you started. If a model's error rate falls from 4% to 3%, that's a drop of 1 percentage point. But 1 is a quarter of 4, so it's also a 25% cut. Both statements are true, but '25% fewer errors' sounds far more impressive. When you hear a percentage change, ask: from what, to what?"
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What does a correlation of 0.997 mean?",
+   "text": "The correlation coefficient measures how closely two things follow a straight-line pattern, from minus one (a perfect falling line) through zero (no pattern) to plus one (a perfect rising line). For the nine cleaned deliveries, distance and time gave 0.997, very close to plus one: longer trips almost always took longer. It doesn't say how much longer, and it only describes straight-line patterns, so always look at the scatter plot as well as the number."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Weight and time were correlated too. Why isn't weight a cause?",
+   "text": "In the lesson's table, weight and time had a correlation of about 0.81. But the heavier parcels also happened to be going further: weight and distance had a correlation of 0.81 too. Distance is what takes the time, so weight just travels along with distance. Distance is a hidden third factor. A model that relied on weight would get it wrong for a heavy parcel going only one kilometre, which isn't a long trip at all."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Why does 'correlation is not causation' matter for AI?",
+   "text": "Because a model learns patterns in its data, not reasons. Researchers described a model that predicted pneumonia risk and learned that patients with asthma were at lower risk. The data really showed that, but only because those patients had received extra intensive care. Used to decide who needs care, such a model could have sent high-risk patients home. So people must question what a model has learned, especially when it will change decisions. This is general education, not medical advice."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "The median of a set of numbers is: (a) the most common value (b) the middle value after sorting (c) the total divided by the count",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: the mode can be used for categories such as colours or parcel sizes.",
+   "answer": "True",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the mean, median and mode of 4, 8, 6, 5, 3, 8, 8.",
+   "answer": "mean 6; median 6; mode 8",
+   "steps": [
+    "sum 42 / 7",
+    "sort first"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the median of 12, 15, 18, 20, 25, 40.",
+   "answer": "19",
+   "steps": [
+    "two middle values, halfway"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Five monthly rents: 300, 320, 310, 290, 2,800. Find the mean and the median. Which better describes a typical rent, and why?",
+   "answer": "mean 804; median 310; the median, because one extreme rent drags the mean",
+   "steps": [
+    "mean (1); median (1); choice with reason (2)"
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A company says 'our average delivery takes 25 minutes'. Write two questions you would ask before trusting this.",
+   "answer": "Which average (mean or median)? Are there extreme values / what is the spread? (also: how many deliveries, which period)",
+   "steps": [
+    "which average (2); spread or extremes (2)"
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a colleague when to use the mean, the median and the mode, with one example of each from work or daily life.",
+   "answer": "Model: mean = total shared equally, best without extremes or when totals matter (weekly fuel); median = middle value, resists extremes (house prices, waiting times); mode = most common, the only choice for categories (most common complaint); always state which average and look at the spread.",
+   "steps": [
+    "Mean with example (2); median with example (2); mode with example (2); advice on reporting (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "The range of a data set is: (a) largest minus smallest (b) the middle value (c) the most common value",
+   "answer": "(a)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the range of 14, 18, 9, 21, 13.",
+   "answer": "12",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "For 14, 18, 9, 21, 13, find the mean and the typical distance from the mean.",
+   "answer": "mean 15; distances 1, 3, 6, 6, 2; typical distance 3.6",
+   "steps": [
+    "mean",
+    "distances",
+    "average of distances"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: two data sets with the same mean must have the same spread.",
+   "answer": "False",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can one strange value make the range misleading, and which measure is less affected?",
+   "answer": "The range uses only the two most extreme values; one strange value sets it. The typical distance from the mean (or the interquartile range) uses all / the middle values and is less affected.",
+   "steps": [
+    "reason (2); better measure (2)"
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Two models both have an average error of 5 minutes. Model 1 errors: 4, 5, 6, 5, 5; model 2: 0, 0, 0, 0, 25. Which would you use for promising customers a delivery time, and why?",
+   "answer": "Model 1: its errors are small and steady (range 2); model 2 is sometimes 25 minutes wrong, which breaks promises even though its average is the same.",
+   "steps": [
+    "choice (1); spread argument with numbers (3)"
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain why an AI company should report the spread of its model's errors and not only the average error. Use a numerical example.",
+   "answer": "Model: same average can hide very different behaviour (4, 5, 6, 5, 5 vs 0, 0, 0, 0, 25); users care about the worst cases; spread measures (range, typical distance, standard deviation) show reliability; also report errors per group.",
+   "steps": [
+    "Argument (2); numerical example (2); named measure of spread (2); link to real use (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Two groups of different sizes should be compared using: (a) counts (b) rates such as percentages (c) the largest value",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Clinic A: 45 missed appointments of 1,500; clinic B: 28 of 700. Find both rates. Which is higher?",
+   "answer": "A 3%; B 4%; B is higher",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Express 4% as a rate per 1,000.",
+   "answer": "40 per 1,000",
+   "steps": []
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "An error rate falls from 20% to 15%. Give the change in percentage points and as a percentage.",
+   "answer": "5 percentage points; 25%",
+   "steps": []
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A rate rises from 2% to 3%. A headline says it rose by 50%. Is that right? What else should be reported?",
+   "answer": "Yes, a 50% relative rise, but only 1 percentage point; report both (from 2% to 3%)",
+   "steps": [
+    "relative (2); absolute (2)"
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why did module 1 judge models with accuracy, precision and recall (percentages) rather than counts of mistakes?",
+   "answer": "Test sets differ in size, so counts cannot be compared; rates per item can.",
+   "steps": [
+    "different sizes (2); rates comparable (2)"
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, write advice for reading a news story that says 'AI tool doubles the rate of detecting a rare problem'. Include absolute and relative change and a numerical example.",
+   "answer": "Model: ask from what to what (e.g. 1 in 1,000 to 2 in 1,000: +100% relative but +0.1 percentage point); ask group sizes and base rates; ask about false alarms; compare like with like.",
+   "steps": [
+    "Absolute vs relative with numbers (3); group sizes / base rate (2); other measures (1); clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A correlation coefficient of -0.9 means: (a) no pattern (b) a strong falling pattern (c) a strong rising pattern",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if two things are strongly correlated, one must cause the other.",
+   "answer": "False",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Positive, negative or none? (a) hours of revision and exam score; (b) a phone's age and its battery life; (c) shoe size and favourite colour.",
+   "answer": "(a) positive; (b) negative; (c) none",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "On a scatter plot of distance (across) and time (up), where would a long, slow delivery appear?",
+   "answer": "High on the right.",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Ice cream sales and sunburn cases rise together. Give the most likely explanation and name the kind of factor.",
+   "answer": "Sunny, hot weather causes both: a hidden third factor (confounder).",
+   "steps": [
+    "third factor named (2); explanation (2)"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "In the lesson's table, weight and time had r = 0.81. Why is weight probably not the cause of longer delivery times?",
+   "answer": "Heavier parcels were going further (weight-distance r = 0.81); distance takes the time, so weight just travels along with distance.",
+   "steps": [
+    "link to distance (2); reasoning (2)"
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain why a model that predicts well can still give harmful advice, using the pneumonia / asthma case (Caruana et al., 2015) or the delivery example.",
+   "answer": "Model: models learn correlations in past data; asthma patients had lower recorded risk because they received more intensive care; a model used to decide care could send high-risk patients home; the pattern was real but its reason was not in the data; people must inspect what a model learned and test where conditions change.",
+   "steps": [
+    "Correlation vs cause (2); the case explained (2); the harm (2); what to do (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How do I work out the mean?",
+   "a": "Add all the values, then divide by how many there are. In the lesson, one courier's seven delivery times were 28, 22, 34, 25, 46, 30 and 25 minutes. They add up to 210 minutes, and 210 divided by 7 is 30, so the mean is 30 minutes. A helpful way to picture it: if the total time were shared out equally between the seven deliveries, each would get 30 minutes. That's why the mean is useful when totals matter, such as planning a week's fuel."
+  },
+  {
+   "q": "Why didn't the median change when one delivery took 116 minutes?",
+   "a": "The median only cares about which value is in the middle after sorting, not how far away the extremes are. Sorted, the seven times were 22, 25, 25, 28, 30, 34 and 46; the middle (fourth) value is 28. When 46 became 116, the list became 22, 25, 25, 28, 30, 34, 116, and the middle value is still 28. The mean, though, jumped from 30 to 40, because the total rose from 210 to 280. That's why the median is safer when a few values are extreme."
+  },
+  {
+   "q": "What if there's an even number of values?",
+   "a": "Then there are two values in the middle, so the median is halfway between them. For example, with 10, 20, 30 and 50, the two middle values are 20 and 30, so the median is (20 + 30) divided by 2, which is 25. Always sort the values first. With an odd number of values, like the seven delivery times in the lesson, there's exactly one middle value: the fourth, which was 28 minutes."
+  },
+  {
+   "q": "When should I use the mode?",
+   "a": "Use the mode when you want the most common value, and especially for categories, where you can't add things up. In the lesson's seven delivery times, 25 minutes appeared twice and every other time once, so the mode was 25 minutes. For parcel sizes, if most parcels are small, the mode is 'small'. You can't take a mean of 'small', 'medium' and 'large', so the mode is the only average that works there."
+  },
+  {
+   "q": "The two companies had the same average. Why does spread matter?",
+   "a": "Because the average hides how predictable things are. Company A's last five times were 28, 30, 32, 29 and 31 minutes; Company B's were 10, 50, 15, 45 and 30. Both average 30. But A's range is 32 minus 28, just 4 minutes, while B's is 50 minus 10, which is 40 minutes. On average, A's times are only 1.2 minutes from the mean, and B's are 14 minutes away. If you need your food hot, you'd choose A."
+  },
+  {
+   "q": "What is the standard deviation?",
+   "a": "It's a common measure of spread that spreadsheets and AI tools report. Like the 'typical distance from the mean' in the lesson, it tells you how far values usually are from the average. For Company A, the typical distance was 1.2 minutes; for Company B, 14 minutes. The standard deviation is worked out a little differently (it squares the distances first, which gives big distances more weight), so its numbers differ slightly, but its meaning is the same: small means steady, large means spread out."
+  },
+  {
+   "q": "Why compare rates instead of counts?",
+   "a": "Because groups are often different sizes. North depot had 12 late deliveries and South had 9, so North looks worse. But North made 300 deliveries and South only 150. As rates, that's 12 of 300 = 4% for North and 9 of 150 = 6% for South, so South is actually worse. As rates per thousand, that's 40 and 60. Whenever groups differ in size, divide by the size first. That's why module one judged models with percentages like accuracy and recall."
+  },
+  {
+   "q": "What's the difference between a percentage point and a percent?",
+   "a": "A percentage point is the plain difference between two percentages; a percent change compares that difference with where you started. If a model's error rate falls from 4% to 3%, that's a drop of 1 percentage point. But 1 is a quarter of 4, so it's also a 25% cut. Both statements are true, but '25% fewer errors' sounds far more impressive. When you hear a percentage change, ask: from what, to what?"
+  },
+  {
+   "q": "What does a correlation of 0.997 mean?",
+   "a": "The correlation coefficient measures how closely two things follow a straight-line pattern, from minus one (a perfect falling line) through zero (no pattern) to plus one (a perfect rising line). For the nine cleaned deliveries, distance and time gave 0.997, very close to plus one: longer trips almost always took longer. It doesn't say how much longer, and it only describes straight-line patterns, so always look at the scatter plot as well as the number."
+  },
+  {
+   "q": "Weight and time were correlated too. Why isn't weight a cause?",
+   "a": "In the lesson's table, weight and time had a correlation of about 0.81. But the heavier parcels also happened to be going further: weight and distance had a correlation of 0.81 too. Distance is what takes the time, so weight just travels along with distance. Distance is a hidden third factor. A model that relied on weight would get it wrong for a heavy parcel going only one kilometre, which isn't a long trip at all."
+  },
+  {
+   "q": "Why does 'correlation is not causation' matter for AI?",
+   "a": "Because a model learns patterns in its data, not reasons. Researchers described a model that predicted pneumonia risk and learned that patients with asthma were at lower risk. The data really showed that, but only because those patients had received extra intensive care. Used to decide who needs care, such a model could have sent high-risk patients home. So people must question what a model has learned, especially when it will change decisions. This is general education, not medical advice."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Reading Data: Averages, Spread and Correlation. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}

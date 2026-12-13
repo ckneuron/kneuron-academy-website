@@ -1,0 +1,1376 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-04T23:44:03",
+ "code": "KN-GEN-CAR-C01-M01-T00-L01",
+ "title": "Course Introduction: From First Interview Nerves to Job Offers",
+ "video_title": "Getting Hired: Job Interviews Course Introduction | How Hiring Works and How to Practise",
+ "summary": "Heart racing, mind blank, thinking of the perfect answer on the way home? Interviewing is a skill, not a talent. This first lesson of Getting Hired: Job Interviews shows how hiring works (application, screening, interviews, decision, references and offer), what interviewers really assess and how a structured interview scores your answers on a 1-4 scale, and why preparation changes the score (a made-up example: 11/20 unprepared vs 17/20 prepared). Then the whole course map (2 parts, 8 modules, 45 lessons, about 18 hours), your target-job project and capstone mock interview, and a simple practice loop: answer out loud, record, score, improve one thing. No experience needed. General education; interview customs and laws vary by country. Independent course, not accredited or endorsed by any employer or professional body.",
+ "course": "Getting Hired: Job Interviews",
+ "module": "How hiring works and what interviewers assess",
+ "division": "Career",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "general adult, beginner entry (job seekers, students, graduates, career changers, returners; international)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe the main stages of hiring, from application through screening, interviews and the decision to references and the job offer, and explain why real processes vary."
+  },
+  {
+   "id": "O2",
+   "text": "Explain what interviewers assess (evidence of competencies, motivation, communication) and how a structured interview scores answers on a rating scale; calculate and interpret simple interview scores."
+  },
+  {
+   "id": "O3",
+   "text": "Describe the map of the course: its two parts and eight modules, the running target-vacancy project and the capstone, and what you must do to complete it."
+  },
+  {
+   "id": "O4",
+   "text": "Plan deliberate practice: answer out loud, record, score against a rubric, improve one thing and repeat, and plan your study of the course."
+  }
+ ],
+ "prerequisites": "None. This is the first lesson of KN-GEN-CAR-C01 Getting Hired: Job Interviews; reading at secondary-school level and basic arithmetic (adding, percentages).",
+ "next_lesson": "KN-GEN-CAR-C01-M01-T01-L01 \"How to Prepare for a Job Interview\" (Priya prepares for a team leader interview with Ms Okafor). Purpose (blueprint kind \"intro\", objectives CO1 and CO10): show that interviews are a learnable skill; give a first picture of how hiring works (application, screening, interviews, decision, references and offer; SIMPLIFIED, varies by country and employer) and of what interviewers assess (evidence for the competencies the job needs, motivation, how you communicate), and how structured interviews score answers on a rating scale (illustrative 1-4 scale; the course rubric itself is defined in M01-T03); show why preparation changes outcomes (an ILLUSTRATIVE scored example: the same candidate, 11 of 20 unprepared vs 17 of 20 prepared); walk through the map of the course (2 parts, 8 modules, 45 lessons, 1,067 minutes = about 18 hours; read from BLUEPRINT.json); introduce the running target-vacancy project and the capstone; introduce the deliberate-practice loop (answer out loud, record, score against the rubric, improve one thing, repeat; CO10) and the personal interview playbook; preview AI tools used honestly (CO11 thread); how the course works, completion requirements, independence and limits (general education; norms and laws vary by country; not legal or financial advice); what the learner needs (45 / 3 = 15 weeks); three myths; a three-question starting check; summary. Sources (consulted, not reproduced): the course BLUEPRINT.json (structure, durations, completion requirements, projects); U.S. Department of Labor / CareerOneStop interview tips; National Careers Service (England) interview advice; Levashina et al. 2014 (structured interviews: same questions, rating scales); Sackett, Zhang, Berry and Lievens 2022, J. Applied Psychology 107(11) (structured interviews had the highest mean operational validity of the predictors compared, r = .42; as reported by SIOP TIP, checked 4 Dec 2026). ILLUSTRATIVE (said in narration and badged): Priya's two scored interviews (five questions, 1-4 each: 2,2,3,2,2 = 11 vs 3,4,3,4,3 = 17). SIMPLIFIED (badged): the hiring journey drawn as five stages in a line (stages are skipped, repeated or merged in real hiring).",
+ "misconceptions": [
+  "interviews reward natural talent or confidence",
+  "memorise perfect answers word for word",
+  "one rejection is a verdict on you"
+ ],
+ "references": "the course BLUEPRINT.json (structure, durations, completion requirements, projects); U.S. Department of Labor / CareerOneStop interview tips; National Careers Service (England) interview advice; Levashina et al. 2014 (structured interviews: same questions, rating scales); Sackett, Zhang, Berry and Lievens 2022, J. Applied Psychology 107(11) (structured interviews had the highest mean operational validity of the predictors compared, r = .42; as reported by SIOP TIP, checked 4 Dec 2026).\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.075
+  },
+  {
+   "name": "hook",
+   "title": "A skill you can learn",
+   "start": 7.075,
+   "end": 36.581
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 36.581,
+   "end": 59.667
+  },
+  {
+   "name": "journey",
+   "title": "How hiring works",
+   "start": 59.667,
+   "end": 110.438
+  },
+  {
+   "name": "assess",
+   "title": "What interviewers assess",
+   "start": 110.438,
+   "end": 171.985
+  },
+  {
+   "name": "score",
+   "title": "Why preparation matters",
+   "start": 171.985,
+   "end": 215.202
+  },
+  {
+   "name": "mapA",
+   "title": "Course map: Part A",
+   "start": 215.202,
+   "end": 251.444
+  },
+  {
+   "name": "mapB",
+   "title": "Course map: Part B",
+   "start": 251.444,
+   "end": 292.368
+  },
+  {
+   "name": "project",
+   "title": "Your target-job project",
+   "start": 292.368,
+   "end": 328.229
+  },
+  {
+   "name": "loop",
+   "title": "How to practise",
+   "start": 328.229,
+   "end": 367.568
+  },
+  {
+   "name": "modern",
+   "title": "AI tools, used honestly",
+   "start": 367.568,
+   "end": 397.416
+  },
+  {
+   "name": "how",
+   "title": "How the course works",
+   "start": 397.416,
+   "end": 424.374
+  },
+  {
+   "name": "complete",
+   "title": "Completing the course",
+   "start": 424.374,
+   "end": 468.887
+  },
+  {
+   "name": "need",
+   "title": "What you need",
+   "start": 468.887,
+   "end": 493.493
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 493.493,
+   "end": 524.343
+  },
+  {
+   "name": "practice",
+   "title": "Starting check",
+   "start": 524.343,
+   "end": 592.979
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 592.979,
+   "end": 625.501
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 625.501,
+   "end": 645.073
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.38,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. This is Getting Hired: Job Interviews."
+  },
+  {
+   "t0": 7.42,
+   "t1": 11.45,
+   "scene": "hook",
+   "text": "Picture your first job interview. Your name is called. Your heart races."
+  },
+  {
+   "t0": 11.95,
+   "t1": 18.81,
+   "scene": "hook",
+   "text": "The first question comes, and your mind goes blank. Afterwards, on the way home, you think of everything you should have said."
+  },
+  {
+   "t0": 19.91,
+   "t1": 23.81,
+   "scene": "hook",
+   "text": "If that sounds familiar, you're not alone. Almost everyone feels it."
+  },
+  {
+   "t0": 24.31,
+   "t1": 30.37,
+   "scene": "hook",
+   "text": "Here's the good news. Interviewing isn't a talent you're born with. It's a skill, and skills can be learned."
+  },
+  {
+   "t0": 30.87,
+   "t1": 35.48,
+   "scene": "hook",
+   "text": "This course takes you from those first nerves to job offers, one step at a time."
+  },
+  {
+   "t0": 36.93,
+   "t1": 39.62,
+   "scene": "objectives",
+   "text": "By the end of this first lesson, you'll be able to:"
+  },
+  {
+   "t0": 40.12,
+   "t1": 43.95,
+   "scene": "objectives",
+   "text": "describe the main stages of hiring, from application to job offer;"
+  },
+  {
+   "t0": 44.45,
+   "t1": 48.52,
+   "scene": "objectives",
+   "text": "explain what interviewers are looking for, and how your answers are scored;"
+  },
+  {
+   "t0": 49.02,
+   "t1": 52.6,
+   "scene": "objectives",
+   "text": "describe the map of the course, and the project you'll build as you go;"
+  },
+  {
+   "t0": 53.1,
+   "t1": 58.57,
+   "scene": "objectives",
+   "text": "and plan the kind of practice that actually makes you better. You don't need anything before you start."
+  },
+  {
+   "t0": 60.02,
+   "t1": 63.64,
+   "scene": "journey",
+   "text": "Let's start with the big picture. How does hiring actually work?"
+  },
+  {
+   "t0": 64.14,
+   "t1": 70.44,
+   "scene": "journey",
+   "text": "It usually begins with an application: your CV or resume, an online form, and sometimes a cover letter."
+  },
+  {
+   "t0": 70.94,
+   "t1": 77.52,
+   "scene": "journey",
+   "text": "Next comes screening. Someone checks whether you meet the basic requirements. Often there's a short phone call."
+  },
+  {
+   "t0": 78.02,
+   "t1": 85.02,
+   "scene": "journey",
+   "text": "Then the interviews. There may be one, or several rounds: on the phone, on video, in person, or in front of a panel."
+  },
+  {
+   "t0": 85.52,
+   "t1": 91.25,
+   "scene": "journey",
+   "text": "Then the decision. The interviewers compare the candidates, usually against the same list of requirements."
+  },
+  {
+   "t0": 91.75,
+   "t1": 98.87,
+   "scene": "journey",
+   "text": "And finally, references and the offer. If the checks are fine, you're offered the job, and you decide whether to accept."
+  },
+  {
+   "t0": 99.37,
+   "t1": 109.34,
+   "scene": "journey",
+   "text": "Real hiring isn't always this tidy. Stages get skipped, repeated or combined, and they vary by country and employer. But this is the shape."
+  },
+  {
+   "t0": 110.79,
+   "t1": 113.22,
+   "scene": "assess",
+   "text": "So what are interviewers really looking for?"
+  },
+  {
+   "t0": 113.72,
+   "t1": 124.35,
+   "scene": "assess",
+   "text": "First, evidence that you can do the job. Every role needs certain competencies: skills and behaviours like solving problems, working in a team, or serving customers."
+  },
+  {
+   "t0": 124.85,
+   "t1": 129.65,
+   "scene": "assess",
+   "text": "Second, your motivation. Why this job, and why this organisation?"
+  },
+  {
+   "t0": 130.15,
+   "t1": 135.51,
+   "scene": "assess",
+   "text": "And third, how you communicate: clearly, honestly, and with real examples."
+  },
+  {
+   "t0": 136.01,
+   "t1": 144.07,
+   "scene": "assess",
+   "text": "Many employers now use structured interviews. Every candidate gets the same questions, and each answer is scored on the same scale."
+  },
+  {
+   "t0": 144.57,
+   "t1": 151.88,
+   "scene": "assess",
+   "text": "For example, a scale from one to four. One means little or no evidence. Four means clear, strong evidence."
+  },
+  {
+   "t0": 152.38,
+   "t1": 162.78,
+   "scene": "assess",
+   "text": "There's a good reason for this. A large review of research, published in twenty twenty two, found that structured interviews predicted job performance better than any other method it compared."
+  },
+  {
+   "t0": 163.28,
+   "t1": 170.88,
+   "scene": "assess",
+   "text": "So an interview isn't a chat about whether they like you. It's a careful search for evidence. And evidence is something you can prepare."
+  },
+  {
+   "t0": 172.34,
+   "t1": 174.95,
+   "scene": "score",
+   "text": "Let's see what that means on a made-up example."
+  },
+  {
+   "t0": 175.45,
+   "t1": 183.91,
+   "scene": "score",
+   "text": "Priya applies for a team leader job. Ms Okafor, the hiring manager, asks her five questions, and scores each answer from one to four."
+  },
+  {
+   "t0": 184.41,
+   "t1": 191.62,
+   "scene": "score",
+   "text": "The first time, Priya hasn't prepared. Her answers are vague. She scores two, two, three, two and two."
+  },
+  {
+   "t0": 192.12,
+   "t1": 193.69,
+   "scene": "score",
+   "text": "That's eleven out of twenty."
+  },
+  {
+   "t0": 194.19,
+   "t1": 202.62,
+   "scene": "score",
+   "text": "Now picture the same Priya, with the same experience, after preparing. She's researched the job, and she has a real example ready for each question."
+  },
+  {
+   "t0": 203.12,
+   "t1": 208.14,
+   "scene": "score",
+   "text": "This time she scores three, four, three, four and three. That's seventeen out of twenty."
+  },
+  {
+   "t0": 208.64,
+   "t1": 214.1,
+   "scene": "score",
+   "text": "Same person. Same experience. Six more points. The only difference is preparation."
+  },
+  {
+   "t0": 215.55,
+   "t1": 219.51,
+   "scene": "mapA",
+   "text": "Now, the map. The course has two parts, and eight modules."
+  },
+  {
+   "t0": 220.01,
+   "t1": 227.89,
+   "scene": "mapA",
+   "text": "Part A is about understanding interviews and building your answers. Module one: how hiring works, and what interviewers assess."
+  },
+  {
+   "t0": 228.39,
+   "t1": 235.53,
+   "scene": "mapA",
+   "text": "Module two: preparing. Researching the employer, decoding the job description, and building a bank of your own evidence."
+  },
+  {
+   "t0": 236.03,
+   "t1": 242.62,
+   "scene": "mapA",
+   "text": "Module three: the questions everyone asks. Tell me about yourself, why this job, and your strengths and goals."
+  },
+  {
+   "t0": 243.12,
+   "t1": 250.34,
+   "scene": "mapA",
+   "text": "Module four: behavioural questions. Tell me about a time when, answered with the STAR method, and with results you can measure."
+  },
+  {
+   "t0": 251.79,
+   "t1": 260.39,
+   "scene": "mapB",
+   "text": "Part B takes you further. Module five: difficult questions, like weaknesses and gaps in your career, and how you come across under pressure."
+  },
+  {
+   "t0": 260.89,
+   "t1": 268.16,
+   "scene": "mapB",
+   "text": "Module six: every format. Phone, video, recorded interviews, panels, group exercises and technical tests."
+  },
+  {
+   "t0": 268.66,
+   "t1": 276.63,
+   "scene": "mapB",
+   "text": "Module seven: closing strongly, following up, and job offers. You'll learn to compare offers, and to negotiate respectfully."
+  },
+  {
+   "t0": 277.13,
+   "t1": 285.13,
+   "scene": "mapB",
+   "text": "And module eight: practice to mastery, using AI tools responsibly, and your capstone, a full mock interview."
+  },
+  {
+   "t0": 285.63,
+   "t1": 291.27,
+   "scene": "mapB",
+   "text": "That's forty five lessons, and about eighteen hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "t0": 292.72,
+   "t1": 296.88,
+   "scene": "project",
+   "text": "There's one thread that runs through the whole course: a real job you'd like to get."
+  },
+  {
+   "t0": 297.38,
+   "t1": 304.0,
+   "scene": "project",
+   "text": "In module two, you'll choose one real vacancy. Your target. And from then on, every lab uses it."
+  },
+  {
+   "t0": 304.5,
+   "t1": 308.99,
+   "scene": "project",
+   "text": "You'll build a preparation file, with a table matching what the employer wants to your evidence."
+  },
+  {
+   "t0": 309.49,
+   "t1": 319.6,
+   "scene": "project",
+   "text": "You'll write ten stories from your own experience, ready for behavioural questions. You'll record practice answers. And in module seven, you'll compare two job offers."
+  },
+  {
+   "t0": 320.1,
+   "t1": 327.13,
+   "scene": "project",
+   "text": "Then, in the capstone, you'll put it all together in a full mock interview for your target role, scored against the course rubric."
+  },
+  {
+   "t0": 328.58,
+   "t1": 333.69,
+   "scene": "loop",
+   "text": "So how do you actually get better? Not by reading about interviews. By practising the right way."
+  },
+  {
+   "t0": 334.19,
+   "t1": 339.88,
+   "scene": "loop",
+   "text": "This course uses a simple loop. First, answer a question out loud, not just in your head."
+  },
+  {
+   "t0": 340.38,
+   "t1": 343.53,
+   "scene": "loop",
+   "text": "Second, record yourself, on your phone or your computer."
+  },
+  {
+   "t0": 344.03,
+   "t1": 349.35,
+   "scene": "loop",
+   "text": "Third, play it back, and score it against the rubric, the same kind of scale interviewers use."
+  },
+  {
+   "t0": 349.85,
+   "t1": 354.58,
+   "scene": "loop",
+   "text": "Fourth, pick one thing to improve. Just one. Then answer again."
+  },
+  {
+   "t0": 355.08,
+   "t1": 360.19,
+   "scene": "loop",
+   "text": "That's called deliberate practice. Each round is short, and each round has a clear target."
+  },
+  {
+   "t0": 360.69,
+   "t1": 366.47,
+   "scene": "loop",
+   "text": "And everything you learn goes into your personal interview playbook, which you'll finish in the last lesson."
+  },
+  {
+   "t0": 367.92,
+   "t1": 370.75,
+   "scene": "modern",
+   "text": "This course also teaches interviewing as it happens today."
+  },
+  {
+   "t0": 371.25,
+   "t1": 377.04,
+   "scene": "modern",
+   "text": "AI tools can suggest practice questions, play the interviewer, or give feedback on a draft answer."
+  },
+  {
+   "t0": 377.54,
+   "t1": 386.6,
+   "scene": "modern",
+   "text": "But they can be confidently wrong, and an answer written by a tool isn't your evidence. So you'll learn to use them honestly, as a coach, not a ghost writer."
+  },
+  {
+   "t0": 387.1,
+   "t1": 396.32,
+   "scene": "modern",
+   "text": "Employers use AI too, for example to screen applications or to assess recorded interviews. You'll learn how that works, and what notices you may be given."
+  },
+  {
+   "t0": 397.77,
+   "t1": 399.28,
+   "scene": "how",
+   "text": "So how does the course work?"
+  },
+  {
+   "t0": 399.78,
+   "t1": 406.68,
+   "scene": "how",
+   "text": "Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice."
+  },
+  {
+   "t0": 407.18,
+   "t1": 413.48,
+   "scene": "how",
+   "text": "When you see a question on screen, pause the video, and answer it yourself, out loud if you can, before the answer appears."
+  },
+  {
+   "t0": 413.98,
+   "t1": 418.94,
+   "scene": "how",
+   "text": "Every lesson comes with lecture notes, a workbook of exercises, and full solutions."
+  },
+  {
+   "t0": 419.44,
+   "t1": 423.27,
+   "scene": "how",
+   "text": "And each module ends with a review lesson and a short quiz."
+  },
+  {
+   "t0": 424.72,
+   "t1": 427.47,
+   "scene": "complete",
+   "text": "To complete the course, there are five things to do."
+  },
+  {
+   "t0": 427.97,
+   "t1": 434.27,
+   "scene": "complete",
+   "text": "Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them."
+  },
+  {
+   "t0": 434.77,
+   "t1": 440.71,
+   "scene": "complete",
+   "text": "Submit three lab pieces: your preparation file, your ten stories, and your offer comparison."
+  },
+  {
+   "t0": 441.21,
+   "t1": 448.57,
+   "scene": "complete",
+   "text": "Score at least sixty percent on the capstone mock interview. And score at least seventy percent on the final assessment."
+  },
+  {
+   "t0": 449.07,
+   "t1": 457.51,
+   "scene": "complete",
+   "text": "One more thing. Interview customs, and the laws about what employers may ask, vary from country to country. So you'll learn to check the norms where you live."
+  },
+  {
+   "t0": 458.01,
+   "t1": 467.79,
+   "scene": "complete",
+   "text": "This is general education, not legal or financial advice. And it's an independent course: it isn't accredited or endorsed by any employer or professional body."
+  },
+  {
+   "t0": 469.24,
+   "t1": 471.22,
+   "scene": "need",
+   "text": "What do you need? Very little."
+  },
+  {
+   "t0": 471.72,
+   "t1": 477.85,
+   "scene": "need",
+   "text": "No interview experience. Basic arithmetic, for percentages and for adding up a salary and its benefits."
+  },
+  {
+   "t0": 478.35,
+   "t1": 484.55,
+   "scene": "need",
+   "text": "A notebook, a phone to record yourself, and, by module two, a job you'd really like to apply for."
+  },
+  {
+   "t0": 485.05,
+   "t1": 492.39,
+   "scene": "need",
+   "text": "If you study three lessons a week, you'll finish all forty five in fifteen weeks. Or go faster, if your interview is soon."
+  },
+  {
+   "t0": 493.84,
+   "t1": 497.17,
+   "scene": "myths",
+   "text": "Before we begin, let's clear up three common myths."
+  },
+  {
+   "t0": 497.67,
+   "t1": 504.92,
+   "scene": "myths",
+   "text": "Myth one: good interviewees are just naturally confident. They aren't. Most of them prepared, and practised out loud."
+  },
+  {
+   "t0": 505.42,
+   "t1": 513.57,
+   "scene": "myths",
+   "text": "Myth two: you should memorise perfect answers word for word. Don't. Prepare your stories and key points, then speak naturally."
+  },
+  {
+   "t0": 514.07,
+   "t1": 523.24,
+   "scene": "myths",
+   "text": "Myth three: a rejection means you're not good enough. Often, another candidate simply matched the job more closely. Ask for feedback, learn, and try again."
+  },
+  {
+   "t0": 524.69,
+   "t1": 529.45,
+   "scene": "practice",
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time."
+  },
+  {
+   "t0": 529.95,
+   "t1": 539.0,
+   "scene": "practice",
+   "text": "Question one. In a structured interview, do candidates get different questions, chosen by the interviewer on the day, or the same questions, scored on the same scale?"
+  },
+  {
+   "t0": 545.5,
+   "t1": 552.62,
+   "scene": "practice",
+   "text": "The same questions, scored on the same scale. That's what makes it fair, and a better predictor of how people will do in the job."
+  },
+  {
+   "t0": 553.12,
+   "t1": 562.78,
+   "scene": "practice",
+   "text": "Question two. You answer four questions, each scored out of four. You get three, two, four and three. What's your total, and what percentage is that?"
+  },
+  {
+   "t0": 571.28,
+   "t1": 574.43,
+   "scene": "practice",
+   "text": "Twelve out of sixteen. That's seventy five percent."
+  },
+  {
+   "t0": 574.93,
+   "t1": 580.04,
+   "scene": "practice",
+   "text": "Question three. You've recorded a practice answer. What's the next step in the practice loop?"
+  },
+  {
+   "t0": 586.54,
+   "t1": 591.88,
+   "scene": "practice",
+   "text": "Play it back, and score it against the rubric. Then pick one thing to improve, and answer again."
+  },
+  {
+   "t0": 593.33,
+   "t1": 594.07,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 594.57,
+   "t1": 601.19,
+   "scene": "summary",
+   "text": "Hiring usually runs from application, to screening, to interviews, to a decision, to references and the offer."
+  },
+  {
+   "t0": 601.69,
+   "t1": 609.12,
+   "scene": "summary",
+   "text": "Interviewers look for evidence, motivation, and clear communication. Structured interviews score every answer on the same scale."
+  },
+  {
+   "t0": 609.62,
+   "t1": 614.61,
+   "scene": "summary",
+   "text": "Preparation changes your score. Same person, same experience, better evidence."
+  },
+  {
+   "t0": 615.11,
+   "t1": 619.98,
+   "scene": "summary",
+   "text": "Two parts, eight modules, and one target job that you prepare for, lab by lab."
+  },
+  {
+   "t0": 620.48,
+   "t1": 624.4,
+   "scene": "summary",
+   "text": "Answer out loud, record, score, improve one thing, and repeat."
+  },
+  {
+   "t0": 625.85,
+   "t1": 627.83,
+   "scene": "outro",
+   "text": "That's your map. Let's get you hired."
+  },
+  {
+   "t0": 628.33,
+   "t1": 633.33,
+   "scene": "outro",
+   "text": "Next in Getting Hired: how to prepare for a job interview, step by step, with Priya."
+  },
+  {
+   "t0": 633.83,
+   "t1": 639.01,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 639.51,
+   "t1": 642.17,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. This is Getting Hired: Job Interviews."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A skill you can learn (0:07)",
+   "t0": 7.075,
+   "text": "Picture your first job interview. Your name is called. Your heart races. The first question comes, and your mind goes blank. Afterwards, on the way home, you think of everything you should have said. If that sounds familiar, you're not alone. Almost everyone feels it. Here's the good news. Interviewing isn't a talent you're born with. It's a skill, and skills can be learned. This course takes you from those first nerves to job offers, one step at a time."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:36)",
+   "t0": 36.581,
+   "text": "By the end of this first lesson, you'll be able to: describe the main stages of hiring, from application to job offer; explain what interviewers are looking for, and how your answers are scored; describe the map of the course, and the project you'll build as you go; and plan the kind of practice that actually makes you better. You don't need anything before you start."
+  },
+  {
+   "id": "video:journey",
+   "kind": "video",
+   "title": "Video, How hiring works (0:59)",
+   "t0": 59.667,
+   "text": "Let's start with the big picture. How does hiring actually work? It usually begins with an application: your CV or resume, an online form, and sometimes a cover letter. Next comes screening. Someone checks whether you meet the basic requirements. Often there's a short phone call. Then the interviews. There may be one, or several rounds: on the phone, on video, in person, or in front of a panel. Then the decision. The interviewers compare the candidates, usually against the same list of requirements. And finally, references and the offer. If the checks are fine, you're offered the job, and you decide whether to accept. Real hiring isn't always this tidy. Stages get skipped, repeated or combined, and they vary by country and employer. But this is the shape."
+  },
+  {
+   "id": "video:assess",
+   "kind": "video",
+   "title": "Video, What interviewers assess (1:50)",
+   "t0": 110.438,
+   "text": "So what are interviewers really looking for? First, evidence that you can do the job. Every role needs certain competencies: skills and behaviours like solving problems, working in a team, or serving customers. Second, your motivation. Why this job, and why this organisation? And third, how you communicate: clearly, honestly, and with real examples. Many employers now use structured interviews. Every candidate gets the same questions, and each answer is scored on the same scale. For example, a scale from one to four. One means little or no evidence. Four means clear, strong evidence. There's a good reason for this. A large review of research, published in twenty twenty two, found that structured interviews predicted job performance better than any other method it compared. So an interview isn't a chat about whether they like you. It's a careful search for evidence. And evidence is something you can prepare."
+  },
+  {
+   "id": "video:score",
+   "kind": "video",
+   "title": "Video, Why preparation matters (2:51)",
+   "t0": 171.985,
+   "text": "Let's see what that means on a made-up example. Priya applies for a team leader job. Ms Okafor, the hiring manager, asks her five questions, and scores each answer from one to four. The first time, Priya hasn't prepared. Her answers are vague. She scores two, two, three, two and two. That's eleven out of twenty. Now picture the same Priya, with the same experience, after preparing. She's researched the job, and she has a real example ready for each question. This time she scores three, four, three, four and three. That's seventeen out of twenty. Same person. Same experience. Six more points. The only difference is preparation."
+  },
+  {
+   "id": "video:mapA",
+   "kind": "video",
+   "title": "Video, Course map: Part A (3:35)",
+   "t0": 215.202,
+   "text": "Now, the map. The course has two parts, and eight modules. Part A is about understanding interviews and building your answers. Module one: how hiring works, and what interviewers assess. Module two: preparing. Researching the employer, decoding the job description, and building a bank of your own evidence. Module three: the questions everyone asks. Tell me about yourself, why this job, and your strengths and goals. Module four: behavioural questions. Tell me about a time when, answered with the STAR method, and with results you can measure."
+  },
+  {
+   "id": "video:mapB",
+   "kind": "video",
+   "title": "Video, Course map: Part B (4:11)",
+   "t0": 251.444,
+   "text": "Part B takes you further. Module five: difficult questions, like weaknesses and gaps in your career, and how you come across under pressure. Module six: every format. Phone, video, recorded interviews, panels, group exercises and technical tests. Module seven: closing strongly, following up, and job offers. You'll learn to compare offers, and to negotiate respectfully. And module eight: practice to mastery, using AI tools responsibly, and your capstone, a full mock interview. That's forty five lessons, and about eighteen hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "id": "video:project",
+   "kind": "video",
+   "title": "Video, Your target-job project (4:52)",
+   "t0": 292.368,
+   "text": "There's one thread that runs through the whole course: a real job you'd like to get. In module two, you'll choose one real vacancy. Your target. And from then on, every lab uses it. You'll build a preparation file, with a table matching what the employer wants to your evidence. You'll write ten stories from your own experience, ready for behavioural questions. You'll record practice answers. And in module seven, you'll compare two job offers. Then, in the capstone, you'll put it all together in a full mock interview for your target role, scored against the course rubric."
+  },
+  {
+   "id": "video:loop",
+   "kind": "video",
+   "title": "Video, How to practise (5:28)",
+   "t0": 328.229,
+   "text": "So how do you actually get better? Not by reading about interviews. By practising the right way. This course uses a simple loop. First, answer a question out loud, not just in your head. Second, record yourself, on your phone or your computer. Third, play it back, and score it against the rubric, the same kind of scale interviewers use. Fourth, pick one thing to improve. Just one. Then answer again. That's called deliberate practice. Each round is short, and each round has a clear target. And everything you learn goes into your personal interview playbook, which you'll finish in the last lesson."
+  },
+  {
+   "id": "video:modern",
+   "kind": "video",
+   "title": "Video, AI tools, used honestly (6:07)",
+   "t0": 367.568,
+   "text": "This course also teaches interviewing as it happens today. AI tools can suggest practice questions, play the interviewer, or give feedback on a draft answer. But they can be confidently wrong, and an answer written by a tool isn't your evidence. So you'll learn to use them honestly, as a coach, not a ghost writer. Employers use AI too, for example to screen applications or to assess recorded interviews. You'll learn how that works, and what notices you may be given."
+  },
+  {
+   "id": "video:how",
+   "kind": "video",
+   "title": "Video, How the course works (6:37)",
+   "t0": 397.416,
+   "text": "So how does the course work? Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice. When you see a question on screen, pause the video, and answer it yourself, out loud if you can, before the answer appears. Every lesson comes with lecture notes, a workbook of exercises, and full solutions. And each module ends with a review lesson and a short quiz."
+  },
+  {
+   "id": "video:complete",
+   "kind": "video",
+   "title": "Video, Completing the course (7:04)",
+   "t0": 424.374,
+   "text": "To complete the course, there are five things to do. Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them. Submit three lab pieces: your preparation file, your ten stories, and your offer comparison. Score at least sixty percent on the capstone mock interview. And score at least seventy percent on the final assessment. One more thing. Interview customs, and the laws about what employers may ask, vary from country to country. So you'll learn to check the norms where you live. This is general education, not legal or financial advice. And it's an independent course: it isn't accredited or endorsed by any employer or professional body."
+  },
+  {
+   "id": "video:need",
+   "kind": "video",
+   "title": "Video, What you need (7:48)",
+   "t0": 468.887,
+   "text": "What do you need? Very little. No interview experience. Basic arithmetic, for percentages and for adding up a salary and its benefits. A notebook, a phone to record yourself, and, by module two, a job you'd really like to apply for. If you study three lessons a week, you'll finish all forty five in fifteen weeks. Or go faster, if your interview is soon."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:13)",
+   "t0": 493.493,
+   "text": "Before we begin, let's clear up three common myths. Myth one: good interviewees are just naturally confident. They aren't. Most of them prepared, and practised out loud. Myth two: you should memorise perfect answers word for word. Don't. Prepare your stories and key points, then speak naturally. Myth three: a rejection means you're not good enough. Often, another candidate simply matched the job more closely. Ask for feedback, learn, and try again."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Starting check (8:44)",
+   "t0": 524.343,
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time. Question one. In a structured interview, do candidates get different questions, chosen by the interviewer on the day, or the same questions, scored on the same scale? The same questions, scored on the same scale. That's what makes it fair, and a better predictor of how people will do in the job. Question two. You answer four questions, each scored out of four. You get three, two, four and three. What's your total, and what percentage is that? Twelve out of sixteen. That's seventy five percent. Question three. You've recorded a practice answer. What's the next step in the practice loop? Play it back, and score it against the rubric. Then pick one thing to improve, and answer again."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (9:52)",
+   "t0": 592.979,
+   "text": "Let's recap. Hiring usually runs from application, to screening, to interviews, to a decision, to references and the offer. Interviewers look for evidence, motivation, and clear communication. Structured interviews score every answer on the same scale. Preparation changes your score. Same person, same experience, better evidence. Two parts, eight modules, and one target job that you prepare for, lab by lab. Answer out loud, record, score, improve one thing, and repeat."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:25)",
+   "t0": 625.501,
+   "text": "That's your map. Let's get you hired. Next in Getting Hired: how to prepare for a job interview, step by step, with Priya. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Interviewing is a skill",
+   "text": "Most people feel nervous before an interview: the heart races, the mind goes blank, and afterwards they think of everything they should have said. That is normal. Interviewing is not a talent some people are born with; it is a skill made of parts you can learn and practise: understanding what the interviewer needs, preparing evidence, structuring answers, and speaking clearly under a little pressure. This course takes you from zero to confident, job-offer-ready performance. It is built for job seekers, students, graduates, career changers and people returning to work, anywhere in the world."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. How hiring works",
+   "text": "Most hiring follows five broad stages. (1) Application: a CV or resume, often an online form, and sometimes a cover letter. (2) Screening: someone checks whether you meet the basic requirements; often there is a short phone call. (3) Interviews: one round or several, by phone, video, in person or in front of a panel. (4) Decision: the interviewers compare the candidates, usually against the same list of requirements. (5) References and the offer: the employer checks references or background details, makes an offer, and you decide whether to accept. Real processes are less tidy. Small employers may skip screening; large ones may add tests, assessment centres or several interview rounds; some stages are combined (for example, a screening call that is really a first interview). The steps and the customs (greetings, formality, salary discussion, references) differ by country, sector and employer. The course teaches the common shape and shows you how to check local norms."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. What interviewers assess",
+   "text": "Interviewers look for three things. First, evidence that you can do the job: every role needs competencies, the skills and behaviours the work requires, such as solving problems, working in a team or serving customers. Second, motivation: why this job and why this organisation. Third, communication: whether you answer clearly and honestly, with real examples. In a structured interview every candidate gets the same questions and each answer is scored on the same scale, for example from 1 (little or no evidence) to 4 (clear, strong evidence). Real scales are written for each question and describe what an answer at each level sounds like. A large research review published in 2022 found that structured interviews predicted job performance better than any other selection method it compared. That is why many employers use them, and why preparing evidence pays off."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Why preparation changes the score",
+   "text": "In the lesson's made-up example, Priya answers 5 questions for a team leader job. Unprepared, her vague answers score 2, 2, 3, 2, 2: 11 out of 20 (55%), an average of 2.2 per answer. After researching the job and preparing a real example for each question, she scores 3, 4, 3, 4, 3: 17 out of 20 (85%), an average of 3.4. Same person, same experience, 6 more points. The numbers are illustrative, but the mechanism is real: a structured interview rewards clear, relevant evidence, and evidence is something you can find, organise and rehearse before the day."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. The map of the course",
+   "text": "The course has 2 parts, 8 modules and 45 lessons, about 18 hours of teaching. Part A (21 lessons, 8.3 h), understanding interviews and building your answers: Module 1 how hiring works; Module 2 preparing (research and your evidence); Module 3 answering common questions; Module 4 behavioural and situational questions with the STAR method. Part B (24 lessons, 9.5 h), difficult questions, every format, offers and mastery: Module 5 difficult questions and how you come across; Module 6 interview formats; Module 7 closing, follow-up and job offers; Module 8 practice to mastery, AI tools and the capstone. Each module ends with a review lesson and a quiz."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Your target-job project and the capstone",
+   "text": "In Module 2 you choose one real vacancy, your target. Every lab uses it: a preparation file with a table matching what the employer wants to your evidence (Module 2), 10 STAR stories for behavioural questions (Module 4), recorded practice answers (Modules 3 and 6), and a comparison of two job offers (Module 7). In the capstone (Module 8) you do a full mock interview for the target role, scored against the course rubric, and write a short reflection. If you are not applying for a job right now, choose a realistic vacancy you would like in the future; the skills transfer to any interview."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. How to practise: the loop",
+   "text": "Reading about interviews does not make you better at them; practising the right way does. The course uses a four-step loop: (1) answer a question out loud, not just in your head; (2) record yourself on a phone or computer; (3) play it back and score it against the rubric; (4) pick one thing to improve, then answer again. This is deliberate practice: short rounds, each with one clear target. Everything you learn goes into your personal interview playbook, which you finish in the last lesson of the course."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Where the structure of this course comes from",
+   "text": "The course is built on the common ground of official career guidance (for example the U.S. Department of Labor's CareerOneStop interview tips and its transition-training interview curriculum, and England's National Careers Service), a professional competency framework for career readiness, recognised interview books, and research on how structured interviews are designed and how well they predict job performance. Where countries differ, especially on which questions employers may lawfully ask, salary discussions and references, the course teaches the common foundation, gives examples from more than one country, and tells you to check local rules. Lessons that touch on law or money are general education, not legal or financial advice."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, A first glossary",
+   "text": "Vacancy: a job an employer wants to fill. Job description: the employer's statement of the role's duties and requirements. Competency: a skill or behaviour the job needs, such as teamwork or problem solving. Evidence: a real example from your experience that shows a competency. Screening: an early check of whether applicants meet the basic requirements. Structured interview: the same questions for every candidate, scored on the same scale. Rating scale or rubric: the descriptions used to score an answer (for example 1 to 4). Panel: two or more interviewers together. STAR: Situation, Task, Action, Result, a structure for telling a story about something you did (Module 4). Deliberate practice: short, focused practice rounds with feedback and one target at a time. Playbook: your personal summary of stories, answers and lessons learned."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Scores in more detail",
+   "text": "Interviewers on a panel often score separately and then combine their scores. If interviewer A scores three answers [3, 2, 4] and interviewer B scores them [3, 3, 4], the averages are ['3', '2.5', '4'], a total of 9.5 out of 12 (79.2%). Totals hide patterns. Two candidates on the same five questions: X scores [3, 3, 3, 3, 3] = 15; Y scores [4, 2, 4, 2, 3] = 15. Same total, but Y is very strong on some competencies and weak on others. Employers often set a minimum for key competencies as well as looking at the total, which is why you prepare evidence for every requirement, not only your favourite ones."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Choosing your target vacancy",
+   "text": "Choose a real, current vacancy that you would genuinely like and could realistically be considered for. Save a copy of the advertisement and job description, because adverts are removed. If you have an interview coming up, use that job. Good targets list their requirements clearly. If the advert is very short, add a second advert for a similar role to see the usual requirements. Do not invent experience to fit the job: the course helps you find and present the real evidence you already have."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Study plans at different paces",
+   "text": "The average lesson is about 24 minutes, plus pauses and practice. At 2 lessons a week the course takes 23 weeks; at 3 a week, 15 weeks; at 5 a week, 9 weeks. If you have an interview soon, go faster through Modules 1 to 4 (the core of answering well), then the module on the format you will face. Come back to the rest afterwards."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, A note on nerves",
+   "text": "Some nervousness helps: it keeps you alert. Preparation reduces the unknowns that feed it: knowing the time and place, the format, and having your evidence ready. Module 5 covers practical ways to manage nerves. This is general wellbeing education; if anxiety seriously affects your daily life, consider talking to a qualified health professional."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: name the stage",
+   "text": "Problem: Name the hiring stage for each event: (a) a recruiter phones to check you have the required licence (b) you fill in an online form and upload your CV (c) three interviewers compare their scores for four candidates (d) the employer contacts your former manager and then emails you an offer. Solution: (a) Screening: a check of basic requirements, often a short call. (b) Application. (c) Decision: candidates compared, usually against the same requirements. (d) References and the offer. Note: real processes vary; some employers check references after the offer, subject to the checks."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: from scores to a percentage",
+   "text": "Problem: Priya's prepared answers score [3, 4, 3, 4, 3] on a 1-4 scale. Find the total, the percentage and the average, and compare with her unprepared scores [2, 2, 3, 2, 2]. Solution: Maximum = 5 questions x 4 = 20. Prepared total = 3 + 4 + 3 + 4 + 3 = 17; 17/20 = 85%; average 17/5 = 3.4. Unprepared total = 11; 55%; average 2.2. Difference = 17 - 11 = 6 points, or 30 percentage points."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: averaging a panel",
+   "text": "Problem: Two interviewers score three answers. A: [3, 2, 4]. B: [3, 3, 4]. The panel uses the average of the two scores for each answer. Find the panel total and percentage. Solution: Averages: (3+3)/2 = 3, (2+3)/2 = 2.5, (4+4)/2 = 4. Total = 3 + 2.5 + 4 = 9.5 out of 12. Percentage = 9.5/12 = 79.2%. Where the two interviewers disagreed (answer 2), a structured process usually asks them to discuss the evidence before agreeing a score."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: one round of the practice loop",
+   "text": "Problem: You record your answer to 'Tell me about a time you solved a problem'. Playing it back, you notice: it lasts three minutes, you say 'we' throughout, and you never say what happened in the end. Apply steps 3 and 4 of the loop. Solution: Step 3, score: against a 1-4 rubric this is about a 2: there is a relevant situation, but your own actions and the result are unclear. Step 4, improve ONE thing: the most valuable fix is to add the result (what changed, ideally with a number). Leave 'we' and the length for the next rounds. Answer again, record, and re-score. A practice log over four rounds might read [2, 2, 3, 4]: 2 points better on the same answer, one fix at a time."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "interviews reward natural talent or confidence"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "memorise perfect answers word for word"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "one rejection is a verdict on you"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "Is interviewing really a skill, or are some people just naturally good at it?",
+   "text": "It's a skill. People who seem naturally confident in interviews have usually prepared and practised out loud. Interviewing breaks into parts you can learn: understanding what the interviewer needs, preparing evidence from your own experience, structuring your answers, and speaking clearly under a little pressure. In this lesson's made-up example, Priya scores 11 out of 20 unprepared and 17 out of 20 after preparing, with the same experience. The numbers are illustrative, but the mechanism is real: clear, relevant evidence earns higher scores, and you can prepare it."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What are the stages of hiring?",
+   "text": "Most hiring follows five broad stages. First, the application: a CV or resume, often an online form, sometimes a cover letter. Second, screening: a check that you meet the basic requirements, often with a short phone call. Third, interviews: one round or several, by phone, video, in person or with a panel. Fourth, the decision: candidates are compared, usually against the same requirements. Fifth, references and the offer. Real processes vary by country and employer, and stages can be skipped, repeated or combined."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is a structured interview?",
+   "text": "In a structured interview, every candidate gets the same questions, and each answer is scored on the same scale. The lesson uses a scale from 1 to 4: 1 means little or no evidence, and 4 means clear, strong evidence. Real scales are written for each question and describe what an answer at each level sounds like. A large research review published in 2022 found that structured interviews predicted job performance better than any other selection method it compared, which is one reason many employers use them."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "How do I turn interview scores into a percentage?",
+   "text": "Add the scores, then divide by the maximum possible. The maximum is the number of questions times the top of the scale. In the starting check, four answers are scored 3, 2, 4 and 3 out of 4 each. The total is 12, and the maximum is 4 times 4, which is 16. So the result is 12 out of 16, which is 75%. For Priya, five questions give a maximum of 20: 11 out of 20 is 55%, and 17 out of 20 is 85%."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "What exactly are interviewers looking for?",
+   "text": "Three things. First, evidence that you can do the job: proof of the competencies the role needs, such as solving problems, working in a team or serving customers. Second, motivation: why this job, and why this organisation. Third, communication: clear, honest answers with real examples. An interview isn't a chat about whether they like you. It's a careful search for evidence, and evidence is something you can find in your own experience and prepare before the day."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "How long is the course, and how is it organised?",
+   "text": "The course has 2 parts, 8 modules and 45 lessons, about 18 hours of teaching. Part A, about 8.3 hours, covers understanding interviews and building your answers: how hiring works, preparing your evidence, common questions, and behavioural questions with the STAR method. Part B, about 9.5 hours, covers difficult questions, every interview format, closing, follow-up and job offers, and practice to mastery with your capstone mock interview. Each module ends with a review lesson and a quiz."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is the target-job project?",
+   "text": "In module two you choose one real vacancy, your target, and every lab uses it. You build a preparation file with a table matching what the employer wants to your evidence, write ten stories for behavioural questions, record practice answers, and later compare two job offers. In the capstone you do a full mock interview for the target role, scored against the course rubric. If you're not applying right now, pick a realistic vacancy you'd like in the future; the skills transfer to any interview."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "What is the practice loop, and why only improve one thing at a time?",
+   "text": "The loop has four steps: answer a question out loud, record yourself, play it back and score it against the rubric, then pick one thing to improve and answer again. Fixing one thing at a time keeps each round short and focused, and lets you see whether the change worked. If an answer is long, vague and has no result, fix the missing result first, because it most affects the score. This is called deliberate practice, and everything you learn goes into your personal playbook."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What do I need to do to complete the course?",
+   "text": "Five things. Watch every lesson. Score at least 70% on each of the 8 module quizzes; you can retake them. Submit three lab pieces: your preparation file, your ten stories and your offer comparison. Score at least 60% on the capstone mock interview. And score at least 70% on the final assessment. It's an independent course: it isn't accredited or endorsed by any employer or professional body, and it's general education, not legal or financial advice."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How long will it take me, and what if my interview is soon?",
+   "text": "At three lessons a week, you'll finish all 45 lessons in 15 weeks. You can go faster or slower. If your interview is soon, focus first on modules one to four, which cover how interviews are scored, research and evidence, common questions and the STAR method. Then study the module on the format you'll face, and come back to the rest afterwards. Practise with the loop every day: answer out loud, record, score, and improve one thing."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Can I use AI tools to prepare?",
+   "text": "Yes, honestly. AI tools can suggest practice questions, play the interviewer, or give feedback on a draft answer. But they can be confidently wrong, and an answer written by a tool isn't your evidence. Use them as a coach, not a ghost writer: the stories and results must be your own and true. Employers also use AI, for example to screen applications or assess recorded interviews, and the course explains how that works and what notices you may be given, which vary by country."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which stage usually comes first? (a) references (b) application (c) decision",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Put in the usual order: decision; interviews; application; references and offer; screening.",
+   "answer": "application; screening; interviews; decision; references and offer",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Name the stage: (a) a ten-minute call to check your availability and right to work (b) a panel of three asks you questions (c) the employer phones your former supervisor",
+   "answer": "(a) screening (b) interviews (c) references",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: every employer uses exactly the same five stages in the same order.",
+   "answer": "False: stages are skipped, repeated or combined, and vary by country and employer.",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain why screening exists and what you can do to pass it.",
+   "answer": "Employers receive many applications; screening quickly removes those that do not meet basic requirements. To pass it, show clearly in your application and the short call that you meet each essential requirement, and be ready to confirm availability and key facts.",
+   "steps": [
+    "Purpose of screening (2); practical action (2)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A friend says: 'I got through the interview, so the job is mine.' What stages might still follow, and what should they do?",
+   "answer": "The decision (other candidates are compared) and references or checks, then the offer. They should follow up professionally, prepare their referees, and not resign from a current job until a written offer is accepted and conditions are met.",
+   "steps": [
+    "Decision stage (1); references/checks (1); offer conditions (1); sensible action (1)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "You apply to a small company and a large public organisation. Describe how their hiring processes might differ, and how you would find out what to expect.",
+   "answer": "Model: the small company may skip formal screening, interview once with the owner, and decide quickly; the large organisation may use online forms, a screening call or test, structured panel interviews scored against criteria, and formal reference checks. Find out by reading the advert and recruitment pages, asking the recruiter politely about the stages and format, and checking local norms.",
+   "steps": [
+    "Small-employer process (2); large-employer process (3); how to find out (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a structured interview, candidates get: (a) different questions chosen on the day (b) the same questions, scored on the same scale (c) no questions, just a chat",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A competency is: (a) a qualification certificate (b) a skill or behaviour the job needs (c) the salary range",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Six answers are scored [3, 3, 2, 4, 3, 2] on a 1-4 scale. Find the total and the percentage of the maximum.",
+   "answer": "17 out of 24 = 70.8%",
+   "steps": [
+    "Maximum 6 x 4 = 24; total 3 + 3 + 2 + 4 + 3 + 2 = 17; 17/24 = 70.8%."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Priya's unprepared scores were [2, 2, 3, 2, 2] and prepared [3, 4, 3, 4, 3]. By how many points and percentage points did she improve?",
+   "answer": "6 points; 30 percentage points (55% to 85%)",
+   "steps": [
+    "17 - 11 = 6; 11/20 = 55%, 17/20 = 85%."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Two interviewers score three answers: A [3, 2, 4], B [3, 3, 4]. Using the average for each answer, find the total out of 12 and the percentage.",
+   "answer": "9.5 out of 12 = 79.2%",
+   "steps": [
+    "Averages ['3', '2.5', '4']; total 9.5; 9.5/12 = 79.2%."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Name the three things interviewers look for and give one example of each from a customer service job.",
+   "answer": "Evidence of competencies (e.g. calming an angry customer and solving the problem); motivation (e.g. why this company's approach to service appeals to you); communication (e.g. a clear, honest, concise answer with a real example).",
+   "steps": [
+    "Each of the three named with a fitting example (2 each, max 4)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Candidate X scores [3, 3, 3, 3, 3] and candidate Y scores [4, 2, 4, 2, 3] on the same five competencies. The employer requires at least 3 on every competency. Who meets the requirement, and what does this teach you about preparation?",
+   "answer": "Both total 15, but only X scores at least 3 on every competency; Y scores 2 on two. X meets the requirement. Lesson: totals hide weak spots, so prepare evidence for every requirement in the job description, not only your strengths.",
+   "steps": [
+    "Totals computed (2); requirement applied correctly (3); preparation lesson (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many modules does the course have? (a) 6 (b) 8 (c) 10",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match each module to its topic: Module 4; Module 6; Module 7. Topics: interview formats; behavioural questions and STAR; closing, follow-up and job offers.",
+   "answer": "Module 4 behavioural questions and STAR; Module 6 interview formats; Module 7 closing, follow-up and offers",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Part A takes 497 minutes and Part B 570 minutes. What share of the course is Part B, to one decimal place?",
+   "answer": "53.4%",
+   "steps": [
+    "570/1067 = 53.4%."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A module quiz has 15 questions and the pass mark is 70%. How many must you get right? And on the 40-item final assessment?",
+   "answer": "11; 28",
+   "steps": [
+    "0.7 x 15 = 10.5, round up to 11; 0.7 x 40 = 28."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is the target-vacancy project, and why does the course use one job all the way through?",
+   "answer": "In Module 2 you choose one real vacancy and use it in every lab: preparation file, ten STAR stories, recorded answers, offer comparison and the capstone mock interview. Using one job makes the practice concrete and builds a complete, ready-to-use preparation for a real interview.",
+   "steps": [
+    "Description (2); reason (2)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "classification",
+   "question": "Which of these are completion requirements? (a) watch every lesson (b) at least 70% on each module quiz (c) a paid certificate exam (d) at least 60% on the capstone (e) submit the three lab pieces",
+   "answer": "(a), (b), (d), (e); there is no paid certificate exam",
+   "steps": []
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Your interview is in three weeks. Using the course map, which modules would you study first and why?",
+   "answer": "Model: Modules 1 to 4 first (how interviews are scored, research and evidence, common questions, STAR), then the module or lesson on your interview's format (Module 6), then closing and follow-up (Module 7, first two lessons). Return to the rest after the interview. Practise each day with the loop.",
+   "steps": [
+    "Core modules prioritised with reasons (3); format module (2); closing/follow-up (1); practice plan (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Put the practice loop in order: score against the rubric; answer out loud; improve one thing; record yourself.",
+   "answer": "answer out loud; record yourself; score against the rubric; improve one thing",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: deliberate practice means fixing everything at once in one long session.",
+   "answer": "False: short rounds, one clear target at a time.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At 2, 3 and 5 lessons a week, how many weeks does the course take?",
+   "answer": "23, 15 and 9 weeks",
+   "steps": [
+    "45/2 = 22.5 -> 23; 45/3 = 15; 45/5 = 9."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "explanation",
+   "question": "Why answer out loud and record yourself rather than just thinking through your answers?",
+   "answer": "Answers that sound fine in your head often come out long, vague or disorganised when spoken; recording lets you hear what an interviewer hears and score it honestly.",
+   "steps": [
+    "Spoken vs thought (1); recording gives honest feedback (1)."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Your practice log for one answer reads [2, 2, 3, 4] over four rounds. What is the total improvement, and in which round did the first gain appear?",
+   "answer": "2 points; round 3",
+   "steps": [
+    "4 - 2 = 2; scores rose first from round 2 (2) to round 3 (3)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Playing back a recording, you notice three problems: you speak very fast, you never state a result, and you say 'um' often. Which do you fix first, and why only one?",
+   "answer": "Fix the missing result first: it most affects the score, because the result is the evidence that your action worked. Fix one at a time so you can focus and see clearly whether the change worked; speed and fillers come in later rounds.",
+   "steps": [
+    "Sensible priority with reason (2); one-at-a-time reason (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Write a four-week practice plan for an interview in a month, using the loop, the course and a friend for one mock interview. Include how you will track progress.",
+   "answer": "Model: week 1 Modules 1-2, research the job, build the evidence table; week 2 Module 3, three common answers through the loop (record, score, one fix) every other day; week 3 Module 4, five STAR stories through the loop; week 4 the format module, one full mock interview with a friend scoring with the rubric, then two loop rounds on the weakest answers. Track scores per answer in a practice log.",
+   "steps": [
+    "Realistic weekly plan linked to modules (3); loop used correctly (2); mock interview (1); progress tracking (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is interviewing really a skill, or are some people just naturally good at it?",
+   "a": "It's a skill. People who seem naturally confident in interviews have usually prepared and practised out loud. Interviewing breaks into parts you can learn: understanding what the interviewer needs, preparing evidence from your own experience, structuring your answers, and speaking clearly under a little pressure. In this lesson's made-up example, Priya scores 11 out of 20 unprepared and 17 out of 20 after preparing, with the same experience. The numbers are illustrative, but the mechanism is real: clear, relevant evidence earns higher scores, and you can prepare it."
+  },
+  {
+   "q": "What are the stages of hiring?",
+   "a": "Most hiring follows five broad stages. First, the application: a CV or resume, often an online form, sometimes a cover letter. Second, screening: a check that you meet the basic requirements, often with a short phone call. Third, interviews: one round or several, by phone, video, in person or with a panel. Fourth, the decision: candidates are compared, usually against the same requirements. Fifth, references and the offer. Real processes vary by country and employer, and stages can be skipped, repeated or combined."
+  },
+  {
+   "q": "What is a structured interview?",
+   "a": "In a structured interview, every candidate gets the same questions, and each answer is scored on the same scale. The lesson uses a scale from 1 to 4: 1 means little or no evidence, and 4 means clear, strong evidence. Real scales are written for each question and describe what an answer at each level sounds like. A large research review published in 2022 found that structured interviews predicted job performance better than any other selection method it compared, which is one reason many employers use them."
+  },
+  {
+   "q": "How do I turn interview scores into a percentage?",
+   "a": "Add the scores, then divide by the maximum possible. The maximum is the number of questions times the top of the scale. In the starting check, four answers are scored 3, 2, 4 and 3 out of 4 each. The total is 12, and the maximum is 4 times 4, which is 16. So the result is 12 out of 16, which is 75%. For Priya, five questions give a maximum of 20: 11 out of 20 is 55%, and 17 out of 20 is 85%."
+  },
+  {
+   "q": "What exactly are interviewers looking for?",
+   "a": "Three things. First, evidence that you can do the job: proof of the competencies the role needs, such as solving problems, working in a team or serving customers. Second, motivation: why this job, and why this organisation. Third, communication: clear, honest answers with real examples. An interview isn't a chat about whether they like you. It's a careful search for evidence, and evidence is something you can find in your own experience and prepare before the day."
+  },
+  {
+   "q": "How long is the course, and how is it organised?",
+   "a": "The course has 2 parts, 8 modules and 45 lessons, about 18 hours of teaching. Part A, about 8.3 hours, covers understanding interviews and building your answers: how hiring works, preparing your evidence, common questions, and behavioural questions with the STAR method. Part B, about 9.5 hours, covers difficult questions, every interview format, closing, follow-up and job offers, and practice to mastery with your capstone mock interview. Each module ends with a review lesson and a quiz."
+  },
+  {
+   "q": "What is the target-job project?",
+   "a": "In module two you choose one real vacancy, your target, and every lab uses it. You build a preparation file with a table matching what the employer wants to your evidence, write ten stories for behavioural questions, record practice answers, and later compare two job offers. In the capstone you do a full mock interview for the target role, scored against the course rubric. If you're not applying right now, pick a realistic vacancy you'd like in the future; the skills transfer to any interview."
+  },
+  {
+   "q": "What is the practice loop, and why only improve one thing at a time?",
+   "a": "The loop has four steps: answer a question out loud, record yourself, play it back and score it against the rubric, then pick one thing to improve and answer again. Fixing one thing at a time keeps each round short and focused, and lets you see whether the change worked. If an answer is long, vague and has no result, fix the missing result first, because it most affects the score. This is called deliberate practice, and everything you learn goes into your personal playbook."
+  },
+  {
+   "q": "What do I need to do to complete the course?",
+   "a": "Five things. Watch every lesson. Score at least 70% on each of the 8 module quizzes; you can retake them. Submit three lab pieces: your preparation file, your ten stories and your offer comparison. Score at least 60% on the capstone mock interview. And score at least 70% on the final assessment. It's an independent course: it isn't accredited or endorsed by any employer or professional body, and it's general education, not legal or financial advice."
+  },
+  {
+   "q": "How long will it take me, and what if my interview is soon?",
+   "a": "At three lessons a week, you'll finish all 45 lessons in 15 weeks. You can go faster or slower. If your interview is soon, focus first on modules one to four, which cover how interviews are scored, research and evidence, common questions and the STAR method. Then study the module on the format you'll face, and come back to the rest afterwards. Practise with the loop every day: answer out loud, record, score, and improve one thing."
+  },
+  {
+   "q": "Can I use AI tools to prepare?",
+   "a": "Yes, honestly. AI tools can suggest practice questions, play the interviewer, or give feedback on a draft answer. But they can be confidently wrong, and an answer written by a tool isn't your evidence. Use them as a coach, not a ghost writer: the stories and results must be your own and true. Employers also use AI, for example to screen applications or assess recorded interviews, and the course explains how that works and what notices you may be given, which vary by country."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Course Introduction: From First Interview Nerves to Job Offers! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}

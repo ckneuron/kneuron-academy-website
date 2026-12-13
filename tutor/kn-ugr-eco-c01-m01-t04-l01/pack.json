@@ -1,0 +1,1401 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-01T12:28:06",
+ "code": "KN-UGR-ECO-C01-M01-T04-L01",
+ "title": "Price Ceilings and Floors in Depth",
+ "video_title": "Price Ceilings and Floors Explained: Shortages, Surpluses and Deadweight Loss | Economics",
+ "summary": "A town caps mango prices at $2 and the stalls are empty by 9 a.m. This lesson shows when a price ceiling or floor actually binds, how to calculate the shortage or surplus it creates, who gains and who loses using consumer and producer surplus, how to measure deadweight loss, why shortages grow in the long run, and how to think about rent control and minimum wages fairly, as a starting point rather than a verdict. Builds on Lessons 1-3; no calculus needed.",
+ "course": "Principles of Economics I",
+ "module": "Markets, demand and supply",
+ "division": "Business",
+ "level": {
+  "code": "UGR",
+  "label": "University",
+  "audience": "complete beginners, first-year university, business learners."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Determine whether a price ceiling or a price floor is binding, and explain why a non-binding control has no effect."
+  },
+  {
+   "id": "O2",
+   "text": "Calculate the shortage or surplus created by a binding control and identify the quantity actually traded (the short side)."
+  },
+  {
+   "id": "O3",
+   "text": "Measure the changes in consumer, producer and total surplus caused by a binding control, including the transfer and the deadweight loss."
+  },
+  {
+   "id": "O4",
+   "text": "Analyse real price controls (rent control, minimum wages, agricultural price supports) using the model, evidence and its limits, presenting arguments on both sides."
+  }
+ ],
+ "prerequisites": "Lessons 1-3 of this course (demand, supply, equilibrium; elasticity; consumer, producer and total surplus); the area of a rectangle and a triangle.",
+ "next_lesson": "KN-UGR-ECO-C01-M01-T05-L01 Module 1 review and assessment.",
+ "misconceptions": [
+  "a ceiling above the equilibrium (or a floor below it) has no effect",
+  "a ceiling does not help every buyer (CS can fall: $1 ceiling gives CS 425 < 625)",
+  "the quantity traded is set by the SHORT side of the market",
+  "deadweight loss is not money anyone receives",
+  "the simple model is a starting point, not a verdict on any real policy"
+ ],
+ "references": "OpenStax, Principles of Economics 3e (2023), ch. 3 \"Demand and Supply\", section 3.4 \"Price Ceilings and Price Floors\" and section 3.5 \"Demand, Supply, and Efficiency\" (deadweight loss); Mankiw, Principles of Economics, ch. 6 \"Supply, Demand, and Government Policies\". Cited only; no text or figures are reproduced (OpenStax licence CC BY-NC-SA). Real-world cases are presented qualitatively and neutrally; further reading in references.md (verify before publication). ILLUSTRATIVE market (stated in narration), the same as Lessons 1-3: Qd = 1100 - 200P, Qs = -100 + 200P, equilibrium $3, 500 kg. Ceiling $2: Qd 700, Qs 300, shortage 400, traded 300; CS 825 (225 + 600), PS 225, total 1,050, deadweight loss 200 (= 100 + 100); transfer 300 from sellers to buyers. Floor $4: Qd 300, Qs 700, surplus 400, traded 300; CS 225, PS 825, total 1,050, deadweight loss 200. Long-run supply (illustrative, more elastic, through the same equilibrium): Qs_L = -700 + 400P; at $2: 100 kg, shortage 600, loss 600. The deadweight-loss figures assume the units that are traded go to the buyers who value them most (ceiling) or come from the lowest-cost sellers (floor); real rationing usually loses more (stated).\n**Notice:** policy topics (rent control, minimum wage) presented neutrally as general education; not policy advice\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.497
+  },
+  {
+   "name": "hook",
+   "title": "A law on mango prices",
+   "start": 6.497,
+   "end": 49.881
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 49.881,
+   "end": 84.717
+  },
+  {
+   "name": "recap",
+   "title": "Quick recap",
+   "start": 84.717,
+   "end": 126.688
+  },
+  {
+   "name": "binding",
+   "title": "Binding or not?",
+   "start": 126.688,
+   "end": 188.066
+  },
+  {
+   "name": "ceiling",
+   "title": "A binding price ceiling",
+   "start": 188.066,
+   "end": 234.124
+  },
+  {
+   "name": "ceiling_surplus",
+   "title": "Who gains, who loses",
+   "start": 234.124,
+   "end": 306.711
+  },
+  {
+   "name": "dwl",
+   "title": "Deadweight loss",
+   "start": 306.711,
+   "end": 379.209
+  },
+  {
+   "name": "floor",
+   "title": "A binding price floor",
+   "start": 379.209,
+   "end": 416.789
+  },
+  {
+   "name": "floor_surplus",
+   "title": "The floor: gains and losses",
+   "start": 416.789,
+   "end": 475.192
+  },
+  {
+   "name": "longrun",
+   "title": "The long run",
+   "start": 475.192,
+   "end": 522.418
+  },
+  {
+   "name": "rent",
+   "title": "Case: rent control",
+   "start": 522.418,
+   "end": 580.66
+  },
+  {
+   "name": "minwage",
+   "title": "Case: minimum wages",
+   "start": 580.66,
+   "end": 648.295
+  },
+  {
+   "name": "cautions",
+   "title": "Three cautions",
+   "start": 648.295,
+   "end": 698.003
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 698.003,
+   "end": 740.949
+  },
+  {
+   "name": "practice",
+   "title": "Check your understanding",
+   "start": 740.949,
+   "end": 845.511
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 845.511,
+   "end": 870.524
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.8,
+   "scene": "intro",
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "t0": 6.85,
+   "t1": 19.83,
+   "scene": "hook",
+   "text": "The town council is worried. Mangoes cost three dollars a kilogram, and many families say that's too much. So the council passes a law: from Monday, nobody may sell mangoes for more than two dollars."
+  },
+  {
+   "t0": 20.33,
+   "t1": 30.69,
+   "scene": "hook",
+   "text": "On Monday morning, Lena is delighted. Cheaper mangoes! But when she reaches Kofi's stall, there's a long queue, and by nine o'clock his mangoes are gone."
+  },
+  {
+   "t0": 31.19,
+   "t1": 38.04,
+   "scene": "hook",
+   "text": "Kofi isn't happy either. At two dollars, some of his harvest isn't worth bringing to market. So he brings less."
+  },
+  {
+   "t0": 38.54,
+   "t1": 48.78,
+   "scene": "hook",
+   "text": "A law meant to help buyers has left many of them with no mangoes at all. Who really gained, who lost, and by how much? That's what this lesson is about."
+  },
+  {
+   "t0": 50.23,
+   "t1": 52.21,
+   "scene": "objectives",
+   "text": "In this lesson, you will learn to:"
+  },
+  {
+   "t0": 52.71,
+   "t1": 57.67,
+   "scene": "objectives",
+   "text": "tell when a price ceiling or a price floor is binding, and when it has no effect;"
+  },
+  {
+   "t0": 58.17,
+   "t1": 62.63,
+   "scene": "objectives",
+   "text": "calculate the shortage or surplus that a binding control creates;"
+  },
+  {
+   "t0": 63.13,
+   "t1": 69.17,
+   "scene": "objectives",
+   "text": "measure who gains, who loses, and the deadweight loss, using consumer and producer surplus;"
+  },
+  {
+   "t0": 69.67,
+   "t1": 83.62,
+   "scene": "objectives",
+   "text": "and analyse real cases, such as rent control and minimum wages, fairly and carefully. You'll need equilibrium from lesson one, elasticity from lesson two, and surplus from lesson three."
+  },
+  {
+   "t0": 85.07,
+   "t1": 96.73,
+   "scene": "recap",
+   "text": "First, a quick reminder. In our illustrative mango market, the demand and supply curves cross at three dollars a kilogram, where five hundred kilograms are bought and sold each day."
+  },
+  {
+   "t0": 97.23,
+   "t1": 110.83,
+   "scene": "recap",
+   "text": "At that price, consumer surplus is six hundred and twenty five dollars a day, and producer surplus is also six hundred and twenty five dollars. Total surplus is twelve hundred and fifty: the largest it can be."
+  },
+  {
+   "t0": 111.33,
+   "t1": 125.59,
+   "scene": "recap",
+   "text": "A price ceiling is a legal maximum price: sellers may not charge more. A price floor is a legal minimum price: buyers may not pay less. Governments use them when they think the market price is too high, or too low."
+  },
+  {
+   "t0": 127.04,
+   "t1": 136.76,
+   "scene": "binding",
+   "text": "Here's the first key idea. A price control only matters if it stops the market from reaching its equilibrium. Economists then call it binding."
+  },
+  {
+   "t0": 137.26,
+   "t1": 151.75,
+   "scene": "binding",
+   "text": "Suppose the council sets a ceiling of four dollars. The market price is three dollars, which is already below the limit. Nobody wants to charge more than three anyway, so the law changes nothing. This ceiling is not binding."
+  },
+  {
+   "t0": 152.25,
+   "t1": 160.47,
+   "scene": "binding",
+   "text": "A ceiling of two dollars is different. The market wants to be at three, but three is now illegal. The ceiling binds."
+  },
+  {
+   "t0": 160.97,
+   "t1": 171.39,
+   "scene": "binding",
+   "text": "Floors work the other way round. A floor of two dollars, below the market price, has no effect. A floor of four dollars, above the market price, binds."
+  },
+  {
+   "t0": 171.89,
+   "t1": 186.97,
+   "scene": "binding",
+   "text": "So here's the rule. A ceiling binds only when it's below the equilibrium price. A floor binds only when it's above it. Notice how the names can mislead you: a binding ceiling sits low, and a binding floor sits high."
+  },
+  {
+   "t0": 188.42,
+   "t1": 192.12,
+   "scene": "ceiling",
+   "text": "Let's work through the binding ceiling at two dollars, step by step."
+  },
+  {
+   "t0": 192.62,
+   "t1": 200.84,
+   "scene": "ceiling",
+   "text": "At two dollars, buyers want seven hundred kilograms a day. That's the quantity demanded, read from the demand curve."
+  },
+  {
+   "t0": 201.34,
+   "t1": 208.15,
+   "scene": "ceiling",
+   "text": "But sellers are only willing to supply three hundred kilograms at that price, read from the supply curve."
+  },
+  {
+   "t0": 208.65,
+   "t1": 218.35,
+   "scene": "ceiling",
+   "text": "The gap, seven hundred minus three hundred, is a shortage of four hundred kilograms a day. And because the price isn't allowed to rise, the shortage doesn't go away."
+  },
+  {
+   "t0": 218.85,
+   "t1": 233.02,
+   "scene": "ceiling",
+   "text": "How much is actually bought? Only three hundred kilograms. You can't buy mangoes that nobody sells. The quantity traded is always the smaller of the two: economists say the short side of the market decides."
+  },
+  {
+   "t0": 234.47,
+   "t1": 242.89,
+   "scene": "ceiling_surplus",
+   "text": "Now let's use surplus to see who gains and who loses. Only three hundred kilograms are traded, at two dollars each."
+  },
+  {
+   "t0": 243.39,
+   "t1": 258.6,
+   "scene": "ceiling_surplus",
+   "text": "Producer surplus is the area above supply and below the price, up to three hundred kilograms. One half, times three hundred, times one dollar fifty, is two hundred and twenty five dollars. Sellers have lost four hundred dollars a day."
+  },
+  {
+   "t0": 259.1,
+   "t1": 277.51,
+   "scene": "ceiling_surplus",
+   "text": "Consumer surplus has two parts. At three hundred kilograms, the demand curve is at four dollars. The triangle above four dollars is worth two hundred and twenty five. The rectangle between four dollars and two dollars is worth six hundred. In total, eight hundred and twenty five dollars."
+  },
+  {
+   "t0": 278.01,
+   "t1": 290.94,
+   "scene": "ceiling_surplus",
+   "text": "So buyers, as a group, gained two hundred dollars. Part of their gain is simply money moved from sellers: the three hundred kilograms now cost one dollar less, a transfer of three hundred dollars."
+  },
+  {
+   "t0": 291.44,
+   "t1": 305.61,
+   "scene": "ceiling_surplus",
+   "text": "Add it up. Total surplus is now eight hundred and twenty five, plus two hundred and twenty five: one thousand and fifty dollars a day. Before the ceiling, it was twelve hundred and fifty. Two hundred dollars a day has disappeared."
+  },
+  {
+   "t0": 307.06,
+   "t1": 316.48,
+   "scene": "dwl",
+   "text": "That missing two hundred dollars has a name: deadweight loss. It's the total surplus that's lost because trades worth making no longer happen."
+  },
+  {
+   "t0": 316.98,
+   "t1": 331.27,
+   "scene": "dwl",
+   "text": "Look at the kilograms between three hundred and five hundred. For each one, a buyer values it more than it costs a seller to supply. Those trades would make both sides better off, but at two dollars, they don't take place."
+  },
+  {
+   "t0": 331.77,
+   "t1": 347.01,
+   "scene": "dwl",
+   "text": "The lost trades form a triangle. Its base is two hundred kilograms, and its height, at three hundred kilograms, is four dollars minus two dollars. One half, times two hundred, times two, is two hundred dollars a day."
+  },
+  {
+   "t0": 347.51,
+   "t1": 356.64,
+   "scene": "dwl",
+   "text": "Here's a common mistake. Deadweight loss isn't money that someone else receives. Nobody gets it. It's value that simply isn't created."
+  },
+  {
+   "t0": 357.14,
+   "t1": 378.11,
+   "scene": "dwl",
+   "text": "And two hundred dollars is the best case. It assumes every scarce kilogram goes to the buyers who value it most. In real life, mangoes go to whoever queues first, or knows the seller, or pays extra under the counter. Time spent queuing, and mangoes going to people who value them less, make the true loss larger."
+  },
+  {
+   "t0": 379.56,
+   "t1": 387.05,
+   "scene": "floor",
+   "text": "Now the opposite policy. Suppose the council wants to protect farmers' incomes, and sets a price floor of four dollars."
+  },
+  {
+   "t0": 387.55,
+   "t1": 394.71,
+   "scene": "floor",
+   "text": "At four dollars, sellers want to supply seven hundred kilograms a day. But buyers only want three hundred."
+  },
+  {
+   "t0": 395.21,
+   "t1": 407.68,
+   "scene": "floor",
+   "text": "That's a surplus of four hundred kilograms a day. Remember, in lesson one, a surplus meant unsold goods: that's the meaning here. Since the price can't fall, the unsold mangoes keep piling up."
+  },
+  {
+   "t0": 408.18,
+   "t1": 415.69,
+   "scene": "floor",
+   "text": "Again, the short side decides. This time, it's the buyers. Only three hundred kilograms are actually sold."
+  },
+  {
+   "t0": 417.14,
+   "t1": 427.95,
+   "scene": "floor_surplus",
+   "text": "Who gains and who loses this time? Consumer surplus shrinks to a small triangle: one half, times three hundred, times one dollar fifty, which is two hundred and twenty five dollars."
+  },
+  {
+   "t0": 428.45,
+   "t1": 441.06,
+   "scene": "floor_surplus",
+   "text": "Producer surplus is now a rectangle, worth six hundred, plus a triangle, worth two hundred and twenty five: eight hundred and twenty five dollars, if the three hundred kilograms come from the sellers with the lowest costs."
+  },
+  {
+   "t0": 441.56,
+   "t1": 453.59,
+   "scene": "floor_surplus",
+   "text": "So it's a mirror image. Sellers who manage to sell gain, buyers lose, and the deadweight loss is again two hundred dollars a day: the same triangle of trades that no longer happen."
+  },
+  {
+   "t0": 454.09,
+   "t1": 474.09,
+   "scene": "floor_surplus",
+   "text": "In practice, floors raise a new question: what happens to the four hundred unsold kilograms? Some governments have bought the surplus to keep the price up. At four dollars a kilogram, that would cost sixteen hundred dollars a day, paid by taxpayers, for mangoes that nobody wanted at that price."
+  },
+  {
+   "t0": 475.54,
+   "t1": 483.81,
+   "scene": "longrun",
+   "text": "Time matters too. Remember from lesson two: supply is usually more elastic in the long run, because sellers have time to adjust."
+  },
+  {
+   "t0": 484.31,
+   "t1": 497.93,
+   "scene": "longrun",
+   "text": "If the two dollar ceiling lasts for years, some farmers plant other crops, and fewer new mango trees are planted. The supply curve becomes flatter. Here's an illustrative long run supply curve, through the same equilibrium."
+  },
+  {
+   "t0": 498.43,
+   "t1": 511.06,
+   "scene": "longrun",
+   "text": "At two dollars, sellers now supply only one hundred kilograms a day. The shortage grows from four hundred, to six hundred kilograms. And the deadweight loss grows to six hundred dollars a day."
+  },
+  {
+   "t0": 511.56,
+   "t1": 521.32,
+   "scene": "longrun",
+   "text": "So a ceiling that looks manageable at first can cause bigger shortages as time goes on. That's an important lesson for one of the best known price ceilings of all."
+  },
+  {
+   "t0": 522.77,
+   "t1": 529.97,
+   "scene": "rent",
+   "text": "Rent control is a price ceiling on housing. Many cities around the world have used it, in many different forms."
+  },
+  {
+   "t0": 530.47,
+   "t1": 540.33,
+   "scene": "rent",
+   "text": "Supporters point to real benefits. Tenants in controlled homes pay less, and they're protected from sudden rent rises, so families can stay in their neighbourhoods."
+  },
+  {
+   "t0": 540.83,
+   "t1": 562.36,
+   "scene": "rent",
+   "text": "Critics point to the side effects our model predicts. With rents held low, fewer new rental homes may be built, and some landlords may sell, or spend less on repairs. Long waiting lists and under the counter payments can appear. People who already have a controlled home gain, while newcomers can find it harder to rent at all."
+  },
+  {
+   "t0": 562.86,
+   "t1": 579.56,
+   "scene": "rent",
+   "text": "Studies of real cities often find both effects at once: help for sitting tenants, and less rental housing over time. How much of each depends on the design of the policy. Many modern rules, for example, only limit how fast rents can rise, which is a gentler kind of ceiling."
+  },
+  {
+   "t0": 581.01,
+   "t1": 590.01,
+   "scene": "minwage",
+   "text": "A minimum wage is a price floor in the labour market. The price is the wage. Workers supply labour, and employers demand it."
+  },
+  {
+   "t0": 590.51,
+   "t1": 607.1,
+   "scene": "minwage",
+   "text": "In the simple competitive model, a minimum wage above the equilibrium wage works like our four dollar floor. Workers who keep their jobs earn more. But employers want fewer hours of work, so some people may find fewer hours, or no job at all."
+  },
+  {
+   "t0": 607.6,
+   "t1": 630.64,
+   "scene": "minwage",
+   "text": "Real labour markets are more complicated, and economists have studied this question closely. Many studies of modest minimum wage increases find small effects on employment. One reason is that some employers have the power to set wages, which the simple model leaves out. A minimum wage set far above typical wages is more likely to reduce jobs."
+  },
+  {
+   "t0": 631.14,
+   "t1": 647.2,
+   "scene": "minwage",
+   "text": "So the model doesn't tell us whether a policy is good or bad. That depends on evidence, on the details, and on values, like how much we care about fairness. What it does is tell us which side effects to look for, and how to measure them."
+  },
+  {
+   "t0": 648.64,
+   "t1": 651.76,
+   "scene": "cautions",
+   "text": "Three cautions, to avoid common mistakes."
+  },
+  {
+   "t0": 652.26,
+   "t1": 670.51,
+   "scene": "cautions",
+   "text": "First, a ceiling doesn't help every buyer. Buyers who get the good at a lower price gain. Buyers who can't get it lose. If the ceiling is very low, say one dollar, only one hundred kilograms are sold, and consumer surplus falls to four hundred and twenty five dollars, less than without the ceiling."
+  },
+  {
+   "t0": 671.01,
+   "t1": 685.7,
+   "scene": "cautions",
+   "text": "Second, always find the short side. With a ceiling, the quantity traded is the quantity supplied. With a floor, it's the quantity demanded. Using the other one is one of the most common exam errors."
+  },
+  {
+   "t0": 686.2,
+   "t1": 696.9,
+   "scene": "cautions",
+   "text": "Third, the deadweight loss we calculated assumes a competitive market, and efficient rationing. It's a starting point for thinking about a policy, not a final verdict on it."
+  },
+  {
+   "t0": 698.35,
+   "t1": 699.24,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 699.74,
+   "t1": 708.49,
+   "scene": "summary",
+   "text": "A ceiling binds only below the equilibrium price, and creates a shortage. A floor binds only above it, and creates a surplus."
+  },
+  {
+   "t0": 708.99,
+   "t1": 716.16,
+   "scene": "summary",
+   "text": "The quantity traded is set by the short side of the market. In our examples, only three hundred kilograms."
+  },
+  {
+   "t0": 716.66,
+   "t1": 726.64,
+   "scene": "summary",
+   "text": "Binding controls move surplus between buyers and sellers, and destroy some of it: in our mango market, a deadweight loss of two hundred dollars a day, at least."
+  },
+  {
+   "t0": 727.14,
+   "t1": 732.66,
+   "scene": "summary",
+   "text": "In the long run, supply and demand are more elastic, so shortages and losses tend to grow."
+  },
+  {
+   "t0": 733.16,
+   "t1": 739.85,
+   "scene": "summary",
+   "text": "Real policies, like rent control and minimum wages, need evidence and values, as well as the model."
+  },
+  {
+   "t0": 741.3,
+   "t1": 745.15,
+   "scene": "practice",
+   "text": "Now check your understanding. Pause whenever you need more time."
+  },
+  {
+   "t0": 745.65,
+   "t1": 752.13,
+   "scene": "practice",
+   "text": "Question one. The council sets a price ceiling of four dollars in our mango market. What happens?"
+  },
+  {
+   "t0": 758.63,
+   "t1": 765.12,
+   "scene": "practice",
+   "text": "Nothing. The equilibrium price is three dollars, below the ceiling, so the ceiling isn't binding."
+  },
+  {
+   "t0": 765.62,
+   "t1": 773.39,
+   "scene": "practice",
+   "text": "Question two. The ceiling is set at two dollars fifty instead. Find the shortage, and the quantity actually traded."
+  },
+  {
+   "t0": 782.89,
+   "t1": 791.2,
+   "scene": "practice",
+   "text": "Buyers want six hundred kilograms, and sellers supply four hundred. The shortage is two hundred kilograms, and four hundred are traded."
+  },
+  {
+   "t0": 791.7,
+   "t1": 797.99,
+   "scene": "practice",
+   "text": "Question three. A price floor is set at three dollars fifty. What is the deadweight loss?"
+  },
+  {
+   "t0": 808.49,
+   "t1": 822.86,
+   "scene": "practice",
+   "text": "Only four hundred kilograms are sold. At four hundred, buyers value a kilogram at three fifty, and it costs two fifty to supply. One half, times one hundred, times one dollar: fifty dollars a day."
+  },
+  {
+   "t0": 823.36,
+   "t1": 830.34,
+   "scene": "practice",
+   "text": "Question four. True or false: a minimum wage is a price ceiling, because it limits what employers can do."
+  },
+  {
+   "t0": 836.84,
+   "t1": 844.41,
+   "scene": "practice",
+   "text": "False. It's a price floor: a legal minimum price for labour. It only binds if it's above the equilibrium wage."
+  },
+  {
+   "t0": 845.86,
+   "t1": 856.43,
+   "scene": "outro",
+   "text": "Great work. You can now analyse any price ceiling or floor: whether it binds, the shortage or surplus it causes, who gains, who loses, and what's lost."
+  },
+  {
+   "t0": 856.93,
+   "t1": 863.22,
+   "scene": "outro",
+   "text": "Next in Principles of Economics: the module one review, where you'll put all four lessons together."
+  },
+  {
+   "t0": 863.72,
+   "t1": 867.62,
+   "scene": "outro",
+   "text": "This is K-Neuron Academy. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, A law on mango prices (0:06)",
+   "t0": 6.497,
+   "text": "The town council is worried. Mangoes cost three dollars a kilogram, and many families say that's too much. So the council passes a law: from Monday, nobody may sell mangoes for more than two dollars. On Monday morning, Lena is delighted. Cheaper mangoes! But when she reaches Kofi's stall, there's a long queue, and by nine o'clock his mangoes are gone. Kofi isn't happy either. At two dollars, some of his harvest isn't worth bringing to market. So he brings less. A law meant to help buyers has left many of them with no mangoes at all. Who really gained, who lost, and by how much? That's what this lesson is about."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:49)",
+   "t0": 49.881,
+   "text": "In this lesson, you will learn to: tell when a price ceiling or a price floor is binding, and when it has no effect; calculate the shortage or surplus that a binding control creates; measure who gains, who loses, and the deadweight loss, using consumer and producer surplus; and analyse real cases, such as rent control and minimum wages, fairly and carefully. You'll need equilibrium from lesson one, elasticity from lesson two, and surplus from lesson three."
+  },
+  {
+   "id": "video:recap",
+   "kind": "video",
+   "title": "Video, Quick recap (1:24)",
+   "t0": 84.717,
+   "text": "First, a quick reminder. In our illustrative mango market, the demand and supply curves cross at three dollars a kilogram, where five hundred kilograms are bought and sold each day. At that price, consumer surplus is six hundred and twenty five dollars a day, and producer surplus is also six hundred and twenty five dollars. Total surplus is twelve hundred and fifty: the largest it can be. A price ceiling is a legal maximum price: sellers may not charge more. A price floor is a legal minimum price: buyers may not pay less. Governments use them when they think the market price is too high, or too low."
+  },
+  {
+   "id": "video:binding",
+   "kind": "video",
+   "title": "Video, Binding or not? (2:06)",
+   "t0": 126.688,
+   "text": "Here's the first key idea. A price control only matters if it stops the market from reaching its equilibrium. Economists then call it binding. Suppose the council sets a ceiling of four dollars. The market price is three dollars, which is already below the limit. Nobody wants to charge more than three anyway, so the law changes nothing. This ceiling is not binding. A ceiling of two dollars is different. The market wants to be at three, but three is now illegal. The ceiling binds. Floors work the other way round. A floor of two dollars, below the market price, has no effect. A floor of four dollars, above the market price, binds. So here's the rule. A ceiling binds only when it's below the equilibrium price. A floor binds only when it's above it. Notice how the names can mislead you: a binding ceiling sits low, and a binding floor sits high."
+  },
+  {
+   "id": "video:ceiling",
+   "kind": "video",
+   "title": "Video, A binding price ceiling (3:08)",
+   "t0": 188.066,
+   "text": "Let's work through the binding ceiling at two dollars, step by step. At two dollars, buyers want seven hundred kilograms a day. That's the quantity demanded, read from the demand curve. But sellers are only willing to supply three hundred kilograms at that price, read from the supply curve. The gap, seven hundred minus three hundred, is a shortage of four hundred kilograms a day. And because the price isn't allowed to rise, the shortage doesn't go away. How much is actually bought? Only three hundred kilograms. You can't buy mangoes that nobody sells. The quantity traded is always the smaller of the two: economists say the short side of the market decides."
+  },
+  {
+   "id": "video:ceiling_surplus",
+   "kind": "video",
+   "title": "Video, Who gains, who loses (3:54)",
+   "t0": 234.124,
+   "text": "Now let's use surplus to see who gains and who loses. Only three hundred kilograms are traded, at two dollars each. Producer surplus is the area above supply and below the price, up to three hundred kilograms. One half, times three hundred, times one dollar fifty, is two hundred and twenty five dollars. Sellers have lost four hundred dollars a day. Consumer surplus has two parts. At three hundred kilograms, the demand curve is at four dollars. The triangle above four dollars is worth two hundred and twenty five. The rectangle between four dollars and two dollars is worth six hundred. In total, eight hundred and twenty five dollars. So buyers, as a group, gained two hundred dollars. Part of their gain is simply money moved from sellers: the three hundred kilograms now cost one dollar less, a transfer of three hundred dollars. Add it up. Total surplus is now eight hundred and twenty five, plus two hundred and twenty five: one thousand and fifty dollars a day. Before the ceiling, it was twelve hundred and fifty. Two hundred dollars a day has disappeared."
+  },
+  {
+   "id": "video:dwl",
+   "kind": "video",
+   "title": "Video, Deadweight loss (5:06)",
+   "t0": 306.711,
+   "text": "That missing two hundred dollars has a name: deadweight loss. It's the total surplus that's lost because trades worth making no longer happen. Look at the kilograms between three hundred and five hundred. For each one, a buyer values it more than it costs a seller to supply. Those trades would make both sides better off, but at two dollars, they don't take place. The lost trades form a triangle. Its base is two hundred kilograms, and its height, at three hundred kilograms, is four dollars minus two dollars. One half, times two hundred, times two, is two hundred dollars a day. Here's a common mistake. Deadweight loss isn't money that someone else receives. Nobody gets it. It's value that simply isn't created. And two hundred dollars is the best case. It assumes every scarce kilogram goes to the buyers who value it most. In real life, mangoes go to whoever queues first, or knows the seller, or pays extra under the counter. Time spent queuing, and mangoes going to people who value them less, make the true loss larger."
+  },
+  {
+   "id": "video:floor",
+   "kind": "video",
+   "title": "Video, A binding price floor (6:19)",
+   "t0": 379.209,
+   "text": "Now the opposite policy. Suppose the council wants to protect farmers' incomes, and sets a price floor of four dollars. At four dollars, sellers want to supply seven hundred kilograms a day. But buyers only want three hundred. That's a surplus of four hundred kilograms a day. Remember, in lesson one, a surplus meant unsold goods: that's the meaning here. Since the price can't fall, the unsold mangoes keep piling up. Again, the short side decides. This time, it's the buyers. Only three hundred kilograms are actually sold."
+  },
+  {
+   "id": "video:floor_surplus",
+   "kind": "video",
+   "title": "Video, The floor: gains and losses (6:56)",
+   "t0": 416.789,
+   "text": "Who gains and who loses this time? Consumer surplus shrinks to a small triangle: one half, times three hundred, times one dollar fifty, which is two hundred and twenty five dollars. Producer surplus is now a rectangle, worth six hundred, plus a triangle, worth two hundred and twenty five: eight hundred and twenty five dollars, if the three hundred kilograms come from the sellers with the lowest costs. So it's a mirror image. Sellers who manage to sell gain, buyers lose, and the deadweight loss is again two hundred dollars a day: the same triangle of trades that no longer happen. In practice, floors raise a new question: what happens to the four hundred unsold kilograms? Some governments have bought the surplus to keep the price up. At four dollars a kilogram, that would cost sixteen hundred dollars a day, paid by taxpayers, for mangoes that nobody wanted at that price."
+  },
+  {
+   "id": "video:longrun",
+   "kind": "video",
+   "title": "Video, The long run (7:55)",
+   "t0": 475.192,
+   "text": "Time matters too. Remember from lesson two: supply is usually more elastic in the long run, because sellers have time to adjust. If the two dollar ceiling lasts for years, some farmers plant other crops, and fewer new mango trees are planted. The supply curve becomes flatter. Here's an illustrative long run supply curve, through the same equilibrium. At two dollars, sellers now supply only one hundred kilograms a day. The shortage grows from four hundred, to six hundred kilograms. And the deadweight loss grows to six hundred dollars a day. So a ceiling that looks manageable at first can cause bigger shortages as time goes on. That's an important lesson for one of the best known price ceilings of all."
+  },
+  {
+   "id": "video:rent",
+   "kind": "video",
+   "title": "Video, Case: rent control (8:42)",
+   "t0": 522.418,
+   "text": "Rent control is a price ceiling on housing. Many cities around the world have used it, in many different forms. Supporters point to real benefits. Tenants in controlled homes pay less, and they're protected from sudden rent rises, so families can stay in their neighbourhoods. Critics point to the side effects our model predicts. With rents held low, fewer new rental homes may be built, and some landlords may sell, or spend less on repairs. Long waiting lists and under the counter payments can appear. People who already have a controlled home gain, while newcomers can find it harder to rent at all. Studies of real cities often find both effects at once: help for sitting tenants, and less rental housing over time. How much of each depends on the design of the policy. Many modern rules, for example, only limit how fast rents can rise, which is a gentler kind of ceiling."
+  },
+  {
+   "id": "video:minwage",
+   "kind": "video",
+   "title": "Video, Case: minimum wages (9:40)",
+   "t0": 580.66,
+   "text": "A minimum wage is a price floor in the labour market. The price is the wage. Workers supply labour, and employers demand it. In the simple competitive model, a minimum wage above the equilibrium wage works like our four dollar floor. Workers who keep their jobs earn more. But employers want fewer hours of work, so some people may find fewer hours, or no job at all. Real labour markets are more complicated, and economists have studied this question closely. Many studies of modest minimum wage increases find small effects on employment. One reason is that some employers have the power to set wages, which the simple model leaves out. A minimum wage set far above typical wages is more likely to reduce jobs. So the model doesn't tell us whether a policy is good or bad. That depends on evidence, on the details, and on values, like how much we care about fairness. What it does is tell us which side effects to look for, and how to measure them."
+  },
+  {
+   "id": "video:cautions",
+   "kind": "video",
+   "title": "Video, Three cautions (10:48)",
+   "t0": 648.295,
+   "text": "Three cautions, to avoid common mistakes. First, a ceiling doesn't help every buyer. Buyers who get the good at a lower price gain. Buyers who can't get it lose. If the ceiling is very low, say one dollar, only one hundred kilograms are sold, and consumer surplus falls to four hundred and twenty five dollars, less than without the ceiling. Second, always find the short side. With a ceiling, the quantity traded is the quantity supplied. With a floor, it's the quantity demanded. Using the other one is one of the most common exam errors. Third, the deadweight loss we calculated assumes a competitive market, and efficient rationing. It's a starting point for thinking about a policy, not a final verdict on it."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (11:38)",
+   "t0": 698.003,
+   "text": "Let's recap. A ceiling binds only below the equilibrium price, and creates a shortage. A floor binds only above it, and creates a surplus. The quantity traded is set by the short side of the market. In our examples, only three hundred kilograms. Binding controls move surplus between buyers and sellers, and destroy some of it: in our mango market, a deadweight loss of two hundred dollars a day, at least. In the long run, supply and demand are more elastic, so shortages and losses tend to grow. Real policies, like rent control and minimum wages, need evidence and values, as well as the model."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Check your understanding (12:20)",
+   "t0": 740.949,
+   "text": "Now check your understanding. Pause whenever you need more time. Question one. The council sets a price ceiling of four dollars in our mango market. What happens? Nothing. The equilibrium price is three dollars, below the ceiling, so the ceiling isn't binding. Question two. The ceiling is set at two dollars fifty instead. Find the shortage, and the quantity actually traded. Buyers want six hundred kilograms, and sellers supply four hundred. The shortage is two hundred kilograms, and four hundred are traded. Question three. A price floor is set at three dollars fifty. What is the deadweight loss? Only four hundred kilograms are sold. At four hundred, buyers value a kilogram at three fifty, and it costs two fifty to supply. One half, times one hundred, times one dollar: fifty dollars a day. Question four. True or false: a minimum wage is a price ceiling, because it limits what employers can do. False. It's a price floor: a legal minimum price for labour. It only binds if it's above the equilibrium wage."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (14:05)",
+   "t0": 845.511,
+   "text": "Great work. You can now analyse any price ceiling or floor: whether it binds, the shortage or surplus it causes, who gains, who loses, and what's lost. Next in Principles of Economics: the module one review, where you'll put all four lessons together. This is K-Neuron Academy. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Why governments control prices",
+   "text": "A price control is a legal limit on the price of a good or service. A price ceiling is a legal maximum price: sellers may not charge more. A price floor is a legal minimum price: buyers may not pay less. Governments use them when they judge the market price to be too high for buyers (ceilings on rents, fuel or basic foods) or too low for sellers (floors on farm prices or on wages). The aims are often about fairness and affordability, which the supply and demand model cannot judge by itself. What the model can do is predict the side effects and measure who gains, who loses and what is lost."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Binding and non-binding controls",
+   "text": "A control only matters if it stops the market from reaching its equilibrium. It is then called binding. A ceiling binds only when it is set BELOW the equilibrium price. In the mango market (equilibrium $3, 500 kg) a ceiling of $4 changes nothing, because sellers do not want to charge more than $3 anyway. A ceiling of $2 binds. A floor binds only when it is set ABOVE the equilibrium price. A floor of $2 has no effect; a floor of $4 binds. The names can mislead: a binding ceiling sits low on the graph and a binding floor sits high. Whether a control binds can change when the market changes. A ceiling of $3.25 does not bind at the original equilibrium of $3. If demand increases to Qd' = 1300 - 200P (Lesson 1), the new equilibrium price is $3.50, the ceiling now binds, and at $3.25 buyers want 650 kg while sellers offer 550 kg: a shortage of 100 kg."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Shortage, surplus and the short side",
+   "text": "Binding ceiling at $2: quantity demanded = 1100 - 200(2) = 700 kg; quantity supplied = -100 + 200(2) = 300 kg. Shortage = 700 - 300 = 400 kg per day. Because the price may not rise, the shortage persists. Binding floor at $4: quantity supplied = 700 kg, quantity demanded = 300 kg, so there is a surplus (excess supply) of 400 kg per day. Here 'surplus' has its Lesson 1 meaning: unsold goods. How much is actually traded? Nobody can be forced to buy or to sell, so the quantity traded is the SMALLER of the quantity demanded and the quantity supplied. Economists say the short side of the market decides. With a binding ceiling the quantity traded is the quantity supplied; with a binding floor it is the quantity demanded. In both mango examples only 300 kg are traded."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Who gains and who loses from a binding ceiling",
+   "text": "At the $2 ceiling, 300 kg are traded. At 300 kg the demand curve is at $4 (the willingness to pay of the last buyer served) and the supply curve is at $2. Producer surplus = 1/2 x 300 x (2 - 0.50) = $225, down from $625: sellers lose $400. Consumer surplus = triangle 1/2 x 300 x (5.50 - 4) = $225 plus rectangle 300 x (4 - 2) = $600, total $825, up from $625. Buyers as a group gain $200. Part of the change is a transfer: the 300 kg that are still traded now cost $1 less, moving $300 from sellers to buyers. The rest is lost: buyers lose a triangle of $100 (trades between 300 and 500 kg that no longer happen) and sellers lose a triangle of $100. So CS = 625 + 300 - 100 = 825 and PS = 625 - 300 - 100 = 225. Total surplus falls from $1,250 to $1,050. The difference, $200, is the deadweight loss."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Who gains and who loses from a binding floor",
+   "text": "At the $4 floor, 300 kg are sold. Consumer surplus = 1/2 x 300 x (5.50 - 4) = $225, down from $625. Producer surplus (if the 300 kg come from the sellers with the lowest costs) = rectangle 300 x (4 - 2) = $600 plus triangle 1/2 x 300 x (2 - 0.50) = $225, total $825. Total surplus = $1,050; deadweight loss $200, the same triangle as the ceiling in this symmetric example. Sellers who manage to sell gain; buyers and sellers who are shut out lose. The floor also raises a practical question: what happens to the 400 kg of unsold mangoes? Some governments have bought surpluses to hold the price up. Buying 400 kg at $4 would cost taxpayers $1,600 a day."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Deadweight loss and what it leaves out",
+   "text": "Deadweight loss is the fall in total surplus caused by a distortion such as a binding price control. It is the value of trades that would have benefited both a buyer and a seller but no longer take place. Nobody receives it. With straight-line curves it is a triangle: DWL = 1/2 x (equilibrium quantity - quantity traded) x (demand height - supply height at the quantity traded). For the $2 ceiling: 1/2 x 200 x (4 - 2) = $200. The triangle is a minimum. It assumes efficient rationing: under a ceiling the scarce units go to the buyers who value them most, and under a floor the units are supplied by the lowest-cost sellers. Real rationing by queues, luck, connections or bribes usually does worse, and time spent queuing or searching is an additional cost. Ceilings can also lead to lower quality (sellers cut costs they can no longer charge for) and to illegal trading at higher prices."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. Elasticity and time",
+   "text": "Lesson 2 showed that supply and demand are usually more elastic in the long run, because people have time to adjust. For price controls this means that shortages and surpluses tend to grow over time. Illustration: if long-run mango supply is Qs = -700 + 400P (through the same equilibrium), then at the $2 ceiling sellers supply only 100 kg in the long run. The shortage grows from 400 to 600 kg and the deadweight loss from $200 to $600 a day. This is one reason why economists studying rent control distinguish between its short-run effects (when the stock of housing is fixed) and its long-run effects (when building, conversion and maintenance decisions respond)."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Case studies (general education, presented neutrally)",
+   "text": "Rent control is a ceiling on rents. It takes many forms, from strict caps on the level of rent to rules that only limit how fast rents may rise for sitting tenants. Supporters stress lower rents, security and stable communities for tenants. Critics stress the side effects the model predicts: less new rental supply, conversions to other uses, lower maintenance, waiting lists and informal payments, and difficulty for newcomers. Empirical studies of real cities often find both kinds of effect, and their size depends on the design of the policy (see the further reading). A minimum wage is a floor in the labour market. In the simple competitive model a binding minimum wage raises pay for those who stay employed but reduces the hours employers want, creating unemployment (a surplus of labour). Real labour markets can differ: when employers have the power to set wages (monopsony), a moderate minimum wage can raise pay without reducing employment, and many studies of modest increases find small employment effects. Large increases relative to typical local wages are more likely to reduce jobs or hours. Economists continue to debate the size of these effects. Agricultural price supports are floors on farm prices. Where governments have bought up the resulting surpluses, they have accumulated large stocks at taxpayers' expense; Europe's 'butter mountains' of the 1980s are a well-known example. The model does not tell us whether any of these policies is good or bad. That depends on evidence, on the details of the design, on what alternatives exist (for example housing subsidies or tax credits) and on values such as how much weight we give to fairness. The model tells us which side effects to look for and how to measure them."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: when rationing is not efficient",
+   "text": "The deadweight-loss triangle assumes the 300 kg available under the $2 ceiling go to the buyers with the highest willingness to pay. Suppose instead they go to a random selection of the 700 kg of demand (first come, first served, with arrival unrelated to how much people value mangoes). The average willingness to pay of the buyers who want mangoes at $2 is (5.50 + 2)/2 = $3.75 per kg, so the 300 kg are worth $1,125 to the buyers who get them, instead of $1,425 with efficient rationing. An extra $300 a day is lost, so the total loss is $500 rather than $200. Time spent queuing would add further losses."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Going deeper: a floor when the unsold output is produced anyway",
+   "text": "If farmers grow all 700 kg they want to sell at $4 but only 300 kg are bought, the extra 400 kg cost resources to grow but create no value if they are wasted. The cost of growing kilograms 300 to 700 is the area under the supply curve: 400 x (2 + 4)/2 = $1,200 a day. Total surplus = value of the 300 kg consumed ($1,425) - cost of growing 700 kg ($1,575) = $-150. The loss compared with equilibrium is $1,400 a day, far more than the $200 triangle. If the government buys the surplus, taxpayers also pay $1,600 a day to sellers (a transfer, not an extra real cost)."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, A general method for any linear market",
+   "text": "1. Find the equilibrium. 2. Check whether the control binds (ceiling below, floor above the equilibrium price). 3. Compute Qd and Qs at the controlled price; the gap is the shortage or surplus. 4. Quantity traded = min(Qd, Qs). 5. Read the demand height v and supply height c at that quantity. 6. Ceiling at price P: CS = 1/2 x Q x (A - v) + Q x (v - P), PS = 1/2 x Q x (P - C). Floor at P: CS = 1/2 x Q x (A - P), PS = Q x (P - c) + 1/2 x Q x (c - C), where A and C are where demand and supply meet the price axis. 7. Deadweight loss = 1/2 x (Q* - Q) x (v - c). Check: CS + PS + DWL equals the equilibrium total surplus."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Common mistakes to avoid",
+   "text": "Treating every ceiling as harmful: a ceiling above the equilibrium price (or a floor below it) has no effect. Using the long side of the market as the quantity traded (for example, the quantity demanded under a ceiling). Forgetting the rectangle when computing consumer surplus under a ceiling, or producer surplus under a floor. Calling the deadweight loss a transfer: the transfer goes from one group to another; the deadweight loss goes to nobody. Assuming a ceiling helps all buyers: those who cannot buy lose, and a very low ceiling can reduce consumer surplus overall (a $1 ceiling gives CS of $425, below $625). Treating the simple model's prediction as a verdict on a real policy without looking at the evidence and the design."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: a ceiling of $2.50, step by step",
+   "text": "Problem: In the mango market (Qd = 1100 - 200P, Qs = -100 + 200P) a ceiling of $2.50 is imposed. Is it binding? Find the shortage, the quantity traded, CS, PS, total surplus and the deadweight loss. Solution: Equilibrium price is $3; $2.50 is below it, so the ceiling binds. Qd = 1100 - 500 = 600; Qs = -100 + 500 = 400; shortage 200 kg; traded 400 kg (short side: sellers). At 400 kg: demand height (1100 - 400)/200 = $3.50; supply height (400 + 100)/200 = $2.50. CS = 1/2 x 400 x (5.50 - 3.50) + 400 x (3.50 - 2.50) = $400 + $400 = $800. PS = 1/2 x 400 x (2.50 - 0.50) = $400. Total = $1,200; DWL = 1,250 - 1,200 = $50 = 1/2 x 100 x (3.50 - 2.50)."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: a floor of $4",
+   "text": "Problem: A floor of $4 is set in the mango market. Find the surplus of mangoes, the quantity sold, CS, PS and the deadweight loss. What would it cost the government to buy the unsold mangoes? Solution: $4 is above the equilibrium price of $3, so the floor binds. Qs = 700; Qd = 300; surplus 400 kg; sold 300 kg (short side: buyers). CS = 1/2 x 300 x (5.50 - 4) = $225. PS = 300 x (4 - 2) + 1/2 x 300 x (2 - 0.50) = 600 + 225 = $825 (lowest-cost sellers supply). DWL = 1/2 x 200 x (4 - 2) = $200. Buying the surplus: 400 x $4 = $1,600 a day."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: when a demand increase makes a ceiling bind",
+   "text": "Problem: A ceiling of $3.25 is in place. Demand then increases from Qd = 1100 - 200P to Qd' = 1300 - 200P. Before and after the change, is the ceiling binding, and what is the shortage? Solution: Before: equilibrium $3 is below $3.25, so the ceiling does not bind: no shortage. After: 1300 - 200P = -100 + 200P gives P = $3.50, now above the ceiling, so it binds. At $3.25: Qd' = 650, Qs = 550; shortage 100 kg; traded 550 kg. A ceiling set 'safely' above today's price can start to bind when demand grows or supply falls."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: the same ceiling in the long run",
+   "text": "Problem: Long-run supply is Qs = -700 + 400P. With the $2 ceiling still in place, find the long-run shortage and deadweight loss. Solution: Check: at $3, -700 + 1200 = 500, so the long-run curve passes through the same equilibrium. At $2: Qs = -700 + 800 = 100; Qd = 700; shortage 600 kg. At 100 kg: demand height $5; long-run supply height (100 + 700)/400 = $2. DWL = 1/2 x (500 - 100) x (5 - 2) = $600 a day, three times the short-run loss."
+  },
+  {
+   "id": "misc:33",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a ceiling above the equilibrium (or a floor below it) has no effect"
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "a ceiling does not help every buyer (CS can fall: $1 ceiling gives CS 425 < 625)"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the quantity traded is set by the SHORT side of the market"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "deadweight loss is not money anyone receives"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "the simple model is a starting point, not a verdict on any real policy"
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "What does it mean for a price ceiling to be 'binding'?",
+   "answer": "It stops the market reaching its equilibrium price: the legal maximum is below the equilibrium price.",
+   "steps": [
+    "A binding control changes the outcome; a non-binding one does not."
+   ]
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In the mango market (equilibrium $3), a ceiling of $4 is introduced. What happens? (a) a shortage of 400 kg (b) a surplus of 400 kg (c) nothing changes (d) the price rises to $4",
+   "answer": "(c)",
+   "steps": [
+    "The market price $3 is already below the legal maximum, so the ceiling does not bind."
+   ]
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a price floor binds only if it is set above the equilibrium price.",
+   "answer": "True",
+   "steps": [
+    "Below the equilibrium price, the market price already satisfies the legal minimum."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "multiple choice",
+   "question": "Which of these controls binds in the mango market? (a) floor $2.50 (b) ceiling $3.50 (c) floor $3.25 (d) ceiling $5",
+   "answer": "(c)",
+   "steps": [
+    "A floor binds above $3 and a ceiling binds below $3; only the $3.25 floor qualifies."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "conceptual",
+   "question": "Explain why the words 'ceiling' and 'floor' can mislead students about where a binding control sits on a graph.",
+   "answer": "A binding ceiling sits BELOW the equilibrium (low on the graph) and a binding floor sits ABOVE it (high on the graph), the opposite of where the words suggest.",
+   "steps": [
+    "The control must cut off the equilibrium to bind."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A ceiling of $3.25 is in place in the mango market. Demand increases to Qd' = 1300 - 200P. Does the ceiling bind now? If so, find the shortage.",
+   "answer": "Yes: the new equilibrium is $3.50; shortage 100 kg",
+   "steps": [
+    "1300 - 200P = -100 + 200P gives P = 3.5.",
+    "At 3.25: Qd' = 650, Qs = 550."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A government sets a maximum price for bread equal to today's market price 'so that it can never rise'. Explain what happens now and what could happen later.",
+   "answer": "Today the ceiling does not bind, so nothing changes. If demand rises or costs rise later, the equilibrium price moves above the ceiling, which then binds and creates a shortage.",
+   "steps": [
+    "Binding depends on the equilibrium, which changes over time."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Mango market, ceiling $2.50. Find the shortage.",
+   "answer": "200 kg",
+   "steps": [
+    "Qd = 600, Qs = 400."
+   ]
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "numerical",
+   "question": "Mango market, floor $3.50. Find the surplus.",
+   "answer": "200 kg",
+   "steps": [
+    "Qs = 600, Qd = 400."
+   ]
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: under a binding price ceiling, the quantity actually traded equals the quantity demanded.",
+   "answer": "False",
+   "steps": [
+    "Sellers cannot be forced to sell more than they wish: the quantity traded is the quantity supplied (the short side)."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Mango market, ceiling $1. Find the shortage and the quantity traded.",
+   "answer": "shortage 800 kg; traded 100 kg",
+   "steps": [
+    "Qd = 1100 - 200 = 900; Qs = -100 + 200 = 100."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Mango market, floor $5. Find the surplus and the quantity sold.",
+   "answer": "surplus 800 kg; sold 100 kg",
+   "steps": [
+    "Qs = -100 + 1000 = 900; Qd = 1100 - 1000 = 100."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "With long-run supply Qs = -700 + 400P, find the long-run shortage under the $2 ceiling and compare it with the short-run shortage.",
+   "answer": "600 kg, up from 400 kg",
+   "steps": [
+    "Long-run Qs(2) = 100; Qd(2) = 700.",
+    "Supply is more elastic in the long run, so it falls further below demand."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain why a binding ceiling's shortage does not disappear on its own, whereas a shortage in a free market does.",
+   "answer": "In a free market unsatisfied buyers bid the price up until quantity demanded equals quantity supplied. A ceiling makes the higher price illegal, so the mechanism that would close the gap cannot operate.",
+   "steps": [
+    "Link to Lesson 1: shortages push prices up."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "short answer",
+   "question": "Define deadweight loss.",
+   "answer": "The reduction in total surplus caused by a market distortion: the value of mutually beneficial trades that no longer happen.",
+   "steps": [
+    "Nobody receives it."
+   ]
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Mango market, ceiling $2. Find consumer surplus, producer surplus and the deadweight loss.",
+   "answer": "CS $825, PS $225, DWL $200",
+   "steps": [
+    "CS = 225 + 600; PS = 1/2 x 300 x 1.50.",
+    "DWL = 1/2 x 200 x 2."
+   ]
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Mango market, ceiling $2.50. Find the deadweight loss.",
+   "answer": "$50",
+   "steps": [
+    "Traded 400; demand height 3.5, supply height 2.5.",
+    "1/2 x 100 x 1 = 50."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Mango market, floor $3.50. Find consumer surplus, producer surplus and total surplus.",
+   "answer": "CS $400, PS $800, total $1,200",
+   "steps": [
+    "CS = 1/2 x 400 x 2.",
+    "PS = 400 x 1 + 1/2 x 400 x 2 (lowest-cost sellers).",
+    "Total 1,200; DWL 50."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Under the $2 ceiling, how much surplus is transferred from sellers to buyers, and how much does each group lose in trades that no longer happen?",
+   "answer": "Transfer $300; buyers lose $100, sellers lose $100",
+   "steps": [
+    "Transfer = 300 kg x $1.",
+    "Each lost triangle = 1/2 x 200 x 1."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "true/false",
+   "question": "True or false: a binding price ceiling always increases consumer surplus.",
+   "answer": "False",
+   "steps": [
+    "With a $1 ceiling only 100 kg are sold and CS = 425, below 625.",
+    "Buyers who get the good gain; those shut out lose."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "A classmate says: 'The deadweight loss from the ceiling is money that ends up with black-market traders.' Correct this statement.",
+   "answer": "Deadweight loss is not received by anyone; it is surplus that is never created because trades do not happen. Payments to black-market traders are transfers (and black markets may change the size of the loss).",
+   "steps": [
+    "Distinguish transfers from losses."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "numerical",
+   "question": "Under the $2 ceiling, suppose the 300 kg are allocated at random among all buyers who want mangoes at $2. Estimate the total loss of surplus.",
+   "answer": "$500",
+   "steps": [
+    "Average willingness to pay of those buyers: 3.75.",
+    "Value with random allocation 1,125 vs 1,425 efficient: extra loss 300.",
+    "Total 200 + 300."
+   ]
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A minimum wage is an example of: (a) a price ceiling in the labour market (b) a price floor in the labour market (c) a tax on wages (d) a subsidy to employers",
+   "answer": "(b)",
+   "steps": [
+    "It is a legal minimum price for labour."
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Give one benefit claimed by supporters of rent control and one side effect predicted by the supply and demand model.",
+   "answer": "Benefit: lower rents and security for sitting tenants. Side effect: less rental supply over time (or lower maintenance, waiting lists, informal payments).",
+   "steps": [
+    "Both sides must be stated."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A government supports the mango price at $4 by buying all unsold mangoes. How much does this cost per day, and per year (365 days)?",
+   "answer": "$1,600 a day; $584,000 a year",
+   "steps": [
+    "400 kg x $4 = 1,600.",
+    "x 365 = 584,000."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Why might the effects of rent control be larger after ten years than after one year?",
+   "answer": "Housing supply is more elastic in the long run: new building, conversions and maintenance respond over time, so the shortage (and the deadweight loss) tends to grow.",
+   "steps": [
+    "Link to elasticity (Lesson 2) and the long-run example in the video."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "conceptual",
+   "question": "Explain why some studies find that modest minimum wage increases have small effects on employment, even though the simple competitive model predicts job losses.",
+   "answer": "Real labour markets may not be competitive: if employers have power to set wages (monopsony), a moderate minimum wage can raise pay without reducing employment. Effects also depend on how high the minimum is relative to typical wages.",
+   "steps": [
+    "Model assumptions matter.",
+    "Economists continue to debate the size of the effects."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 250 words, with a labelled diagram, evaluate a price ceiling on rents. Present the main arguments on both sides and say what evidence you would want before reaching a conclusion.",
+   "answer": "Marking points: correct diagram (binding ceiling, shortage, quantity traded at Qs, transfer and deadweight loss); tenants' gains (lower rent, security); predicted side effects (supply, quality, misallocation, informal payments); short run vs long run (elasticity); policy design and alternatives; evidence needed (supply changes, tenant outcomes over time); balanced conclusion that distinguishes evidence from values.",
+   "steps": [
+    "1 mark each: diagram; transfer; deadweight loss; benefits; side effects; time dimension; evidence; balance (max 8)."
+   ]
+  },
+  {
+   "id": "Q29",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "critical thinking",
+   "question": "A politician says: 'Economics proves minimum wages destroy jobs.' Another says: 'Economics proves minimum wages never cost jobs.' Explain why both overstate what the model and evidence show.",
+   "answer": "The simple competitive model predicts job losses when the floor binds, but it is a simplification; evidence varies with the size of the increase and the market structure. Neither statement reflects the range of findings or the role of values in judging the policy.",
+   "steps": [
+    "Model vs evidence vs values."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves per day: Qd = 1200 - 200P and Qs = -200 + 200P. A ceiling of 2.8 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 280; traded 360",
+   "steps": [
+    "Equilibrium P* = 3.5, Q* = 500; the ceiling is below P*, so it binds.",
+    "Qd(2.8) = 640; Qs(2.8) = 360."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 2.8.",
+   "answer": "98",
+   "steps": [
+    "At 360: demand height 4.2, supply height 2.8.",
+    "DWL = 1/2 x 140 x 1.4 = 98."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 4.2 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 280; DWL 98",
+   "steps": [
+    "Qs(4.2) = 640; Qd(4.2) = 360; sold 360.",
+    "DWL = 1/2 x 140 x 1.4 = 98."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for cinema seats per night: Qd = 900 - 60P and Qs = -60 + 60P. A ceiling of 6.4 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 192; traded 324",
+   "steps": [
+    "Equilibrium P* = 8, Q* = 420; the ceiling is below P*, so it binds.",
+    "Qd(6.4) = 516; Qs(6.4) = 324."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 6.4.",
+   "answer": "153.6",
+   "steps": [
+    "At 324: demand height 9.6, supply height 6.4.",
+    "DWL = 1/2 x 96 x 3.2 = 153.6."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 9.6 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 192; DWL 153.6",
+   "steps": [
+    "Qs(9.6) = 516; Qd(9.6) = 324; sold 324.",
+    "DWL = 1/2 x 96 x 3.2 = 153.6."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bus rides per day: Qd = 6000 - 1000P and Qs = -1000 + 1000P. A ceiling of 2.8 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 1400; traded 1800",
+   "steps": [
+    "Equilibrium P* = 3.5, Q* = 2500; the ceiling is below P*, so it binds.",
+    "Qd(2.8) = 3200; Qs(2.8) = 1800."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 2.8.",
+   "answer": "490",
+   "steps": [
+    "At 1800: demand height 4.2, supply height 2.8.",
+    "DWL = 1/2 x 700 x 1.4 = 490."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 4.2 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 1400; DWL 490",
+   "steps": [
+    "Qs(4.2) = 3200; Qd(4.2) = 1800; sold 1800.",
+    "DWL = 1/2 x 700 x 1.4 = 490."
+   ]
+  },
+  {
+   "id": "G01a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bread loaves per day: Qd = 1200 - 200P and Qs = -200 + 200P. A ceiling of 2.8 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 280; traded 360",
+   "steps": [
+    "Equilibrium P* = 3.5, Q* = 500; the ceiling is below P*, so it binds.",
+    "Qd(2.8) = 640; Qs(2.8) = 360."
+   ]
+  },
+  {
+   "id": "G01b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 2.8.",
+   "answer": "98",
+   "steps": [
+    "At 360: demand height 4.2, supply height 2.8.",
+    "DWL = 1/2 x 140 x 1.4 = 98."
+   ]
+  },
+  {
+   "id": "G01c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 4.2 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 280; DWL 98",
+   "steps": [
+    "Qs(4.2) = 640; Qd(4.2) = 360; sold 360.",
+    "DWL = 1/2 x 140 x 1.4 = 98."
+   ]
+  },
+  {
+   "id": "G02a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for cinema seats per night: Qd = 900 - 60P and Qs = -60 + 60P. A ceiling of 6.4 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 192; traded 324",
+   "steps": [
+    "Equilibrium P* = 8, Q* = 420; the ceiling is below P*, so it binds.",
+    "Qd(6.4) = 516; Qs(6.4) = 324."
+   ]
+  },
+  {
+   "id": "G02b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 6.4.",
+   "answer": "153.6",
+   "steps": [
+    "At 324: demand height 9.6, supply height 6.4.",
+    "DWL = 1/2 x 96 x 3.2 = 153.6."
+   ]
+  },
+  {
+   "id": "G02c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 9.6 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 192; DWL 153.6",
+   "steps": [
+    "Qs(9.6) = 516; Qd(9.6) = 324; sold 324.",
+    "DWL = 1/2 x 96 x 3.2 = 153.6."
+   ]
+  },
+  {
+   "id": "G03a",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Market for bus rides per day: Qd = 6000 - 1000P and Qs = -1000 + 1000P. A ceiling of 2.8 is imposed. Find the shortage and the quantity traded.",
+   "answer": "shortage 1400; traded 1800",
+   "steps": [
+    "Equilibrium P* = 3.5, Q* = 2500; the ceiling is below P*, so it binds.",
+    "Qd(2.8) = 3200; Qs(2.8) = 1800."
+   ]
+  },
+  {
+   "id": "G03b",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, find the deadweight loss caused by the ceiling of 2.8.",
+   "answer": "490",
+   "steps": [
+    "At 1800: demand height 4.2, supply height 2.8.",
+    "DWL = 1/2 x 700 x 1.4 = 490."
+   ]
+  },
+  {
+   "id": "G03c",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "In the same market, a floor of 4.2 is imposed instead. Find the surplus and the deadweight loss.",
+   "answer": "surplus 1400; DWL 490",
+   "steps": [
+    "Qs(4.2) = 3200; Qd(4.2) = 1800; sold 1800.",
+    "DWL = 1/2 x 700 x 1.4 = 490."
+   ]
+  }
+ ],
+ "faq": [],
+ "welcome": {
+  "text": "Welcome to Price Ceilings and Floors in Depth! I'm your AI tutor for this lesson. Ask me anything as you go: I can explain an idea from first principles, walk through a worked example or test your understanding with practice questions. Let's get started.",
+  "audio": "welcome.mp3"
+ }
+}

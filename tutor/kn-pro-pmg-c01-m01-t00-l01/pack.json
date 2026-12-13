@@ -1,0 +1,1333 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-03T16:29:30",
+ "code": "KN-PRO-PMG-C01-M01-T00-L01",
+ "title": "Welcome to Project Management Foundations: Your Map of the Course",
+ "video_title": "Project Management Foundations: Course Introduction and Map | Learn Project Management from Zero",
+ "summary": "Roads, app updates, weddings, new shops: they are all projects, and how they are managed decides whether they finish on time and deliver what people need. This first lesson of Project Management Foundations explains what a project is, how it differs from everyday operations and how it creates value (outputs, outcomes, benefits); walks through the whole course (4 parts, 10 modules, 54 lessons, about 27 hours); follows a made-up shop going online through the five focus areas, from initiating to closing; and shows exactly what you need to do to complete the course. No experience needed: basic arithmetic is enough. An independent course, not endorsed by PMI or PeopleCert; a solid foundation if you later prepare for the CAPM or PMP.",
+ "course": "Project Management Foundations",
+ "module": "What project management is",
+ "division": "Professional",
+ "level": {
+  "code": "PRO",
+  "label": "Professional",
+  "audience": "complete beginners (no project management experience; basic arithmetic and percentages)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Say what a project is, how it differs from operations, and how a project creates value through outputs, outcomes and benefits."
+  },
+  {
+   "id": "O2",
+   "text": "Describe the map of the course: its four parts and ten modules, what each covers, and how each builds on the last."
+  },
+  {
+   "id": "O3",
+   "text": "Name and explain the five focus areas a project moves through (initiating, planning, executing, monitoring and controlling, closing) and apply them to a simple example."
+  },
+  {
+   "id": "O4",
+   "text": "Plan your study of the course, state what you must do to complete it, and explain how AI tools and sustainability fit into modern project work."
+  }
+ ],
+ "prerequisites": "None. This is the first lesson of KN-PRO-PMG-C01 Project Management Foundations; reading at secondary-school level and basic arithmetic (adding, multiplying, percentages).",
+ "next_lesson": "KN-PRO-PMG-C01-M01-T01-L01 \"Introduction to Project Management\" (Leila's community food festival). Purpose (blueprint kind \"intro\", objectives CO1 and CO12): show that projects are everywhere, give a working definition of a project (temporary, unique result) and how it differs from operations, and the value chain outputs -> outcomes -> benefits; walk through the map of the course (4 parts, 10 modules, 54 lessons, 1,602 minutes = about 27 hours; read from BLUEPRINT.json); preview the five focus areas (initiating, planning, executing, monitoring and controlling, closing) on a made-up project; preview the modern thread of the course (AI and digital tools used responsibly, sustainability; CO12); explain how the course works (lessons, practice pauses, learning package, module quizzes, the case project built lab by lab, the capstone, the final examination, completion requirements), what the learner needs, independence from certification bodies, three myths, a three-question starting check, and a summary. Sources (consulted, not reproduced): the course BLUEPRINT.json (structure, durations, completion requirements); PMI, PMBOK Guide 8th ed. (2025) as summarised in the PMI-authored presentation by K. Heuer (focus areas, sustainability principle) and pmi.org \"What is a project?\"; ISO 21502:2020; PRINCE2 7 (2023); PMI, Global Project Management Talent Gap report (press release 7 May 2025: almost 40 million project professionals today; up to 30 million new ones needed by 2035; checked 3 Dec 2026). ILLUSTRATIVE (said in narration and badged): the shop's online-ordering project and its numbers (12 weeks; at week 6, 50% planned, 40% done). SIMPLIFIED (badged): the five focus areas drawn as a sequence (monitoring and controlling runs alongside all the others; real projects loop).",
+ "misconceptions": [
+  "project management is paperwork and Gantt charts",
+  "only people called \"project manager\" need it",
+  "agile means no planning"
+ ],
+ "references": "the course BLUEPRINT.json (structure, durations, completion requirements); PMI, PMBOK Guide 8th ed. (2025) as summarised in the PMI-authored presentation by K. Heuer (focus areas, sustainability principle) and pmi.org \"What is a project?\"; ISO 21502:2020; PRINCE2 7 (2023); PMI, Global Project Management Talent Gap report (press release 7 May 2025: almost 40 million project professionals today; up to 30 million new ones needed by 2035; checked 3 Dec 2026).\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.941
+  },
+  {
+   "name": "hook",
+   "title": "Projects are everywhere",
+   "start": 6.941,
+   "end": 40.137
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 40.137,
+   "end": 66.209
+  },
+  {
+   "name": "why",
+   "title": "Why learn project management?",
+   "start": 66.209,
+   "end": 103.711
+  },
+  {
+   "name": "whatis",
+   "title": "What a project is",
+   "start": 103.711,
+   "end": 161.52
+  },
+  {
+   "name": "mapA",
+   "title": "Course map: Part A",
+   "start": 161.52,
+   "end": 194.722
+  },
+  {
+   "name": "mapB",
+   "title": "Course map: Part B",
+   "start": 194.722,
+   "end": 221.19
+  },
+  {
+   "name": "mapC",
+   "title": "Course map: Part C",
+   "start": 221.19,
+   "end": 239.53
+  },
+  {
+   "name": "mapD",
+   "title": "Course map: Part D",
+   "start": 239.53,
+   "end": 265.674
+  },
+  {
+   "name": "journey",
+   "title": "The journey of a project",
+   "start": 265.674,
+   "end": 348.073
+  },
+  {
+   "name": "modern",
+   "title": "AI tools and sustainability",
+   "start": 348.073,
+   "end": 379.062
+  },
+  {
+   "name": "how",
+   "title": "How the course works",
+   "start": 379.062,
+   "end": 420.21
+  },
+  {
+   "name": "complete",
+   "title": "Completing the course",
+   "start": 420.21,
+   "end": 469.017
+  },
+  {
+   "name": "need",
+   "title": "What you need",
+   "start": 469.017,
+   "end": 497.864
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 497.864,
+   "end": 530.531
+  },
+  {
+   "name": "practice",
+   "title": "Starting check",
+   "start": 530.531,
+   "end": 605.025
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 605.025,
+   "end": 647.045
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 647.045,
+   "end": 671.394
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.24,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. This is Project Management Foundations."
+  },
+  {
+   "t0": 7.29,
+   "t1": 10.94,
+   "scene": "hook",
+   "text": "Think about the last time something new was made, around you."
+  },
+  {
+   "t0": 11.44,
+   "t1": 18.99,
+   "scene": "hook",
+   "text": "A new road in your town. An app update on your phone. A friend's wedding. A shop that opened next door."
+  },
+  {
+   "t0": 19.49,
+   "t1": 24.55,
+   "scene": "hook",
+   "text": "Each one had a start, a finish, a budget, and people who had to work together."
+  },
+  {
+   "t0": 25.65,
+   "t1": 32.62,
+   "scene": "hook",
+   "text": "Some of them finished on time, and some of them didn't. Some delivered what people needed, and some missed the point."
+  },
+  {
+   "t0": 33.12,
+   "t1": 39.04,
+   "scene": "hook",
+   "text": "What makes the difference? Very often, it's how the work was managed. That's what this course teaches."
+  },
+  {
+   "t0": 40.49,
+   "t1": 43.43,
+   "scene": "objectives",
+   "text": "By the end of this first lesson, you'll be able to:"
+  },
+  {
+   "t0": 43.93,
+   "t1": 49.93,
+   "scene": "objectives",
+   "text": "say what a project is, how it differs from everyday operations, and how it creates value;"
+  },
+  {
+   "t0": 50.43,
+   "t1": 54.57,
+   "scene": "objectives",
+   "text": "describe the map of the course, and how each part builds on the last;"
+  },
+  {
+   "t0": 55.07,
+   "t1": 58.34,
+   "scene": "objectives",
+   "text": "name the five focus areas a project moves through;"
+  },
+  {
+   "t0": 58.84,
+   "t1": 65.11,
+   "scene": "objectives",
+   "text": "and plan how you'll study, and what it takes to complete the course. You don't need anything before you start."
+  },
+  {
+   "t0": 66.56,
+   "t1": 68.67,
+   "scene": "why",
+   "text": "First, why learn this at all?"
+  },
+  {
+   "t0": 69.17,
+   "t1": 78.21,
+   "scene": "why",
+   "text": "Projects are how organisations change. New products, new buildings, new systems, new services: they all arrive as projects."
+  },
+  {
+   "t0": 78.71,
+   "t1": 87.04,
+   "scene": "why",
+   "text": "In twenty twenty five, the Project Management Institute estimated that there are almost forty million project professionals in the world."
+  },
+  {
+   "t0": 87.54,
+   "t1": 93.05,
+   "scene": "why",
+   "text": "And it estimated that up to thirty million more will be needed by twenty thirty five."
+  },
+  {
+   "t0": 93.55,
+   "t1": 102.61,
+   "scene": "why",
+   "text": "But you don't need the job title to benefit. Team leaders, engineers, nurses, teachers and business owners run projects all the time."
+  },
+  {
+   "t0": 104.06,
+   "t1": 107.54,
+   "scene": "whatis",
+   "text": "So what is a project? Here's a working definition."
+  },
+  {
+   "t0": 108.04,
+   "t1": 114.75,
+   "scene": "whatis",
+   "text": "A project is a temporary effort to create something unique: a product, a service, or a result."
+  },
+  {
+   "t0": 115.25,
+   "t1": 122.53,
+   "scene": "whatis",
+   "text": "Temporary means it has a start and a finish. Unique means it hasn't been done in exactly this way before."
+  },
+  {
+   "t0": 123.03,
+   "t1": 132.03,
+   "scene": "whatis",
+   "text": "Compare that with operations: the work that repeats. Paying salaries every month, or serving customers every day, isn't a project."
+  },
+  {
+   "t0": 132.53,
+   "t1": 138.41,
+   "scene": "whatis",
+   "text": "Opening a new branch is a project. Running it, once it's open, is operations."
+  },
+  {
+   "t0": 138.91,
+   "t1": 146.25,
+   "scene": "whatis",
+   "text": "And why do projects exist? To create value. A project delivers an output, like a new website."
+  },
+  {
+   "t0": 146.75,
+   "t1": 151.38,
+   "scene": "whatis",
+   "text": "The output leads to an outcome: customers can now order online."
+  },
+  {
+   "t0": 151.88,
+   "t1": 160.42,
+   "scene": "whatis",
+   "text": "And the outcome brings a benefit: more sales, or less time on the phone. Good project managers keep their eyes on the benefit."
+  },
+  {
+   "t0": 161.87,
+   "t1": 165.99,
+   "scene": "mapA",
+   "text": "Now, the map. The course has four parts, and ten modules."
+  },
+  {
+   "t0": 166.49,
+   "t1": 177.45,
+   "scene": "mapA",
+   "text": "Part A is the foundations, and getting started. Module one: what project management is, what a project manager does, and the different ways projects are run."
+  },
+  {
+   "t0": 177.95,
+   "t1": 184.83,
+   "scene": "mapA",
+   "text": "Module two: starting a project. Business cases, stakeholders, and the project charter that makes it official."
+  },
+  {
+   "t0": 185.33,
+   "t1": 193.62,
+   "scene": "mapA",
+   "text": "Module three: requirements and scope. Finding out what people really need, and breaking the work into pieces you can manage."
+  },
+  {
+   "t0": 195.07,
+   "t1": 203.35,
+   "scene": "mapB",
+   "text": "Part B is planning. Module four: scheduling, including the critical path, the chain of tasks that decides when you finish."
+  },
+  {
+   "t0": 203.85,
+   "t1": 211.71,
+   "scene": "mapB",
+   "text": "Module five: cost, people and suppliers. Estimates, budgets, reserves, roles and contracts."
+  },
+  {
+   "t0": 212.21,
+   "t1": 220.09,
+   "scene": "mapB",
+   "text": "Module six: risk and quality. What could go wrong, what it might cost, and how to get things right the first time."
+  },
+  {
+   "t0": 221.54,
+   "t1": 230.9,
+   "scene": "mapC",
+   "text": "Part C is about delivering together. Module seven: agile and hybrid delivery, with Scrum, Kanban, and working in short cycles."
+  },
+  {
+   "t0": 231.4,
+   "t1": 238.43,
+   "scene": "mapC",
+   "text": "Module eight: leading people. Building a team, communicating, handling conflict, and acting ethically."
+  },
+  {
+   "t0": 239.88,
+   "t1": 248.77,
+   "scene": "mapD",
+   "text": "Part D brings it home. Module nine: monitoring, controlling and closing, including earned value, a way to measure progress in money."
+  },
+  {
+   "t0": 249.27,
+   "t1": 257.63,
+   "scene": "mapD",
+   "text": "And module ten: modern practice and your capstone. AI tools, sustainable projects, and a complete plan of your own."
+  },
+  {
+   "t0": 258.13,
+   "t1": 264.57,
+   "scene": "mapD",
+   "text": "That's fifty four lessons, and about twenty seven hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "t0": 266.02,
+   "t1": 272.07,
+   "scene": "journey",
+   "text": "There's one thread that runs through the whole course: the journey of a project, from idea to finish."
+  },
+  {
+   "t0": 272.57,
+   "t1": 280.4,
+   "scene": "journey",
+   "text": "Let's follow it on a made-up example. A small family shop wants customers to order online, and gives itself twelve weeks."
+  },
+  {
+   "t0": 280.9,
+   "t1": 290.25,
+   "scene": "journey",
+   "text": "Initiating. Why are we doing this, and is it worth it? The owner approves a short charter: the goal, the budget, and who's in charge."
+  },
+  {
+   "t0": 290.75,
+   "t1": 297.18,
+   "scene": "journey",
+   "text": "Planning. What exactly will be built, by when, for how much, and what could go wrong?"
+  },
+  {
+   "t0": 297.68,
+   "t1": 303.97,
+   "scene": "journey",
+   "text": "Executing. The team builds the online shop, takes the photos, and trains the staff."
+  },
+  {
+   "t0": 304.47,
+   "t1": 312.46,
+   "scene": "journey",
+   "text": "Monitoring and controlling. At week six, the plan says half the work should be done. But only forty percent is."
+  },
+  {
+   "t0": 312.96,
+   "t1": 320.13,
+   "scene": "journey",
+   "text": "That's ten percentage points behind. Nobody panics. The team spots it early, and decides what to change."
+  },
+  {
+   "t0": 320.63,
+   "t1": 328.83,
+   "scene": "journey",
+   "text": "Closing. The shop accepts the website, the team writes down its lessons, and later, someone checks whether online sales really grew."
+  },
+  {
+   "t0": 329.33,
+   "t1": 339.09,
+   "scene": "journey",
+   "text": "These five are called focus areas. Monitoring isn't really a single step: it runs alongside all the others, from start to finish."
+  },
+  {
+   "t0": 339.59,
+   "t1": 346.97,
+   "scene": "journey",
+   "text": "Every module adds tools to this journey. And in the capstone, you'll use all of them on a project of your own."
+  },
+  {
+   "t0": 348.42,
+   "t1": 352.91,
+   "scene": "modern",
+   "text": "This course also teaches project management as it's practised today."
+  },
+  {
+   "t0": 353.41,
+   "t1": 359.63,
+   "scene": "modern",
+   "text": "AI tools can draft a risk list, summarise a meeting, or suggest a schedule in seconds."
+  },
+  {
+   "t0": 360.13,
+   "t1": 369.15,
+   "scene": "modern",
+   "text": "But they can be confidently wrong, and they don't carry the responsibility. You do. So you'll learn where they help, and how to check them."
+  },
+  {
+   "t0": 369.65,
+   "t1": 377.96,
+   "scene": "modern",
+   "text": "And you'll learn to plan with sustainability in mind: the project's effect on people, on the planet, and on money, long after it closes."
+  },
+  {
+   "t0": 379.41,
+   "t1": 380.9,
+   "scene": "how",
+   "text": "So how does the course work?"
+  },
+  {
+   "t0": 381.4,
+   "t1": 389.23,
+   "scene": "how",
+   "text": "Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice."
+  },
+  {
+   "t0": 389.73,
+   "t1": 396.02,
+   "scene": "how",
+   "text": "When you see a question on screen, pause the video, and try it yourself before the answer appears."
+  },
+  {
+   "t0": 396.52,
+   "t1": 402.18,
+   "scene": "how",
+   "text": "Every lesson comes with lecture notes, a workbook of exercises, and full solutions."
+  },
+  {
+   "t0": 402.68,
+   "t1": 409.13,
+   "scene": "how",
+   "text": "Each module ends with a review and a quiz. And there's a case project that you build up, lab by lab."
+  },
+  {
+   "t0": 409.63,
+   "t1": 419.11,
+   "scene": "how",
+   "text": "A charter, a work breakdown, a schedule, a budget, a risk register, and a status report. Six pieces of one real plan."
+  },
+  {
+   "t0": 420.56,
+   "t1": 423.65,
+   "scene": "complete",
+   "text": "To complete the course, there are five things to do."
+  },
+  {
+   "t0": 424.15,
+   "t1": 431.43,
+   "scene": "complete",
+   "text": "Watch every lesson. Score at least seventy percent on each of the ten module quizzes. You can retake them."
+  },
+  {
+   "t0": 431.93,
+   "t1": 438.0,
+   "scene": "complete",
+   "text": "Submit the six pieces of the case project. And score at least sixty percent on the capstone."
+  },
+  {
+   "t0": 438.5,
+   "t1": 445.92,
+   "scene": "complete",
+   "text": "Then, the final examination: fifty questions from across the course. The pass mark is seventy percent."
+  },
+  {
+   "t0": 446.42,
+   "t1": 457.52,
+   "scene": "complete",
+   "text": "One more thing. This is an independent course. It follows the published standards, but it isn't endorsed by the organisations behind them, and it doesn't award their certificates."
+  },
+  {
+   "t0": 458.02,
+   "t1": 467.92,
+   "scene": "complete",
+   "text": "It is, though, a solid foundation if you later prepare for a certificate like the CAPM or the PMP."
+  },
+  {
+   "t0": 469.37,
+   "t1": 472.26,
+   "scene": "need",
+   "text": "What do you need? Less than you might think."
+  },
+  {
+   "t0": 472.76,
+   "t1": 480.35,
+   "scene": "need",
+   "text": "No experience. Basic arithmetic: adding, multiplying and percentages. That's all the maths."
+  },
+  {
+   "t0": 480.85,
+   "t1": 488.94,
+   "scene": "need",
+   "text": "A notebook, a spreadsheet, which module four teaches you to use for a schedule, and a project of your own in mind, if you have one."
+  },
+  {
+   "t0": 489.44,
+   "t1": 496.76,
+   "scene": "need",
+   "text": "If you study three lessons a week, you'll finish all fifty four in eighteen weeks. Go at your own pace."
+  },
+  {
+   "t0": 498.21,
+   "t1": 501.99,
+   "scene": "myths",
+   "text": "Before we begin, let's clear up three common myths."
+  },
+  {
+   "t0": 502.49,
+   "t1": 511.23,
+   "scene": "myths",
+   "text": "Myth one: project management is paperwork and Gantt charts. It isn't. The documents serve one purpose: delivering value."
+  },
+  {
+   "t0": 511.73,
+   "t1": 519.96,
+   "scene": "myths",
+   "text": "Myth two: only people called project manager need it. Anyone who organises work with a deadline uses it, whatever their title."
+  },
+  {
+   "t0": 520.46,
+   "t1": 529.43,
+   "scene": "myths",
+   "text": "Myth three: agile means no planning. Agile teams plan all the time, in short cycles. Module seven shows you how."
+  },
+  {
+   "t0": 530.88,
+   "t1": 536.3,
+   "scene": "practice",
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time."
+  },
+  {
+   "t0": 536.8,
+   "t1": 543.52,
+   "scene": "practice",
+   "text": "Question one. Which is a project: launching a new website, or answering customer emails every day?"
+  },
+  {
+   "t0": 550.02,
+   "t1": 556.6,
+   "scene": "practice",
+   "text": "Launching the website. It's temporary and unique. Answering emails every day is operations."
+  },
+  {
+   "t0": 557.1,
+   "t1": 563.66,
+   "scene": "practice",
+   "text": "Question two. Which focus area comes first: building the schedule, or getting the charter approved?"
+  },
+  {
+   "t0": 570.16,
+   "t1": 575.91,
+   "scene": "practice",
+   "text": "Getting the charter approved. That's initiating. The detailed schedule comes in planning."
+  },
+  {
+   "t0": 576.41,
+   "t1": 587.81,
+   "scene": "practice",
+   "text": "Question three. At week six, the plan says half the work should be done, but only forty percent is. How far behind is that, and which focus area catches it?"
+  },
+  {
+   "t0": 596.31,
+   "t1": 603.92,
+   "scene": "practice",
+   "text": "Ten percentage points behind. And it's monitoring and controlling: compare progress with the plan, and act early."
+  },
+  {
+   "t0": 605.38,
+   "t1": 606.11,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 606.61,
+   "t1": 615.39,
+   "scene": "summary",
+   "text": "A project is temporary and unique. Operations repeat. Projects deliver outputs, which lead to outcomes and benefits."
+  },
+  {
+   "t0": 615.89,
+   "t1": 624.28,
+   "scene": "summary",
+   "text": "Four parts and ten modules: foundations, planning, delivering together, and control, closing and your capstone."
+  },
+  {
+   "t0": 624.78,
+   "t1": 631.78,
+   "scene": "summary",
+   "text": "Five focus areas: initiating, planning, executing, monitoring and controlling, and closing."
+  },
+  {
+   "t0": 632.28,
+   "t1": 637.84,
+   "scene": "summary",
+   "text": "AI tools can help, but you check them, and you plan with sustainability in mind."
+  },
+  {
+   "t0": 638.34,
+   "t1": 645.95,
+   "scene": "summary",
+   "text": "Practise in every lesson, pass the quizzes, build the case project, and the final examination completes the course."
+  },
+  {
+   "t0": 647.39,
+   "t1": 649.71,
+   "scene": "outro",
+   "text": "That's your map. Welcome aboard."
+  },
+  {
+   "t0": 650.21,
+   "t1": 658.36,
+   "scene": "outro",
+   "text": "Next in Project Management Foundations: an introduction to project management, with a community food festival to plan."
+  },
+  {
+   "t0": 658.86,
+   "t1": 664.01,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 664.51,
+   "t1": 668.49,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. This is Project Management Foundations."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Projects are everywhere (0:06)",
+   "t0": 6.941,
+   "text": "Think about the last time something new was made, around you. A new road in your town. An app update on your phone. A friend's wedding. A shop that opened next door. Each one had a start, a finish, a budget, and people who had to work together. Some of them finished on time, and some of them didn't. Some delivered what people needed, and some missed the point. What makes the difference? Very often, it's how the work was managed. That's what this course teaches."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:40)",
+   "t0": 40.137,
+   "text": "By the end of this first lesson, you'll be able to: say what a project is, how it differs from everyday operations, and how it creates value; describe the map of the course, and how each part builds on the last; name the five focus areas a project moves through; and plan how you'll study, and what it takes to complete the course. You don't need anything before you start."
+  },
+  {
+   "id": "video:why",
+   "kind": "video",
+   "title": "Video, Why learn project management? (1:06)",
+   "t0": 66.209,
+   "text": "First, why learn this at all? Projects are how organisations change. New products, new buildings, new systems, new services: they all arrive as projects. In twenty twenty five, the Project Management Institute estimated that there are almost forty million project professionals in the world. And it estimated that up to thirty million more will be needed by twenty thirty five. But you don't need the job title to benefit. Team leaders, engineers, nurses, teachers and business owners run projects all the time."
+  },
+  {
+   "id": "video:whatis",
+   "kind": "video",
+   "title": "Video, What a project is (1:43)",
+   "t0": 103.711,
+   "text": "So what is a project? Here's a working definition. A project is a temporary effort to create something unique: a product, a service, or a result. Temporary means it has a start and a finish. Unique means it hasn't been done in exactly this way before. Compare that with operations: the work that repeats. Paying salaries every month, or serving customers every day, isn't a project. Opening a new branch is a project. Running it, once it's open, is operations. And why do projects exist? To create value. A project delivers an output, like a new website. The output leads to an outcome: customers can now order online. And the outcome brings a benefit: more sales, or less time on the phone. Good project managers keep their eyes on the benefit."
+  },
+  {
+   "id": "video:mapA",
+   "kind": "video",
+   "title": "Video, Course map: Part A (2:41)",
+   "t0": 161.52,
+   "text": "Now, the map. The course has four parts, and ten modules. Part A is the foundations, and getting started. Module one: what project management is, what a project manager does, and the different ways projects are run. Module two: starting a project. Business cases, stakeholders, and the project charter that makes it official. Module three: requirements and scope. Finding out what people really need, and breaking the work into pieces you can manage."
+  },
+  {
+   "id": "video:mapB",
+   "kind": "video",
+   "title": "Video, Course map: Part B (3:14)",
+   "t0": 194.722,
+   "text": "Part B is planning. Module four: scheduling, including the critical path, the chain of tasks that decides when you finish. Module five: cost, people and suppliers. Estimates, budgets, reserves, roles and contracts. Module six: risk and quality. What could go wrong, what it might cost, and how to get things right the first time."
+  },
+  {
+   "id": "video:mapC",
+   "kind": "video",
+   "title": "Video, Course map: Part C (3:41)",
+   "t0": 221.19,
+   "text": "Part C is about delivering together. Module seven: agile and hybrid delivery, with Scrum, Kanban, and working in short cycles. Module eight: leading people. Building a team, communicating, handling conflict, and acting ethically."
+  },
+  {
+   "id": "video:mapD",
+   "kind": "video",
+   "title": "Video, Course map: Part D (3:59)",
+   "t0": 239.53,
+   "text": "Part D brings it home. Module nine: monitoring, controlling and closing, including earned value, a way to measure progress in money. And module ten: modern practice and your capstone. AI tools, sustainable projects, and a complete plan of your own. That's fifty four lessons, and about twenty seven hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "id": "video:journey",
+   "kind": "video",
+   "title": "Video, The journey of a project (4:25)",
+   "t0": 265.674,
+   "text": "There's one thread that runs through the whole course: the journey of a project, from idea to finish. Let's follow it on a made-up example. A small family shop wants customers to order online, and gives itself twelve weeks. Initiating. Why are we doing this, and is it worth it? The owner approves a short charter: the goal, the budget, and who's in charge. Planning. What exactly will be built, by when, for how much, and what could go wrong? Executing. The team builds the online shop, takes the photos, and trains the staff. Monitoring and controlling. At week six, the plan says half the work should be done. But only forty percent is. That's ten percentage points behind. Nobody panics. The team spots it early, and decides what to change. Closing. The shop accepts the website, the team writes down its lessons, and later, someone checks whether online sales really grew. These five are called focus areas. Monitoring isn't really a single step: it runs alongside all the others, from start to finish. Every module adds tools to this journey. And in the capstone, you'll use all of them on a project of your own."
+  },
+  {
+   "id": "video:modern",
+   "kind": "video",
+   "title": "Video, AI tools and sustainability (5:48)",
+   "t0": 348.073,
+   "text": "This course also teaches project management as it's practised today. AI tools can draft a risk list, summarise a meeting, or suggest a schedule in seconds. But they can be confidently wrong, and they don't carry the responsibility. You do. So you'll learn where they help, and how to check them. And you'll learn to plan with sustainability in mind: the project's effect on people, on the planet, and on money, long after it closes."
+  },
+  {
+   "id": "video:how",
+   "kind": "video",
+   "title": "Video, How the course works (6:19)",
+   "t0": 379.062,
+   "text": "So how does the course work? Each lesson starts with a question, builds the ideas step by step, works through examples, and ends with practice. When you see a question on screen, pause the video, and try it yourself before the answer appears. Every lesson comes with lecture notes, a workbook of exercises, and full solutions. Each module ends with a review and a quiz. And there's a case project that you build up, lab by lab. A charter, a work breakdown, a schedule, a budget, a risk register, and a status report. Six pieces of one real plan."
+  },
+  {
+   "id": "video:complete",
+   "kind": "video",
+   "title": "Video, Completing the course (7:00)",
+   "t0": 420.21,
+   "text": "To complete the course, there are five things to do. Watch every lesson. Score at least seventy percent on each of the ten module quizzes. You can retake them. Submit the six pieces of the case project. And score at least sixty percent on the capstone. Then, the final examination: fifty questions from across the course. The pass mark is seventy percent. One more thing. This is an independent course. It follows the published standards, but it isn't endorsed by the organisations behind them, and it doesn't award their certificates. It is, though, a solid foundation if you later prepare for a certificate like the CAPM or the PMP."
+  },
+  {
+   "id": "video:need",
+   "kind": "video",
+   "title": "Video, What you need (7:49)",
+   "t0": 469.017,
+   "text": "What do you need? Less than you might think. No experience. Basic arithmetic: adding, multiplying and percentages. That's all the maths. A notebook, a spreadsheet, which module four teaches you to use for a schedule, and a project of your own in mind, if you have one. If you study three lessons a week, you'll finish all fifty four in eighteen weeks. Go at your own pace."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:17)",
+   "t0": 497.864,
+   "text": "Before we begin, let's clear up three common myths. Myth one: project management is paperwork and Gantt charts. It isn't. The documents serve one purpose: delivering value. Myth two: only people called project manager need it. Anyone who organises work with a deadline uses it, whatever their title. Myth three: agile means no planning. Agile teams plan all the time, in short cycles. Module seven shows you how."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Starting check (8:50)",
+   "t0": 530.531,
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time. Question one. Which is a project: launching a new website, or answering customer emails every day? Launching the website. It's temporary and unique. Answering emails every day is operations. Question two. Which focus area comes first: building the schedule, or getting the charter approved? Getting the charter approved. That's initiating. The detailed schedule comes in planning. Question three. At week six, the plan says half the work should be done, but only forty percent is. How far behind is that, and which focus area catches it? Ten percentage points behind. And it's monitoring and controlling: compare progress with the plan, and act early."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (10:05)",
+   "t0": 605.025,
+   "text": "Let's recap. A project is temporary and unique. Operations repeat. Projects deliver outputs, which lead to outcomes and benefits. Four parts and ten modules: foundations, planning, delivering together, and control, closing and your capstone. Five focus areas: initiating, planning, executing, monitoring and controlling, and closing. AI tools can help, but you check them, and you plan with sustainability in mind. Practise in every lesson, pass the quizzes, build the case project, and the final examination completes the course."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (10:47)",
+   "t0": 647.045,
+   "text": "That's your map. Welcome aboard. Next in Project Management Foundations: an introduction to project management, with a community food festival to plan. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Projects are everywhere",
+   "text": "A new road, an app update, a wedding, a new shop: each had a start, a finish, a budget and people who had to work together. Some finished on time and delivered what people needed; others were late or missed the point. Very often the difference is how the work was managed. Projects are how organisations change: new products, buildings, systems and services all arrive as projects. In 2025 the Project Management Institute (PMI) estimated that there are almost 40 million project professionals worldwide and that up to 30 million more will be needed by 2035. These are estimates from one professional body, not counts. Many people who run projects never hold the job title: team leaders, engineers, nurses, teachers and business owners do it all the time."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. What a project is, and how it creates value",
+   "text": "Working definition: a project is a temporary effort to create something unique: a product, a service or a result. Temporary means it has a start and a finish (not that it is short). Unique means it has not been done in exactly this way before, even if similar projects exist. Operations are the work that repeats: paying salaries every month, serving customers every day. Opening a new branch is a project; running it once it is open is operations. Projects often hand their results over to operations at the end. Projects exist to create value. A project delivers an output (a new website); the output leads to an outcome (customers can now order online); the outcome brings a benefit (more sales, less time on the phone). Benefits often appear after the project has closed, which is why good project managers keep their eyes on them from the start. Lesson 2 of this module develops value in depth."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The map of the course",
+   "text": "The course has 4 parts, 10 modules and 54 lessons, about 27 hours of teaching (1,602 minutes). Part A, Foundations and starting projects (8.4 h, 18 lessons): Module 1 What project management is; Module 2 Starting a project (business cases, stakeholders, the charter); Module 3 Requirements and scope. Part B, Planning (7.3 h, 14 lessons): Module 4 Scheduling (critical path, float, Gantt charts); Module 5 Cost, resources and procurement; Module 6 Risk and quality. Part C, Delivering together (5.4 h, 11 lessons): Module 7 Agile and hybrid delivery (Scrum, Kanban); Module 8 Leading people and communication. Part D, Control, closing and your capstone (5.6 h, 11 lessons): Module 9 Monitoring, controlling and closing (including earned value); Module 10 Modern practice and capstone (AI tools, sustainability, a complete plan of your own). Each module ends with a review lesson and a quiz. Each lesson builds on the ones before it, so the course is best taken in order."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. The journey of a project: five focus areas",
+   "text": "Initiating: why are we doing this, and is it worth it? The result is an approved charter (goal, budget, who is in charge). Planning: what exactly will be built, by when, for how much, and what could go wrong? Executing: doing the work. Monitoring and controlling: comparing progress with the plan and acting on the differences. Closing: acceptance, handover, lessons learned, and later a check on the benefits. In the made-up shop, the plan allows 12 weeks. At week 6 the plan says 50% of the work should be done; only 40% is: 10 percentage points behind. Spotted early, this is a decision, not a disaster. These names are the five focus areas of the current PMBOK Guide (8th edition); earlier editions called them process groups. Simplification: they overlap, monitoring and controlling runs alongside all the others, and real projects loop back (a problem found while executing can send you back to planning)."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Project management today",
+   "text": "AI tools can draft a risk list, summarise a meeting or suggest a schedule in seconds. They can also be confidently wrong, and they carry no responsibility: the project manager does. Module 10 shows where they help and how to check their output. Sustainability means planning for the project's effect on people (social), the planet (environmental) and money (economic), during the project and long after it closes. It is one of the principles of the current PMBOK Guide and is built into Module 10."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. How the course works and how to complete it",
+   "text": "Every lesson starts with a question, builds the ideas step by step, works through examples and ends with practice. When a question appears, pause and try it before the answer appears. Each lesson has lecture notes, a workbook and a solutions manual. The case project is built lab by lab: charter (Module 2), work breakdown (Module 3), schedule (Module 4), budget (Module 5), risk register (Module 6), status report (Module 9). Six pieces of one real plan, combined in the capstone. Completion: watch every lesson; score at least 70% on each of the 10 module quizzes (retakes allowed); submit the 6 case-project pieces; score at least 60% on the capstone; and pass the final examination (50 questions, pass mark 70%, so at least 35 correct). Independence: the course follows published standards (PMBOK Guide, ISO 21502, PRINCE2) but is not accredited or endorsed by the organisations behind them and awards none of their certificates. It is a solid foundation if you later prepare for a certificate such as the CAPM or the PMP."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Where the structure of this course comes from",
+   "text": "The course follows the common ground of the main published guidance rather than one organisation's view: PMI's PMBOK Guide (8th edition, with The Standard for Project Management), the international guidance standard ISO 21502:2020, PeopleCert's PRINCE2 (7th edition), the Scrum Guide (2020) and the Agile Manifesto, a recognised textbook (Kerzner, Project Management: A Systems Approach), and the content outlines of PMI's CAPM and PMP examinations. Where they differ, the course keeps the shared foundation and points out the differences. For example, PMBOK organises the work into performance domains and focus areas, while PRINCE2 uses principles, practices and a process model; ISO 21502 gives guidance without prescribing a method. The words differ more than the ideas: every one of them starts, plans, delivers, controls and closes work, and every one cares about value."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, A first glossary",
+   "text": "Project: a temporary effort to create a unique product, service or result. Operations: ongoing, repeating work. Programme: a group of related projects managed together for benefits none of them could deliver alone. Portfolio: all the projects and programmes an organisation chooses to invest in (Lesson 2). Output: what the project delivers. Outcome: the change the output makes possible. Benefit: the measurable gain from the outcome. Stakeholder: anyone who affects or is affected by the project (Module 2). Charter: the short document that authorises a project and names its goal, budget and manager. Scope: the work and the deliverables included. Baseline: the approved plan you measure against. Focus area: one of the five groups of project activity, from initiating to closing."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Questions to ask in each focus area",
+   "text": "Initiating: What problem or opportunity is this? What benefit do we expect, and how will we measure it? Who must approve it? Who is affected? Planning: What exactly is in scope, and what is not? What are the tasks, and in what order? What will it cost? Who does what? What could go wrong, and what will we do about it? Executing: Is the team clear on this week's work? Are suppliers delivering? Are stakeholders hearing what they need to hear? Monitoring and controlling: Where are we against the plan for time, cost and scope? Why are we different? Is a change request needed? Closing: Has the customer accepted the result? Is it handed over to operations? What did we learn? When and how will we check the benefits? These questions grow into the capstone plan in Module 10."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Measuring progress against a plan, and forecasting the finish",
+   "text": "A straight-line plan expects equal progress each week: over 12 weeks, 8.3% a week. At weeks [2, 4, 6, 8] the plan expects [16.7, 33.3, 50.0, 66.7]% done; the shop actually reached [15, 30, 40, 55]%. The gaps are [1.7, 3.3, 10.0, 11.7] percentage points: small at first, growing later. A simple forecast at week 6: progress so far is 40% / 6 weeks = 6.67% a week. If that pace continues, finishing takes 100 / 6.67 = 15 weeks, about 3 weeks late. Knowing this at week 6 leaves time to act: add help, cut a feature through change control, or agree a new date. Real progress is rarely a straight line, and percent complete is easy to overstate. Module 9 replaces it with earned value, which measures progress in money and gives much better forecasts."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Outputs, outcomes and a benefit check",
+   "text": "Three months after closing, the shop checks the benefit it was after. Suppose it now receives about 45 online orders a week with an average value of 30 dollars: 45 x 30 = 1,350 dollars of online sales a week (illustrative figures). That is not yet a benefit until it is compared with what would have happened anyway: some of those customers might have bought in the shop instead. Module 2 (business cases) and Module 9 (benefits review) show how to measure benefits honestly."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Study plans and how to study",
+   "text": "The lessons add up to about 27 hours of video, 29.7 minutes per lesson on average. At 2 lessons a week you finish in 27 weeks; at 3 a week, 18 weeks; at 4 a week, 14 weeks. Part A is the largest part (31% of the teaching time); Parts B, C and D are 27%, 20% and 21%. Add time for practice: pausing on every question, about half an hour of workbook per lesson, and two to four hours for each case-project lab. Pause on every question and answer before it appears: retrieving an answer, even a wrong one, helps you remember more than re-watching. If you have a real project at work or at home, apply each lab to it as well as to the course case."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: project or operations?",
+   "text": "Problem: Decide whether each is a project or operations, and why: (a) launching a new website (b) answering customer emails every day (c) running the monthly payroll (d) moving the office to a new building. Solution: (a) Project: temporary (it ends at launch) and unique (this website has not been built before). (b) Operations: ongoing and repeating; there is no planned finish. (c) Operations: it repeats every month in the same way. (d) Project: a start and a finish, a unique result (this move, to this building). Once moved, working in the new office is operations again."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: is the shop on track?",
+   "text": "Problem: The shop's plan allows 12 weeks with steady progress. At week 6, 40% of the work is done. How far behind is it, and when will it finish if the pace so far continues? Solution: Planned by week 6: 6 / 12 = 50%. Gap: 50% - 40% = 10 percentage points behind. Pace so far: 40% / 6 = 6.67% a week; finish after 100 / 6.67 = 15 weeks. That is 3 weeks late. Monitoring and controlling catches it at week 6, while there is still time to act."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: planning your course",
+   "text": "Problem: A learner has about 90 minutes a week for video and wants to finish in about four months. Is three lessons a week realistic? Solution: Average lesson length: 1,602 minutes / 54 lessons = 29.7 minutes. Three lessons a week = about 89 minutes of video, just within 90 minutes, before any practice. At three a week the course takes 18 weeks (about four months); at two a week it takes 27 weeks (about six months). Conclusion: three a week fits four months only if the learner also finds time for the workbook and the labs; otherwise choose two a week and plan for six months."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: passing the assessments",
+   "text": "Problem: Module quizzes need at least 70%. Which of these pass: 14 out of 20, 20 out of 30, 31 out of 44? How many correct answers does the final examination need? Solution: 14 / 20 = 70% -> pass 20 / 30 = 66.7% -> not yet: retake 31 / 44 = 70.5% -> pass Final: 0.7 x 50 = 35, so at least 35 correct answers out of 50."
+  },
+  {
+   "id": "misc:34",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "project management is paperwork and Gantt charts"
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "only people called \"project manager\" need it"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "agile means no planning"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What exactly is a project?",
+   "text": "A project is a temporary effort to create something unique: a product, a service or a result. Temporary means it has a planned start and finish, not that it is short; a bridge that takes three years is still a project. Unique means it hasn't been done in exactly this way before. Launching a new website is a project. Answering customer emails every day is operations, because it repeats with no planned end. Lesson 2 of Module 1 goes deeper into projects, programmes, portfolios and operations."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "What is the difference between an output, an outcome and a benefit?",
+   "text": "They are three steps of value. The output is what the project delivers, for example a new website. The outcome is the change it makes possible: customers can now order online. The benefit is the measurable gain from that change: more sales, or less time on the phone. Benefits often appear after the project has closed, so a good project manager keeps them in view from the start and plans how to check them later. Modules 2 and 9 show how to measure benefits honestly."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How is the course organised?",
+   "text": "There are 4 parts, 10 modules and 54 lessons, about 27 hours of teaching. Part A (8.4 hours) covers foundations and starting a project: what project management is, business cases, stakeholders, the charter, requirements and scope. Part B (7.3 hours) is planning: scheduling, cost and resources, risk and quality. Part C (5.4 hours) is delivering together: agile methods and leading people. Part D (5.6 hours) covers monitoring, controlling and closing, then modern practice and your capstone. Each module ends with a review lesson and a quiz."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What are the five focus areas?",
+   "text": "Initiating, planning, executing, monitoring and controlling, and closing. Initiating asks why we are doing the project and gets a charter approved. Planning decides what will be built, by when, for how much and what could go wrong. Executing does the work. Monitoring and controlling compares progress with the plan and acts on differences; it runs alongside all the others. Closing gets acceptance, hands over, records lessons and later checks benefits. Earlier editions of the PMBOK Guide called these process groups. Real projects overlap and loop back between them."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "In the shop example, how do you know it is behind?",
+   "text": "The plan allows 12 weeks with steady progress, so by week 6 half the work, 50%, should be done. Only 40% is. 50% minus 40% is 10 percentage points behind. If the pace so far continues, 40% in 6 weeks is about 6.7% a week, so finishing takes about 15 weeks, roughly 3 weeks late. Spotting this at week 6 leaves time to act: add help, cut a feature through change control, or agree a new date. Module 9 teaches a better measure called earned value."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What do I need to do to complete the course?",
+   "text": "Five things. Watch every lesson. Score at least 70% on each of the 10 module quizzes; you can retake them. Submit the 6 pieces of the case project: charter, work breakdown structure, schedule, budget, risk register and status report. Score at least 60% on the capstone. And pass the final examination: 50 questions from across the course with a pass mark of 70%, which means at least 35 correct answers."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "Do I need experience or maths to take this course?",
+   "text": "No experience is needed: the course starts from zero. The maths is basic arithmetic: adding, multiplying and percentages, for example working out that 40% done against 50% planned is 10 percentage points behind. You'll also want a notebook and a spreadsheet; Module 4 teaches you how to build a schedule in one. If you have a real project at work or at home, keep it in mind and apply each lab to it as well as to the course case project."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How long will the course take me?",
+   "text": "The lessons add up to about 27 hours of video, around 30 minutes each on average. At three lessons a week you finish all 54 in 18 weeks, about four months. At two a week it takes 27 weeks, and at four a week, 14 weeks. Add time for practice: pausing on every question, about half an hour of workbook per lesson, and a few extra hours for each case-project lab. Short, regular sessions work better than long, rare ones."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Is this course accredited, and will it give me a certificate like the PMP?",
+   "text": "No. This is an independent course. It follows the published standards, including the PMBOK Guide, ISO 21502 and PRINCE2, but it isn't accredited or endorsed by the organisations behind them, and it doesn't award their certificates or count as official training hours for them. It is a solid foundation if you later prepare for a certificate such as the Certified Associate in Project Management (CAPM) or the Project Management Professional (PMP); those have their own eligibility rules and exams."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Why does project management matter so much?",
+   "text": "Projects are how organisations change: new products, buildings, systems and services all arrive as projects. In its 2025 talent gap report, the Project Management Institute estimated that there are almost 40 million project professionals worldwide and that up to 30 million more will be needed by 2035. Those are one professional body's estimates, not exact counts. And you don't need the job title: team leaders, engineers, nurses, teachers and business owners run projects all the time."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Can I just let an AI tool write my project plan?",
+   "text": "AI tools can help: they can draft a risk list, summarise a meeting or suggest a schedule in seconds. But they can be confidently wrong, they don't know your project's real constraints, and they carry no responsibility; you do. Treat their output as a first draft: check every item against your real project, fill the gaps with your team, and decide yourself. Module 10 shows where these tools help most and how to check them, alongside planning for sustainability."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is the best description of a project? (a) any work done by a team (b) a temporary effort to create a unique product, service or result (c) work that repeats every month",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "classification",
+   "question": "Project or operations? (a) building a new warehouse (b) restocking shelves every morning (c) organising a one-off conference (d) answering the help desk phone",
+   "answer": "(a) project (b) operations (c) project (d) operations",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "ordering",
+   "question": "Put in the order in which value appears: benefit; output; outcome.",
+   "answer": "output; outcome; benefit",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "For a new online booking system at a hair salon, label each as output, outcome or benefit: (a) the booking website (b) customers book without phoning (c) staff save five hours a week",
+   "answer": "(a) output (b) outcome (c) benefit",
+   "steps": []
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain what 'temporary' and 'unique' mean in the definition of a project. Can a project last three years?",
+   "answer": "Temporary means it has a planned start and finish, not that it is short: a three-year bridge project is still temporary. Unique means the result has not been made in exactly this way before, even if similar projects exist.",
+   "steps": [
+    "Temporary = start and finish, not short (2); unique explained (2)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A shop opens a new branch and then runs it for years. Where does the project end and operations begin, and why does the difference matter?",
+   "answer": "The project ends when the branch is open and handed over (closing); running it is operations. It matters because projects need planning, a budget and a finish, while operations need steady, repeatable processes; mixing them makes both harder to manage.",
+   "steps": [
+    "Boundary at handover (2); why it matters (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, explain to a friend what a project is and how a project creates value, using an example of your own with its output, outcome and benefit, and one example of operations for contrast.",
+   "answer": "Model: a project is a temporary effort to create something unique. A school builds a new library website (output); students can reserve books online (outcome); librarians spend less time on the phone and loans rise (benefit). Lending books every day is operations: it repeats with no planned end.",
+   "steps": [
+    "Definition (2); output, outcome and benefit correct (3); operations contrast (1); clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many modules does the course have? (a) 4 (b) 10 (c) 54",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match each part to its theme: A, B, C, D -> (i) planning (ii) control, closing and your capstone (iii) foundations and starting projects (iv) delivering together",
+   "answer": "A (iii); B (i); C (iv); D (ii)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Part A has 502 minutes of lessons, Part B 440, Part C 325 and Part D 335. Find the total in minutes and hours, and Part A's share.",
+   "answer": "1,602 minutes = 26.7 hours (about 27); Part A 31%",
+   "steps": [
+    "502 + 440 + 325 + 335 = 1602",
+    "1602 / 60 = 26.7",
+    "502 / 1602 = 0.313"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "In which module would you learn (a) the critical path (b) Scrum and Kanban (c) the project charter (d) earned value (e) handling conflict?",
+   "answer": "(a) Module 4 (b) Module 7 (c) Module 2 (d) Module 9 (e) Module 8",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why does the course teach requirements and scope (Module 3) before scheduling (Module 4)?",
+   "answer": "You cannot schedule work you have not defined: the work breakdown from Module 3 lists the pieces of work whose order and durations Module 4 schedules. A schedule built on unclear scope will be wrong.",
+   "steps": [
+    "Scope defines the work (2); schedule depends on it (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Module 4 has 5 lessons totalling 165 minutes and Module 8 has 5 lessons totalling 135 minutes. Which has longer lessons on average, and by how much?",
+   "answer": "Module 4: 33 minutes vs Module 8: 27 minutes; Module 4 by 6 minutes",
+   "steps": [
+    "165 / 5",
+    "135 / 5",
+    "Two averages (2); comparison (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "In about 150 words, describe the journey through the course from Part A to Part D, saying what each part adds and why the order makes sense.",
+   "answer": "Model: Part A builds the foundations (what projects are, life cycles) and starts a project properly (business case, stakeholders, charter, scope). Part B plans it (schedule, cost and resources, risk and quality), which needs a defined scope. Part C delivers it with people (agile methods, leading the team). Part D controls and closes it (progress, earned value, change control, closing) and ends with modern practice and a complete capstone plan, which uses everything before it.",
+   "steps": [
+    "Each part's content and role (4); justification of order (2); clarity (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "ordering",
+   "question": "Put the five focus areas in their usual order: closing; planning; initiating; monitoring and controlling; executing.",
+   "answer": "initiating; planning; executing; monitoring and controlling; closing",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which focus area? (a) writing down lessons learned (b) getting the charter approved (c) comparing progress with the plan (d) building the online shop (e) estimating the budget",
+   "answer": "(a) closing (b) initiating (c) monitoring and controlling (d) executing (e) planning",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A 10-week project with steady planned progress is 30% complete at week 4. How many percentage points behind is it?",
+   "answer": "planned 40%; 10 percentage points behind",
+   "steps": [
+    "4 / 10 = 0.4",
+    "40 - 30 = 10"
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "For the project in Q17, if the pace so far continues, how many weeks will it take in total, and how late is that?",
+   "answer": "13.33 weeks; about 3.33 weeks late",
+   "steps": [
+    "pace 30 / 4 = 7.5% a week",
+    "100 / 7.5 = 13.33"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is monitoring and controlling drawn as running alongside the other focus areas rather than as one step?",
+   "answer": "Because progress has to be compared with the plan all the time, from the first week to the last: a problem found only at the end cannot be fixed. Controlling (acting on differences) can happen while planning, executing or closing.",
+   "steps": [
+    "Continuous comparison (2); acting early in any area (2)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Halfway through a project, the team finds that a key supplier cannot deliver. Which focus areas are involved, and what might happen next?",
+   "answer": "Monitoring and controlling spots the problem; the team may loop back to planning (new supplier, new dates, a change request) before executing again. Real projects loop back between focus areas.",
+   "steps": [
+    "Monitoring and controlling (1); loop back to planning (1); change request or re-plan (1); continue executing (1)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Choose a project from your own life (for example organising a family event or moving house). In about 150 words, describe what happens in each of the five focus areas, with one question you would ask in each.",
+   "answer": "Model (moving house): initiating (why move, budget, who decides?); planning (what to pack, dates, removal firm, risks such as a delayed key handover); executing (packing, moving, setting up); monitoring and controlling (are we on schedule and budget each week?); closing (everything unpacked, old flat handed back, lessons for next time, is the new home what we wanted?).",
+   "steps": [
+    "Five areas applied correctly (5); one sensible question each (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "What is the pass mark on each module quiz? (a) 60% (b) 70% (c) 100%",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A learner scores 14 out of 20 on one quiz and 20 out of 30 on another. Did each pass?",
+   "answer": "70%: pass; 66.7%: not yet (retake)",
+   "steps": [
+    "14 / 20",
+    "20 / 30"
+   ]
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many weeks does the course take at 2 lessons a week, and at 4 a week? How many correct answers does the final examination need?",
+   "answer": "27 weeks; 14 weeks; 35 of 50",
+   "steps": [
+    "54 / 2",
+    "54 / 4",
+    "0.7 x 50"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "List the five things you must do to complete the course.",
+   "answer": "Watch every lesson; at least 70% on each of the 10 module quizzes; submit the 6 case-project pieces; at least 60% on the capstone; pass the final examination (70%).",
+   "steps": [
+    "One mark per requirement (5)."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A colleague pastes an AI-generated risk list straight into the project plan. What could go wrong, and what should be done instead?",
+   "answer": "The list may be generic, miss risks specific to this project, or contain errors stated confidently; the project manager is still responsible. Instead, use it as a draft: check each risk against the real project, add missing ones with the team, and record who owns each.",
+   "steps": [
+    "Possible errors or gaps (2); responsibility stays with people (1); check and adapt with the team (1)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What does planning a project 'with sustainability in mind' mean? Give one example for each of people, planet and money.",
+   "answer": "Considering the project's social, environmental and economic effects during the project and after it closes. People: accessible design for all customers. Planet: reuse equipment instead of buying new. Money: running costs after handover are affordable.",
+   "steps": [
+    "Meaning (1); one example each (3)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a personal study plan (about 150 words) for this course: your pace, when and how long you will study, how you will use the workbook, and how you will fit in the six case-project labs, the capstone and the final examination.",
+   "answer": "Model: three lessons a week (18 weeks), Monday, Wednesday and Saturday, about 45 minutes each including pauses; workbook the same day, missed questions redone at the weekend; an extra two to four hours in the weeks of each lab (Modules 2, 3, 4, 5, 6 and 9); module quizzes at the end of each module, retaken below 70%; two weeks for the capstone and revision before the final examination.",
+   "steps": [
+    "Realistic pace with weeks computed (2); schedule (1); workbook use (2); labs, capstone and final planned (2); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What exactly is a project?",
+   "a": "A project is a temporary effort to create something unique: a product, a service or a result. Temporary means it has a planned start and finish, not that it is short; a bridge that takes three years is still a project. Unique means it hasn't been done in exactly this way before. Launching a new website is a project. Answering customer emails every day is operations, because it repeats with no planned end. Lesson 2 of Module 1 goes deeper into projects, programmes, portfolios and operations."
+  },
+  {
+   "q": "What is the difference between an output, an outcome and a benefit?",
+   "a": "They are three steps of value. The output is what the project delivers, for example a new website. The outcome is the change it makes possible: customers can now order online. The benefit is the measurable gain from that change: more sales, or less time on the phone. Benefits often appear after the project has closed, so a good project manager keeps them in view from the start and plans how to check them later. Modules 2 and 9 show how to measure benefits honestly."
+  },
+  {
+   "q": "How is the course organised?",
+   "a": "There are 4 parts, 10 modules and 54 lessons, about 27 hours of teaching. Part A (8.4 hours) covers foundations and starting a project: what project management is, business cases, stakeholders, the charter, requirements and scope. Part B (7.3 hours) is planning: scheduling, cost and resources, risk and quality. Part C (5.4 hours) is delivering together: agile methods and leading people. Part D (5.6 hours) covers monitoring, controlling and closing, then modern practice and your capstone. Each module ends with a review lesson and a quiz."
+  },
+  {
+   "q": "What are the five focus areas?",
+   "a": "Initiating, planning, executing, monitoring and controlling, and closing. Initiating asks why we are doing the project and gets a charter approved. Planning decides what will be built, by when, for how much and what could go wrong. Executing does the work. Monitoring and controlling compares progress with the plan and acts on differences; it runs alongside all the others. Closing gets acceptance, hands over, records lessons and later checks benefits. Earlier editions of the PMBOK Guide called these process groups. Real projects overlap and loop back between them."
+  },
+  {
+   "q": "In the shop example, how do you know it is behind?",
+   "a": "The plan allows 12 weeks with steady progress, so by week 6 half the work, 50%, should be done. Only 40% is. 50% minus 40% is 10 percentage points behind. If the pace so far continues, 40% in 6 weeks is about 6.7% a week, so finishing takes about 15 weeks, roughly 3 weeks late. Spotting this at week 6 leaves time to act: add help, cut a feature through change control, or agree a new date. Module 9 teaches a better measure called earned value."
+  },
+  {
+   "q": "What do I need to do to complete the course?",
+   "a": "Five things. Watch every lesson. Score at least 70% on each of the 10 module quizzes; you can retake them. Submit the 6 pieces of the case project: charter, work breakdown structure, schedule, budget, risk register and status report. Score at least 60% on the capstone. And pass the final examination: 50 questions from across the course with a pass mark of 70%, which means at least 35 correct answers."
+  },
+  {
+   "q": "Do I need experience or maths to take this course?",
+   "a": "No experience is needed: the course starts from zero. The maths is basic arithmetic: adding, multiplying and percentages, for example working out that 40% done against 50% planned is 10 percentage points behind. You'll also want a notebook and a spreadsheet; Module 4 teaches you how to build a schedule in one. If you have a real project at work or at home, keep it in mind and apply each lab to it as well as to the course case project."
+  },
+  {
+   "q": "How long will the course take me?",
+   "a": "The lessons add up to about 27 hours of video, around 30 minutes each on average. At three lessons a week you finish all 54 in 18 weeks, about four months. At two a week it takes 27 weeks, and at four a week, 14 weeks. Add time for practice: pausing on every question, about half an hour of workbook per lesson, and a few extra hours for each case-project lab. Short, regular sessions work better than long, rare ones."
+  },
+  {
+   "q": "Is this course accredited, and will it give me a certificate like the PMP?",
+   "a": "No. This is an independent course. It follows the published standards, including the PMBOK Guide, ISO 21502 and PRINCE2, but it isn't accredited or endorsed by the organisations behind them, and it doesn't award their certificates or count as official training hours for them. It is a solid foundation if you later prepare for a certificate such as the Certified Associate in Project Management (CAPM) or the Project Management Professional (PMP); those have their own eligibility rules and exams."
+  },
+  {
+   "q": "Why does project management matter so much?",
+   "a": "Projects are how organisations change: new products, buildings, systems and services all arrive as projects. In its 2025 talent gap report, the Project Management Institute estimated that there are almost 40 million project professionals worldwide and that up to 30 million more will be needed by 2035. Those are one professional body's estimates, not exact counts. And you don't need the job title: team leaders, engineers, nurses, teachers and business owners run projects all the time."
+  },
+  {
+   "q": "Can I just let an AI tool write my project plan?",
+   "a": "AI tools can help: they can draft a risk list, summarise a meeting or suggest a schedule in seconds. But they can be confidently wrong, they don't know your project's real constraints, and they carry no responsibility; you do. Treat their output as a first draft: check every item against your real project, fill the gaps with your team, and decide yourself. Module 10 shows where these tools help most and how to check them, alongside planning for sustainability."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Welcome to Project Management Foundations: Your Map of the Course. I'm your AI tutor. If anything is unclear, or you'd like to see how it applies in practice, just ask. I can explain it differently or give you a practice scenario. Let's learn together.",
+  "audio": "welcome.mp3"
+ }
+}
