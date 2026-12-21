@@ -1,6 +1,6 @@
 {
  "pack_version": 1,
- "built": "2026-11-30T02:27:09",
+ "built": "2026-12-21T01:51:31",
  "code": "KN-GEN-AIN-C01-M01-T03-L01",
  "title": "Neural Networks Without the Maths",
  "video_title": "Neural Networks Without the Maths: Neurons, Layers and How They Learn | AI for Beginners",
@@ -40,7 +40,7 @@
   "bigger networks are always better",
   "a confident answer is a correct one"
  ],
- "references": "All references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "references": "<!-- curated -->\n- Russell, S. and Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Chapter 21 \"Deep Learning\" (units, weights and biases, activation functions, layers, feedforward networks, back-propagation).\n- Goodfellow, I., Bengio, Y. and Courville, A. (2016). *Deep Learning*. MIT Press (deeplearningbook.org). Chapter 6 (deep feedforward networks, hidden units; section 6.5 back-propagation).\n- Rosenblatt, F. (1958). The perceptron: a probabilistic model for information storage and organization in the brain. *Psychological Review* 65(6), 386-408. (Lecture notes: short history.)\n- Minsky, M. and Papert, S. (1969). *Perceptrons: An Introduction to Computational Geometry*. MIT Press. (Lecture notes: short history; limits of a single layer.)\n- Rumelhart, D. E., Hinton, G. E. and Williams, R. J. (1986). Learning representations by back-propagating errors. *Nature* 323, 533-536. doi:10.1038/323533a0\n- LeCun, Y., Bottou, L., Bengio, Y. and Haffner, P. (1998). Gradient-based learning applied to document recognition. *Proceedings of the IEEE* 86(11), 2278-2324 (handwritten digits; 28 x 28 pixel images).\n- Google. Machine Learning Crash Course, \"Neural networks\" unit (developers.google.com/machine-learning/crash-course).\nAll sources were consulted for accuracy only; no text or figures are reproduced. The spam-neuron weights, the twelve training emails, the digit scores and the plant example are ILLUSTRATIVE (said in the narration and badged on screen). The step 'switch', the edges -> strokes -> digits picture and the soup analogy are SIMPLIFIED. Bibliographic details of Rosenblatt (1958), Rumelhart et al. (1986) and LeCun et al. (1998) were re-checked against publisher and index records on 30 Nov 2026 (authoring session B).",
  "chapters": [
   {
    "name": "intro",
