@@ -1,0 +1,1232 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-02T08:28:40",
+ "code": "KN-GEN-AIN-C01-M04-T05-L01",
+ "title": "Module 4 Review: How AI Plans and Reasons",
+ "video_title": "How AI Plans and Reasons: Search, A*, Minimax and Rules in One Review | AI Foundations, Module 4",
+ "summary": "Four jobs land on one desk: a river-crossing puzzle, the shortest drive across a city, the best move against an opponent, and expert rules that must explain every answer. None needs training data. A review of breadth-first, depth-first and uniform cost search, heuristics and A*, minimax with evaluation functions and alpha-beta pruning, and rule-based reasoning with forward and backward chaining, each with its own worked example; one problem in four disguises (too many possibilities); a decision guide, three myths and a mixed test. No programming needed.",
+ "course": "AI Foundations for Everyone",
+ "module": "Problem Solving, Search and Reasoning",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; adding small numbers, fractions and percentages)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Describe a problem with states, a start state, actions, a goal test and a path cost, and say what breadth-first, depth-first and uniform cost search each find and what they cost."
+  },
+  {
+   "id": "O2",
+   "text": "Explain how heuristics (A*), evaluation functions and alpha-beta pruning make search practical, and what each guarantee needs (a guess that never overestimates; good move ordering)."
+  },
+  {
+   "id": "O3",
+   "text": "Explain how a rule-based system reasons by forward and backward chaining, why it can explain its answers, and why it is brittle and struggles with uncertainty."
+  },
+  {
+   "id": "O4",
+   "text": "Choose a suitable approach (blind search, A*, minimax, rules, learning or a hybrid) for a new problem, and justify the choice and its risks."
+  }
+ ],
+ "prerequisites": "All of Module 4: KN-GEN-AIN-C01-M04-T01-L01 (states and search), T02-L01 (heuristics and A*), T03-L01 (games: minimax, evaluation, alpha-beta), T04-L01 (rules, logic and expert systems). Module 2 Lesson 4 (probability) and Module 3 (learning).",
+ "next_lesson": "KN-GEN-AIN-C01-M05-T01-L01 \"How Computers See: Images, Filters and Convolutional Networks\" (Module 5: Deep Learning).",
+ "misconceptions": [],
+ "references": "Internal record (not printed in learner PDFs). Consulted, paraphrased, not reproduced. Every example (the town, the straight-line guesses, the noughts and crosses position, the pruning trees, the animal rules, the practice numbers) is ILLUSTRATIVE and computed in scenes.py / resources.py; the review reuses the Module 4 lessons' own examples (copies checked against their scenes.py by facts.py).\n1. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson. Ch. 3 \"Solving Problems by Searching\" (breadth-first, depth-first, uniform-cost, greedy best-first, A*, admissible heuristics), ch. 5 \"Adversarial Search and Games\" (minimax, alpha-beta, evaluation functions), ch. 7-9 (logical agents; forward and backward chaining), ch. 12-13 (uncertainty, probabilistic reasoning). Course benchmark; chapter numbers as recorded in M04-T01..T04 references.md (checked there against https://aima.cs.berkeley.edu/contents.html).\n2. Poole, D. L. & Mackworth, A. K. (2023). *Artificial Intelligence: Foundations of Computational Agents*, 3rd ed. Cambridge University Press. https://artint.info/ Ch. 3 \"Searching for Solutions\", ch. 5 \"Propositions and Inference\", ch. 9 \"Reasoning with Uncertainty\", ch. 14 \"Multiagent Systems\" (chapter list confirmed 2026-12-02 against https://artint.info/3e/slides/index.html; flag resolved).\n3. Hart, P. E., Nilsson, N. J. & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. *IEEE Transactions on Systems Science and Cybernetics*, 4(2), 100-107. (A*; via M04-T02 references.md.)\n4. Shannon, C. E. (1950). Programming a computer for playing chess. *Philosophical Magazine*, 41(314), 256-275. (Evaluation functions, game counts; via M04-T03 references.md.)\n5. Campbell, M., Hoane, A. J. & Hsu, F.-h. (2002). Deep Blue. *Artificial Intelligence*, 134(1-2), 57-83; Silver, D. et al. (2016). Mastering the game of Go with deep neural networks and tree search. *Nature*, 529, 484-489. (Deep Blue vs AlphaGo; chess b ~ 35, d ~ 80; via M04-T03 references.md.)\n6. Buchanan, B. G. & Shortliffe, E. H. (eds.) (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project*. Addison-Wesley. (Expert systems, explanation, certainty; via M04-T04 references.md.)\n7. Module 4 lessons' references.md (M04-T01 to M04-T04) and M02-T04 ('winner' 12 of 16 = 75%), whose examples and numbers this review reuses.\nComputed, not cited: BFS 2 roads / 11 km, DFS 5 roads / 16 km, uniform cost 8 km after 7; river 7 crossings; 3^20 = 3,486,784,401; greedy 11 km / 2; A* 2 + 5 = 7, 8 km / 3; park guess 10 -> 11 km; centre +1, bottom middle -1, corner -1; 255,168 games; 35^80 > 10^123; alpha-beta 5, 3 of 9 skipped; forward R1, R4, R5 -> tiger; backward 3 questions; goldfish 0 rules; 'striped' -> no tiger; practice 10 vs 4 km, bank Q03 (b) 6 vs 7 km (no tie), 9 vs 11, 7 > 5, -1 vs 0, R2 then R3, 15/25 = 60%; resources: UCS and A* rounds, new tree 4/3/6 (1 skipped, 3 best-first), ",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.79
+  },
+  {
+   "name": "hook",
+   "title": "Four jobs, one desk",
+   "start": 8.79,
+   "end": 42.902
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 42.902,
+   "end": 66.344
+  },
+  {
+   "name": "idea",
+   "title": "Planning, not learning",
+   "start": 66.344,
+   "end": 102.948
+  },
+  {
+   "name": "search",
+   "title": "Lesson 1: search",
+   "start": 102.948,
+   "end": 163.509
+  },
+  {
+   "name": "guess",
+   "title": "Lesson 2: heuristics",
+   "start": 163.509,
+   "end": 215.871
+  },
+  {
+   "name": "games",
+   "title": "Lesson 3: games",
+   "start": 215.871,
+   "end": 274.456
+  },
+  {
+   "name": "rules",
+   "title": "Lesson 4: rules",
+   "start": 274.456,
+   "end": 337.947
+  },
+  {
+   "name": "cut",
+   "title": "One problem, four disguises",
+   "start": 337.947,
+   "end": 379.839
+  },
+  {
+   "name": "choose",
+   "title": "Choosing a method",
+   "start": 379.839,
+   "end": 423.043
+  },
+  {
+   "name": "desk",
+   "title": "Back to the desk",
+   "start": 423.043,
+   "end": 460.858
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 460.858,
+   "end": 492.895
+  },
+  {
+   "name": "summary",
+   "title": "Module summary",
+   "start": 492.895,
+   "end": 531.853
+  },
+  {
+   "name": "practice",
+   "title": "Mixed test",
+   "start": 531.853,
+   "end": 699.75
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 699.75,
+   "end": 726.041
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.09,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a review of module four, how AI plans and reasons."
+  },
+  {
+   "t0": 9.14,
+   "t1": 13.31,
+   "scene": "hook",
+   "text": "Imagine four jobs for a computer, all arriving on the same morning."
+  },
+  {
+   "t0": 13.81,
+   "t1": 20.61,
+   "scene": "hook",
+   "text": "Solve a river crossing puzzle in as few trips as possible. And find the shortest drive across a city, fast."
+  },
+  {
+   "t0": 21.11,
+   "t1": 29.38,
+   "scene": "hook",
+   "text": "Choose the best move in a game, against an opponent who's trying to win. And answer questions with rules written by experts, explaining every answer."
+  },
+  {
+   "t0": 29.88,
+   "t1": 35.51,
+   "scene": "hook",
+   "text": "None of these jobs needs training data. Each one needs a computer that can plan ahead, or reason."
+  },
+  {
+   "t0": 36.81,
+   "t1": 41.8,
+   "scene": "hook",
+   "text": "By the end of this review, you'll know which method fits each job, and what can go wrong."
+  },
+  {
+   "t0": 43.25,
+   "t1": 45.9,
+   "scene": "objectives",
+   "text": "By the end of this review, you'll be able to:"
+  },
+  {
+   "t0": 46.4,
+   "t1": 50.67,
+   "scene": "objectives",
+   "text": "describe a problem as states and actions, and say what each kind of search finds;"
+  },
+  {
+   "t0": 51.17,
+   "t1": 55.41,
+   "scene": "objectives",
+   "text": "explain how guesses, evaluations and pruning make search practical;"
+  },
+  {
+   "t0": 55.91,
+   "t1": 59.71,
+   "scene": "objectives",
+   "text": "explain how rule-based systems reason, and why they're brittle;"
+  },
+  {
+   "t0": 60.21,
+   "t1": 65.24,
+   "scene": "objectives",
+   "text": "and choose the right approach for a new problem. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 66.69,
+   "t1": 76.14,
+   "scene": "idea",
+   "text": "In module three, machines learned from examples. In this module, the computer is given a description of the problem instead, and works out the answer by thinking ahead."
+  },
+  {
+   "t0": 76.64,
+   "t1": 86.5,
+   "scene": "idea",
+   "text": "Every lesson used the same five ingredients. States: the situations you can be in. A start state. And actions that move you from one state to another."
+  },
+  {
+   "t0": 87.0,
+   "t1": 92.99,
+   "scene": "idea",
+   "text": "A goal test: a yes or no question, are we there yet? And a path cost, so we can compare solutions."
+  },
+  {
+   "t0": 93.49,
+   "t1": 101.85,
+   "scene": "idea",
+   "text": "Games and rules fit too. In a game, a state is the board and whose turn it is. In a rule system, it's the set of facts known so far."
+  },
+  {
+   "t0": 103.3,
+   "t1": 110.22,
+   "scene": "search",
+   "text": "Lesson one: search. Our made-up town had nine places and ten roads. The task: get from home to the station."
+  },
+  {
+   "t0": 110.72,
+   "t1": 122.56,
+   "scene": "search",
+   "text": "Breadth-first search explores in rings: every place one road away, then two roads away. It found home, market, station. Two roads, eleven kilometres: the fewest roads."
+  },
+  {
+   "t0": 123.06,
+   "t1": 131.84,
+   "scene": "search",
+   "text": "Depth-first search goes as deep as it can, and backs up at dead ends, like the farm. It found a route of five roads and sixteen kilometres."
+  },
+  {
+   "t0": 132.34,
+   "t1": 144.3,
+   "scene": "search",
+   "text": "Uniform cost search always explores the closest place first. It found home, park, library, station. Eight kilometres, the shortest. But it explored seven places before the station."
+  },
+  {
+   "t0": 144.8,
+   "t1": 151.76,
+   "scene": "search",
+   "text": "In the river puzzle, a state is a snapshot of who's on which bank. Breadth-first search found a plan in seven crossings."
+  },
+  {
+   "t0": 152.26,
+   "t1": 162.41,
+   "scene": "search",
+   "text": "The catch: with three choices at every step, twenty steps give more than three billion possible sequences. Trying everything doesn't scale."
+  },
+  {
+   "t0": 163.86,
+   "t1": 172.57,
+   "scene": "guess",
+   "text": "Lesson two: heuristics. A heuristic is an educated guess of the distance still to go. In the town, we used the straight-line distance to the station."
+  },
+  {
+   "t0": 173.07,
+   "t1": 183.68,
+   "scene": "guess",
+   "text": "Greedy search always follows the smallest guess. Home, market, station. It explored only two places, but the route is eleven kilometres. Not the shortest."
+  },
+  {
+   "t0": 184.18,
+   "t1": 191.69,
+   "scene": "guess",
+   "text": "A star adds the distance so far to the guess. At the park: two kilometres so far, plus a guess of five, makes seven."
+  },
+  {
+   "t0": 192.19,
+   "t1": 198.58,
+   "scene": "guess",
+   "text": "A star found the eight kilometre route after exploring just three places. Uniform cost search needed seven."
+  },
+  {
+   "t0": 199.08,
+   "t1": 209.17,
+   "scene": "guess",
+   "text": "The guarantee needs one condition: the guessed distance must never be more than the real distance. When we guessed ten for the park, A star returned an eleven kilometre route."
+  },
+  {
+   "t0": 209.67,
+   "t1": 214.77,
+   "scene": "guess",
+   "text": "That's how sat navs, delivery planners and puzzle solvers find good answers fast."
+  },
+  {
+   "t0": 216.22,
+   "t1": 221.38,
+   "scene": "games",
+   "text": "Lesson three: games. Now someone is playing against you, and the turns alternate."
+  },
+  {
+   "t0": 221.88,
+   "t1": 228.43,
+   "scene": "games",
+   "text": "Minimax assumes the opponent always plays their best. Crosses pick the highest score, noughts pick the lowest."
+  },
+  {
+   "t0": 228.93,
+   "t1": 239.41,
+   "scene": "games",
+   "text": "In our noughts and crosses position, the bottom middle and the bottom-right corner both scored minus one. The centre scored plus one: it blocks, and makes two threats at once."
+  },
+  {
+   "t0": 239.91,
+   "t1": 251.72,
+   "scene": "games",
+   "text": "Noughts and crosses has two hundred and fifty five thousand, one hundred and sixty eight possible games, so a computer can check every one. Chess has more possible games than there are atoms in the observable universe."
+  },
+  {
+   "t0": 252.22,
+   "t1": 265.96,
+   "scene": "games",
+   "text": "So programs stop early, and score positions with an evaluation function: a heuristic for boards. And alpha-beta pruning skips branches that can't change the decision. In our example tree, three of the nine positions were never looked at."
+  },
+  {
+   "t0": 266.46,
+   "t1": 273.36,
+   "scene": "games",
+   "text": "Deep Blue searched with an evaluation written by hand. AlphaGo learned its evaluation from games, and combined it with search."
+  },
+  {
+   "t0": 274.81,
+   "t1": 282.41,
+   "scene": "rules",
+   "text": "Lesson four: rules. Here, knowledge is written as facts and if-then rules, and an inference engine applies them."
+  },
+  {
+   "t0": 282.91,
+   "t1": 293.05,
+   "scene": "rules",
+   "text": "Our animal guesser had seven rules. Given fur, eats meat and stripes, forward chaining fired three rules in turn: mammal, then carnivore, then tiger."
+  },
+  {
+   "t0": 293.55,
+   "t1": 302.92,
+   "scene": "rules",
+   "text": "Backward chaining starts from a question. Is it a penguin? It asked just three questions: feathers, flies, swims. It never asked about fur."
+  },
+  {
+   "t0": 303.42,
+   "t1": 316.05,
+   "scene": "rules",
+   "text": "Rules can explain every answer, and expert systems were a real success in the nineteen eighties. But they're brittle. A goldfish? No rule fires at all. A typo, striped instead of has stripes? No tiger."
+  },
+  {
+   "t0": 316.55,
+   "t1": 328.77,
+   "scene": "rules",
+   "text": "And real knowledge is uncertain. The word winner meant spam in twelve of sixteen emails. That's seventy five percent, not always. So rules gained confidence numbers, and then probability took over."
+  },
+  {
+   "t0": 329.27,
+   "t1": 336.85,
+   "scene": "rules",
+   "text": "Today, rules and learning often work together. A learned model scores a payment, and a written rule decides what happens next."
+  },
+  {
+   "t0": 338.3,
+   "t1": 344.43,
+   "scene": "cut",
+   "text": "One problem appeared in every lesson, in a different disguise: far too many possibilities to try them all."
+  },
+  {
+   "t0": 344.93,
+   "t1": 352.02,
+   "scene": "cut",
+   "text": "In search, the cure was a good guess. A star explored three places, where uniform cost search explored seven."
+  },
+  {
+   "t0": 352.52,
+   "t1": 359.86,
+   "scene": "cut",
+   "text": "In games, it was stopping early, and pruning. Alpha-beta skipped three of the nine positions, and still gave the same answer."
+  },
+  {
+   "t0": 360.36,
+   "t1": 367.69,
+   "scene": "cut",
+   "text": "In rules, it was asking only what the goal needs. Backward chaining asked three questions, not every question it could."
+  },
+  {
+   "t0": 368.19,
+   "t1": 378.74,
+   "scene": "cut",
+   "text": "But every shortcut has a price. A guess that overestimates, an evaluation that misjudges, or a missing rule, and the answer can be wrong. Know which guarantee you're relying on."
+  },
+  {
+   "t0": 380.19,
+   "t1": 385.79,
+   "scene": "choose",
+   "text": "So, which tool fits a problem? Here's a simple guide. Not a rule, a starting point."
+  },
+  {
+   "t0": 386.29,
+   "t1": 393.13,
+   "scene": "choose",
+   "text": "Do you know the states, the actions and their costs, and need a plan? Search. Uniform cost search finds the cheapest plan."
+  },
+  {
+   "t0": 393.63,
+   "t1": 399.7,
+   "scene": "choose",
+   "text": "Is there a good guess that never overestimates? A star, which finds the same plan much faster."
+  },
+  {
+   "t0": 400.2,
+   "t1": 405.0,
+   "scene": "choose",
+   "text": "Is someone playing against you? Minimax, with pruning and an evaluation function."
+  },
+  {
+   "t0": 405.5,
+   "t1": 412.63,
+   "scene": "choose",
+   "text": "Is the knowledge written by experts as if-then rules, and must every answer be explained? A rule-based system."
+  },
+  {
+   "t0": 413.13,
+   "t1": 421.94,
+   "scene": "choose",
+   "text": "And if you only have examples, with no map and no rules? That's learning, from module three. Many real systems combine both."
+  },
+  {
+   "t0": 423.39,
+   "t1": 428.13,
+   "scene": "desk",
+   "text": "Back to the four jobs on your desk. Pause, and match each one to a method."
+  },
+  {
+   "t0": 434.63,
+   "t1": 441.53,
+   "scene": "desk",
+   "text": "The river puzzle: breadth-first search. Every crossing counts the same, so the fewest crossings is the best plan."
+  },
+  {
+   "t0": 442.03,
+   "t1": 446.78,
+   "scene": "desk",
+   "text": "The drive across the city: A star, with the straight-line distance as its guess."
+  },
+  {
+   "t0": 447.28,
+   "t1": 452.55,
+   "scene": "desk",
+   "text": "The game: minimax. For noughts and crosses, it's small enough to search every game."
+  },
+  {
+   "t0": 453.05,
+   "t1": 459.76,
+   "scene": "desk",
+   "text": "And the expert rules that must explain every answer: a rule-based system, with experts checking the rules."
+  },
+  {
+   "t0": 461.21,
+   "t1": 470.3,
+   "scene": "myths",
+   "text": "Three myths to drop. Myth one: AI always learns from data. Search and rules need no training data at all, just a correct description of the problem."
+  },
+  {
+   "t0": 470.8,
+   "t1": 481.15,
+   "scene": "myths",
+   "text": "Myth two: a fast computer can simply try everything. Even at a billion positions a second, chess is far out of reach. Programs must choose what to look at."
+  },
+  {
+   "t0": 481.65,
+   "t1": 491.8,
+   "scene": "myths",
+   "text": "Myth three: logical means correct. A rule engine follows its rules perfectly. If a rule says every bird flies, it will conclude that penguins fly."
+  },
+  {
+   "t0": 493.25,
+   "t1": 494.86,
+   "scene": "summary",
+   "text": "Let's recap the whole module."
+  },
+  {
+   "t0": 495.36,
+   "t1": 503.92,
+   "scene": "summary",
+   "text": "Search describes a problem as states and actions, and explores. Breadth-first finds the fewest steps, uniform cost the cheapest route."
+  },
+  {
+   "t0": 504.42,
+   "t1": 512.28,
+   "scene": "summary",
+   "text": "Heuristics guide the search. A star adds the cost so far to a guess that never overestimates, and still finds the best route."
+  },
+  {
+   "t0": 512.78,
+   "t1": 519.9,
+   "scene": "summary",
+   "text": "Games add an opponent. Minimax plans for their best reply. Evaluation functions and pruning make it practical."
+  },
+  {
+   "t0": 520.4,
+   "t1": 527.16,
+   "scene": "summary",
+   "text": "Rules store expert knowledge. Engines chain them forwards and backwards and explain their answers, but they're brittle."
+  },
+  {
+   "t0": 527.66,
+   "t1": 530.75,
+   "scene": "summary",
+   "text": "Real systems mix planning, rules and learning."
+  },
+  {
+   "t0": 532.2,
+   "t1": 537.81,
+   "scene": "practice",
+   "text": "Now, a short mixed test. Pause whenever you need more time. There are more questions in the workbook."
+  },
+  {
+   "t0": 538.31,
+   "t1": 550.13,
+   "scene": "practice",
+   "text": "Question one. One route has two roads of five kilometres each. Another has four roads of one kilometre each. Which route does breadth-first search find, and which does uniform cost search find?"
+  },
+  {
+   "t0": 558.63,
+   "t1": 567.31,
+   "scene": "practice",
+   "text": "Breadth-first finds the two-road route, ten kilometres: the fewest roads. Uniform cost finds the four-road route, just four kilometres: the cheapest."
+  },
+  {
+   "t0": 567.81,
+   "t1": 580.69,
+   "scene": "practice",
+   "text": "Question two. One place is six kilometres from the start, with a straight-line guess of three to the goal. Another is four kilometres from the start, with a guess of seven. Which does A star explore first?"
+  },
+  {
+   "t0": 589.19,
+   "t1": 596.19,
+   "scene": "practice",
+   "text": "The first one. Six plus three is nine, and four plus seven is eleven. A star takes the smaller total."
+  },
+  {
+   "t0": 596.69,
+   "t1": 604.14,
+   "scene": "practice",
+   "text": "Question three. The real road distance from a place to the goal is five kilometres. Is a guess of seven safe for A star?"
+  },
+  {
+   "t0": 611.64,
+   "t1": 619.91,
+   "scene": "practice",
+   "text": "No. Seven is more than five, so it overestimates, and A star could miss the shortest route. Any guess of five or less is safe."
+  },
+  {
+   "t0": 620.41,
+   "t1": 633.04,
+   "scene": "practice",
+   "text": "Question four. Crosses can choose between two moves. After the first, the replies lead to plus one or minus one. After the second, both replies lead to zero. Which move does minimax choose?"
+  },
+  {
+   "t0": 641.54,
+   "t1": 648.78,
+   "scene": "practice",
+   "text": "The second move. Noughts would answer the first move with minus one. The second move guarantees zero, a draw, which is better."
+  },
+  {
+   "t0": 649.28,
+   "t1": 657.84,
+   "scene": "practice",
+   "text": "Question five. Using the animal rules, the facts are: has feathers, swims, and doesn't fly. Which rules fire, and what's the conclusion?"
+  },
+  {
+   "t0": 666.34,
+   "t1": 672.95,
+   "scene": "practice",
+   "text": "Rule two fires first: it's a bird. Then rule three: a bird that doesn't fly, but swims. It's a penguin."
+  },
+  {
+   "t0": 673.45,
+   "t1": 682.01,
+   "scene": "practice",
+   "text": "Question six. Of twenty five messages containing the word free, fifteen were spam. How sure is the rule: if free, then spam?"
+  },
+  {
+   "t0": 689.51,
+   "t1": 698.65,
+   "scene": "practice",
+   "text": "Fifteen out of twenty five: sixty percent. Useful, but far from certain. So the rule needs a confidence, not a plain if-then."
+  },
+  {
+   "t0": 700.1,
+   "t1": 707.3,
+   "scene": "outro",
+   "text": "Congratulations. You've finished module four. You know how AI plans with search, plays games, and reasons with rules."
+  },
+  {
+   "t0": 707.8,
+   "t1": 713.84,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: module five, deep learning, starting with how computers see."
+  },
+  {
+   "t0": 714.34,
+   "t1": 719.68,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 720.18,
+   "t1": 723.14,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a review of module four, how AI plans and reasons."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Four jobs, one desk (0:08)",
+   "t0": 8.79,
+   "text": "Imagine four jobs for a computer, all arriving on the same morning. Solve a river crossing puzzle in as few trips as possible. And find the shortest drive across a city, fast. Choose the best move in a game, against an opponent who's trying to win. And answer questions with rules written by experts, explaining every answer. None of these jobs needs training data. Each one needs a computer that can plan ahead, or reason. By the end of this review, you'll know which method fits each job, and what can go wrong."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:42)",
+   "t0": 42.902,
+   "text": "By the end of this review, you'll be able to: describe a problem as states and actions, and say what each kind of search finds; explain how guesses, evaluations and pruning make search practical; explain how rule-based systems reason, and why they're brittle; and choose the right approach for a new problem. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:idea",
+   "kind": "video",
+   "title": "Video, Planning, not learning (1:06)",
+   "t0": 66.344,
+   "text": "In module three, machines learned from examples. In this module, the computer is given a description of the problem instead, and works out the answer by thinking ahead. Every lesson used the same five ingredients. States: the situations you can be in. A start state. And actions that move you from one state to another. A goal test: a yes or no question, are we there yet? And a path cost, so we can compare solutions. Games and rules fit too. In a game, a state is the board and whose turn it is. In a rule system, it's the set of facts known so far."
+  },
+  {
+   "id": "video:search",
+   "kind": "video",
+   "title": "Video, Lesson 1: search (1:42)",
+   "t0": 102.948,
+   "text": "Lesson one: search. Our made-up town had nine places and ten roads. The task: get from home to the station. Breadth-first search explores in rings: every place one road away, then two roads away. It found home, market, station. Two roads, eleven kilometres: the fewest roads. Depth-first search goes as deep as it can, and backs up at dead ends, like the farm. It found a route of five roads and sixteen kilometres. Uniform cost search always explores the closest place first. It found home, park, library, station. Eight kilometres, the shortest. But it explored seven places before the station. In the river puzzle, a state is a snapshot of who's on which bank. Breadth-first search found a plan in seven crossings. The catch: with three choices at every step, twenty steps give more than three billion possible sequences. Trying everything doesn't scale."
+  },
+  {
+   "id": "video:guess",
+   "kind": "video",
+   "title": "Video, Lesson 2: heuristics (2:43)",
+   "t0": 163.509,
+   "text": "Lesson two: heuristics. A heuristic is an educated guess of the distance still to go. In the town, we used the straight-line distance to the station. Greedy search always follows the smallest guess. Home, market, station. It explored only two places, but the route is eleven kilometres. Not the shortest. A star adds the distance so far to the guess. At the park: two kilometres so far, plus a guess of five, makes seven. A star found the eight kilometre route after exploring just three places. Uniform cost search needed seven. The guarantee needs one condition: the guessed distance must never be more than the real distance. When we guessed ten for the park, A star returned an eleven kilometre route. That's how sat navs, delivery planners and puzzle solvers find good answers fast."
+  },
+  {
+   "id": "video:games",
+   "kind": "video",
+   "title": "Video, Lesson 3: games (3:35)",
+   "t0": 215.871,
+   "text": "Lesson three: games. Now someone is playing against you, and the turns alternate. Minimax assumes the opponent always plays their best. Crosses pick the highest score, noughts pick the lowest. In our noughts and crosses position, the bottom middle and the bottom-right corner both scored minus one. The centre scored plus one: it blocks, and makes two threats at once. Noughts and crosses has two hundred and fifty five thousand, one hundred and sixty eight possible games, so a computer can check every one. Chess has more possible games than there are atoms in the observable universe. So programs stop early, and score positions with an evaluation function: a heuristic for boards. And alpha-beta pruning skips branches that can't change the decision. In our example tree, three of the nine positions were never looked at. Deep Blue searched with an evaluation written by hand. AlphaGo learned its evaluation from games, and combined it with search."
+  },
+  {
+   "id": "video:rules",
+   "kind": "video",
+   "title": "Video, Lesson 4: rules (4:34)",
+   "t0": 274.456,
+   "text": "Lesson four: rules. Here, knowledge is written as facts and if-then rules, and an inference engine applies them. Our animal guesser had seven rules. Given fur, eats meat and stripes, forward chaining fired three rules in turn: mammal, then carnivore, then tiger. Backward chaining starts from a question. Is it a penguin? It asked just three questions: feathers, flies, swims. It never asked about fur. Rules can explain every answer, and expert systems were a real success in the nineteen eighties. But they're brittle. A goldfish? No rule fires at all. A typo, striped instead of has stripes? No tiger. And real knowledge is uncertain. The word winner meant spam in twelve of sixteen emails. That's seventy five percent, not always. So rules gained confidence numbers, and then probability took over. Today, rules and learning often work together. A learned model scores a payment, and a written rule decides what happens next."
+  },
+  {
+   "id": "video:cut",
+   "kind": "video",
+   "title": "Video, One problem, four disguises (5:37)",
+   "t0": 337.947,
+   "text": "One problem appeared in every lesson, in a different disguise: far too many possibilities to try them all. In search, the cure was a good guess. A star explored three places, where uniform cost search explored seven. In games, it was stopping early, and pruning. Alpha-beta skipped three of the nine positions, and still gave the same answer. In rules, it was asking only what the goal needs. Backward chaining asked three questions, not every question it could. But every shortcut has a price. A guess that overestimates, an evaluation that misjudges, or a missing rule, and the answer can be wrong. Know which guarantee you're relying on."
+  },
+  {
+   "id": "video:choose",
+   "kind": "video",
+   "title": "Video, Choosing a method (6:19)",
+   "t0": 379.839,
+   "text": "So, which tool fits a problem? Here's a simple guide. Not a rule, a starting point. Do you know the states, the actions and their costs, and need a plan? Search. Uniform cost search finds the cheapest plan. Is there a good guess that never overestimates? A star, which finds the same plan much faster. Is someone playing against you? Minimax, with pruning and an evaluation function. Is the knowledge written by experts as if-then rules, and must every answer be explained? A rule-based system. And if you only have examples, with no map and no rules? That's learning, from module three. Many real systems combine both."
+  },
+  {
+   "id": "video:desk",
+   "kind": "video",
+   "title": "Video, Back to the desk (7:03)",
+   "t0": 423.043,
+   "text": "Back to the four jobs on your desk. Pause, and match each one to a method. The river puzzle: breadth-first search. Every crossing counts the same, so the fewest crossings is the best plan. The drive across the city: A star, with the straight-line distance as its guess. The game: minimax. For noughts and crosses, it's small enough to search every game. And the expert rules that must explain every answer: a rule-based system, with experts checking the rules."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (7:40)",
+   "t0": 460.858,
+   "text": "Three myths to drop. Myth one: AI always learns from data. Search and rules need no training data at all, just a correct description of the problem. Myth two: a fast computer can simply try everything. Even at a billion positions a second, chess is far out of reach. Programs must choose what to look at. Myth three: logical means correct. A rule engine follows its rules perfectly. If a rule says every bird flies, it will conclude that penguins fly."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Module summary (8:12)",
+   "t0": 492.895,
+   "text": "Let's recap the whole module. Search describes a problem as states and actions, and explores. Breadth-first finds the fewest steps, uniform cost the cheapest route. Heuristics guide the search. A star adds the cost so far to a guess that never overestimates, and still finds the best route. Games add an opponent. Minimax plans for their best reply. Evaluation functions and pruning make it practical. Rules store expert knowledge. Engines chain them forwards and backwards and explain their answers, but they're brittle. Real systems mix planning, rules and learning."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Mixed test (8:51)",
+   "t0": 531.853,
+   "text": "Now, a short mixed test. Pause whenever you need more time. There are more questions in the workbook. Question one. One route has two roads of five kilometres each. Another has four roads of one kilometre each. Which route does breadth-first search find, and which does uniform cost search find? Breadth-first finds the two-road route, ten kilometres: the fewest roads. Uniform cost finds the four-road route, just four kilometres: the cheapest. Question two. One place is six kilometres from the start, with a straight-line guess of three to the goal. Another is four kilometres from the start, with a guess of seven. Which does A star explore first? The first one. Six plus three is nine, and four plus seven is eleven. A star takes the smaller total. Question three. The real road distance from a place to the goal is five kilometres. Is a guess of seven safe for A star? No. Seven is more than five, so it overestimates, and A star could miss the shortest route. Any guess of five or less is safe. Question four. Crosses can choose between two moves. After the first, the replies lead to plus one or minus one. After the second, both replies lead to zero. Which move does minimax choose? The second move. Noughts would answer the first move with minus one. The second move guarantees zero, a draw, which is better. Question five. Using the animal rules, the facts are: has feathers, swims, and doesn't fly. Which rules fire, and what's the conclusion? Rule two fires first: it's a bird. Then rule three: a bird that doesn't fly, but swims. It's a penguin. Question six. Of twenty five messages containing the word free, fifteen were spam. How sure is the rule: if free, then spam? Fifteen out of twenty five: sixty percent. Useful, but far from certain. So the rule needs a confidence, not a plain if-then."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:39)",
+   "t0": 699.75,
+   "text": "Congratulations. You've finished module four. You know how AI plans with search, plays games, and reasons with rules. Next in AI Foundations for Everyone: module five, deep learning, starting with how computers see. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Planning and reasoning, not learning",
+   "text": "Module 3 machines learned from examples. Module 4 machines are given a description of the problem (a map, the rules of a game, rules written by experts) and work out an answer by thinking ahead. No training data is needed, but the description must be correct. Five ingredients describe any search problem: states (the situations you can be in), a start state, actions (moves between states), a goal test (a yes / no question: are we there yet?) and a path cost (so solutions can be compared). A solution is a sequence of actions from the start to a goal; the best solution has the lowest cost. Games and rule systems use the same idea. In a game, a state is the board plus whose turn it is. In a rule system, the state is the set of facts known so far, and each rule that fires is an action that adds a fact."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Blind search: breadth-first, depth-first, uniform cost",
+   "text": "On the made-up town (9 places, 10 roads), with neighbours taken in A-Z order: breadth-first search explores in rings and finds Home, Market, Station: 2 roads, 11 km, the fewest roads. Depth-first search goes as deep as it can and backs up at dead ends (the farm). It found a route of 5 roads and 16 km. It uses little memory but gives no guarantee about the route. Uniform cost search always takes the place with the smallest distance so far. It found Home, Park, Library, Station: 8 km, the shortest, after exploring 7 places. The catch is the explosion. With 3 choices at each step, 20 steps give 3,486,784,401 sequences. Blind search cannot keep up with real problems."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Heuristics and A*",
+   "text": "A heuristic is an educated guess of the cost still to go. In the town it is the straight-line distance to the station (roads are never shorter than the straight line). Greedy search follows the smallest guess only: Home, Market, Station, 11 km after exploring 2 places. Fast, but not the shortest. A* adds the distance so far to the guess (park: 2 + 5 = 7). It found the 8 km route after exploring 3 places, where uniform cost search explored 7. The guarantee needs a guess that never overestimates (an admissible heuristic). A guess of 10 for the park (true road distance 6) made A* return an 11 km route. A guess of zero everywhere turns A* back into uniform cost search."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Games: minimax, evaluation functions, pruning",
+   "text": "In a game the turns alternate and the opponent wants the opposite result. Minimax assumes the opponent always plays their best: crosses (the maximising player) take the highest score, noughts (the minimising player) the lowest. In the module's position, crosses' three moves scored: bottom middle −1, bottom-right corner −1, centre +1 (it blocks and makes 2 threats at once). Noughts and crosses has 255,168 possible games, so it can be searched completely. Chess has more than 1 followed by 123 zeros, more than the atoms in the observable universe (about 1 followed by 80 zeros). So real programs stop at a depth and score positions with an evaluation function (a heuristic for boards), and use alpha-beta pruning, which skips branches that cannot change the decision: on the module's tree, 3 of 9 positions were skipped and the answer stayed 5. Deep Blue (1997) searched with an evaluation written by hand; AlphaGo (2016) learned its evaluation from games and combined it with search."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Rules and reasoning",
+   "text": "A rule-based system keeps knowledge as facts and if-then rules (the knowledge base) and an inference engine that applies them. Forward chaining starts from the facts: fur, eats meat, stripes fire R1, R4, R5 in turn (mammal, carnivore, tiger). Backward chaining starts from a question: 'penguin?' asks only 3 questions (has feathers, flies, swims). Rules can explain every answer (the chain of rules that fired), which is why expert systems succeeded in the 1970s and 1980s. But they are brittle: a goldfish makes no rule fire, a typo ('striped') stops the tiger, and thousands of rules are hard to keep consistent. Real knowledge is uncertain: 'winner' meant spam in 12 of 16 emails (75%). Rules gained confidence numbers, and probability (Module 2) took over. Today rules and learning are often combined (a learned score, a written rule that decides what happens next)."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Choosing an approach",
+   "text": "Known states, actions and costs, and you need a plan: search (uniform cost for the cheapest plan; breadth-first when every step costs the same). A good guess that never overestimates: A*, the same plan with far less work. An opponent: minimax with an evaluation function and alpha-beta pruning. Expert knowledge as if-then rules, and every answer must be explained: a rule-based system, checked by experts. Only examples, no map and no rules: learning (Module 3). Many real systems combine planning, rules and learning."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Uniform cost search and A* side by side",
+   "text": "Uniform cost search, place taken (distance so far): Home 0, Park 2, Bank 3, Library 4, Market 5, Cafe 6, School 7, Station 8. A*, place taken (so far + guess = total): Home 0 + 6 = 6, Park 2 + 5 = 7, Library 4 + 3 = 7, Station 8 + 0 = 8. Both reach the station at 8 km; A* takes 3 places before it, uniform cost search 7. The guess steers A* away from the bank, the market, the café and the school."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why a guess that never overestimates keeps A* safe (a sketch)",
+   "text": "When A* takes the goal off its list with total cost C, every place still on the list has total (so far + guess) of at least C. If the guess never overestimates, each total is a lower bound on the real cost of any route through that place. So no route through those places can cost less than C, and the route found is the cheapest. If a guess is too big, a cheap route can look expensive and be ignored: with the park's guess at 10 instead of 5, the 8 km route through the park was never explored."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, One problem, four disguises",
+   "text": "Lesson 1, blind search: 3 choices and 20 steps give 3,486,784,401 sequences. Lesson 2, a good guess: A* explored 3 places instead of 7. Lesson 3, stop early and prune: 3 of 9 positions skipped with the same answer; an evaluation function scores positions at a depth limit. Lesson 4, ask only what the goal needs: backward chaining asked 3 questions and never asked about fur or stripes. Each shortcut has a price: a guess that overestimates, an evaluation that misjudges, or a missing rule can give a wrong answer with full confidence."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, The Module 4 methods side by side",
+   "text": "Breadth-first: fewest steps; lots of memory; no costs used. Depth-first: little memory; may find a long route; can get lost in deep or endless branches without a depth limit. Uniform cost: cheapest route; explores in all directions. A*: cheapest route with an admissible guess; explores far less; needs a good guess. Minimax + alpha-beta + evaluation: best play against an opponent within a depth; as good as its evaluation. Rules (forward / backward chaining): explains itself; brittle; needs experts to write and maintain the rules. Learning (Module 3): no rules needed, but needs good data and can't easily explain itself."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Ten common misconceptions",
+   "text": "1. AI always learns from data. 2. A fast computer can try every possibility. 3. Depth-first search finds the shortest route. 4. Breadth-first search finds the cheapest route when roads have different lengths. 5. Any guess will make A* correct. 6. Greedy search is A* without the arithmetic, so it is just as good. 7. Pruning can change the best move. 8. A game program understands the game. 9. Logical means correct. 10. Rule-based AI is dead. Each is false; the notes above give the counter-example from the module."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Revision plan",
+   "text": "Day 1: redo uniform cost search and A* on the town from memory (extra 1), then the river puzzle. Day 2: draw a three-move game tree with your own scores, find the minimax value, then run alpha-beta and count the skipped positions. Day 3: write five if-then rules about something you know well; run forward chaining on two sets of facts and backward chaining on one question. Day 4: answer the workbook questions, then take the Module 4 test when it is released."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: uniform cost search by hand",
+   "text": "Problem: On the town map, run uniform cost search from Home to the Station. List the places in the order they are taken, with the distance so far. Solution: Home 0, Park 2, Bank 3, Library 4, Market 5, Cafe 6, School 7, Station 8. The station comes off the list at 8 km, so the route Home, Park, Library, Station (8 km) is the shortest; 7 places were explored before the station."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: A* by hand",
+   "text": "Problem: Repeat with A*, using the straight-line guesses (Home 6, Bank 7, Market 4, Park 5, Library 3, School 4, Café 6, Farm 5). Each round, take the place with the smallest so far + guess. Solution: Round by round: Home: 0 + 6 = 6; Park: 2 + 5 = 7; Library: 4 + 3 = 7; Station: 8 + 0 = 8. Still on the list when the station is taken: the market (5 + 4 = 9), the bank (3 + 7 = 10) and the school (7 + 4 = 11). All are at least 8, so no cheaper route can exist. Same 8 km route, 3 places explored instead of 7."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: minimax and alpha-beta on a new tree",
+   "text": "Problem: Crosses (maximising) choose a move; noughts (minimising) then reply. The scores at the end of each reply are: move 1: 4, 9, 6; move 2: 7, 3, 8; move 3: 6, 6, 10. Find the minimax value and best move, then run alpha-beta from left to right. Solution: Minimax: each move is worth the smallest of its replies: move 1 = 4, move 2 = 3, move 3 = 6. Crosses pick move 3 (value 6). Alpha-beta, left to right: move 1 = 4, so crosses can get at least that. Move 2: the first reply gives 7 (fine), the second gives 3, which is less than 4: stop, skipping 8. Move 3: replies 6, 6, 10 give 6, the new best. Result: move 3 worth 6 (the same as minimax), 1 position skipped. Tried best-first (move 3 first), alpha-beta skips 3: move order matters."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: forward and backward chaining for the zebra",
+   "text": "Problem: Facts: has fur, has hooves, has stripes. (a) Run forward chaining with the seven animal rules. (b) Run backward chaining for the question 'zebra?'. (c) What does backward chaining ask for 'tiger?' Solution: (a) Round by round: round 1: R1 gives mammal, round 2: R7 gives zebra. Conclusion: zebra. (b) R7 needs mammal (R1: ask 'has fur?'), has hooves and has stripes: 3 questions (has fur, has hooves, has stripes), all yes, so zebra is proved. (c) 'tiger?' (R5) needs carnivore (R4: mammal via R1, then 'eats meat?'): it asks has fur, eats meat; 'eats meat' is not among the facts, so the tiger is not proved and the stripes are never asked about."
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is this review lesson about?",
+   "text": "It pulls the whole of Module 4 together. Four jobs arrive on one desk: a river-crossing puzzle, the shortest drive across a city, the best move against an opponent, and expert rules that must explain every answer. None of them needs training data. We recall each lesson with its own example (the town, the straight-line guesses, the noughts and crosses position, the animal rules), see one problem in four disguises, and finish with a decision guide, three myths and a mixed test."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How is planning different from the learning in Module 3?",
+   "text": "In Module 3 the computer learned patterns from examples or rewards. In Module 4 it is given a description of the problem instead: the map, the rules of the game, or rules written by experts. It then works out the answer by thinking ahead, trying sequences of actions in its memory before acting. No training data is needed, but the description must be correct. Many real systems combine both ideas."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What are the five ingredients of a search problem?",
+   "text": "States (the situations you can be in), a start state, actions that move you from one state to another, a goal test (a yes or no question: are we there yet?) and a path cost so solutions can be compared. In the town, the states are the nine places, the start is home, the actions are the roads, the goal test asks 'is this the station?' and the cost is kilometres."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "Why did breadth-first search find an 11 km route when an 8 km route exists?",
+   "text": "Breadth-first search explores in rings, so it finds the route with the fewest roads: home, market, station, just two roads but 11 km. It ignores how long each road is. Uniform cost search always explores the closest place first, so it found home, park, library, station: three roads but only 8 km, the shortest. It explored seven places before the station to be sure."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How does A* use the guess, and why must it never overestimate?",
+   "text": "A* adds the distance so far to a guess of the distance still to go. At the park that was 2 km so far plus a guess of 5, a total of 7. It always explores the smallest total, so it found the 8 km route after exploring only 3 places. If a guess is too big, a good route can look bad and be ignored: guessing 10 for the park made A* return an 11 km route."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is the difference between greedy search and A*?",
+   "text": "Greedy search looks only at the guess, so it rushes towards the goal: home, market, station, after exploring just 2 places, but the route is 11 km. A* also counts the distance already travelled, so it can notice when a route that looked close is really long. With a guess that never overestimates, A* is sure to find the shortest route."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How does minimax choose a move?",
+   "text": "Minimax assumes the opponent always plays their best. Crosses pick the move with the highest score and noughts pick the lowest. In our position, the bottom middle and the bottom-right corner both scored minus one, because noughts could then win. The centre scored plus one: it blocks noughts and makes two threats at once, so crosses win whatever noughts do."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Why can't a computer just try every chess game?",
+   "text": "Noughts and crosses has 255,168 possible games, so a computer can check them all. Chess has more possible games than there are atoms in the observable universe, so even a billion positions a second is nowhere near enough. Programs search a few moves ahead, score positions with an evaluation function, and use alpha-beta pruning, which skipped 3 of the 9 positions in our example tree without changing the answer."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is the difference between forward and backward chaining?",
+   "text": "Forward chaining starts from the facts and fires every rule it can. With fur, eats meat and stripes, it fired three rules in turn: mammal, carnivore, tiger. Backward chaining starts from a question and works back to what it needs. For 'is it a penguin?' it asked only three questions: feathers, flies, swims. It never asked about fur, because the penguin rule doesn't need it."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Why are rule-based systems called brittle?",
+   "text": "They only know what their rules say. Give the animal guesser a goldfish and no rule fires at all. Type 'striped' instead of 'has stripes' and the tiger is never reached. A rule such as 'every bird flies' is followed perfectly, so penguins fly. Real knowledge is also uncertain: 'winner' meant spam in 12 of 16 emails, 75%, not always. That's why rules gained confidence numbers and are often combined with learning."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "How do I choose between search, A*, minimax, rules and learning?",
+   "text": "Ask what you know. If you know the states, actions and costs and need a plan, use search; uniform cost finds the cheapest plan, and A* finds it faster with a guess that never overestimates. If someone plays against you, use minimax with pruning and an evaluation. If experts can write the knowledge as if-then rules and every answer must be explained, use rules. If you only have examples, use learning. The guide is a starting point, not a rule."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which search explores every place one road away, then every place two roads away, and so on? (a) depth-first (b) breadth-first (c) greedy (d) A*",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: depth-first search always finds the shortest route.",
+   "answer": "False: on the town it found a 16 km route when the shortest is 8 km.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Two separate routes join a start and a goal. (a) Route 1: roads of 4 and 4 km; route 2: roads of 1, 1, 1 km. (b) Route 1: 2, 2, 2 km; route 2: 3, 1, 1, 2 km. Which route does breadth-first search find, and which does uniform cost search find?",
+   "answer": "(a) breadth-first: route 1 (2 roads, 8 km); uniform cost: route 2 (3 km). (b) breadth-first: route 1 (3 roads, 6 km); uniform cost: route 1 (6 km).",
+   "steps": [
+    "Breadth-first: fewest roads. Uniform cost: smallest total length."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "How many possible action sequences are there with (a) 2 choices at each of 10 steps (b) 4 choices at each of 8 steps?",
+   "answer": "(a) 1,024 (b) 65,536",
+   "steps": [
+    "Multiply the number of choices by itself once per step."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Describe the five ingredients of a search problem for a robot vacuum that must clean every dirty square of a small flat.",
+   "answer": "States: robot position + which squares are still dirty; start: its dock and the dirty squares; actions: move up / down / left / right, suck; goal test: no dirty squares (and back at the dock, if required); path cost: number of moves or battery used.",
+   "steps": [
+    "One mark each for states (must include the dirt), start, actions, goal test, path cost; up to 4 marks."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "On the town map, list the order in which uniform cost search takes places, with their distances so far, until it takes the station.",
+   "answer": "Home 0, Park 2, Bank 3, Library 4, Market 5, Cafe 6, School 7, Station 8",
+   "steps": [
+    "Always take the place with the smallest distance so far; the goal test happens when a place is taken."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A delivery robot moves along corridors of different lengths. Compare breadth-first, depth-first and uniform cost search for planning its route: what each finds, what memory each needs, and which you would choose.",
+   "answer": "Breadth-first: fewest corridors, not the shortest distance; large memory. Depth-first: little memory, any route, possibly long, may wander without a limit. Uniform cost: the shortest distance, more exploring. Choose uniform cost (or A* with a straight-line guess) because distance matters.",
+   "steps": [
+    "What each finds (3); memory (2); choice with justification (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A* explores next the place with the smallest (a) guess (b) distance so far (c) distance so far + guess (d) number of roads.",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: alpha-beta pruning can change the move that minimax would choose.",
+   "answer": "False: it only skips positions that cannot change the decision; the value and move are the same.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Places on A*'s list as (name, so far, guess): (a) P 3, 6; Q 5, 2; R 1, 9 (b) P 7, 1; Q 3, 6; R 4, 5. Which does A* take first in each?",
+   "answer": "(a) Q (b) P",
+   "steps": [
+    "(a) totals P 9, Q 7, R 10",
+    "(b) totals P 8, Q 9, R 9"
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "True remaining distances and guesses: (a) true A 4, B 7, C 2; guesses A 5, B 6, C 2 (b) true A 10, B 3, C 8; guesses A 9, B 3, C 1. Which guesses overestimate? Is each heuristic safe for A*?",
+   "answer": "(a) A overestimates: not safe; (b) none overestimates: safe.",
+   "steps": [
+    "Compare each guess with the true distance; one overestimate is enough to lose the guarantee."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Crosses choose a move; noughts reply. Final scores: move 1: 4, 9, 6; move 2: 7, 3, 8; move 3: 6, 6, 10. Find the minimax value of each move and the best move.",
+   "answer": "move 1 = 4, move 2 = 3, move 3 = 6; best: move 3",
+   "steps": [
+    "Each move is worth the smallest reply; crosses take the largest of those."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Run alpha-beta pruning left to right on the tree of Q12. Which final positions are skipped? Then try the moves in the order 3, 2, 1: how many are skipped?",
+   "answer": "move 2, reply 3 (score 8) (1 skipped); in the order 3, 2, 1: 3 skipped.",
+   "steps": [
+    "Left to right: after move 1 = 4, move 2's reply of 3 is lower, so its remaining reply is skipped.",
+    "Best move first: every later move stops as soon as a reply is at most 6."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain why chess programs cannot simply search to the end of the game, and how evaluation functions and alpha-beta pruning let them play well. Contrast Deep Blue and AlphaGo.",
+   "answer": "Chess has more than 1 followed by 123 zeros games, so programs search to a depth and score positions with an evaluation function; alpha-beta skips branches that cannot matter (same answer, about twice as deep with good ordering). Deep Blue: hand-written evaluation, huge search; AlphaGo: learned policy and value networks guiding a much smaller search.",
+   "steps": [
+    "Explosion (2); evaluation function (2); pruning and same answer (2); Deep Blue vs AlphaGo (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In a rule-based system, what applies the rules to the facts to reach new conclusions? (a) the knowledge base (b) the inference engine (c) the training data (d) the evaluation function",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: backward chaining starts from the known facts and fires every rule it can.",
+   "answer": "False: that is forward chaining. Backward chaining starts from a question (a goal) and asks only for what that goal needs.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Using the seven animal rules, run forward chaining on the facts: has fur, has hooves, has stripes. Which rules fire, in which rounds?",
+   "answer": "round 1: R1 (mammal), round 2: R7 (zebra)",
+   "steps": [
+    "R1 needs only fur; R7 needs mammal, hooves and stripes."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Run forward chaining on (a) has fur, eats meat, has spots (b) has feathers, flies. What is concluded?",
+   "answer": "(a) R1 mammal, R4 carnivore, R6 leopard → leopard. (b) R2 bird only (it flies, so the penguin rule does not fire).",
+   "steps": [
+    "(a) R1, then R4, then R6. (b) R2 only; R3 needs NOT flies and swims."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A rule 'IF the word appears THEN spam' was right (a) 18 times out of 24 (b) 9 out of 30. How sure is each rule, as a percentage?",
+   "answer": "(a) 75% (b) 30%",
+   "steps": [
+    "Right ÷ total."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Give three ways a rule-based system can be brittle, using the animal guesser, and one way to reduce each problem.",
+   "answer": "Unknown cases: a goldfish fires no rule (add rules, or say 'I don't know' clearly). Wording: 'striped' does not match 'has stripes' (a controlled vocabulary or menus). Wrong general rules: 'IF bird THEN flies' makes penguins fly (exceptions, confidences, expert review). Size: thousands of rules clash (testing and maintenance).",
+   "steps": [
+    "Each problem with an animal example (1 mark each, up to 3) and a matching fix (1 mark)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a rule base of five if-then rules for a library help desk (for example, how long a book can be borrowed). Show one forward-chaining run and one backward-chaining question, and say how the system would explain its answer.",
+   "answer": "Five clear rules with AND / NOT where useful; a forward run listing facts, rules fired and the conclusion; a backward run listing the questions asked; the explanation is the chain of rules that fired.",
+   "steps": [
+    "Rules clear and consistent (3); forward run correct (2); backward run correct (2); explanation (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "A program must play draughts against people. Which approach fits best? (a) breadth-first search to the end of the game (b) minimax with an evaluation function and pruning (c) forward chaining (d) clustering",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: search methods such as A* need a large set of training examples.",
+   "answer": "False: they need a correct description of the problem (states, actions, costs) and, for A*, a good guess.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "matching",
+   "question": "Match each problem to an approach: (1) the 8-puzzle in the fewest moves; (2) sorting emails into topics using 5,000 already sorted; (3) checking which discount a customer qualifies for under written shop rules, with reasons; (4) playing Connect Four. Approaches: rules, A*, minimax, learning.",
+   "answer": "(1) A* (a guess such as misplaced tiles); (2) learning (labelled examples); (3) rules (explain every answer); (4) minimax with pruning.",
+   "steps": []
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A van starts at 0 on a straight road; stops at A +1 km, B −2 km, C +5 km. Compare 'nearest stop first' with the best order: total kilometres for each?",
+   "answer": "nearest first A, B, C: 11 km; best B, A, C: 9 km",
+   "steps": [
+    "Nearest first: legs 1 + 3 + 7 = 11",
+    "Try all 6 orders to find the best."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A bank's learned model gives each card payment a risk score from 0 to 100; a written rule holds any payment above 80. Explain why this hybrid is used, and one risk of each part.",
+   "answer": "The learned model spots patterns no one wrote down; the written rule makes the action clear, explainable and easy to change. Risks: the model can be wrong or unfair on groups it saw little of; the fixed limit may be badly chosen and needs checking with data and people.",
+   "steps": [
+    "Why learned (1); why the rule (1); a risk of each (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "An ambulance service wants the fastest route between two points. Describe the states, actions and path cost, and suggest a guess for A* that never overestimates.",
+   "answer": "States: junctions; actions: drive a road stretch; cost: travel time; safe guess: straight-line distance ÷ the top possible speed (never more than the real time).",
+   "steps": [
+    "States and actions (1); cost as time (1); guess (1); why it never overestimates (1)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A school wants (a) a weekly exam timetable with no clashes and (b) a tool that answers parents' questions about the published exam rules. Recommend an approach for each part, with reasons, risks and how a person stays in charge.",
+   "answer": "(a) Search / planning (states = partial timetables, actions = place an exam, goal = all placed with no clash, cost = gaps or late finishes; heuristics or constraint methods to cut the explosion). (b) Rules written from the published rules, with explanations; a person checks answers on unusual cases. Risks: wrong or missing rules, an overlooked constraint; review by staff.",
+   "steps": [
+    "Timetable approach and description (3); rules approach (2); risks (2); human oversight (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is this review lesson about?",
+   "a": "It pulls the whole of Module 4 together. Four jobs arrive on one desk: a river-crossing puzzle, the shortest drive across a city, the best move against an opponent, and expert rules that must explain every answer. None of them needs training data. We recall each lesson with its own example (the town, the straight-line guesses, the noughts and crosses position, the animal rules), see one problem in four disguises, and finish with a decision guide, three myths and a mixed test."
+  },
+  {
+   "q": "How is planning different from the learning in Module 3?",
+   "a": "In Module 3 the computer learned patterns from examples or rewards. In Module 4 it is given a description of the problem instead: the map, the rules of the game, or rules written by experts. It then works out the answer by thinking ahead, trying sequences of actions in its memory before acting. No training data is needed, but the description must be correct. Many real systems combine both ideas."
+  },
+  {
+   "q": "What are the five ingredients of a search problem?",
+   "a": "States (the situations you can be in), a start state, actions that move you from one state to another, a goal test (a yes or no question: are we there yet?) and a path cost so solutions can be compared. In the town, the states are the nine places, the start is home, the actions are the roads, the goal test asks 'is this the station?' and the cost is kilometres."
+  },
+  {
+   "q": "Why did breadth-first search find an 11 km route when an 8 km route exists?",
+   "a": "Breadth-first search explores in rings, so it finds the route with the fewest roads: home, market, station, just two roads but 11 km. It ignores how long each road is. Uniform cost search always explores the closest place first, so it found home, park, library, station: three roads but only 8 km, the shortest. It explored seven places before the station to be sure."
+  },
+  {
+   "q": "How does A* use the guess, and why must it never overestimate?",
+   "a": "A* adds the distance so far to a guess of the distance still to go. At the park that was 2 km so far plus a guess of 5, a total of 7. It always explores the smallest total, so it found the 8 km route after exploring only 3 places. If a guess is too big, a good route can look bad and be ignored: guessing 10 for the park made A* return an 11 km route."
+  },
+  {
+   "q": "What is the difference between greedy search and A*?",
+   "a": "Greedy search looks only at the guess, so it rushes towards the goal: home, market, station, after exploring just 2 places, but the route is 11 km. A* also counts the distance already travelled, so it can notice when a route that looked close is really long. With a guess that never overestimates, A* is sure to find the shortest route."
+  },
+  {
+   "q": "How does minimax choose a move?",
+   "a": "Minimax assumes the opponent always plays their best. Crosses pick the move with the highest score and noughts pick the lowest. In our position, the bottom middle and the bottom-right corner both scored minus one, because noughts could then win. The centre scored plus one: it blocks noughts and makes two threats at once, so crosses win whatever noughts do."
+  },
+  {
+   "q": "Why can't a computer just try every chess game?",
+   "a": "Noughts and crosses has 255,168 possible games, so a computer can check them all. Chess has more possible games than there are atoms in the observable universe, so even a billion positions a second is nowhere near enough. Programs search a few moves ahead, score positions with an evaluation function, and use alpha-beta pruning, which skipped 3 of the 9 positions in our example tree without changing the answer."
+  },
+  {
+   "q": "What is the difference between forward and backward chaining?",
+   "a": "Forward chaining starts from the facts and fires every rule it can. With fur, eats meat and stripes, it fired three rules in turn: mammal, carnivore, tiger. Backward chaining starts from a question and works back to what it needs. For 'is it a penguin?' it asked only three questions: feathers, flies, swims. It never asked about fur, because the penguin rule doesn't need it."
+  },
+  {
+   "q": "Why are rule-based systems called brittle?",
+   "a": "They only know what their rules say. Give the animal guesser a goldfish and no rule fires at all. Type 'striped' instead of 'has stripes' and the tiger is never reached. A rule such as 'every bird flies' is followed perfectly, so penguins fly. Real knowledge is also uncertain: 'winner' meant spam in 12 of 16 emails, 75%, not always. That's why rules gained confidence numbers and are often combined with learning."
+  },
+  {
+   "q": "How do I choose between search, A*, minimax, rules and learning?",
+   "a": "Ask what you know. If you know the states, actions and costs and need a plan, use search; uniform cost finds the cheapest plan, and A* finds it faster with a guess that never overestimates. If someone plays against you, use minimax with pruning and an evaluation. If experts can write the knowledge as if-then rules and every answer must be explained, use rules. If you only have examples, use learning. The guide is a starting point, not a rule."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Module 4 Review: How AI Plans and Reasons. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
