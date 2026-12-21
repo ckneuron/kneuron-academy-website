@@ -1,0 +1,1260 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-21T02:51:52",
+ "code": "KN-GEN-PFN-C01-M01-T00-L01",
+ "title": "Course Introduction: From Zero to Confident with Money",
+ "video_title": "Personal Finance Foundations Course Introduction | From Zero to Confident with Money",
+ "summary": "Who taught you how to manage money? For many of us, nobody. In a worldwide survey of more than 150,000 adults, only about 1 in 3 got at least three of four basic money ideas right. This first lesson of Personal Finance Foundations shows what personal finance really is (earning, spending, saving, borrowing, protecting, investing, planning), what financial wellbeing means (security and freedom, today and in the future), and the whole course map: 3 parts, 9 modules, 52 lessons, about 22 hours. Meet Amina, Ben and Kofi, and start your own personal financial plan, built lab by lab. No financial background needed, just basic arithmetic. General financial education, not personal financial, tax, investment or legal advice; rules differ by country. Independent course, not accredited or endorsed by any bank, regulator or professional body.",
+ "course": "Personal Finance Foundations",
+ "module": "Money foundations: goals, wellbeing and the time value of money",
+ "division": "Life Skills",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "general adult, beginner entry (teenagers about 15+ and adults anywhere, no financial background)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain what personal finance is (earning, spending, saving, borrowing, protecting, investing and planning) and how these areas connect."
+  },
+  {
+   "id": "O2",
+   "text": "Explain financial wellbeing through its four elements (security and freedom of choice, today and in the future) and apply it to simple situations."
+  },
+  {
+   "id": "O3",
+   "text": "Describe the map of the course: its three parts and nine modules, the running personal financial plan and the capstone, and what you must do to complete it."
+  },
+  {
+   "id": "O4",
+   "text": "Plan how you will study the course, use the lesson resources and judge money information safely, including the limits of general education."
+  }
+ ],
+ "prerequisites": "None. This is the first lesson of KN-GEN-PFN-C01 Personal Finance Foundations; reading at secondary-school level and basic arithmetic (adding, subtracting, multiplying, dividing). Percentages are taught from zero in Module 1.",
+ "next_lesson": "KN-GEN-PFN-C01-M01-T01-L01 \"Understanding Personal Finance and Compound Interest\" (Amina and Ben; produced, reused as the overview). Purpose (blueprint kind \"intro\", objectives CO1 and CO12): what personal finance is (earning, spending, saving, borrowing, protecting, investing, planning: the content areas of the national standards and the G20/OECD INFE framework, SIMPLIFIED into seven jobs); the goal of financial wellbeing (CFPB 2015: four elements, security and freedom of choice, today and in the future; taught in depth in M01-T02); the course's three recurring fictional personas (Amina 25, first job; Ben 35, family, car loan, card balance; Kofi 42, self-employed phone repairer with irregular income, mobile money and remittances; Amina and Ben match M01-T01-L01); the map of the course (3 parts, 9 modules, 52 lessons, 1,313 minutes = about 22 hours; read from BLUEPRINT.json); the running personal financial plan project, built lab by lab, and the capstone; how the course works (lesson pattern, pausing, notes/workbook/solutions, calculator); completion requirements; general education not individual advice, country variation, no product recommendations, guaranteed returns as a scam warning sign, independence; what you need (52 / 3 = 18 weeks); three myths; a three-question starting check; summary. Sources (consulted, not reproduced): the course BLUEPRINT.json; S&P Global FinLit Survey (Klapper, Lusardi and van Oudheusden 2015; interviews with more than 150,000 adults in over 140 countries in 2014; 1 in 3 adults answered correctly on at least three of four concepts: risk diversification, inflation, numeracy, interest compounding; GFLEC page checked 4 Dec 2026); CFPB (2015) Financial well-being: The goal of financial education, and CFPB blog 27 Jan 2015 \"four elements\" (checked 4 Dec 2026); Jump$tart/CEE National Standards for Personal Financial Education (2021); G20/OECD INFE Core Competencies Framework for Adults (2016). ILLUSTRATIVE (said in narration and badged): the three personas; Amina's 2,000 / 1,700 starting-check numbers.",
+ "misconceptions": [
+  "personal finance is only for people with lots of money",
+  "you must be good at maths",
+  "it is too late or too early to start"
+ ],
+ "references": "<!-- curated -->\nStatus: verified 4 Dec 2026 (session B; verification.md: 27 of 27 items confirmed, consistent or labelled; E1 optional k5 wording note for module nine open for the owner); real-timeline still review clean 5 Dec 2026 (session A; rtreview.md). Restored 12 Dec 2026 (session A) from the authoring-time record `references.md.bak_verify_20261204B` in the lesson folder, plus the two pages verification.md lists in its Method that were not in the record (items 3a and 5a below; URLs copied from verification.md), after delivery had replaced the record with a generated summary (stub kept as `references.md.bak_stub_20261212A11`). Issues still open: length (9.9 min vs blueprint est 15 min), see issues.json.\nConsulted, not reproduced. Course structure, durations, completion requirements and projects: `curriculum/courses/KN-GEN-PFN-C01/BLUEPRINT.json`.\n1. Klapper, L., Lusardi, A. and van Oudheusden, P. (2015). Financial Literacy Around the World: Insights from the Standard & Poor's Ratings Services Global Financial Literacy Survey. GFLEC. Survey page: https://gflec.org/initiatives/sp-global-finlit-survey-2/ (checked 4 Dec 2026: \"1 in 3 adults worldwide responded correctly to three out of four topics\"; \"more than 150,000 adults in over 140 countries\"; fieldwork 2014 with Gallup; topics risk diversification, inflation, numeracy, interest compounding). Used for: hook h3/h4. Primary report PDF not re-read this session.\n2. U.S. Consumer Financial Protection Bureau (2015). Financial well-being: The goal of financial education. https://files.consumerfinance.gov/f/201501_cfpb_report_financial-well-being.pdf ; and CFPB blog (27 Jan 2015) \"Four elements define personal financial well-being\" https://www.consumerfinance.gov/about-us/blog/four-elements-define-personal-financial-well-being/ (checked 4 Dec 2026: feeling in control; capacity to absorb a financial shock; on track to meet goals; flexibility to make choices). The security/freedom x present/future grid is the CFPB report's own arrangement. Used for: wellbeing scene.\n3. Council for Economic Education and Jump$tart Coalition (2021). National Standards for Personal Financial Education. https://jumpstart.org/education/national-standards/ (blueprint reference): content areas earning income, spending, saving, investing, managing credit, managing risk; with planning (G20/OECD INFE) gives the SIMPLIFIED \"seven jobs\".\n   3a. Council for Economic Education, '6 core areas of personal finance' (National Standards 2021 summary page). https://www.councilforeconed.org/6-core-areas-of-personal-finance/ (reopened by verification 4 Dec 2026 B for V6: Earning Income, Spending, Saving, Investing, Managing Credit, Managing Risk).\n4. OECD/INFE (2016). G20/OECD INFE Core Competencies Framework on Financial Literacy for Adults. https://www.g20.utoronto.ca/2016/Core-Competencies-Framework-Adults.pdf (blueprint reference): content areas money and transactions; planning and managing finances; risk and reward; financial landsc",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 6.476
+  },
+  {
+   "name": "hook",
+   "title": "Nobody taught us",
+   "start": 6.476,
+   "end": 49.736
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 49.736,
+   "end": 74.149
+  },
+  {
+   "name": "what",
+   "title": "What personal finance is",
+   "start": 74.149,
+   "end": 105.929
+  },
+  {
+   "name": "wellbeing",
+   "title": "Financial wellbeing",
+   "start": 105.929,
+   "end": 142.64
+  },
+  {
+   "name": "people",
+   "title": "Amina, Ben and Kofi",
+   "start": 142.64,
+   "end": 186.747
+  },
+  {
+   "name": "mapA",
+   "title": "Course map: Part A",
+   "start": 186.747,
+   "end": 226.571
+  },
+  {
+   "name": "mapB",
+   "title": "Course map: Part B",
+   "start": 226.571,
+   "end": 256.18
+  },
+  {
+   "name": "mapC",
+   "title": "Course map: Part C",
+   "start": 256.18,
+   "end": 278.739
+  },
+  {
+   "name": "project",
+   "title": "Your financial plan",
+   "start": 278.739,
+   "end": 318.526
+  },
+  {
+   "name": "how",
+   "title": "How the course works",
+   "start": 318.526,
+   "end": 350.422
+  },
+  {
+   "name": "complete",
+   "title": "Completing the course",
+   "start": 350.422,
+   "end": 373.917
+  },
+  {
+   "name": "honest",
+   "title": "Important note",
+   "start": 373.917,
+   "end": 418.194
+  },
+  {
+   "name": "need",
+   "title": "What you need",
+   "start": 418.194,
+   "end": 439.547
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 439.547,
+   "end": 472.901
+  },
+  {
+   "name": "practice",
+   "title": "Starting check",
+   "start": 472.901,
+   "end": 544.522
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 544.522,
+   "end": 574.038
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 574.038,
+   "end": 594.98
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 4.78,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. This is Personal Finance Foundations."
+  },
+  {
+   "t0": 6.83,
+   "t1": 9.82,
+   "scene": "hook",
+   "text": "Here's a question. Who taught you how to manage money?"
+  },
+  {
+   "t0": 10.32,
+   "t1": 18.61,
+   "scene": "hook",
+   "text": "For many of us, the honest answer is nobody. We learned by guessing, by copying others, or by making expensive mistakes."
+  },
+  {
+   "t0": 19.11,
+   "t1": 29.35,
+   "scene": "hook",
+   "text": "You're not alone. In a worldwide survey of more than a hundred and fifty thousand adults, only about one in three could answer questions on at least three of four basic money ideas."
+  },
+  {
+   "t0": 29.85,
+   "t1": 38.36,
+   "scene": "hook",
+   "text": "Those ideas were simple arithmetic with interest, compound interest, inflation, and spreading your risk. Every one of them is taught in this course."
+  },
+  {
+   "t0": 38.86,
+   "t1": 48.64,
+   "scene": "hook",
+   "text": "And here's the good news. Managing money isn't a talent you're born with. It's a set of skills, and this course takes you from zero to confident, one step at a time."
+  },
+  {
+   "t0": 50.09,
+   "t1": 52.91,
+   "scene": "objectives",
+   "text": "By the end of this first lesson, you'll be able to:"
+  },
+  {
+   "t0": 53.41,
+   "t1": 57.81,
+   "scene": "objectives",
+   "text": "explain what personal finance is, and what financial wellbeing means;"
+  },
+  {
+   "t0": 58.31,
+   "t1": 62.39,
+   "scene": "objectives",
+   "text": "describe the map of the course, its three parts and nine modules;"
+  },
+  {
+   "t0": 62.89,
+   "t1": 66.04,
+   "scene": "objectives",
+   "text": "describe the personal financial plan you'll build as you go;"
+  },
+  {
+   "t0": 66.54,
+   "t1": 73.05,
+   "scene": "objectives",
+   "text": "and plan how you'll study and complete the course. You don't need anything before you start, just basic arithmetic."
+  },
+  {
+   "t0": 74.5,
+   "t1": 80.9,
+   "scene": "what",
+   "text": "So what is personal finance? It's simply how you manage your own money, and your household's, over your whole life."
+  },
+  {
+   "t0": 81.4,
+   "t1": 93.14,
+   "scene": "what",
+   "text": "It has a few big jobs. Earning money. Spending it wisely. Saving. Borrowing carefully. Protecting yourself from risks. Investing for growth. And planning for the long term."
+  },
+  {
+   "t0": 93.64,
+   "t1": 104.83,
+   "scene": "what",
+   "text": "Each of these is a skill, and each one connects to the others. Spending less than you earn is what makes saving possible. And savings are what keep a surprise bill from turning into expensive debt."
+  },
+  {
+   "t0": 106.28,
+   "t1": 111.73,
+   "scene": "wellbeing",
+   "text": "But what's the goal? It isn't just having more money. It's something called financial wellbeing."
+  },
+  {
+   "t0": 112.23,
+   "t1": 118.31,
+   "scene": "wellbeing",
+   "text": "A United States consumer agency, the Consumer Financial Protection Bureau, describes it with four elements."
+  },
+  {
+   "t0": 118.81,
+   "t1": 126.79,
+   "scene": "wellbeing",
+   "text": "Feeling in control of your day to day money. Being able to absorb a shock, like a sudden bill. And being on track to meet your goals."
+  },
+  {
+   "t0": 127.29,
+   "t1": 131.34,
+   "scene": "wellbeing",
+   "text": "And the fourth: having the freedom to make choices that let you enjoy life."
+  },
+  {
+   "t0": 131.84,
+   "t1": 141.54,
+   "scene": "wellbeing",
+   "text": "They fit in a simple grid: security and freedom, today and in the future. That's what this course is aiming for, and you'll explore it properly in module one."
+  },
+  {
+   "t0": 142.99,
+   "t1": 148.48,
+   "scene": "people",
+   "text": "Throughout the course, you'll follow three people. They're made up, but their situations are very real."
+  },
+  {
+   "t0": 148.98,
+   "t1": 155.1,
+   "scene": "people",
+   "text": "Amina is twenty five. She's just started her first full time job, and she wants to get her money right from the start."
+  },
+  {
+   "t0": 155.6,
+   "t1": 163.38,
+   "scene": "people",
+   "text": "Ben is thirty five. He has a young family, a car loan, and a credit card balance that keeps growing. He wants to get back in control."
+  },
+  {
+   "t0": 163.88,
+   "t1": 176.47,
+   "scene": "people",
+   "text": "And Kofi is forty two. He runs his own phone repair stall, so his income goes up and down from month to month. Customers often pay him by mobile money, and every month he sends money home to his parents."
+  },
+  {
+   "t0": 176.97,
+   "t1": 185.65,
+   "scene": "people",
+   "text": "Different ages, different places, different money. We'll mostly count in dollars, but the ideas work in any currency, for all three of them, and for you."
+  },
+  {
+   "t0": 187.1,
+   "t1": 191.41,
+   "scene": "mapA",
+   "text": "Now, the map. The course has three parts, and nine modules."
+  },
+  {
+   "t0": 191.91,
+   "t1": 203.06,
+   "scene": "mapA",
+   "text": "Part A builds your money foundations. Module one: goals, financial wellbeing, and the time value of money. How money grows over time, and how inflation shrinks what it can buy."
+  },
+  {
+   "t0": 203.56,
+   "t1": 210.59,
+   "scene": "mapA",
+   "text": "Module two: earning income. Reading a payslip, from gross pay to take home pay, and how income tax works."
+  },
+  {
+   "t0": 211.09,
+   "t1": 216.12,
+   "scene": "mapA",
+   "text": "Module three: budgeting and spending wisely. You'll build your own budget, in a lab."
+  },
+  {
+   "t0": 216.62,
+   "t1": 225.47,
+   "scene": "mapA",
+   "text": "Module four: banking, payments and saving. Choosing an account, paying safely, building an emergency fund, and saving for your goals."
+  },
+  {
+   "t0": 226.92,
+   "t1": 239.28,
+   "scene": "mapB",
+   "text": "Part B is about credit, protection and investing. Module five: credit, borrowing and debt. Interest rates, credit cards, loans, credit scores, and how to get out of debt."
+  },
+  {
+   "t0": 239.78,
+   "t1": 245.92,
+   "scene": "mapB",
+   "text": "Module six: protecting yourself. Insurance, scams and fraud, and your rights as a consumer."
+  },
+  {
+   "t0": 246.42,
+   "t1": 255.08,
+   "scene": "mapB",
+   "text": "Module seven: investing basics. Risk and return, shares, bonds and funds, spreading your risk, and the hidden cost of fees."
+  },
+  {
+   "t0": 256.53,
+   "t1": 265.42,
+   "scene": "mapC",
+   "text": "Part C brings it all together. Module eight: long term planning. Your net worth, renting or buying a home, big purchases, and retirement."
+  },
+  {
+   "t0": 265.92,
+   "t1": 270.78,
+   "scene": "mapC",
+   "text": "And module nine: your personal financial plan, and a full review of the course."
+  },
+  {
+   "t0": 271.28,
+   "t1": 277.64,
+   "scene": "mapC",
+   "text": "That's fifty two lessons, and about twenty two hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "t0": 279.09,
+   "t1": 283.93,
+   "scene": "project",
+   "text": "There's one thread that runs through the whole course: your own personal financial plan."
+  },
+  {
+   "t0": 284.43,
+   "t1": 294.1,
+   "scene": "project",
+   "text": "You'll build it piece by piece, in the labs. First, your money goals, in module one. Then your budget, in module three, and a saving plan, in module four."
+  },
+  {
+   "t0": 294.6,
+   "t1": 301.03,
+   "scene": "project",
+   "text": "Then a plan to pay off debt, a check of your insurance, your approach to investing, and your net worth."
+  },
+  {
+   "t0": 301.53,
+   "t1": 309.33,
+   "scene": "project",
+   "text": "In the capstone, in module nine, you'll put it all together: one complete plan, with a twelve month action list, and dates to review it."
+  },
+  {
+   "t0": 309.83,
+   "t1": 317.43,
+   "scene": "project",
+   "text": "You can build it for your own life. Or, if you'd rather keep your numbers private, for a made up person. Either way, you'll learn the same skills."
+  },
+  {
+   "t0": 318.88,
+   "t1": 320.33,
+   "scene": "how",
+   "text": "So how does the course work?"
+  },
+  {
+   "t0": 320.83,
+   "t1": 329.08,
+   "scene": "how",
+   "text": "Each lesson starts with a question, builds the ideas step by step, works through examples with real numbers, and ends with practice."
+  },
+  {
+   "t0": 329.58,
+   "t1": 335.06,
+   "scene": "how",
+   "text": "When a question appears on screen, pause the video, and work it out yourself, before the answer appears."
+  },
+  {
+   "t0": 335.56,
+   "t1": 345.64,
+   "scene": "how",
+   "text": "Every lesson comes with lecture notes, a workbook of exercises, and full solutions. Keep a calculator or a spreadsheet nearby. You'll learn to use them as you go."
+  },
+  {
+   "t0": 346.14,
+   "t1": 349.32,
+   "scene": "how",
+   "text": "And each module ends with a review lesson and a short quiz."
+  },
+  {
+   "t0": 350.77,
+   "t1": 353.29,
+   "scene": "complete",
+   "text": "To complete the course, there are five things to do."
+  },
+  {
+   "t0": 353.79,
+   "t1": 361.29,
+   "scene": "complete",
+   "text": "Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them."
+  },
+  {
+   "t0": 361.79,
+   "t1": 365.42,
+   "scene": "complete",
+   "text": "Submit two lab pieces: your budget, and your saving plan."
+  },
+  {
+   "t0": 365.92,
+   "t1": 372.82,
+   "scene": "complete",
+   "text": "Score at least sixty percent on your capstone financial plan. And score at least seventy percent on the final assessment."
+  },
+  {
+   "t0": 374.27,
+   "t1": 376.09,
+   "scene": "honest",
+   "text": "Before we go on, an important note."
+  },
+  {
+   "t0": 376.59,
+   "t1": 384.93,
+   "scene": "honest",
+   "text": "This is general financial education. It isn't personal financial, tax, investment or legal advice, because we don't know your situation."
+  },
+  {
+   "t0": 385.43,
+   "t1": 397.08,
+   "scene": "honest",
+   "text": "Taxes, pensions, banking rules and consumer protections differ from country to country, and they change. So whenever a rule matters, we'll give an example, and you'll learn to check what applies where you live."
+  },
+  {
+   "t0": 397.58,
+   "t1": 409.75,
+   "scene": "honest",
+   "text": "The course never recommends a particular bank, product or company. And be careful of anyone who promises guaranteed high returns. That's a classic warning sign of a scam, and you'll learn to spot it."
+  },
+  {
+   "t0": 410.25,
+   "t1": 417.09,
+   "scene": "honest",
+   "text": "It's also an independent course. It isn't accredited or endorsed by any bank, regulator or professional body."
+  },
+  {
+   "t0": 418.54,
+   "t1": 420.47,
+   "scene": "need",
+   "text": "What do you need? Very little."
+  },
+  {
+   "t0": 420.97,
+   "t1": 427.91,
+   "scene": "need",
+   "text": "No financial background. Just basic arithmetic: adding, multiplying and dividing. Percentages are taught from zero."
+  },
+  {
+   "t0": 428.41,
+   "t1": 431.91,
+   "scene": "need",
+   "text": "A notebook, and a calculator. The one on your phone is fine."
+  },
+  {
+   "t0": 432.41,
+   "t1": 438.45,
+   "scene": "need",
+   "text": "If you study three lessons a week, you'll finish all fifty two in eighteen weeks. That's about four months."
+  },
+  {
+   "t0": 439.9,
+   "t1": 443.18,
+   "scene": "myths",
+   "text": "Before we begin, let's clear up three common myths."
+  },
+  {
+   "t0": 443.68,
+   "t1": 452.14,
+   "scene": "myths",
+   "text": "Myth one: personal finance is only for people with lots of money. It's the opposite. The less room you have, the more every decision counts."
+  },
+  {
+   "t0": 452.64,
+   "t1": 460.63,
+   "scene": "myths",
+   "text": "Myth two: you have to be good at maths. You don't. The maths here is arithmetic, and every formula is built step by step."
+  },
+  {
+   "t0": 461.13,
+   "t1": 471.8,
+   "scene": "myths",
+   "text": "Myth three: it's too late, or too early, to start. Whatever your age, the best time to start is now. Amina and Ben will show you why, in the very next lesson."
+  },
+  {
+   "t0": 473.25,
+   "t1": 477.98,
+   "scene": "practice",
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time."
+  },
+  {
+   "t0": 478.48,
+   "t1": 487.2,
+   "scene": "practice",
+   "text": "Question one. Which of these is one of the four elements of financial wellbeing: owning the newest phone, or being able to absorb a financial shock?"
+  },
+  {
+   "t0": 493.7,
+   "t1": 502.9,
+   "scene": "practice",
+   "text": "Being able to absorb a financial shock, like a sudden bill. The other three are feeling in control, being on track for your goals, and the freedom to make choices."
+  },
+  {
+   "t0": 503.4,
+   "t1": 513.47,
+   "scene": "practice",
+   "text": "Question two. Amina's take home pay is two thousand dollars a month, and she spends one thousand seven hundred. How much is left, and what percentage of her pay is that?"
+  },
+  {
+   "t0": 521.97,
+   "t1": 526.43,
+   "scene": "practice",
+   "text": "Three hundred dollars. Three hundred divided by two thousand is fifteen percent."
+  },
+  {
+   "t0": 526.93,
+   "t1": 533.85,
+   "scene": "practice",
+   "text": "Question three. A module quiz has twenty questions, and the pass mark is seventy percent. How many must you get right?"
+  },
+  {
+   "t0": 540.35,
+   "t1": 543.42,
+   "scene": "practice",
+   "text": "Fourteen. Seventy percent of twenty is fourteen."
+  },
+  {
+   "t0": 544.87,
+   "t1": 545.71,
+   "scene": "summary",
+   "text": "Let's recap."
+  },
+  {
+   "t0": 546.21,
+   "t1": 554.87,
+   "scene": "summary",
+   "text": "Personal finance is how you manage your money over your whole life: earning, spending, saving, borrowing, protecting, investing and planning."
+  },
+  {
+   "t0": 555.37,
+   "t1": 561.02,
+   "scene": "summary",
+   "text": "The goal is financial wellbeing: security and freedom, today and in the future."
+  },
+  {
+   "t0": 561.52,
+   "t1": 568.28,
+   "scene": "summary",
+   "text": "Three parts, nine modules, fifty two lessons, and one personal financial plan, built lab by lab."
+  },
+  {
+   "t0": 568.78,
+   "t1": 572.94,
+   "scene": "summary",
+   "text": "It's general education, not advice. So check the rules where you live."
+  },
+  {
+   "t0": 574.39,
+   "t1": 576.19,
+   "scene": "outro",
+   "text": "That's your map. Let's get started."
+  },
+  {
+   "t0": 576.69,
+   "t1": 583.23,
+   "scene": "outro",
+   "text": "Next in Personal Finance Foundations: understanding personal finance and compound interest, with Amina and Ben."
+  },
+  {
+   "t0": 583.73,
+   "t1": 588.8,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 589.3,
+   "t1": 592.08,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. This is Personal Finance Foundations."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Nobody taught us (0:06)",
+   "t0": 6.476,
+   "text": "Here's a question. Who taught you how to manage money? For many of us, the honest answer is nobody. We learned by guessing, by copying others, or by making expensive mistakes. You're not alone. In a worldwide survey of more than a hundred and fifty thousand adults, only about one in three could answer questions on at least three of four basic money ideas. Those ideas were simple arithmetic with interest, compound interest, inflation, and spreading your risk. Every one of them is taught in this course. And here's the good news. Managing money isn't a talent you're born with. It's a set of skills, and this course takes you from zero to confident, one step at a time."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:49)",
+   "t0": 49.736,
+   "text": "By the end of this first lesson, you'll be able to: explain what personal finance is, and what financial wellbeing means; describe the map of the course, its three parts and nine modules; describe the personal financial plan you'll build as you go; and plan how you'll study and complete the course. You don't need anything before you start, just basic arithmetic."
+  },
+  {
+   "id": "video:what",
+   "kind": "video",
+   "title": "Video, What personal finance is (1:14)",
+   "t0": 74.149,
+   "text": "So what is personal finance? It's simply how you manage your own money, and your household's, over your whole life. It has a few big jobs. Earning money. Spending it wisely. Saving. Borrowing carefully. Protecting yourself from risks. Investing for growth. And planning for the long term. Each of these is a skill, and each one connects to the others. Spending less than you earn is what makes saving possible. And savings are what keep a surprise bill from turning into expensive debt."
+  },
+  {
+   "id": "video:wellbeing",
+   "kind": "video",
+   "title": "Video, Financial wellbeing (1:45)",
+   "t0": 105.929,
+   "text": "But what's the goal? It isn't just having more money. It's something called financial wellbeing. A United States consumer agency, the Consumer Financial Protection Bureau, describes it with four elements. Feeling in control of your day to day money. Being able to absorb a shock, like a sudden bill. And being on track to meet your goals. And the fourth: having the freedom to make choices that let you enjoy life. They fit in a simple grid: security and freedom, today and in the future. That's what this course is aiming for, and you'll explore it properly in module one."
+  },
+  {
+   "id": "video:people",
+   "kind": "video",
+   "title": "Video, Amina, Ben and Kofi (2:22)",
+   "t0": 142.64,
+   "text": "Throughout the course, you'll follow three people. They're made up, but their situations are very real. Amina is twenty five. She's just started her first full time job, and she wants to get her money right from the start. Ben is thirty five. He has a young family, a car loan, and a credit card balance that keeps growing. He wants to get back in control. And Kofi is forty two. He runs his own phone repair stall, so his income goes up and down from month to month. Customers often pay him by mobile money, and every month he sends money home to his parents. Different ages, different places, different money. We'll mostly count in dollars, but the ideas work in any currency, for all three of them, and for you."
+  },
+  {
+   "id": "video:mapA",
+   "kind": "video",
+   "title": "Video, Course map: Part A (3:06)",
+   "t0": 186.747,
+   "text": "Now, the map. The course has three parts, and nine modules. Part A builds your money foundations. Module one: goals, financial wellbeing, and the time value of money. How money grows over time, and how inflation shrinks what it can buy. Module two: earning income. Reading a payslip, from gross pay to take home pay, and how income tax works. Module three: budgeting and spending wisely. You'll build your own budget, in a lab. Module four: banking, payments and saving. Choosing an account, paying safely, building an emergency fund, and saving for your goals."
+  },
+  {
+   "id": "video:mapB",
+   "kind": "video",
+   "title": "Video, Course map: Part B (3:46)",
+   "t0": 226.571,
+   "text": "Part B is about credit, protection and investing. Module five: credit, borrowing and debt. Interest rates, credit cards, loans, credit scores, and how to get out of debt. Module six: protecting yourself. Insurance, scams and fraud, and your rights as a consumer. Module seven: investing basics. Risk and return, shares, bonds and funds, spreading your risk, and the hidden cost of fees."
+  },
+  {
+   "id": "video:mapC",
+   "kind": "video",
+   "title": "Video, Course map: Part C (4:16)",
+   "t0": 256.18,
+   "text": "Part C brings it all together. Module eight: long term planning. Your net worth, renting or buying a home, big purchases, and retirement. And module nine: your personal financial plan, and a full review of the course. That's fifty two lessons, and about twenty two hours of teaching. Each lesson builds on the ones before it."
+  },
+  {
+   "id": "video:project",
+   "kind": "video",
+   "title": "Video, Your financial plan (4:38)",
+   "t0": 278.739,
+   "text": "There's one thread that runs through the whole course: your own personal financial plan. You'll build it piece by piece, in the labs. First, your money goals, in module one. Then your budget, in module three, and a saving plan, in module four. Then a plan to pay off debt, a check of your insurance, your approach to investing, and your net worth. In the capstone, in module nine, you'll put it all together: one complete plan, with a twelve month action list, and dates to review it. You can build it for your own life. Or, if you'd rather keep your numbers private, for a made up person. Either way, you'll learn the same skills."
+  },
+  {
+   "id": "video:how",
+   "kind": "video",
+   "title": "Video, How the course works (5:18)",
+   "t0": 318.526,
+   "text": "So how does the course work? Each lesson starts with a question, builds the ideas step by step, works through examples with real numbers, and ends with practice. When a question appears on screen, pause the video, and work it out yourself, before the answer appears. Every lesson comes with lecture notes, a workbook of exercises, and full solutions. Keep a calculator or a spreadsheet nearby. You'll learn to use them as you go. And each module ends with a review lesson and a short quiz."
+  },
+  {
+   "id": "video:complete",
+   "kind": "video",
+   "title": "Video, Completing the course (5:50)",
+   "t0": 350.422,
+   "text": "To complete the course, there are five things to do. Watch every lesson. Score at least seventy percent on each of the eight module quizzes. You can retake them. Submit two lab pieces: your budget, and your saving plan. Score at least sixty percent on your capstone financial plan. And score at least seventy percent on the final assessment."
+  },
+  {
+   "id": "video:honest",
+   "kind": "video",
+   "title": "Video, Important note (6:13)",
+   "t0": 373.917,
+   "text": "Before we go on, an important note. This is general financial education. It isn't personal financial, tax, investment or legal advice, because we don't know your situation. Taxes, pensions, banking rules and consumer protections differ from country to country, and they change. So whenever a rule matters, we'll give an example, and you'll learn to check what applies where you live. The course never recommends a particular bank, product or company. And be careful of anyone who promises guaranteed high returns. That's a classic warning sign of a scam, and you'll learn to spot it. It's also an independent course. It isn't accredited or endorsed by any bank, regulator or professional body."
+  },
+  {
+   "id": "video:need",
+   "kind": "video",
+   "title": "Video, What you need (6:58)",
+   "t0": 418.194,
+   "text": "What do you need? Very little. No financial background. Just basic arithmetic: adding, multiplying and dividing. Percentages are taught from zero. A notebook, and a calculator. The one on your phone is fine. If you study three lessons a week, you'll finish all fifty two in eighteen weeks. That's about four months."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (7:19)",
+   "t0": 439.547,
+   "text": "Before we begin, let's clear up three common myths. Myth one: personal finance is only for people with lots of money. It's the opposite. The less room you have, the more every decision counts. Myth two: you have to be good at maths. You don't. The maths here is arithmetic, and every formula is built step by step. Myth three: it's too late, or too early, to start. Whatever your age, the best time to start is now. Amina and Ben will show you why, in the very next lesson."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Starting check (7:52)",
+   "t0": 472.901,
+   "text": "Now, a quick starting check. There's nothing to lose. Pause whenever you need more time. Question one. Which of these is one of the four elements of financial wellbeing: owning the newest phone, or being able to absorb a financial shock? Being able to absorb a financial shock, like a sudden bill. The other three are feeling in control, being on track for your goals, and the freedom to make choices. Question two. Amina's take home pay is two thousand dollars a month, and she spends one thousand seven hundred. How much is left, and what percentage of her pay is that? Three hundred dollars. Three hundred divided by two thousand is fifteen percent. Question three. A module quiz has twenty questions, and the pass mark is seventy percent. How many must you get right? Fourteen. Seventy percent of twenty is fourteen."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (9:04)",
+   "t0": 544.522,
+   "text": "Let's recap. Personal finance is how you manage your money over your whole life: earning, spending, saving, borrowing, protecting, investing and planning. The goal is financial wellbeing: security and freedom, today and in the future. Three parts, nine modules, fifty two lessons, and one personal financial plan, built lab by lab. It's general education, not advice. So check the rules where you live."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (9:34)",
+   "t0": 574.038,
+   "text": "That's your map. Let's get started. Next in Personal Finance Foundations: understanding personal finance and compound interest, with Amina and Ben. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Why this course exists",
+   "text": "Most people were never taught how to manage money. They learn by guessing, by copying family and friends, or by making expensive mistakes. In a worldwide survey of more than 150,000 adults in over 140 countries (fieldwork in 2014), only about 1 in 3 answered questions correctly on at least 3 of 4 basic ideas: simple arithmetic with interest, compound interest, inflation and spreading risk (diversification). Every one of these ideas is taught in this course. Managing money is not a talent. It is a set of skills: understanding a few ideas, doing simple arithmetic, making a plan and building habits. This course takes you from zero knowledge to confident, independent money management, one step at a time."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. What personal finance is",
+   "text": "Personal finance is how you manage your own money, and your household's, over your whole life. A simple way to see it is as seven big jobs: earning (income from work, a business or support), spending (choosing what to buy and getting value), saving (keeping money for the future), borrowing (using credit carefully), protecting (insurance, avoiding scams, knowing your rights), investing (putting money to work for long-term growth) and planning (goals, big purchases, retirement, life events). The jobs connect. Spending less than you earn creates a surplus; a surplus makes saving possible; savings mean a surprise bill does not have to become expensive debt; avoiding expensive debt leaves more to save and invest; and planning ties everything to what you actually want. This seven-job picture is a simplification: real money decisions often touch several jobs at once."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. The goal: financial wellbeing",
+   "text": "The goal is not simply more money. The U.S. Consumer Financial Protection Bureau (2015) describes financial wellbeing with four elements: feeling in control of your day-to-day and month-to-month money; being able to absorb a financial shock, such as a sudden bill or a drop in income; being on track to meet your financial goals; and having the financial freedom to make choices that let you enjoy life. The four elements fit a grid. Two are about security (control today; absorbing shocks in the future) and two are about freedom of choice (enjoying life today; meeting goals in the future). People with very different incomes can have high or low wellbeing; habits and plans matter as well as income. Module 1 explores this properly and turns it into your own money goals."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Amina, Ben and Kofi",
+   "text": "Three made-up people appear throughout the course, so you can see each idea in a real-looking situation. Amina (25) has just started her first full-time job and wants to set good habits from the start. Ben (35) has a young family, a car loan and a credit card balance that keeps growing; he wants to get back in control. Kofi (42) runs his own phone-repair stall, so his income goes up and down from month to month; customers often pay him by mobile money, and every month he sends money home to his parents. Most examples use dollars, but the ideas work in any currency. Where a rule depends on the country (tax, pensions, deposit protection, credit scoring, consumer rights), lessons give a labelled example and show you how to check your own country's rules."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. The map of the course",
+   "text": "The course has 3 parts, 9 modules and 52 lessons: about 22 hours of teaching (1,313 minutes). Part A, Money Foundations: Goals, Income, Budgeting and Saving (22 lessons, 8.7 h): Module 1 money foundations (goals, wellbeing, the time value of money, decision habits); Module 2 earning income (payslips, gross to net pay, income tax); Module 3 budgeting and spending wisely (with a budget lab); Module 4 banking, payments and saving (accounts, payments, emergency fund, saving for goals). Part B, Credit, Debt, Protection and Investing (20 lessons, 8.7 h): Module 5 credit, borrowing and debt; Module 6 protecting yourself (insurance, scams and fraud, consumer rights); Module 7 investing basics. Part C, Long-Term Planning and Your Personal Financial Plan (10 lessons, 4.5 h): Module 8 long-term planning (net worth, renting or buying a home, big purchases, retirement, life events); Module 9 your personal financial plan, the capstone, the course review and your next steps. Each of Modules 1 to 8 ends with a review lesson and a quiz."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Your personal financial plan",
+   "text": "One project runs through the whole course: your personal financial plan, built piece by piece in the labs: money goals (Module 1), a budget (Module 3), a saving plan (Module 4), a debt plan (Module 5), an insurance check (Module 6), an investing approach (Module 7) and a net worth statement (Module 8). In the capstone (Module 9) you join them into one complete plan with a 12-month action list and dates to review it. You may build the plan for your own life or, if you prefer to keep your numbers private, for a made-up person. Either way you practise the same skills. Never share real account numbers, passwords or identity documents with anyone, including in course work."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. How to study and complete the course",
+   "text": "Every lesson starts with a question, builds the ideas step by step, works through examples with real numbers, and ends with practice. When a question appears on screen, pause and work it out before the answer appears. Each lesson has lecture notes, a workbook of exercises and full solutions; keep a calculator or spreadsheet nearby. To complete the course: watch every lesson; score at least 70% on each of the 8 module quizzes (retakes allowed); submit the budget lab (Module 3) and the saving plan (Module 4); score at least 60% on the capstone financial plan; and score at least 70% on the final assessment. At 3 lessons a week the course takes 18 weeks, about 4 months."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Where the structure of this course comes from",
+   "text": "The course is built on the common ground of international and national financial-education frameworks (the G20/OECD INFE core competencies for adults and the EU/OECD adult framework; the U.S. National Standards for Personal Financial Education), the OECD PISA financial literacy framework, official curricula from consumer-protection agencies, recognised university personal-finance textbooks, and official investor education. Taxes, pensions, deposit insurance, credit scoring, consumer protection and insurance systems differ by country and change over time. The course teaches the general principle, gives one or two clearly labelled country examples, and shows you how to check the rules where you live. It is general education, not individual financial, tax, investment or legal advice."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, A first glossary",
+   "text": "Income: money coming in (wages, salary, business income, benefits, support). Take-home (net) pay: what arrives after taxes and other deductions. Expenses: money going out. Budget: a plan for where your income will go. Saving: keeping part of income for the future. Emergency fund: savings kept for surprises. Debt: money borrowed that must be repaid, usually with interest. Interest: the price of borrowing, or the reward for saving, usually given as a yearly percentage. Inflation: rising prices, so the same money buys less. Insurance: paying a small, certain amount to protect against a large, uncertain loss. Investing: putting money into assets that may grow over time, with risk. Diversification: spreading money across many investments to reduce risk. Net worth: what you own minus what you owe."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Financial wellbeing: a quick self-check",
+   "text": "Rate yourself from 1 (not at all) to 5 (completely) on each element: (a) I feel in control of my day-to-day money; (b) I could handle a sudden bill without borrowing at a high cost; (c) I am on track to meet my money goals; (d) I can make choices that let me enjoy life. There is no pass mark; the lowest score shows where to start. Keep your scores private. Repeat the check at the end of Module 4 and again in the capstone to see your progress."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, How irregular income changes the picture",
+   "text": "Not everyone has the same pay every month. In a made-up example, Kofi's income over four months is $1,400, $900, $1,700, $1,000, an average of $1,250. If he spends $1,100 every month, he has a shortfall in months 2 and 4 even though his average income is above his spending. People with irregular income (self-employment, gig work, farming, commission) budget from a cautious estimate, keep a larger buffer, and save in good months for lean ones. Modules 3 and 4 show how."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, How to spot unreliable money advice",
+   "text": "Be wary of anyone who promises guaranteed high returns, pressures you to decide quickly, asks you to keep it secret, asks for payment in unusual ways (gift cards, cryptocurrency, transfers to a personal account), or earns a commission from what they recommend without telling you. Reliable information usually comes from official government and regulator sites, independent consumer organisations and recognised textbooks; it explains risks as well as benefits and does not promise certainty. Modules 1, 6 and 7 go deeper."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Study plans at different paces",
+   "text": "At 2 lessons a week the course takes 26 weeks; at 3, 18 weeks; at 5, 11 weeks. The average lesson is about 25 minutes, plus time for the workbook. The longest module is Module 5 (8 lessons, 3.7 h). A steady pace beats occasional marathons: short, regular sessions help you remember, and the labs work best when you apply each idea to your plan soon after learning it."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: name the job",
+   "text": "Problem: Which of the seven jobs of personal finance does each action belong to? (a) asking for a pay rise (b) comparing two phone contracts (c) setting up an automatic transfer to savings on payday (d) checking the interest rate before taking a loan (e) buying insurance for a motorbike (f) putting money into a low-cost fund for 20 years (g) writing down three money goals for the next five years. Solution: (a) Earning. (b) Spending: getting value for money. (c) Saving. (d) Borrowing: knowing the cost of credit. (e) Protecting. (f) Investing. (g) Planning. Note: many actions touch several jobs; for example, paying off an expensive debt is borrowing, but it also frees money for saving."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: what is left, as a percentage",
+   "text": "Problem: Amina's take-home pay is $2,000 a month and she spends $1,700. How much is left, and what percentage of her pay is that? Solution: Left over = income - spending = $2,000 - $1,700 = $300. As a fraction of pay: 300/2,000 = 0.15. As a percentage: 0.15 x 100 = 15%. Interpretation: this surplus is what makes saving possible. Module 1 teaches percentages from zero; Module 3 builds a full budget."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: irregular income",
+   "text": "Problem: Kofi's income over four months is $1,400, $900, $1,700, $1,000 and he spends $1,100 every month. Find his average income, each month's surplus or shortfall, and explain what this shows. Solution: Average = (1400 + 900 + 1700 + 1000) / 4 = 5,000 / 4 = $1,250. Monthly surplus or shortfall = income - 1,100: +$300, -$200, +$600, -$100. Total over four months: $600 surplus, but months 2 and 4 are short. Lesson: an average above spending is not enough; with irregular income, savings from good months must cover the lean ones (a buffer)."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: pass marks",
+   "text": "Problem: The module quizzes need 70%, the capstone 60% and the final assessment 70%. How many marks do you need on a 15-question quiz, a 50-mark capstone and the 45-item final? Solution: Quiz: 0.7 x 15 = 10.5, and you cannot score half a question, so round up: 11. Capstone: 0.6 x 50 = 30. Final: 0.7 x 45 = 31.5, round up: 32. Always round a pass mark up: rounding down would leave you just below the required percentage."
+  },
+  {
+   "id": "misc:35",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "personal finance is only for people with lots of money"
+  },
+  {
+   "id": "misc:36",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "you must be good at maths"
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "it is too late or too early to start"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What will I learn in this course, and how long is it?",
+   "text": "Personal Finance Foundations has 3 parts, 9 modules and 52 lessons, about 22 hours of teaching. Part A (8.7 hours) covers goals and the time value of money, earning income and taxes, budgeting, banking and saving. Part B (8.7 hours) covers credit and debt, insurance and protection from scams, and investing basics. Part C (4.5 hours) covers long-term planning, such as net worth, housing and retirement, and ends with your personal financial plan. Each lesson builds on the ones before it, so start at the beginning, even if some topics feel familiar."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Do I need to be good at maths?",
+   "text": "No. The course uses arithmetic: adding, subtracting, multiplying and dividing. Percentages are taught from zero in Module 1, and every formula is built step by step before you use it. For example, in the starting check Amina earns $2,000 a month and spends $1,700. What is left is $2,000 minus $1,700, which is $300, and 300 divided by 2,000 is 0.15, or 15%. If you can follow that, you are ready. Keep a calculator nearby; the one on your phone is fine."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "What is financial wellbeing?",
+   "text": "It is the real goal of managing money, rather than simply having more of it. The U.S. Consumer Financial Protection Bureau (2015) describes four elements: feeling in control of your day-to-day money; being able to absorb a financial shock, such as a sudden bill; being on track to meet your goals; and having the freedom to make choices that let you enjoy life. Two are about security and two about freedom, today and in the future. Module 1 explores this and turns it into your own money goals."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What does 'about 1 in 3 adults' in the lesson mean?",
+   "text": "It comes from a worldwide survey of more than 150,000 adults in over 140 countries (the S&P Global FinLit Survey, fieldwork in 2014). Only about 1 in 3 answered correctly on at least three of four basic ideas: simple arithmetic with interest, compound interest, inflation and spreading risk. It shows that most people were never taught these ideas, not that they cannot learn them. Every one of those four ideas is taught in this course, starting in Module 1."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Who are Amina, Ben and Kofi?",
+   "text": "They are made-up people who appear throughout the course so you can see each idea in a realistic situation. Amina is 25 and has just started her first full-time job. Ben is 35, with a young family, a car loan and a growing credit card balance. Kofi is 42 and runs his own phone-repair stall, so his income changes from month to month; customers often pay him by mobile money and he sends money home to his parents. Their numbers are illustrative, and most examples use dollars, but the ideas work in any currency."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What is the personal financial plan project?",
+   "text": "It is one project that runs through the whole course. You build it piece by piece in the labs: money goals in Module 1, a budget in Module 3, a saving plan in Module 4, a debt plan in Module 5, an insurance check in Module 6, an investing approach in Module 7 and your net worth in Module 8. In the capstone, in Module 9, you join the pieces into one complete plan with a 12-month action list and dates to review it. You can build it for your own life or for a made-up person if you prefer to keep your numbers private."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What do I need to do to complete the course?",
+   "text": "Five things. Watch every lesson. Score at least 70% on each of the 8 module quizzes; you can retake them. Submit two lab pieces: your budget (Module 3) and your saving plan (Module 4). Score at least 60% on your capstone financial plan. And score at least 70% on the final assessment. A pass mark is always rounded up: on a 20-question quiz, 70% of 20 is 14, so you need 14 correct answers."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How long will it take me to finish?",
+   "text": "It depends on your pace. At three lessons a week, 52 lessons take 52 divided by 3, which is about 17.3, so 18 weeks, or about four months. At two lessons a week it takes 26 weeks, and at five lessons a week about 11 weeks. Short, regular sessions usually work better than occasional long ones, and the labs work best when you apply each idea to your plan soon after the lesson."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "Will this course tell me what to do with my money?",
+   "text": "No. It is general financial education, not personal financial, tax, investment or legal advice, because it does not know your situation. It never recommends a particular bank, product or company. Taxes, pensions, banking rules and consumer protections differ from country to country and change over time, so whenever a rule matters, the lesson gives a labelled example and shows you how to check what applies where you live. For decisions about your own situation, use official sources and, where needed, independent qualified advice."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "How can I tell if money advice online is a scam?",
+   "text": "A classic warning sign is a promise of guaranteed high returns. Others are pressure to decide quickly ('only 10 places left'), requests to keep it secret, requests to pay in unusual ways such as gift cards or transfers to a personal account, and people who earn a commission they do not mention. Reliable information explains risks as well as benefits and does not promise certainty. Modules 6 and 7 teach you to recognise scams and check whether a firm is authorised."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Personal finance is best described as: (a) how banks manage their money (b) how you manage your own and your household's money over your life (c) how governments set taxes",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match each action to a job of personal finance: buying insurance; asking for a raise; comparing prices before buying.",
+   "answer": "insurance: protecting; raise: earning; comparing prices: spending",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Name the job: (a) a monthly automatic transfer to a savings account (b) paying off a credit card (c) writing down where you want to be in five years",
+   "answer": "(a) saving (b) borrowing (managing debt) (c) planning",
+   "steps": []
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Ben's take-home pay is $3,200 a month. His car loan payment is $350 and his card minimum is $90. What percentage of his pay goes on these debt payments?",
+   "answer": "13.8%",
+   "steps": [
+    "(350 + 90) / 3,200 = 440/3,200 = 13.8%."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain, with a short chain of reasoning, how spending less than you earn can protect you from expensive debt.",
+   "answer": "Spending less than you earn leaves a surplus; saving the surplus builds an emergency fund; when a surprise bill arrives, you pay from savings instead of borrowing at a high interest rate, so you avoid expensive debt.",
+   "steps": [
+    "Surplus (1); savings/buffer (1); shock paid from savings (1); avoids high-cost borrowing (1)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Amina says: 'Investing is the only part of personal finance that matters; the rest is boring.' Give two reasons why she is wrong.",
+   "answer": "Model: investing depends on the other jobs: without spending less than you earn there is nothing to invest; without an emergency fund she may have to sell investments or borrow at a high cost when a shock comes; without insurance one accident could wipe out years of saving; high-interest debt usually costs more than investments can reliably earn.",
+   "steps": [
+    "Any two valid, explained reasons (2 each)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Kofi's income over four months was $1,400, $900, $1,700, $1,000 and he spends $1,100 a month. He also sends $150 home every month. Recalculate his monthly surplus or shortfall including the money he sends home, and suggest two money jobs he should focus on first.",
+   "answer": "Spending including money home = $1,250. Monthly result: +$150, -$350, +$450, -$250; total $0. Focus: saving (a buffer from good months for lean ones) and planning/spending (a budget based on a cautious income estimate); protecting his income (insurance for his tools, scams on mobile money) is a sensible third.",
+   "steps": [
+    "Correct monthly figures (3); total (1); two sensible priorities with reasons (3); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is one of the four elements of financial wellbeing? (a) owning the newest phone (b) being able to absorb a financial shock (c) having a high salary",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "listing",
+   "question": "Name the four elements of financial wellbeing.",
+   "answer": "Feeling in control of day-to-day money; being able to absorb a financial shock; being on track to meet goals; having the freedom to make choices that let you enjoy life.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Place each element in the grid (security or freedom; today or future): (a) on track to meet goals (b) feeling in control (c) absorbing a shock (d) freedom to enjoy life",
+   "answer": "(a) freedom, future (b) security, today (c) security, future (d) freedom, today",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "true/false",
+   "question": "True or false: financial wellbeing depends only on how much you earn.",
+   "answer": "False: habits, plans, savings and debts matter too; people on similar incomes can have very different wellbeing.",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "Ben earns well but his card balance keeps growing and he worries about bills every month. Which elements of financial wellbeing are weak for him, and what is one first step?",
+   "answer": "Feeling in control (he worries about day-to-day bills) and absorbing a shock (no buffer; a shock would add to the card). A first step: list income and spending to see where the money goes, and stop the balance growing (pay more than the minimum, pause new card spending).",
+   "steps": [
+    "Two elements identified with reasons (2); sensible first step (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why can two people with the same income have different financial wellbeing? Give two reasons.",
+   "answer": "Different spending and saving habits; different debts (and interest costs); different responsibilities (dependants, money sent home); different buffers for shocks; different goals and plans.",
+   "steps": [
+    "Any two valid reasons (2 each)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Design a simple four-question self-check for financial wellbeing, explain how a person would use it, and how they could track progress over a year.",
+   "answer": "Model: one question per element, each rated 1-5 (control; handle a sudden bill; on track for goals; able to enjoy life). Use: the lowest score shows where to start; set one action for it. Track: repeat every three months, record scores in a table, and compare; pair with simple numbers (months of expenses saved, debt balance).",
+   "steps": [
+    "Four questions matching the elements (3); how to use the result (2); tracking method (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "How many modules does the course have? (a) 7 (b) 9 (c) 12",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "matching",
+   "question": "Match each module to its topic: Module 2; Module 5; Module 7. Topics: investing basics; earning income, pay and taxes; credit, borrowing and debt.",
+   "answer": "Module 2 earning income, pay and taxes; Module 5 credit, borrowing and debt; Module 7 investing basics",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Part A takes 523 minutes, Part B 520 and Part C 270. What share of the course is Part C, to one decimal place?",
+   "answer": "20.6%",
+   "steps": [
+    "Total = 523 + 520 + 270 = 1,313; 270/1,313 = 20.6%."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The pass mark for module quizzes is 70%. How many must you get right on quizzes of 10, 15 and 20 questions? And on the 45-item final assessment?",
+   "answer": "7, 11 and 14; final 32",
+   "steps": [
+    "0.7 x 10 = 7; 0.7 x 15 = 10.5 -> 11; 0.7 x 20 = 14; 0.7 x 45 = 31.5 -> 32."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "What is the running personal financial plan, and why does the course build it lab by lab instead of all at the end?",
+   "answer": "A plan built in pieces: goals (Module 1), budget (3), saving plan (4), debt plan (5), insurance check (6), investing approach (7), net worth (8), joined in the capstone (Module 9) with a 12-month action list. Building it lab by lab applies each idea while it is fresh, spreads the work, and each piece uses the earlier ones (a saving plan needs a budget).",
+   "steps": [
+    "Description with at least four pieces (2); reason (2)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "classification",
+   "question": "Which of these are completion requirements? (a) watch every lesson (b) at least 70% on each module quiz (c) open a bank account recommended by the course (d) submit the budget lab and saving plan (e) at least 60% on the capstone (f) at least 70% on the final assessment",
+   "answer": "(a), (b), (d), (e), (f); the course never recommends a bank or product",
+   "steps": []
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "You have just been offered your first loan and want to understand it within two weeks. Using the course map, which modules and lessons would you study first, and why? What would you still need to check outside the course?",
+   "answer": "Model: Module 1 time value of money (interest and compounding), then Module 5 (how credit works, APR and total cost, loans and repayment schedules, comparing offers), plus Module 3 budgeting to check you can afford the payments. Outside the course: the actual loan terms and fees, your country's consumer-credit rules and protections, and, if needed, free independent advice.",
+   "steps": [
+    "Relevant modules with reasons (4); affordability link (1); what to check outside the course (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: this course gives personal investment advice tailored to you.",
+   "answer": "False: it is general education, not individual financial, tax, investment or legal advice.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "When a question appears on screen during a lesson you should: (a) keep watching (b) pause and work it out before the answer appears (c) skip to the summary",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "At 2, 3 and 5 lessons a week, how many weeks does the course take?",
+   "answer": "26, 18 and 11 weeks",
+   "steps": [
+    "52/2 = 26 -> 26; 52/3 = 17.3 -> 18; 52/5 = 10.4 -> 11."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which are warning signs of unreliable money advice? (a) promises guaranteed high returns (b) explains risks as well as benefits (c) pressures you to decide today (d) asks you to pay in gift cards",
+   "answer": "(a), (c), (d)",
+   "steps": []
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Taxes, pensions and banking rules differ by country. How should you use a lesson example that is based on another country's rules?",
+   "answer": "Use it to understand the principle (how the rule works and why), then check your own country's current rules on official government or regulator sites, because rates, limits and protections differ and change.",
+   "steps": [
+    "Principle vs local rule (2); where to check and why (2)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "scenario",
+   "question": "A friend shares a video: 'Double your money in 30 days, guaranteed. Only 10 places left!' What warning signs do you see, and what should your friend do?",
+   "answer": "Guaranteed high returns, an unrealistic time frame, and pressure through scarcity are classic scam signs. Your friend should not pay or share personal details, check the regulator's warnings and register of authorised firms, and report it.",
+   "steps": [
+    "At least three warning signs (3); sensible action (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "scenario",
+   "question": "Write a study plan for finishing the course in 18 weeks while working full time. Include your weekly pace, when you will do the two required labs, how you will prepare for module quizzes, and how you will keep your own numbers private.",
+   "answer": "Model: 3 lessons a week (18 weeks): two weekday evenings and one weekend session; workbook exercises the same day. Budget lab around weeks 4-5 (Module 3) and saving plan around weeks 6-7 (Module 4). Before each quiz: rewatch the review lesson and redo the workbook questions missed; retake if below 70%. Privacy: use a made-up persona or rounded figures, never share account numbers or passwords.",
+   "steps": [
+    "Realistic pace matching 18 weeks (2); labs placed in the right modules (2); quiz preparation (2); privacy (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What will I learn in this course, and how long is it?",
+   "a": "Personal Finance Foundations has 3 parts, 9 modules and 52 lessons, about 22 hours of teaching. Part A (8.7 hours) covers goals and the time value of money, earning income and taxes, budgeting, banking and saving. Part B (8.7 hours) covers credit and debt, insurance and protection from scams, and investing basics. Part C (4.5 hours) covers long-term planning, such as net worth, housing and retirement, and ends with your personal financial plan. Each lesson builds on the ones before it, so start at the beginning, even if some topics feel familiar."
+  },
+  {
+   "q": "Do I need to be good at maths?",
+   "a": "No. The course uses arithmetic: adding, subtracting, multiplying and dividing. Percentages are taught from zero in Module 1, and every formula is built step by step before you use it. For example, in the starting check Amina earns $2,000 a month and spends $1,700. What is left is $2,000 minus $1,700, which is $300, and 300 divided by 2,000 is 0.15, or 15%. If you can follow that, you are ready. Keep a calculator nearby; the one on your phone is fine."
+  },
+  {
+   "q": "What is financial wellbeing?",
+   "a": "It is the real goal of managing money, rather than simply having more of it. The U.S. Consumer Financial Protection Bureau (2015) describes four elements: feeling in control of your day-to-day money; being able to absorb a financial shock, such as a sudden bill; being on track to meet your goals; and having the freedom to make choices that let you enjoy life. Two are about security and two about freedom, today and in the future. Module 1 explores this and turns it into your own money goals."
+  },
+  {
+   "q": "What does 'about 1 in 3 adults' in the lesson mean?",
+   "a": "It comes from a worldwide survey of more than 150,000 adults in over 140 countries (the S&P Global FinLit Survey, fieldwork in 2014). Only about 1 in 3 answered correctly on at least three of four basic ideas: simple arithmetic with interest, compound interest, inflation and spreading risk. It shows that most people were never taught these ideas, not that they cannot learn them. Every one of those four ideas is taught in this course, starting in Module 1."
+  },
+  {
+   "q": "Who are Amina, Ben and Kofi?",
+   "a": "They are made-up people who appear throughout the course so you can see each idea in a realistic situation. Amina is 25 and has just started her first full-time job. Ben is 35, with a young family, a car loan and a growing credit card balance. Kofi is 42 and runs his own phone-repair stall, so his income changes from month to month; customers often pay him by mobile money and he sends money home to his parents. Their numbers are illustrative, and most examples use dollars, but the ideas work in any currency."
+  },
+  {
+   "q": "What is the personal financial plan project?",
+   "a": "It is one project that runs through the whole course. You build it piece by piece in the labs: money goals in Module 1, a budget in Module 3, a saving plan in Module 4, a debt plan in Module 5, an insurance check in Module 6, an investing approach in Module 7 and your net worth in Module 8. In the capstone, in Module 9, you join the pieces into one complete plan with a 12-month action list and dates to review it. You can build it for your own life or for a made-up person if you prefer to keep your numbers private."
+  },
+  {
+   "q": "What do I need to do to complete the course?",
+   "a": "Five things. Watch every lesson. Score at least 70% on each of the 8 module quizzes; you can retake them. Submit two lab pieces: your budget (Module 3) and your saving plan (Module 4). Score at least 60% on your capstone financial plan. And score at least 70% on the final assessment. A pass mark is always rounded up: on a 20-question quiz, 70% of 20 is 14, so you need 14 correct answers."
+  },
+  {
+   "q": "How long will it take me to finish?",
+   "a": "It depends on your pace. At three lessons a week, 52 lessons take 52 divided by 3, which is about 17.3, so 18 weeks, or about four months. At two lessons a week it takes 26 weeks, and at five lessons a week about 11 weeks. Short, regular sessions usually work better than occasional long ones, and the labs work best when you apply each idea to your plan soon after the lesson."
+  },
+  {
+   "q": "Will this course tell me what to do with my money?",
+   "a": "No. It is general financial education, not personal financial, tax, investment or legal advice, because it does not know your situation. It never recommends a particular bank, product or company. Taxes, pensions, banking rules and consumer protections differ from country to country and change over time, so whenever a rule matters, the lesson gives a labelled example and shows you how to check what applies where you live. For decisions about your own situation, use official sources and, where needed, independent qualified advice."
+  },
+  {
+   "q": "How can I tell if money advice online is a scam?",
+   "a": "A classic warning sign is a promise of guaranteed high returns. Others are pressure to decide quickly ('only 10 places left'), requests to keep it secret, requests to pay in unusual ways such as gift cards or transfers to a personal account, and people who earn a commission they do not mention. Reliable information explains risks as well as benefits and does not promise certainty. Modules 6 and 7 teach you to recognise scams and check whether a firm is authorised."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Course Introduction: From Zero to Confident with Money. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
