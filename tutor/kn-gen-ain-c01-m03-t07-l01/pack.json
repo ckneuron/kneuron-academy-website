@@ -1,0 +1,1328 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-04T09:37:10",
+ "code": "KN-GEN-AIN-C01-M03-T07-L01",
+ "title": "Module 3 Review: Choosing the Right Way to Learn",
+ "video_title": "Which Machine Learning Method Should You Use? 5 Problems, 5 Ways to Learn | AI Foundations, Module 3",
+ "summary": "Five problems land on one desk: suggest films, price a flat, flag loans with reasons, group customers with no labels, and teach a robot to find its charger. Two questions pick the method: what data do you have, and what answer do you need? A review of nearest neighbours, linear regression, decision trees, k-means clustering and reinforcement learning, each with its own worked example; overfitting in four disguises; why a 90% accurate model can be useless; a decision guide, three myths and a mixed test. No programming needed.",
+ "course": "AI Foundations for Everyone",
+ "module": "How Machines Learn: The Main Methods",
+ "division": "Technology",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "complete beginners (no programming; fractions, decimals, percentages, adding and multiplying small numbers)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Explain in one sentence how nearest neighbours, linear regression, decision trees, clustering (k-means) and reinforcement learning each learn, and what each needs."
+  },
+  {
+   "id": "O2",
+   "text": "Choose a suitable learning method from the data available (labels, no labels, rewards) and the answer needed (a number, a category, a group, actions), and justify the choice."
+  },
+  {
+   "id": "O3",
+   "text": "Recognise overfitting in every Module 3 method (k = 1, wiggly curves, perfect trees, one group per example) and say what holds it back, choosing settings on validation data."
+  },
+  {
+   "id": "O4",
+   "text": "Evaluate a model honestly: a lazy baseline, the four boxes, accuracy, precision, recall, error costs, training / validation / test data used once, and monitoring."
+  }
+ ],
+ "prerequisites": "All of Module 3: KN-GEN-AIN-C01-M03-T01-L01 (nearest neighbours), T02-L01 (linear regression), T03-L01 (decision trees), T04-L01 (clustering and unsupervised learning), T05-L01 (reinforcement learning), T06-L01 (case study end to end).",
+ "next_lesson": "KN-GEN-AIN-C01-M04-T01-L01 \"Thinking in States and Actions: AI as Search\" (Module 4: Problem Solving, Search and Reasoning).",
+ "misconceptions": [],
+ "references": "Russell & Norvig AIMA 4th ed. (2020) ch. 19 (learning from examples), 22-23 (reinforcement learning); James, Witten, Hastie & Tibshirani, An Introduction to Statistical Learning (2nd ed., 2021) ch. 2-4, 8, 12; Sutton & Barto, Reinforcement\nAll references were consulted for accuracy; no text or figures from them are reproduced in the video. Verify links before publication.",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 7.585
+  },
+  {
+   "name": "hook",
+   "title": "Five problems, one desk",
+   "start": 7.585,
+   "end": 38.329
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 38.329,
+   "end": 59.644
+  },
+  {
+   "name": "ways",
+   "title": "What do you have?",
+   "start": 59.644,
+   "end": 104.926
+  },
+  {
+   "name": "knn",
+   "title": "Lesson 1: nearest neighbours",
+   "start": 104.926,
+   "end": 154.662
+  },
+  {
+   "name": "line",
+   "title": "Lesson 2: linear regression",
+   "start": 154.662,
+   "end": 197.232
+  },
+  {
+   "name": "tree",
+   "title": "Lesson 3: decision trees",
+   "start": 197.232,
+   "end": 234.344
+  },
+  {
+   "name": "groups",
+   "title": "Lesson 4: clustering",
+   "start": 234.344,
+   "end": 275.672
+  },
+  {
+   "name": "reward",
+   "title": "Lesson 5: learning from rewards",
+   "start": 275.672,
+   "end": 319.347
+  },
+  {
+   "name": "check",
+   "title": "Lesson 6: checking honestly",
+   "start": 319.347,
+   "end": 362.427
+  },
+  {
+   "name": "overfit",
+   "title": "One danger, four disguises",
+   "start": 362.427,
+   "end": 411.062
+  },
+  {
+   "name": "choose",
+   "title": "Choosing a method",
+   "start": 411.062,
+   "end": 448.543
+  },
+  {
+   "name": "desk",
+   "title": "Back to the desk",
+   "start": 448.543,
+   "end": 480.134
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 480.134,
+   "end": 507.2
+  },
+  {
+   "name": "summary",
+   "title": "Module summary",
+   "start": 507.2,
+   "end": 541.497
+  },
+  {
+   "name": "practice",
+   "title": "Mixed test",
+   "start": 541.497,
+   "end": 699.622
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 699.622,
+   "end": 726.236
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 5.88,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. Today: a review of module three, choosing the right way to learn."
+  },
+  {
+   "t0": 7.93,
+   "t1": 11.62,
+   "scene": "hook",
+   "text": "Imagine five problems land on your desk on the same morning."
+  },
+  {
+   "t0": 12.12,
+   "t1": 17.71,
+   "scene": "hook",
+   "text": "A film site wants to suggest films like the ones you enjoyed. An estate agent wants a price for a flat."
+  },
+  {
+   "t0": 18.21,
+   "t1": 25.04,
+   "scene": "hook",
+   "text": "A lender must explain why each application was flagged. A shop has thousands of customers, and no labels at all."
+  },
+  {
+   "t0": 25.54,
+   "t1": 28.4,
+   "scene": "hook",
+   "text": "And a robot has to learn its own way to the charger."
+  },
+  {
+   "t0": 29.7,
+   "t1": 37.23,
+   "scene": "hook",
+   "text": "Five problems, five different ways to learn. By the end of this review, you'll know which method fits each one, and how to check it works."
+  },
+  {
+   "t0": 38.68,
+   "t1": 41.11,
+   "scene": "objectives",
+   "text": "By the end of this review, you'll be able to:"
+  },
+  {
+   "t0": 41.61,
+   "t1": 45.57,
+   "scene": "objectives",
+   "text": "explain in one sentence how each method in module three learns;"
+  },
+  {
+   "t0": 46.07,
+   "t1": 49.17,
+   "scene": "objectives",
+   "text": "choose a method from the data you have and the answer you need;"
+  },
+  {
+   "t0": 49.67,
+   "t1": 53.69,
+   "scene": "objectives",
+   "text": "recognise overfitting in every method, and name what holds it back;"
+  },
+  {
+   "t0": 54.19,
+   "t1": 58.54,
+   "scene": "objectives",
+   "text": "and evaluate a model honestly. Then you'll test yourself on the whole module."
+  },
+  {
+   "t0": 59.99,
+   "t1": 64.3,
+   "scene": "ways",
+   "text": "Start with the data, not the method. Ask: what do I have?"
+  },
+  {
+   "t0": 64.8,
+   "t1": 72.82,
+   "scene": "ways",
+   "text": "If every example comes with the right answer, a label, that's supervised learning. The model learns from answers, like a student with a teacher."
+  },
+  {
+   "t0": 73.32,
+   "t1": 79.49,
+   "scene": "ways",
+   "text": "If there are no answers at all, that's unsupervised learning. The model looks for groups and patterns by itself."
+  },
+  {
+   "t0": 79.99,
+   "t1": 88.24,
+   "scene": "ways",
+   "text": "If we hide part of the data and ask the model to fill it in, that's self-supervised learning. That's how chatbots learn to predict the next word."
+  },
+  {
+   "t0": 88.74,
+   "t1": 96.11,
+   "scene": "ways",
+   "text": "And if there are no answers, only rewards for actions, that's reinforcement learning. The model learns by trial and error."
+  },
+  {
+   "t0": 96.61,
+   "t1": 103.83,
+   "scene": "ways",
+   "text": "Then ask the second question: what answer do I need? A number, a category, a group, or a sequence of actions?"
+  },
+  {
+   "t0": 105.28,
+   "t1": 113.8,
+   "scene": "knn",
+   "text": "Lesson one: nearest neighbours. Remember Ada's film diary? Thirteen films, each placed by how much action and how many laughs it has."
+  },
+  {
+   "t0": 114.3,
+   "t1": 120.76,
+   "scene": "knn",
+   "text": "Nearest neighbours doesn't really train. It stores every example, and when a new film arrives, it finds the most similar ones."
+  },
+  {
+   "t0": 121.26,
+   "t1": 129.93,
+   "scene": "knn",
+   "text": "With k equals one, the single nearest film decides. That's an odd action film she didn't like, just one step away. So: she won't like it."
+  },
+  {
+   "t0": 130.43,
+   "t1": 137.44,
+   "scene": "knn",
+   "text": "With k equals five, the five nearest films vote. She liked four of the five. So: she'll probably like it."
+  },
+  {
+   "t0": 138.54,
+   "t1": 147.95,
+   "scene": "knn",
+   "text": "Two things to watch. Choose k on validation films, not test films. And put every feature on a similar scale, or the biggest numbers decide the distance."
+  },
+  {
+   "t0": 148.45,
+   "t1": 153.56,
+   "scene": "knn",
+   "text": "Its strength: it can explain itself. She liked four of the five most similar films."
+  },
+  {
+   "t0": 155.01,
+   "t1": 161.39,
+   "scene": "line",
+   "text": "Lesson two: linear regression, for predicting numbers. Five houses, with their sizes and prices."
+  },
+  {
+   "t0": 161.89,
+   "t1": 170.12,
+   "scene": "line",
+   "text": "The best line says: price equals twenty, plus two times the size, in thousands. Every extra square metre adds two thousand."
+  },
+  {
+   "t0": 170.62,
+   "t1": 175.06,
+   "scene": "line",
+   "text": "So a house of seventy five square metres is predicted at a hundred and seventy thousand."
+  },
+  {
+   "t0": 175.56,
+   "t1": 185.39,
+   "scene": "line",
+   "text": "We measured the misses. On average, the line is off by three thousand two hundred. The best line has the smallest total squared error. That's least squares."
+  },
+  {
+   "t0": 185.89,
+   "t1": 196.13,
+   "scene": "line",
+   "text": "But only trust it inside the data. The houses ran from fifty to ninety square metres. For three hundred, the line says six hundred and twenty. Nobody checked that."
+  },
+  {
+   "t0": 197.58,
+   "t1": 206.77,
+   "scene": "tree",
+   "text": "Lesson three: decision trees, which learn by asking questions. Sam's diary recorded twelve workdays: rain, temperature, wind, and bike or bus."
+  },
+  {
+   "t0": 207.27,
+   "t1": 212.36,
+   "scene": "tree",
+   "text": "The tree picked the question that left the fewest mistakes. Is it raining? Then bus."
+  },
+  {
+   "t0": 212.86,
+   "t1": 220.66,
+   "scene": "tree",
+   "text": "If it's dry but colder than six degrees, bus as well. Otherwise, bike. That's right on eleven of the twelve days."
+  },
+  {
+   "t0": 221.16,
+   "t1": 227.28,
+   "scene": "tree",
+   "text": "Anyone can read those rules, and check them. That's why trees are popular where decisions must be explained."
+  },
+  {
+   "t0": 227.78,
+   "t1": 233.24,
+   "scene": "tree",
+   "text": "Many trees voting together make a random forest. It's usually more accurate, but harder to read."
+  },
+  {
+   "t0": 234.69,
+   "t1": 242.53,
+   "scene": "groups",
+   "text": "Lesson four: clustering. Eight shop customers, placed by visits per month and items per visit. No labels at all."
+  },
+  {
+   "t0": 243.03,
+   "t1": 251.51,
+   "scene": "groups",
+   "text": "K-means places centres, gives each customer to the nearest centre, moves each centre to the average of its group, and repeats until nothing changes."
+  },
+  {
+   "t0": 252.01,
+   "t1": 257.18,
+   "scene": "groups",
+   "text": "Two groups appeared. Frequent visitors with small baskets, and occasional visitors with big ones."
+  },
+  {
+   "t0": 257.68,
+   "t1": 265.37,
+   "scene": "groups",
+   "text": "The spread fell from a hundred and twelve with one group to just twelve with two. After that, extra groups helped much less."
+  },
+  {
+   "t0": 265.87,
+   "t1": 274.57,
+   "scene": "groups",
+   "text": "But the model never names the groups. People do. And clustering always finds groups, even in random dots. So ask whether they're useful."
+  },
+  {
+   "t0": 276.02,
+   "t1": 286.65,
+   "scene": "reward",
+   "text": "Lesson five: reinforcement learning. A cleaning robot in a small room. Reaching the charger earns ten points. The stairs cost ten. Every other move costs one."
+  },
+  {
+   "t0": 287.15,
+   "t1": 293.4,
+   "scene": "reward",
+   "text": "Nobody tells it the right move. It acts, gets a reward, and slowly learns the value of each square."
+  },
+  {
+   "t0": 293.9,
+   "t1": 302.03,
+   "scene": "reward",
+   "text": "Next to the charger, a square is worth ten. One step further, nine. Then eight, then seven. The start square is worth six."
+  },
+  {
+   "t0": 302.53,
+   "t1": 311.31,
+   "scene": "reward",
+   "text": "The policy is simple: always move towards the higher value. And it must balance exploring new moves with exploiting the best one it knows."
+  },
+  {
+   "t0": 311.81,
+   "t1": 318.25,
+   "scene": "reward",
+   "text": "One warning. It gets what you reward, not what you meant. A badly designed reward gets cleverly gamed."
+  },
+  {
+   "t0": 319.7,
+   "t1": 328.17,
+   "scene": "check",
+   "text": "Lesson six put it all together, with a lender predicting which loans won't be repaid. Four hundred validation loans, and forty of them defaulted."
+  },
+  {
+   "t0": 328.67,
+   "t1": 334.65,
+   "scene": "check",
+   "text": "A lazy model that says everyone repays is ninety percent accurate. And it catches nobody."
+  },
+  {
+   "t0": 335.15,
+   "t1": 342.34,
+   "scene": "check",
+   "text": "So we looked at the four boxes. The small tree flagged a hundred applications and caught twenty eight of the forty defaults."
+  },
+  {
+   "t0": 342.84,
+   "t1": 353.08,
+   "scene": "check",
+   "text": "That's a recall of seventy percent, and a precision of twenty eight percent. Its accuracy, seventy nine percent, is lower than the lazy model's. Yet it's far more useful."
+  },
+  {
+   "t0": 353.58,
+   "t1": 361.33,
+   "scene": "check",
+   "text": "Train on the training data. Choose on the validation data. Test once, on sealed data. And keep watching after launch."
+  },
+  {
+   "t0": 362.78,
+   "t1": 370.65,
+   "scene": "overfit",
+   "text": "One danger appeared in every lesson, in a different disguise. Overfitting: learning the training data too well, including its quirks."
+  },
+  {
+   "t0": 371.15,
+   "t1": 375.58,
+   "scene": "overfit",
+   "text": "With k equals one, a red island formed around that one odd film."
+  },
+  {
+   "t0": 376.08,
+   "t1": 384.68,
+   "scene": "overfit",
+   "text": "A wiggly curve through all five houses had zero training error. But on two new houses, it missed by about nine and a half thousand on average."
+  },
+  {
+   "t0": 385.18,
+   "t1": 392.83,
+   "scene": "overfit",
+   "text": "A perfect tree got all twelve diary days right. On six new days, it got four right. The small tree got five."
+  },
+  {
+   "t0": 393.33,
+   "t1": 401.61,
+   "scene": "overfit",
+   "text": "And with eight groups for eight customers, the spread drops to zero. Each customer is their own group. That's memorising, not learning."
+  },
+  {
+   "t0": 402.11,
+   "t1": 409.96,
+   "scene": "overfit",
+   "text": "The brakes: more neighbours, a simpler line, fewer questions, fewer groups. Choose the setting on validation data, then test once."
+  },
+  {
+   "t0": 411.41,
+   "t1": 416.58,
+   "scene": "choose",
+   "text": "So, how do you choose? Here's a simple guide. Not a rule, a starting point."
+  },
+  {
+   "t0": 417.08,
+   "t1": 422.1,
+   "scene": "choose",
+   "text": "Is the model choosing actions, with rewards that come later? Reinforcement learning."
+  },
+  {
+   "t0": 422.6,
+   "t1": 426.92,
+   "scene": "choose",
+   "text": "No labels, and you want groups or anything unusual? Clustering."
+  },
+  {
+   "t0": 427.42,
+   "t1": 435.84,
+   "scene": "choose",
+   "text": "Labels, and you need a number? Start with linear regression. Labels, and you need a category? Try nearest neighbours or a decision tree."
+  },
+  {
+   "t0": 436.34,
+   "t1": 443.27,
+   "scene": "choose",
+   "text": "Must every decision be explained? A small tree. Images, sound or text? Neural networks, in module five."
+  },
+  {
+   "t0": 443.77,
+   "t1": 447.44,
+   "scene": "choose",
+   "text": "And whatever you pick, compare it with a lazy baseline first."
+  },
+  {
+   "t0": 448.89,
+   "t1": 453.95,
+   "scene": "desk",
+   "text": "Back to the five problems on your desk. Pause, and match each one to a method."
+  },
+  {
+   "t0": 457.45,
+   "t1": 462.13,
+   "scene": "desk",
+   "text": "Films like yours: nearest neighbours, because similar films predict taste."
+  },
+  {
+   "t0": 462.63,
+   "t1": 466.57,
+   "scene": "desk",
+   "text": "A price for the flat: regression, because the answer is a number."
+  },
+  {
+   "t0": 467.07,
+   "t1": 472.62,
+   "scene": "desk",
+   "text": "Loan flags that must be explained: a small decision tree, with a person making the final decision."
+  },
+  {
+   "t0": 473.12,
+   "t1": 479.03,
+   "scene": "desk",
+   "text": "Customers with no labels: clustering. And the robot finding its charger: reinforcement learning."
+  },
+  {
+   "t0": 480.48,
+   "t1": 489.41,
+   "scene": "myths",
+   "text": "Three myths to drop. Myth one: there's one best method. No method wins on every problem. That's why we compare them on validation data."
+  },
+  {
+   "t0": 489.91,
+   "t1": 497.9,
+   "scene": "myths",
+   "text": "Myth two: more complex is always better. The perfect tree and the wiggly curve were the most complex, and they did worse on new data."
+  },
+  {
+   "t0": 498.4,
+   "t1": 506.1,
+   "scene": "myths",
+   "text": "Myth three: high accuracy means a good model. The lazy lender model was ninety percent accurate, and useless."
+  },
+  {
+   "t0": 507.55,
+   "t1": 509.84,
+   "scene": "summary",
+   "text": "Let's recap the whole module."
+  },
+  {
+   "t0": 510.34,
+   "t1": 517.47,
+   "scene": "summary",
+   "text": "Nearest neighbours copy the answers of similar examples. Regression draws the best line. Decision trees ask questions."
+  },
+  {
+   "t0": 517.97,
+   "t1": 522.61,
+   "scene": "summary",
+   "text": "Clustering finds groups without labels. Reinforcement learning learns from rewards."
+  },
+  {
+   "t0": 523.11,
+   "t1": 528.15,
+   "scene": "summary",
+   "text": "Choose a method from your data and the answer you need, and beat a lazy baseline first."
+  },
+  {
+   "t0": 528.65,
+   "t1": 533.55,
+   "scene": "summary",
+   "text": "Every method can overfit. Hold it back, and choose settings on validation data."
+  },
+  {
+   "t0": 534.05,
+   "t1": 540.4,
+   "scene": "summary",
+   "text": "Measure with the four boxes, not accuracy alone. Test once, on sealed data, and keep monitoring."
+  },
+  {
+   "t0": 541.85,
+   "t1": 549.8,
+   "scene": "practice",
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook."
+  },
+  {
+   "t0": 550.3,
+   "t1": 560.82,
+   "scene": "practice",
+   "text": "Question one. The five nearest films, from nearest, are: didn't like, liked, liked, didn't like, liked. Predict with k equals one, and with k equals five."
+  },
+  {
+   "t0": 568.32,
+   "t1": 576.73,
+   "scene": "practice",
+   "text": "With k equals one, didn't like: only the nearest film counts. With k equals five, liked, three votes to two."
+  },
+  {
+   "t0": 577.23,
+   "t1": 585.55,
+   "scene": "practice",
+   "text": "Question two. A line says price equals ten, plus three times the size, in thousands. Predict the price for forty square metres."
+  },
+  {
+   "t0": 593.05,
+   "t1": 597.41,
+   "scene": "practice",
+   "text": "Three times forty is a hundred and twenty. Plus ten makes a hundred and thirty thousand."
+  },
+  {
+   "t0": 597.91,
+   "t1": 606.18,
+   "scene": "practice",
+   "text": "Question three. A split leaves four bike days and one bus day on one side, and one bike day and six bus days on the other. How many mistakes?"
+  },
+  {
+   "t0": 613.68,
+   "t1": 619.12,
+   "scene": "practice",
+   "text": "Two. Each side predicts its majority, so the one bus day and the one bike day are wrong."
+  },
+  {
+   "t0": 619.62,
+   "t1": 627.07,
+   "scene": "practice",
+   "text": "Question four. A group has three customers, at two and six, four and eight, and six and seven. Where is its centre?"
+  },
+  {
+   "t0": 635.57,
+   "t1": 644.91,
+   "scene": "practice",
+   "text": "Average each number. Two, four and six average four. Six, eight and seven average seven. The centre is at four and seven."
+  },
+  {
+   "t0": 645.41,
+   "t1": 652.85,
+   "scene": "practice",
+   "text": "Question five. A square's neighbours are worth six, nine and four points, and every move costs one. What's the square worth?"
+  },
+  {
+   "t0": 660.35,
+   "t1": 664.48,
+   "scene": "practice",
+   "text": "Eight. Move to the best neighbour, worth nine, and pay one for the move."
+  },
+  {
+   "t0": 664.98,
+   "t1": 678.19,
+   "scene": "practice",
+   "text": "Question six. Two hundred test cases, twenty of them positive. A model catches fifteen and raises fifteen false alarms. Find its recall and precision. And how accurate is a lazy model?"
+  },
+  {
+   "t0": 687.69,
+   "t1": 698.52,
+   "scene": "practice",
+   "text": "Recall is fifteen out of twenty, seventy five percent. Precision is fifteen out of thirty, fifty percent. The lazy model is ninety percent accurate, and catches nothing."
+  },
+  {
+   "t0": 699.97,
+   "t1": 706.54,
+   "scene": "outro",
+   "text": "Congratulations. You've finished module three. You know the main ways machines learn, and how to choose between them."
+  },
+  {
+   "t0": 707.04,
+   "t1": 714.22,
+   "scene": "outro",
+   "text": "Next in AI Foundations for Everyone: module four, problem solving, starting with thinking in states and actions."
+  },
+  {
+   "t0": 714.72,
+   "t1": 719.87,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 720.37,
+   "t1": 723.34,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. Today: a review of module three, choosing the right way to learn."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, Five problems, one desk (0:07)",
+   "t0": 7.585,
+   "text": "Imagine five problems land on your desk on the same morning. A film site wants to suggest films like the ones you enjoyed. An estate agent wants a price for a flat. A lender must explain why each application was flagged. A shop has thousands of customers, and no labels at all. And a robot has to learn its own way to the charger. Five problems, five different ways to learn. By the end of this review, you'll know which method fits each one, and how to check it works."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:38)",
+   "t0": 38.329,
+   "text": "By the end of this review, you'll be able to: explain in one sentence how each method in module three learns; choose a method from the data you have and the answer you need; recognise overfitting in every method, and name what holds it back; and evaluate a model honestly. Then you'll test yourself on the whole module."
+  },
+  {
+   "id": "video:ways",
+   "kind": "video",
+   "title": "Video, What do you have? (0:59)",
+   "t0": 59.644,
+   "text": "Start with the data, not the method. Ask: what do I have? If every example comes with the right answer, a label, that's supervised learning. The model learns from answers, like a student with a teacher. If there are no answers at all, that's unsupervised learning. The model looks for groups and patterns by itself. If we hide part of the data and ask the model to fill it in, that's self-supervised learning. That's how chatbots learn to predict the next word. And if there are no answers, only rewards for actions, that's reinforcement learning. The model learns by trial and error. Then ask the second question: what answer do I need? A number, a category, a group, or a sequence of actions?"
+  },
+  {
+   "id": "video:knn",
+   "kind": "video",
+   "title": "Video, Lesson 1: nearest neighbours (1:44)",
+   "t0": 104.926,
+   "text": "Lesson one: nearest neighbours. Remember Ada's film diary? Thirteen films, each placed by how much action and how many laughs it has. Nearest neighbours doesn't really train. It stores every example, and when a new film arrives, it finds the most similar ones. With k equals one, the single nearest film decides. That's an odd action film she didn't like, just one step away. So: she won't like it. With k equals five, the five nearest films vote. She liked four of the five. So: she'll probably like it. Two things to watch. Choose k on validation films, not test films. And put every feature on a similar scale, or the biggest numbers decide the distance. Its strength: it can explain itself. She liked four of the five most similar films."
+  },
+  {
+   "id": "video:line",
+   "kind": "video",
+   "title": "Video, Lesson 2: linear regression (2:34)",
+   "t0": 154.662,
+   "text": "Lesson two: linear regression, for predicting numbers. Five houses, with their sizes and prices. The best line says: price equals twenty, plus two times the size, in thousands. Every extra square metre adds two thousand. So a house of seventy five square metres is predicted at a hundred and seventy thousand. We measured the misses. On average, the line is off by three thousand two hundred. The best line has the smallest total squared error. That's least squares. But only trust it inside the data. The houses ran from fifty to ninety square metres. For three hundred, the line says six hundred and twenty. Nobody checked that."
+  },
+  {
+   "id": "video:tree",
+   "kind": "video",
+   "title": "Video, Lesson 3: decision trees (3:17)",
+   "t0": 197.232,
+   "text": "Lesson three: decision trees, which learn by asking questions. Sam's diary recorded twelve workdays: rain, temperature, wind, and bike or bus. The tree picked the question that left the fewest mistakes. Is it raining? Then bus. If it's dry but colder than six degrees, bus as well. Otherwise, bike. That's right on eleven of the twelve days. Anyone can read those rules, and check them. That's why trees are popular where decisions must be explained. Many trees voting together make a random forest. It's usually more accurate, but harder to read."
+  },
+  {
+   "id": "video:groups",
+   "kind": "video",
+   "title": "Video, Lesson 4: clustering (3:54)",
+   "t0": 234.344,
+   "text": "Lesson four: clustering. Eight shop customers, placed by visits per month and items per visit. No labels at all. K-means places centres, gives each customer to the nearest centre, moves each centre to the average of its group, and repeats until nothing changes. Two groups appeared. Frequent visitors with small baskets, and occasional visitors with big ones. The spread fell from a hundred and twelve with one group to just twelve with two. After that, extra groups helped much less. But the model never names the groups. People do. And clustering always finds groups, even in random dots. So ask whether they're useful."
+  },
+  {
+   "id": "video:reward",
+   "kind": "video",
+   "title": "Video, Lesson 5: learning from rewards (4:35)",
+   "t0": 275.672,
+   "text": "Lesson five: reinforcement learning. A cleaning robot in a small room. Reaching the charger earns ten points. The stairs cost ten. Every other move costs one. Nobody tells it the right move. It acts, gets a reward, and slowly learns the value of each square. Next to the charger, a square is worth ten. One step further, nine. Then eight, then seven. The start square is worth six. The policy is simple: always move towards the higher value. And it must balance exploring new moves with exploiting the best one it knows. One warning. It gets what you reward, not what you meant. A badly designed reward gets cleverly gamed."
+  },
+  {
+   "id": "video:check",
+   "kind": "video",
+   "title": "Video, Lesson 6: checking honestly (5:19)",
+   "t0": 319.347,
+   "text": "Lesson six put it all together, with a lender predicting which loans won't be repaid. Four hundred validation loans, and forty of them defaulted. A lazy model that says everyone repays is ninety percent accurate. And it catches nobody. So we looked at the four boxes. The small tree flagged a hundred applications and caught twenty eight of the forty defaults. That's a recall of seventy percent, and a precision of twenty eight percent. Its accuracy, seventy nine percent, is lower than the lazy model's. Yet it's far more useful. Train on the training data. Choose on the validation data. Test once, on sealed data. And keep watching after launch."
+  },
+  {
+   "id": "video:overfit",
+   "kind": "video",
+   "title": "Video, One danger, four disguises (6:02)",
+   "t0": 362.427,
+   "text": "One danger appeared in every lesson, in a different disguise. Overfitting: learning the training data too well, including its quirks. With k equals one, a red island formed around that one odd film. A wiggly curve through all five houses had zero training error. But on two new houses, it missed by about nine and a half thousand on average. A perfect tree got all twelve diary days right. On six new days, it got four right. The small tree got five. And with eight groups for eight customers, the spread drops to zero. Each customer is their own group. That's memorising, not learning. The brakes: more neighbours, a simpler line, fewer questions, fewer groups. Choose the setting on validation data, then test once."
+  },
+  {
+   "id": "video:choose",
+   "kind": "video",
+   "title": "Video, Choosing a method (6:51)",
+   "t0": 411.062,
+   "text": "So, how do you choose? Here's a simple guide. Not a rule, a starting point. Is the model choosing actions, with rewards that come later? Reinforcement learning. No labels, and you want groups or anything unusual? Clustering. Labels, and you need a number? Start with linear regression. Labels, and you need a category? Try nearest neighbours or a decision tree. Must every decision be explained? A small tree. Images, sound or text? Neural networks, in module five. And whatever you pick, compare it with a lazy baseline first."
+  },
+  {
+   "id": "video:desk",
+   "kind": "video",
+   "title": "Video, Back to the desk (7:28)",
+   "t0": 448.543,
+   "text": "Back to the five problems on your desk. Pause, and match each one to a method. Films like yours: nearest neighbours, because similar films predict taste. A price for the flat: regression, because the answer is a number. Loan flags that must be explained: a small decision tree, with a person making the final decision. Customers with no labels: clustering. And the robot finding its charger: reinforcement learning."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (8:00)",
+   "t0": 480.134,
+   "text": "Three myths to drop. Myth one: there's one best method. No method wins on every problem. That's why we compare them on validation data. Myth two: more complex is always better. The perfect tree and the wiggly curve were the most complex, and they did worse on new data. Myth three: high accuracy means a good model. The lazy lender model was ninety percent accurate, and useless."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Module summary (8:27)",
+   "t0": 507.2,
+   "text": "Let's recap the whole module. Nearest neighbours copy the answers of similar examples. Regression draws the best line. Decision trees ask questions. Clustering finds groups without labels. Reinforcement learning learns from rewards. Choose a method from your data and the answer you need, and beat a lazy baseline first. Every method can overfit. Hold it back, and choose settings on validation data. Measure with the four boxes, not accuracy alone. Test once, on sealed data, and keep monitoring."
+  },
+  {
+   "id": "video:practice",
+   "kind": "video",
+   "title": "Video, Mixed test (9:01)",
+   "t0": 541.497,
+   "text": "Now, a short mixed test, one question from each lesson. Pause whenever you need more time. The full module test is in the workbook. Question one. The five nearest films, from nearest, are: didn't like, liked, liked, didn't like, liked. Predict with k equals one, and with k equals five. With k equals one, didn't like: only the nearest film counts. With k equals five, liked, three votes to two. Question two. A line says price equals ten, plus three times the size, in thousands. Predict the price for forty square metres. Three times forty is a hundred and twenty. Plus ten makes a hundred and thirty thousand. Question three. A split leaves four bike days and one bus day on one side, and one bike day and six bus days on the other. How many mistakes? Two. Each side predicts its majority, so the one bus day and the one bike day are wrong. Question four. A group has three customers, at two and six, four and eight, and six and seven. Where is its centre? Average each number. Two, four and six average four. Six, eight and seven average seven. The centre is at four and seven. Question five. A square's neighbours are worth six, nine and four points, and every move costs one. What's the square worth? Eight. Move to the best neighbour, worth nine, and pay one for the move. Question six. Two hundred test cases, twenty of them positive. A model catches fifteen and raises fifteen false alarms. Find its recall and precision. And how accurate is a lazy model? Recall is fifteen out of twenty, seventy five percent. Precision is fifteen out of thirty, fifty percent. The lazy model is ninety percent accurate, and catches nothing."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (11:39)",
+   "t0": 699.622,
+   "text": "Congratulations. You've finished module three. You know the main ways machines learn, and how to choose between them. Next in AI Foundations for Everyone: module four, problem solving, starting with thinking in states and actions. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Two questions before any method",
+   "text": "Every Module 3 method answers a different kind of question with a different kind of data. Before choosing one, ask two things. First: what data do I have? Examples with the right answers (labels) allow supervised learning; examples with no answers allow unsupervised learning; data where part can be hidden and predicted allows self-supervised learning (how chatbots learn the next word, Module 1); actions that earn rewards allow reinforcement learning. Second: what answer do I need? A number (a price, a time, an amount) is regression. A category (liked or not, bike or bus, default or not) is classification. A group is clustering. A sequence of actions is a policy, learned from rewards. These two answers narrow the choice to one or two methods. Then the data decides: compare the candidates, and a lazy baseline, on validation data."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Lessons 1-2: copying similar examples, and drawing the best line",
+   "text": "Nearest neighbours stores every example and, for a new case, finds the k most similar by distance. In Ada's diary (13 films placed by action and laughs), the new film's single nearest neighbour is an odd action film she did not like, so k = 1 says 'won't like'; the five nearest include 4 she liked, so k = 5 says 'will like'. Choose k on validation films and put features on similar scales first. For numbers, average the neighbours' values. Linear regression predicts a number with a straight line. For the five houses the least-squares line is price = 20 + 2 x size (thousands): 2 thousand per extra square metre. A 75 m2 house is predicted at 170 thousand. The misses are 2, -4, 4, -4, 2; their average size (MAE) is 3.2 thousand. The line is only trustworthy inside the data (50-90 m2): at 300 m2 it says 620, which nobody has checked."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Lessons 3-4: asking questions, and finding groups",
+   "text": "A decision tree asks one question at a time, each chosen because it leaves the fewest mistakes. Sam's tree: raining? then bus; dry and colder than 6 degrees? bus; otherwise bike. It is right on 11 of 12 diary days, and anyone can read and check its rules. Many trees voting on slightly different samples make a random forest: usually more accurate, harder to read. Trees and forests are strong on data in tables. Clustering has no labels. k-means places k centres, assigns each point to the nearest, moves each centre to the average of its group and repeats until nothing changes. The eight shop customers form two groups with centres (3, 7) (occasional visitors, big baskets) and (8, 2) (frequent visitors, small baskets). The spread (total squared distance to the centres) falls from 112 with one group to 12 with two; more groups help much less. People, not the model, name the groups and judge whether they are useful; k-means finds groups even in random dots."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Lesson 5: learning from rewards",
+   "text": "In reinforcement learning an agent acts, receives a reward (a number, not the right answer) and learns which actions lead to the most total reward. In the robot room the charger earns +10, the stairs cost -10 and every other move costs -1. Working backwards, the squares along the top route are worth 10, 9, 8, 7, 6: each is the best move's reward plus the value of the square it lands on. The policy simply moves towards higher values. Two habits matter. Explore as well as exploit: with stalls worth 6 and 7 and an untried one really worth 9, always choosing the best known stall earns 7 a day, while choosing the best 9 days in 10 and a random stall otherwise finds the 9 and earns about 8.8. And design rewards carefully: an agent gets what you reward, not what you meant."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Overfitting: one danger in every method",
+   "text": "Overfitting means learning the training data too well, including its accidents, so the model does worse on new data. It looks different in each method, but the cure is always the same: limit the model's flexibility, choose the setting on validation data, then test once on sealed data. Nearest neighbours with k = 1 draws an island around one odd film (cure: more neighbours). A degree-4 curve through the five houses has training error 0 but misses two new houses by about 9.5 thousand on average, against 2.5 for the straight line (cure: a simpler line). A perfect tree is right on 12 of 12 diary days but 4 of 6 new days, against 5 for the small tree (cure: fewer questions, a minimum leaf size, pruning). One cluster per customer gives a spread of 0 and no insight (cure: fewer groups, chosen for their use)."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Evaluating honestly",
+   "text": "Start with a lazy baseline. The lender's lazy model ('everyone repays') is 90% accurate on 400 validation loans and catches none of the 40 defaults. The small tree flags 100 applications: caught 28, false alarms 72, missed 12, passed 288. Recall 28/40 = 70%, precision 28/100 = 28%, accuracy 79%: lower than the lazy model, yet far more useful. Use the right measure for the job: errors in the answer's units (MAE) for numbers; the four boxes, recall and precision (and the costs of each mistake) for categories; usefulness for clusters; total reward for policies. Train on training data, choose methods and settings on validation data, test once on sealed test data, and keep monitoring after launch, because the world changes (data drift)."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, Underfitting and overfitting on one picture",
+   "text": "A model can fail in two opposite ways. Too simple, and it misses the pattern even on the training data (underfitting). Too flexible, and it copies the training data's accidents (overfitting). The five houses show both: flat line at the average (lazy): training total squared error 4,056, average miss on the two test houses 29.50 thousand. best straight line: training total squared error 56, average miss on the two test houses 2.50 thousand. wiggly degree-4 curve: training total squared error 0, average miss on the two test houses 9.47 thousand. The flat line underfits (big errors everywhere); the curve overfits (perfect on training, worst on test); the straight line is in between. Statisticians call the two failures bias and variance; the right flexibility is found on validation data."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, Why no method wins everywhere",
+   "text": "A mathematical result often called 'no free lunch' (Wolpert, 1996) says, roughly, that averaged over every possible problem, no learning method beats any other. Methods win because their assumptions fit the problem: nearest neighbours assumes similar cases have similar answers; a line assumes a steady rate; a tree assumes a few clear questions separate the cases; k-means assumes round groups of similar size. In practice: try two or three sensible methods and a lazy baseline, compare them on the same validation data, and keep the simplest one that is good enough."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, The methods side by side",
+   "text": "Nearest neighbours: needs labelled examples and scaled features; 'training' is just storing; predictions get slow with millions of examples; explains itself by showing similar cases; gives numbers or categories. Linear regression: needs labelled examples with numbers; trains in a moment; predicts instantly; explains itself by its slope and intercept; assumes a straight-line pattern. Decision tree: needs labelled examples in a table; trains fast; predicts instantly; very readable when small; unstable and overfits when deep. Random forest: more accurate and stable, less readable. k-means clustering: needs no labels; you choose k and the features; finds round groups; people must name and judge them. Reinforcement learning: needs an environment where actions can be tried and rewarded, often thousands of times (usually in simulation); powerful for games and control; risky when trials are dangerous; vulnerable to badly designed rewards. Neural networks (Module 5): need many examples; strongest on images, sound and text; hardest to explain."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Combining methods",
+   "text": "Real systems often chain methods. A shop may cluster customers first, then train a separate supervised model per group. A recommender may use nearest neighbours on numbers produced by a neural network (embeddings, Module 5). Chatbots are trained self-supervised on next words, then tuned with rewards from a model trained, supervised, on human preferences (reinforcement learning from human feedback, Module 1 Lesson 4 and Module 3 Lesson 5). Each piece must still be checked: a chain is only as honest as its weakest evaluation."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, A method-choice checklist (for the Module 8 capstone)",
+   "text": "1. Decision: what will people do differently with the prediction, and who decides? 2. Data: labels, no labels, or rewards? Known at the time of the decision? Fair to use? 3. Answer: a number, a category, a group or actions? 4. Candidates: one or two methods that fit, plus a lazy baseline. 5. Measure: errors, four boxes and costs, usefulness, or total reward; chosen before looking at results. 6. Split: training, validation (choose method and settings), test once (sealed). 7. Explain and monitor: who needs a reason; what will you watch after launch, and what triggers retraining?"
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Ten common Module 3 misconceptions",
+   "text": "1. 'There is one best method.' No method wins everywhere; compare on validation data. 2. 'More complex is always better.' The perfect tree and the wiggly curve did worse on new data. 3. 'High accuracy means a good model.' The lazy lender model was 90% accurate and caught nobody. 4. 'k = 1 is the most precise choice.' It overfits to single odd examples. 5. 'A line that fits the data can be used anywhere.' Not outside the range of the data (300 m2). 6. 'A readable tree is a fair tree.' It can copy an unfair past exactly (Module 7). 7. 'Clustering finds the true groups.' It always finds groups; people judge whether they are useful. 8. 'Reinforcement learning is told the right move.' It only gets rewards, often late. 9. 'A reward is what we want.' It is what we measure; agents game badly designed rewards. 10. 'Testing many settings on the test set is fine.' That is leakage: choose on validation data, test once."
+  },
+  {
+   "id": "extra:6",
+   "kind": "notes",
+   "title": "Going deeper, Revision plan for the module test",
+   "text": "Day 1: Lessons 1-2. Redo one distance and vote by hand, and fit the house line with the three-step recipe (averages, slope, intercept). Day 2: Lessons 3-4. Count mistakes after a split; run one round of k-means by hand. Day 3: Lessons 5-6. Work values backwards in a small grid; fill in the four boxes for a new case and compare with a lazy baseline. Day 4: Take the module test in about 50 minutes, mark it with the scheme, and revisit the lessons named on the items you missed."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: matching problems to methods",
+   "text": "Problem: Choose a method (or two to compare) for each problem and give one reason: (a) predict how many bikes will be hired in the next hour; (b) sort incoming support emails into five topics, using 5,000 past emails already sorted by staff; (c) find unusual readings from factory machines, with no record of past faults; (d) teach a program to play a board game well. Solution: (a) A number from labelled history: regression (start with a straight line on hour, weather and day; a tree for numbers is a sensible comparison). (b) A category with labels: supervised classification. For text, neural networks (Module 5) are strongest; nearest neighbours or a tree on simple word counts make good baselines. (c) No labels: unsupervised. Cluster the normal readings and flag readings far from every centre (Module 3 Lesson 4); people then check the flagged machines. (d) Actions with a reward only at the end (win or lose): reinforcement learning, often by self-play (TD-Gammon, AlphaGo). In every case: compare with a lazy baseline on validation data before trusting the method."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: choosing a tree depth on validation data",
+   "text": "Problem: Trees of depth 1, 2, 3, 4, 6 are grown on 200 training emails and checked on 100 validation emails. Right on training: 140, 160, 176, 188, 200. Right on validation: 68, 76, 79, 74, 66. Which depth do you choose, and what next? Solution: Training accuracy keeps rising: 70%, 80%, 88%, 94%, 100%. Deeper trees always fit the training data better, so training scores cannot choose. Validation accuracy: 68%, 76%, 79%, 74%, 66%. It peaks at depth 3 (79%), then falls: deeper trees are overfitting. Choose depth 3. Then test it once on sealed test emails and report that score; do not go back and change the depth after seeing it."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: four boxes, a lazy baseline and costs",
+   "text": "Problem: A model warns which of 200 machines will fail this month; 20 really fail. It catches 12, misses 8, raises 18 false alarms and passes 162. An inspection costs 1 point; a missed failure costs 10. Evaluate it. Solution: Accuracy = (12 + 162) / 200 = 87%. Lazy 'nothing fails' = 180 / 200 = 90%: the lazy model looks better. Recall = 12 / 20 = 60%; precision = 12 / 30 = 40%. Cost: 8 misses x 10 + 30 inspections x 1 = 110. Lazy: 20 x 10 = 200. Inspect everything: 200 x 1 = 200. Conclusion: despite lower accuracy, the model cuts the cost from 200 to 110 points. Accuracy alone would have rejected the useful model."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: values worked backwards",
+   "text": "Problem: A corridor has five squares; the last one is a goal worth +10, and every other move costs 1. What is each square worth, starting next to the goal? Solution: Next to the goal: one move into it earns +10, so 10. Each square further back: the best move (-1) plus the value of the next square: 10, 9, 8, 7. So the far end is worth 7: four moves, 3 points of cost, then the goal. The same rule gave the robot room's values 10, 9, 8, 7, 6."
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "What is this review lesson about?",
+   "text": "It pulls the whole of Module 3 together. Five problems arrive on one desk: suggesting films, pricing a flat, flagging loans with reasons, grouping shop customers with no labels, and a robot learning its way to a charger. Each is matched to a method with two questions: what data do I have, and what answer do I need? On the way we recall every lesson with its own example, see overfitting in four disguises, and finish with a decision guide, three myths and a mixed test. The workbook holds the full 50-mark module test."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "How do I decide which method to use?",
+   "text": "Ask two questions. First, what data do you have? Examples with right answers (labels) mean supervised learning; no answers mean unsupervised learning such as clustering; rewards for actions mean reinforcement learning. Second, what answer do you need? A number suggests regression, a category suggests nearest neighbours or a decision tree, a group suggests clustering, and a sequence of actions suggests reinforcement learning. If every decision must be explained, prefer a small tree. Then compare one or two candidates with a lazy baseline on validation data."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "Why did k = 1 and k = 5 give different answers for Ada's new film?",
+   "text": "With k = 1 only the single nearest film decides, and that was an odd action film Ada didn't like, just one step away, so the prediction was 'won't like'. With k = 5 the five nearest films vote, and she liked 4 of the 5, so the prediction became 'will like'. One odd example can fool k = 1; that is overfitting. The right k is chosen on validation films, never on test films."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What does the house line price = 20 + 2 x size mean?",
+   "text": "Prices are in thousands. The 2 is the slope: every extra square metre adds about 2 thousand. The 20 is where the line starts; no house has size zero, so it is not a real price. A 75 square metre house is predicted at 20 + 2 x 75 = 170 thousand. On the five training houses the line misses by 3.2 thousand on average (MAE). The data ran from 50 to 90 square metres, so the line's answer of 620 for a 300 square metre house is a guess nobody has checked."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "Why do people like decision trees?",
+   "text": "Because you can read them. Sam's tree asks: is it raining? Then bus. Is it dry but colder than 6 degrees? Bus. Otherwise bike. It was right on 11 of the 12 diary days, and anyone can check each rule. That makes trees popular where every decision needs a reason, such as flagging loan applications for a person to review. Many trees voting together make a random forest, which is usually more accurate but much harder to read."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "Who decides what the customer groups mean in clustering?",
+   "text": "People do. k-means only finds points that sit close together. For the eight shop customers it found two groups with centres at (3, 7), occasional visitors with big baskets, and (8, 2), frequent visitors with small baskets. The spread fell from 112 with one group to 12 with two, and extra groups helped much less. Naming the groups and deciding whether they are useful, for example for offers, is a human job. k-means will find groups even in random dots."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "How did the robot work out the value of each square?",
+   "text": "It works backwards from the charger. Moving onto the charger earns 10, so the square next to it is worth 10. One square further back you pay 1 for the move, so it is worth 9, then 8, then 7, and the start square is worth 6. So along the top route the values are 10, 9, 8, 7, 6. The policy is simple: always move towards the higher value. In real problems the robot learns these values by trial and error, exploring as well as exploiting."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "How can a less accurate model be the better one?",
+   "text": "Look at what each one catches. On 400 validation loans with 40 defaults, the lazy model that says everyone repays is 90% accurate and catches nobody. The small tree flags 100 applications and catches 28 of the 40 defaults: recall 70%, precision 28%. Its accuracy is only 79%, yet it does the job it was built for. When the thing you are looking for is rare, accuracy alone hides the misses, so always look at the four boxes and the costs."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "What is overfitting, and how do I spot it?",
+   "text": "Overfitting is learning the training data too well, quirks and all, so the model does worse on new data. The sign is a great training score and a much worse score on data it has not seen. In Module 3: k = 1 formed an island around one odd film; the wiggly curve had zero training error but missed two new houses by about 9.5 thousand on average; the perfect tree got all 12 diary days right but only 4 of 6 new days, while the small tree got 5 of 6."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "What are the brakes against overfitting?",
+   "text": "Each method has one: more neighbours for nearest neighbours, a simpler line for regression, fewer questions (limited depth or pruning) for trees, and fewer groups for clustering. You choose the setting by comparing scores on validation data, never on the test data. Once the setting is chosen, test the final model once on sealed data and report that result. With 8 groups for 8 customers the spread is 0, which looks perfect but teaches nothing."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "Is there one best machine learning method?",
+   "text": "No. No method wins on every problem; each works well when its assumptions fit the data. Nearest neighbours assumes similar cases have similar answers, a line assumes a steady rate, a tree assumes a few clear questions separate the cases, and k-means assumes round groups. That is why you try a couple of sensible methods and a lazy baseline, such as the lender model that was 90% accurate yet useless, and compare them on the same validation data."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which method stores every example and compares a new case with the most similar ones? (a) linear regression (b) nearest neighbours (c) k-means (d) reinforcement learning",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: in reinforcement learning the agent is told the right action after each step.",
+   "answer": "False: it only receives a reward (a number), often late; it must work out which actions led to it.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "The nearest films, from nearest, are labelled (1 = liked): (a) [1, 0, 0, 1, 1]; predict with k = 1 and k = 3. (b) [0, 0, 1, 1, 1, 1, 0]; predict with k = 1 and k = 7.",
+   "answer": "(a) k = 1: liked; k = 3: not liked. (b) k = 1: not liked; k = 7: liked.",
+   "steps": [
+    "(a) first 3 labels have 1 liked",
+    "(b) all 7 labels have 4 liked"
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A line says y = 5 + 4x. Predict y for x = 25. Another says y = 50 + 1.5x; predict y for x = 100.",
+   "answer": "105 and 200",
+   "steps": [
+    "5 + 4 x 25 = 105",
+    "50 + 1.5 x 100 = 200"
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Find the k-means centre of each group: (a) [(1, 2), (3, 4), (5, 9)] (b) [(2, 2), (4, 6), (6, 4), (8, 8)].",
+   "answer": "(a) (3, 5) (b) (5, 5)",
+   "steps": [
+    "Average the first numbers, then the second numbers."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain, in one sentence each, how a decision tree and k-means learn. What does each need that the other does not?",
+   "answer": "A tree repeatedly picks the question that leaves the fewest mistakes (needs labels); k-means repeatedly assigns points to the nearest centre and moves centres to group averages (needs no labels, but you must choose k).",
+   "steps": [
+    "Tree process with labels (2); k-means process and choice of k (2)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write a short guide (about 150 words) for a new colleague explaining the five Module 3 methods, with one everyday example each.",
+   "answer": "Nearest neighbours: copy similar cases (films like yours). Regression: best line for numbers (house prices). Trees: questions with readable rules (bike or bus). Clustering: groups without labels (shop customers). Reinforcement learning: learn from rewards (robot and charger). Mentions what each needs.",
+   "steps": [
+    "One correct sentence per method (5); fitting examples (2); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "You have years of house sales with prices and want to predict a price. Which kind of problem is this? (a) clustering (b) regression (c) reinforcement learning (d) classification",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: if you have no labels at all, you cannot learn anything useful from the data.",
+   "answer": "False: unsupervised methods such as clustering find groups and unusual cases without labels.",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name a suitable method for each: (a) a robot arm learning to stack boxes by trial in a simulator (b) grouping songs by tempo and loudness with no genres given (c) predicting tomorrow's sales in units.",
+   "answer": "(a) reinforcement learning (b) clustering (c) regression",
+   "steps": []
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "A bank must give each applicant the reason a loan was flagged. Which Module 3 method suits best, and why?",
+   "answer": "A small decision tree: its questions are readable rules that give a reason for each decision (a person still decides).",
+   "steps": []
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A team wants to 'use reinforcement learning' to predict house prices from past sales. Advise them.",
+   "answer": "Past sales with prices are labelled examples and the answer is a number: this is supervised regression. Reinforcement learning is for choosing actions from rewards; here it would be slower and add nothing.",
+   "steps": [
+    "Identifies labels + number (2); recommends regression with reason (2)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why should you always compare a chosen method with a lazy baseline? Use an example from Module 3.",
+   "answer": "Because a model can look good without being useful: the lazy lender model is 90% accurate and catches nobody; the lazy flat line for houses has total squared error 4,056 against 56 for the best line. The baseline shows what 'no learning' scores.",
+   "steps": [
+    "Purpose of baseline (2); correct example with numbers (2)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "A city wants to reduce waiting times at its bike-hire docks. Propose how three different Module 3 methods could each help (about 150 words), and how you would check each.",
+   "answer": "Regression to predict hires per hour (check MAE against an average baseline on validation, test once); clustering of docks by daily pattern to plan restocking (check whether groups are useful to staff); reinforcement learning, in simulation, for a restocking van's route (check total reward and safety). Monitor after launch.",
+   "steps": [
+    "Three fitting methods with roles (4); a suitable check for each (3); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which is a sign of overfitting? (a) poor scores on training and test data (b) a perfect training score and a much worse test score (c) equal scores on both (d) a model that is fast",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: k = 1 is the safest choice for nearest neighbours because it uses the most similar example.",
+   "answer": "False: one odd example then decides; k = 1 overfits. Choose k on validation data.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Validation scores (right out of 20) for k = 1, 3, 5, 7, 9: 14, 17, 18, 16, 15. Which k do you choose, and what do you do next?",
+   "answer": "k = 5 (18/20 = 90%); then test it once on sealed test data.",
+   "steps": [
+    "The highest validation score chooses; the test set is used once at the end."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "For the five houses, the wiggly curve misses the two test houses by 9.97 and 8.97 thousand; the line misses by 3 and 2. Find each average miss.",
+   "answer": "curve 9.47; line 2.50",
+   "steps": [
+    "(9.97 + 8.97) / 2 = 9.47",
+    "(3 + 2) / 2 = 2.50"
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Name the 'brake' against overfitting for each method: nearest neighbours, linear models with curves, decision trees, k-means. How is the brake's setting chosen?",
+   "answer": "More neighbours (larger k); a simpler line or lower degree; limited depth, a minimum leaf size or pruning; fewer groups chosen for their usefulness. Each setting is chosen on validation data, then the final model is tested once.",
+   "steps": [
+    "Four brakes (3); validation choice (1)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "With 8 customers, k-means with k = 8 gives a spread of 0. Why is this not the best clustering?",
+   "answer": "Every customer is its own group: the spread is zero by construction, nothing is summarised and no offer can be planned. Choose k where extra groups stop helping much (the elbow) and the groups are useful.",
+   "steps": [
+    "Zero by construction / memorising (2); elbow or usefulness (2)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Explain overfitting to a manager who asks 'why not just use the model with the best training score?' (about 150 words). Use at least two Module 3 examples with numbers.",
+   "answer": "Training scores reward memorising. The perfect tree was right on 12 of 12 diary days but 4 of 6 new days (small tree 5); the wiggly curve had training error 0 but missed new houses by about 9.47 thousand (line 2.50). Choose on validation data and test once.",
+   "steps": [
+    "Definition (2); two correct examples with numbers (4); recommendation (1); clarity (1). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which data should be used only once, at the very end? (a) training (b) validation (c) test (d) all of them",
+   "answer": "(c)",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "true/false",
+   "question": "True or false: a model with lower accuracy than a lazy baseline can still be the more useful model.",
+   "answer": "True: the lender's small tree (79%) is less accurate than the lazy model (90%) but catches 70% of defaults.",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Caught 30, missed 10, false alarms 20, passed 340. Find recall, precision, accuracy and the lazy model's accuracy.",
+   "answer": "recall 75%, precision 60%, accuracy 92.5%, lazy 90.0%",
+   "steps": [
+    "30/40",
+    "30/50",
+    "(30 + 340)/400",
+    "(20 + 340)/400"
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Caught 45, missed 5, false alarms 150, passed 800. Find recall and precision. What does a flag mean here?",
+   "answer": "recall 90%, precision 23%: fewer than one flag in four is a real case.",
+   "steps": [
+    "45/50",
+    "45/195"
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "Using worked example 3's costs (inspection 1, missed failure 10), compare the cost of the model in Q24 with a lazy model and with inspecting everything.",
+   "answer": "model 150; lazy 400; everything 400",
+   "steps": [
+    "10 x 10 + 50 x 1",
+    "40 x 10",
+    "400 x 1"
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "A team tried 30 settings, checked each on the test set and reported the best test score. What is wrong, and how should they redo it?",
+   "answer": "Choosing on the test set is leakage: the score is optimistic. Choose the setting on validation data, then test the chosen model once on fresh sealed data and report that score.",
+   "steps": [
+    "Leakage explained (2); correct procedure (2)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "long answer",
+   "question": "Write an evaluation plan (about 150 words) for a model that flags support emails needing urgent replies.",
+   "answer": "Lazy baseline; split training / validation / test before looking; measures: four boxes, recall (urgent emails caught) and precision (flags worth reading), with costs agreed with staff; choose method and threshold on validation; test once; check results by group (language, customer type); monitor after launch and retrain when drift appears; a person handles flagged emails.",
+   "steps": [
+    "Baseline and splits (2); measures and costs (2); per-group check (1); monitoring (1); human role (1); clarity (1). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is this review lesson about?",
+   "a": "It pulls the whole of Module 3 together. Five problems arrive on one desk: suggesting films, pricing a flat, flagging loans with reasons, grouping shop customers with no labels, and a robot learning its way to a charger. Each is matched to a method with two questions: what data do I have, and what answer do I need? On the way we recall every lesson with its own example, see overfitting in four disguises, and finish with a decision guide, three myths and a mixed test. The workbook holds the full 50-mark module test."
+  },
+  {
+   "q": "How do I decide which method to use?",
+   "a": "Ask two questions. First, what data do you have? Examples with right answers (labels) mean supervised learning; no answers mean unsupervised learning such as clustering; rewards for actions mean reinforcement learning. Second, what answer do you need? A number suggests regression, a category suggests nearest neighbours or a decision tree, a group suggests clustering, and a sequence of actions suggests reinforcement learning. If every decision must be explained, prefer a small tree. Then compare one or two candidates with a lazy baseline on validation data."
+  },
+  {
+   "q": "Why did k = 1 and k = 5 give different answers for Ada's new film?",
+   "a": "With k = 1 only the single nearest film decides, and that was an odd action film Ada didn't like, just one step away, so the prediction was 'won't like'. With k = 5 the five nearest films vote, and she liked 4 of the 5, so the prediction became 'will like'. One odd example can fool k = 1; that is overfitting. The right k is chosen on validation films, never on test films."
+  },
+  {
+   "q": "What does the house line price = 20 + 2 x size mean?",
+   "a": "Prices are in thousands. The 2 is the slope: every extra square metre adds about 2 thousand. The 20 is where the line starts; no house has size zero, so it is not a real price. A 75 square metre house is predicted at 20 + 2 x 75 = 170 thousand. On the five training houses the line misses by 3.2 thousand on average (MAE). The data ran from 50 to 90 square metres, so the line's answer of 620 for a 300 square metre house is a guess nobody has checked."
+  },
+  {
+   "q": "Why do people like decision trees?",
+   "a": "Because you can read them. Sam's tree asks: is it raining? Then bus. Is it dry but colder than 6 degrees? Bus. Otherwise bike. It was right on 11 of the 12 diary days, and anyone can check each rule. That makes trees popular where every decision needs a reason, such as flagging loan applications for a person to review. Many trees voting together make a random forest, which is usually more accurate but much harder to read."
+  },
+  {
+   "q": "Who decides what the customer groups mean in clustering?",
+   "a": "People do. k-means only finds points that sit close together. For the eight shop customers it found two groups with centres at (3, 7), occasional visitors with big baskets, and (8, 2), frequent visitors with small baskets. The spread fell from 112 with one group to 12 with two, and extra groups helped much less. Naming the groups and deciding whether they are useful, for example for offers, is a human job. k-means will find groups even in random dots."
+  },
+  {
+   "q": "How did the robot work out the value of each square?",
+   "a": "It works backwards from the charger. Moving onto the charger earns 10, so the square next to it is worth 10. One square further back you pay 1 for the move, so it is worth 9, then 8, then 7, and the start square is worth 6. So along the top route the values are 10, 9, 8, 7, 6. The policy is simple: always move towards the higher value. In real problems the robot learns these values by trial and error, exploring as well as exploiting."
+  },
+  {
+   "q": "How can a less accurate model be the better one?",
+   "a": "Look at what each one catches. On 400 validation loans with 40 defaults, the lazy model that says everyone repays is 90% accurate and catches nobody. The small tree flags 100 applications and catches 28 of the 40 defaults: recall 70%, precision 28%. Its accuracy is only 79%, yet it does the job it was built for. When the thing you are looking for is rare, accuracy alone hides the misses, so always look at the four boxes and the costs."
+  },
+  {
+   "q": "What is overfitting, and how do I spot it?",
+   "a": "Overfitting is learning the training data too well, quirks and all, so the model does worse on new data. The sign is a great training score and a much worse score on data it has not seen. In Module 3: k = 1 formed an island around one odd film; the wiggly curve had zero training error but missed two new houses by about 9.5 thousand on average; the perfect tree got all 12 diary days right but only 4 of 6 new days, while the small tree got 5 of 6."
+  },
+  {
+   "q": "What are the brakes against overfitting?",
+   "a": "Each method has one: more neighbours for nearest neighbours, a simpler line for regression, fewer questions (limited depth or pruning) for trees, and fewer groups for clustering. You choose the setting by comparing scores on validation data, never on the test data. Once the setting is chosen, test the final model once on sealed data and report that result. With 8 groups for 8 customers the spread is 0, which looks perfect but teaches nothing."
+  },
+  {
+   "q": "Is there one best machine learning method?",
+   "a": "No. No method wins on every problem; each works well when its assumptions fit the data. Nearest neighbours assumes similar cases have similar answers, a line assumes a steady rate, a tree assumes a few clear questions separate the cases, and k-means assumes round groups. That is why you try a couple of sensible methods and a lazy baseline, such as the lender model that was 90% accurate yet useless, and compare them on the same validation data."
+  }
+ ],
+ "welcome": {
+  "text": "Welcome! Today we're looking at Module 3 Review: Choosing the Right Way to Learn. I'm your AI tutor. Ask me anything as we go: I'm happy to explain an idea again in plain words or give you an example to try. Let's get started!",
+  "audio": "welcome.mp3"
+ }
+}
