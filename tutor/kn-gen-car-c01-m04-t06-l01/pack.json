@@ -1,0 +1,1430 @@
+{
+ "pack_version": 1,
+ "built": "2026-12-21T02:51:49",
+ "code": "KN-GEN-CAR-C01-M04-T06-L01",
+ "title": "Module 4 Review: Telling Convincing Stories",
+ "video_title": "STAR Answers, Results and Situational Questions: Module 4 Review | Getting Hired: Job Interviews",
+ "summary": "The Module 4 review of Getting Hired: Job Interviews. One made-up candidate, a cook applying to be a kitchen supervisor, prepares for an interview with every tool from the module: a behavioural question rebuilt with the STAR method and checked against the proportion guide, a result measured honestly and made his own with the contribution ladder, a situational question answered with six clear steps and safety first, and a bank of ten stories checked and narrowed to the ones he takes into the room. Pause points, three myths and a six-question module quiz included; the full quiz and the module assessment are in the workbook. Independent course, not accredited or endorsed by any employer or professional body.",
+ "course": "Getting Hired: Job Interviews",
+ "module": "Behavioural and situational questions",
+ "division": "Career",
+ "level": {
+  "code": "GEN",
+  "label": "General adult",
+  "audience": "general adult, beginner entry (job seekers, students, graduates, career changers, returners; international)."
+ },
+ "objectives": [
+  {
+   "id": "O1",
+   "text": "Answer a behavioural question with STAR (one specific time; your own actions with I; a result and a link), inside the course proportion guide (setting under a quarter, action at least half, result and learning the rest), and score it with the course rubric."
+  },
+  {
+   "id": "O2",
+   "text": "Show a result with numbers you can explain (before and after, change ÷ starting value, a time frame and a way to check it), avoid the two percentage traps, and make your own part clear with the contribution ladder and the five-point result check."
+  },
+  {
+   "id": "O3",
+   "text": "Answer a situational question with the six steps (clarify, priorities, people, actions, outcome, evidence), using the priority guide, staying ethical and adding real evidence from your past."
+  },
+  {
+   "id": "O4",
+   "text": "Plan and use a bank of ten core STAR stories: ten slots, one lead story per slot, story cards, the three checks and the four coverage rules; choose five to eight stories for one interview, and reuse one story for several questions."
+  }
+ ],
+ "prerequisites": "All of Module 4: KN-GEN-CAR-C01-M04-T01-L01 to M04-T05-L01. Module 1 (the course rubric, the practice loop), Module 2 (your competency map and evidence bank) and Module 3 (the drafting guide). Basic arithmetic (division, percentages).",
+ "next_lesson": "KN-GEN-CAR-C01-M05-T01-L01 \"Weaknesses, Mistakes and Failures: Honest Answers That Build Trust\" (Module 5). Purpose (blueprint kind \"review\", objective CO4, est 15 min; blueprint note: contains the module 4 quiz). As the Module 1 to 3 reviews, every Module 4 tool is re-used on ONE NEW cumulative case, so the learner practises transfer rather than recall: Module 4 in one picture; recall of STAR + the proportion guide and of the six steps (two pauses); then DANIEL (new persona: a cook for three years at a busy hotel restaurant) prepares for a made-up vacancy, KITCHEN SUPERVISOR at the LINDEN HOTEL: a behavioural question ('a time you improved the way your team worked'): first try level 2 [pause], rebuilt letter by letter from his story card; the shape (words, seconds, shares computed; inside the guide) and the rubric's five markers (level 4); the result (8 -> 2 dishes a month = 75% fewer [pause]; the five-point result check 5/5; the contribution ladder); a follow-up ('what would you do differently?'); a situational question (an allergy order clash on a busy Saturday): an unsafe shortcut first try (1 of 6 steps), rebuilt with the six steps, the priority guide (safety first), 'I would' + evidence, timing computed; his ten-story bank (slots, the four coverage rules, seven chosen for this interview, one story several questions); three myths; the in-video module quiz (six questions); three moves before Module 5; summary. The full module 4 quiz (item ids, marks, pass mark) and the Module 4 assessment (quiz + the marked set of ten STAR stories from the M04-T05 lab) are in resources.py. Sources (consulted, not reproduced): the Module 4 lessons' references.md and verification records. No new external claims are introduced in this review; all shapes, checks and guides are the course's own, said as such. GUIDES (said as such): the proportion guide; about 130 words a minute; one to two minutes for a story; the priority guide (employer's rules first); ten stories as the course's lab target; five to eight for one interview. ILLUSTRATIVE (said and badged): Daniel, both hotels, the vacancy, his stories and numbers.",
+ "misconceptions": [
+  "STAR is a script",
+  "saying I sounds arrogant",
+  "situational questions have one right answer"
+ ],
+ "references": "<!-- curated -->\nInternal record (not printed in learner PDFs). This review introduces **no new external claims**. Every shape, check and guide it uses is\nthe course's own teaching tool, said as such in narration (\"the course rubric\", \"the course proportion guide\", \"the course priority guide\",\n\"this course's lab target\"), and was sourced and verified in the Module 4 lessons:\n- STAR letter by letter, the proportion guide, five common mistakes: KN-GEN-CAR-C01-M04-T01-L01 `references.md` and `verification.md`\n  (US Department of Labor OBTT interview guide 2023; University of Leicester STARS; UK Government Digital and Data Hub STAR(R)/CAR;\n  Warwick careers blog).\n- Two halves of a result, percentages, the contribution ladder, the five-point result check: M04-T02-L01 `references.md`\n  (DOL OBTT p. 17; MIT CAPD; Warwick).\n- Situational questions, the six steps (built on the University of Sheffield's five steps), the priority guide, ethics:\n  M04-T03-L01 `references.md` (DOL OBTT p. 21; Northeastern; Sheffield; Hays; Latham et al. 1980; Oostrom et al. 2016, captions only).\n- Worked examples and the six slips: M04-T04-L01 `references.md` and `verification.md` (Case Western; Yale OCS; SEEK NZ; UVA; Warwick).\n- Ten core stories, \"five to eight examples for one interview\" (single source: Prospects, June 2025, said in the notes as \"one careers\n  guide suggests\"), the story bank: M04-T05-L01 `references.md` (Prospects; Yale OCS).\nNarration says no source names. The allergy example is general workplace practice (follow the employer's allergy procedure; tell the duty\nmanager); no medical advice is given. Illustrative: Daniel, both hotels, the vacancy, all stories, answers and numbers.\nRestored from `backups/KN-GEN-CAR-C01-M04-T06-L01/references.md.bak_verify_20261206A19` (the authoring-time record) plus the two sources\nverification.md says it added (\"references.md +2\"), which delivery had overwritten with a generated summary. URLs re-found by web search\non 12 Dec 2026 (verification recorded the file name and page titles only). Used in the learner notes only (source described, not named);\nnarration, scenes and FAQ unchanged.\n1. Food Standards Agency (UK), Safer Food, Better Business for Caterers, safe method \"Food allergies\" (cross-contamination section), PDF\n   https://www.food.gov.uk/sites/default/files/media/document/sfbb-caterers-pack-food-allergies_0.pdf (undated in the text read).\n   Used for: do not just remove the allergen ingredient from the dish, start again with fresh ingredients; clean surfaces and equipment;\n   separate equipment; write down what went wrong and what was done (w2-w3, w8-w9, FAQ 6-7, notes 'Safety and honesty').\n2. Food Standards Agency, \"Allergen guidance for food businesses\" (GOV.UK, published 2 Apr 2020; page as fetched by verification showed\n   an update of 23 Nov 2026), https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses\n   (also at https://www.food.gov.uk/busine",
+ "chapters": [
+  {
+   "name": "intro",
+   "title": "Intro",
+   "start": 0.0,
+   "end": 8.763
+  },
+  {
+   "name": "hook",
+   "title": "One interview, many stories",
+   "start": 8.763,
+   "end": 35.37
+  },
+  {
+   "name": "objectives",
+   "title": "Learning objectives",
+   "start": 35.37,
+   "end": 57.58
+  },
+  {
+   "name": "map",
+   "title": "Module 4 in one picture",
+   "start": 57.58,
+   "end": 98.071
+  },
+  {
+   "name": "recall",
+   "title": "STAR and the six steps",
+   "start": 98.071,
+   "end": 145.809
+  },
+  {
+   "name": "case",
+   "title": "A new case",
+   "start": 145.809,
+   "end": 181.303
+  },
+  {
+   "name": "star",
+   "title": "A behavioural question, rebuilt with STAR",
+   "start": 181.303,
+   "end": 271.28
+  },
+  {
+   "name": "shape",
+   "title": "Shape and score",
+   "start": 271.28,
+   "end": 316.152
+  },
+  {
+   "name": "result",
+   "title": "The result, checked",
+   "start": 316.152,
+   "end": 377.422
+  },
+  {
+   "name": "followup",
+   "title": "A second question",
+   "start": 377.422,
+   "end": 398.965
+  },
+  {
+   "name": "situational",
+   "title": "A situational question",
+   "start": 398.965,
+   "end": 488.367
+  },
+  {
+   "name": "sitcheck",
+   "title": "Six steps, safety first",
+   "start": 488.367,
+   "end": 525.987
+  },
+  {
+   "name": "bank",
+   "title": "His bank of ten stories",
+   "start": 525.987,
+   "end": 587.632
+  },
+  {
+   "name": "myths",
+   "title": "Three myths",
+   "start": 587.632,
+   "end": 619.087
+  },
+  {
+   "name": "quiz",
+   "title": "Module 4 quiz",
+   "start": 619.087,
+   "end": 766.511
+  },
+  {
+   "name": "ahead",
+   "title": "Before Module 5",
+   "start": 766.511,
+   "end": 792.801
+  },
+  {
+   "name": "summary",
+   "title": "Summary",
+   "start": 792.801,
+   "end": 821.211
+  },
+  {
+   "name": "outro",
+   "title": "Outro",
+   "start": 821.211,
+   "end": 848.473
+  }
+ ],
+ "transcript": [
+  {
+   "t0": 1.15,
+   "t1": 7.06,
+   "scene": "intro",
+   "text": "Welcome to K-Neuron. This is Getting Hired: Job Interviews, and today, the module four review."
+  },
+  {
+   "t0": 9.11,
+   "t1": 17.36,
+   "scene": "hook",
+   "text": "Next week, Daniel has an interview, for a job he really wants. He knows the hardest part: the questions that start, tell me about a time when."
+  },
+  {
+   "t0": 17.86,
+   "t1": 25.39,
+   "scene": "hook",
+   "text": "There may be a what would you do question too. And every answer needs a real story, told clearly, with a result."
+  },
+  {
+   "t0": 26.89,
+   "t1": 34.27,
+   "scene": "hook",
+   "text": "In this review, you'll watch him prepare with every tool from module four. And at every step, you can check his answers yourself."
+  },
+  {
+   "t0": 35.72,
+   "t1": 38.14,
+   "scene": "objectives",
+   "text": "By the end of this review, you'll be able to:"
+  },
+  {
+   "t0": 38.64,
+   "t1": 42.08,
+   "scene": "objectives",
+   "text": "answer a behavioural question with STAR, inside the proportion guide;"
+  },
+  {
+   "t0": 42.58,
+   "t1": 46.17,
+   "scene": "objectives",
+   "text": "show a result with numbers you can explain, and make your own part clear;"
+  },
+  {
+   "t0": 46.67,
+   "t1": 49.43,
+   "scene": "objectives",
+   "text": "answer a situational question with the six step shape;"
+  },
+  {
+   "t0": 49.93,
+   "t1": 56.48,
+   "scene": "objectives",
+   "text": "and plan a bank of stories, and choose the right ones for an interview. Then you'll test yourself with the module quiz."
+  },
+  {
+   "t0": 57.93,
+   "t1": 65.79,
+   "scene": "map",
+   "text": "First, module four in one picture. Its big question: how do you prove what you can do, with stories from your own past?"
+  },
+  {
+   "t0": 66.29,
+   "t1": 73.83,
+   "scene": "map",
+   "text": "Lesson one taught the STAR method in depth: situation, task, action and result, with most of the time on the action."
+  },
+  {
+   "t0": 74.33,
+   "t1": 78.73,
+   "scene": "map",
+   "text": "Lesson two showed how to measure a result, and how to make your own part clear."
+  },
+  {
+   "t0": 79.23,
+   "t1": 82.64,
+   "scene": "map",
+   "text": "Lesson three answered the situational question: what would you do?"
+  },
+  {
+   "t0": 83.14,
+   "t1": 88.48,
+   "scene": "map",
+   "text": "Lesson four built worked answers for teamwork, conflict, leadership and failure."
+  },
+  {
+   "t0": 88.98,
+   "t1": 93.89,
+   "scene": "map",
+   "text": "And lesson five was the lab, where you wrote your ten core stories."
+  },
+  {
+   "t0": 94.39,
+   "t1": 96.97,
+   "scene": "map",
+   "text": "Today, we'll use all of it on a new case."
+  },
+  {
+   "t0": 98.42,
+   "t1": 107.3,
+   "scene": "recall",
+   "text": "First, a quick recall. What do the four letters of STAR stand for? And which part should take at least half of the answer? Pause if you'd like to try."
+  },
+  {
+   "t0": 112.8,
+   "t1": 126.11,
+   "scene": "recall",
+   "text": "Situation, task, action, result. The action takes at least half. The setting, that's the situation and the task together, stays under a quarter. The result and the learning take the rest, roughly a quarter."
+  },
+  {
+   "t0": 126.61,
+   "t1": 132.3,
+   "scene": "recall",
+   "text": "One more. A situational answer has six steps. Can you name them? Pause and try."
+  },
+  {
+   "t0": 137.8,
+   "t1": 144.71,
+   "scene": "recall",
+   "text": "Clarify, priorities, people, actions, outcome, and evidence. Notice that the actions only come fourth."
+  },
+  {
+   "t0": 146.16,
+   "t1": 150.09,
+   "scene": "case",
+   "text": "Here's the new case. It's made up, but it works just like a real one."
+  },
+  {
+   "t0": 150.59,
+   "t1": 158.71,
+   "scene": "case",
+   "text": "Our new candidate, Daniel, has been a cook for three years, at a busy hotel restaurant. On a Saturday night, his kitchen serves about two hundred meals."
+  },
+  {
+   "t0": 159.21,
+   "t1": 169.86,
+   "scene": "case",
+   "text": "Now another hotel, the Linden, is hiring a kitchen supervisor. The job: plan the stock, lead the cooks on each shift, and keep the kitchen safe and calm on busy nights."
+  },
+  {
+   "t0": 170.36,
+   "t1": 175.04,
+   "scene": "case",
+   "text": "The top two competencies on his map are planning and organising, and leading a team."
+  },
+  {
+   "t0": 175.54,
+   "t1": 180.2,
+   "scene": "case",
+   "text": "And in the lab, he wrote his ten core story cards. You'll see them at work today."
+  },
+  {
+   "t0": 181.65,
+   "t1": 185.24,
+   "scene": "star",
+   "text": "Question one: tell me about a time you improved the way your team worked."
+  },
+  {
+   "t0": 185.74,
+   "t1": 191.95,
+   "scene": "star",
+   "text": "His first try: We kept running out of things on busy nights, so we started a stock list, and it got a lot better."
+  },
+  {
+   "t0": 192.45,
+   "t1": 197.29,
+   "scene": "star",
+   "text": "What level is that on the course rubric, and what's missing? Pause and decide."
+  },
+  {
+   "t0": 202.79,
+   "t1": 212.59,
+   "scene": "star",
+   "text": "Level two. There's an example, but it's we, not I. There's no single time, and no result anyone could check. It squeezes the whole story into one sentence."
+  },
+  {
+   "t0": 213.09,
+   "t1": 217.73,
+   "scene": "star",
+   "text": "Now he rebuilds it with STAR, from the card in his bank. One letter at a time."
+  },
+  {
+   "t0": 218.23,
+   "t1": 225.21,
+   "scene": "star",
+   "text": "His situation: Last winter, our kitchen kept running out of ingredients on Saturday nights, and we had to take dishes off the menu."
+  },
+  {
+   "t0": 225.71,
+   "t1": 229.5,
+   "scene": "star",
+   "text": "His task: My head chef asked me to find out why, and fix it."
+  },
+  {
+   "t0": 230.0,
+   "t1": 240.04,
+   "scene": "star",
+   "text": "His actions: First, I checked the order sheets for the last six Saturdays, and compared them with what we actually sold. I found that we were ordering for an average week, not a busy one."
+  },
+  {
+   "t0": 240.54,
+   "t1": 250.09,
+   "scene": "star",
+   "text": "Next: I wrote a Saturday stock list, with amounts based on our five busiest nights. I agreed with the head chef that I would check it every Friday, before the order went in."
+  },
+  {
+   "t0": 250.59,
+   "t1": 256.6,
+   "scene": "star",
+   "text": "And finally: I also showed our junior cooks how to use the list, so it still worked on my nights off."
+  },
+  {
+   "t0": 257.1,
+   "t1": 265.67,
+   "scene": "star",
+   "text": "His result: In the next three months, the dishes we ran out of on Saturdays fell from about eight a month to two. It's all in the head chef's records."
+  },
+  {
+   "t0": 266.17,
+   "t1": 270.18,
+   "scene": "star",
+   "text": "And his link: Planning for busy nights would be part of my job here every week."
+  },
+  {
+   "t0": 271.63,
+   "t1": 281.33,
+   "scene": "shape",
+   "text": "Now check the shape. The whole answer is one hundred and fifty eight words. At the drafting guide of about a hundred and thirty words a minute, that's a little over a minute out loud."
+  },
+  {
+   "t0": 281.83,
+   "t1": 293.76,
+   "scene": "shape",
+   "text": "The setting takes twenty one percent, under a quarter. The actions take fifty three percent, more than half. And the result and the link take the rest, twenty six percent. Inside the guide."
+  },
+  {
+   "t0": 294.26,
+   "t1": 305.88,
+   "scene": "shape",
+   "text": "Now score it with the rubric's five markers. It answers the question. It's one specific time. Every action starts with I. There's a clear result. And there's a link to this job."
+  },
+  {
+   "t0": 306.38,
+   "t1": 315.05,
+   "scene": "shape",
+   "text": "And the result can be checked, in the head chef's records. All five markers, and a checkable result. Level four, up from level two."
+  },
+  {
+   "t0": 316.5,
+   "t1": 327.39,
+   "scene": "result",
+   "text": "Next, look closer at the result, because interviewers often do. Eight dishes a month, down to two. How many percent fewer is that? Pause and work it out."
+  },
+  {
+   "t0": 332.89,
+   "t1": 342.76,
+   "scene": "result",
+   "text": "The change is six. Divide by the starting value, eight, and you get three quarters. Seventy five percent fewer. And he can give both: the before and after, and the percentage."
+  },
+  {
+   "t0": 343.26,
+   "t1": 352.86,
+   "scene": "result",
+   "text": "Now run the five point result check. What changed? The dishes taken off the menu. By how much, from what starting value? From about eight a month, to two."
+  },
+  {
+   "t0": 353.36,
+   "t1": 362.0,
+   "scene": "result",
+   "text": "Over what time? The next three months. How do you know? The head chef's records. And what was my part? The stock list, and the Friday check."
+  },
+  {
+   "t0": 362.5,
+   "t1": 370.34,
+   "scene": "result",
+   "text": "Five out of five. And notice the contribution ladder: the team result, what he did himself, and what changed because of his part."
+  },
+  {
+   "t0": 370.84,
+   "t1": 376.32,
+   "scene": "result",
+   "text": "The cooks used the list together, and that's fine to say. The idea and the Friday check were his."
+  },
+  {
+   "t0": 377.77,
+   "t1": 384.16,
+   "scene": "followup",
+   "text": "A good story survives a second question. Imagine the interviewer asks: what would you do differently next time?"
+  },
+  {
+   "t0": 384.66,
+   "t1": 391.91,
+   "scene": "followup",
+   "text": "His answer: I'd bring the other cooks in sooner. They knew which dishes ran out first, and I could have asked them on day one."
+  },
+  {
+   "t0": 392.41,
+   "t1": 397.87,
+   "scene": "followup",
+   "text": "Honest, short, and it shows he learned something. That's a STAR story working at full strength."
+  },
+  {
+   "t0": 399.31,
+   "t1": 413.7,
+   "scene": "situational",
+   "text": "Question two is different. Imagine it's a busy Saturday. A server tells you that a dessert with nuts on top has gone to a customer with a nut allergy. The customer hasn't eaten it yet. And twelve orders are waiting. What would you do?"
+  },
+  {
+   "t0": 414.2,
+   "t1": 418.73,
+   "scene": "situational",
+   "text": "His first try: I'd just tell the server to scrape the nuts off, and get back to the orders."
+  },
+  {
+   "t0": 419.23,
+   "t1": 429.53,
+   "scene": "situational",
+   "text": "That's one of the five weak patterns: jumping straight to one action. And it's a shortcut that puts the orders before a customer's safety. Only one of the six steps."
+  },
+  {
+   "t0": 430.03,
+   "t1": 432.66,
+   "scene": "situational",
+   "text": "Now he answers with the six steps, out loud."
+  },
+  {
+   "t0": 433.16,
+   "t1": 439.17,
+   "scene": "situational",
+   "text": "Clarify: First, I would check one thing with the server: has the customer eaten any of it? I'll assume not."
+  },
+  {
+   "t0": 439.67,
+   "t1": 445.2,
+   "scene": "situational",
+   "text": "Priorities: A customer's safety comes before everything else, including twelve waiting orders."
+  },
+  {
+   "t0": 445.7,
+   "t1": 451.4,
+   "scene": "situational",
+   "text": "People: The customer, the server, the cooks and the duty manager all need to know, or to help."
+  },
+  {
+   "t0": 451.9,
+   "t1": 464.29,
+   "scene": "situational",
+   "text": "Actions: I would take the dessert back straight away, and make a fresh one in a clean area, following the hotel's allergy procedure. I would tell the duty manager, and ask our most experienced cook to run the orders for five minutes."
+  },
+  {
+   "t0": 464.79,
+   "t1": 476.36,
+   "scene": "situational",
+   "text": "Outcome: The customer is safe, gets a fresh dessert and an apology, and the orders lose only a few minutes. Then I would find out how the allergy note was missed, so it can't happen again."
+  },
+  {
+   "t0": 476.86,
+   "t1": 487.27,
+   "scene": "situational",
+   "text": "Evidence: Something like this once happened at my restaurant, last spring, when a ticket came through without its allergy note. I stopped the plate, checked with the server, and made a fresh one safely."
+  },
+  {
+   "t0": 488.72,
+   "t1": 494.36,
+   "scene": "sitcheck",
+   "text": "All six steps, in order. And the priority guide put safety first, before the waiting orders."
+  },
+  {
+   "t0": 494.86,
+   "t1": 507.04,
+   "scene": "sitcheck",
+   "text": "The course priority guide: safety first, then rules and honesty, then the people relying on you now, and then deadlines and tasks. And your employer's own rules always come first."
+  },
+  {
+   "t0": 507.54,
+   "t1": 516.53,
+   "scene": "sitcheck",
+   "text": "Notice the language, too. In a behavioural answer, I would is a mistake. In a situational answer, it's right, and then you add proof from your past."
+  },
+  {
+   "t0": 517.03,
+   "t1": 524.89,
+   "scene": "sitcheck",
+   "text": "His whole answer is one hundred and fifty six words, so about seventy two seconds. Inside the course guide of one to two minutes."
+  },
+  {
+   "t0": 526.34,
+   "t1": 532.95,
+   "scene": "bank",
+   "text": "Step back, and look at Daniel's whole bank. Ten story cards, and one lead story for every slot."
+  },
+  {
+   "t0": 533.45,
+   "t1": 543.34,
+   "scene": "bank",
+   "text": "His slots start with his map: planning and organising, leading a team, food safety, and working under pressure. Then the core ten fill the rest, skipping the ones already covered."
+  },
+  {
+   "t0": 543.84,
+   "t1": 558.3,
+   "scene": "bank",
+   "text": "He runs the coverage check. Every slot has a lead story. His top two have at least two stories each. There are ten different leads. And his stories come from work, and from the youth football team he helps to coach. All four rules pass."
+  },
+  {
+   "t0": 558.8,
+   "t1": 568.61,
+   "scene": "bank",
+   "text": "For this interview, he chooses seven of the ten: the leads for his four map slots, plus teamwork, conflict and failure. The other three stay in reserve."
+  },
+  {
+   "t0": 569.11,
+   "t1": 580.42,
+   "scene": "bank",
+   "text": "And one story can answer several questions. His stock list story leads planning. But it could also answer a question about solving a problem. He changes the stress, not the facts."
+  },
+  {
+   "t0": 580.92,
+   "t1": 586.53,
+   "scene": "bank",
+   "text": "In one interview, though, he spreads his stories out, so the interviewer keeps hearing new evidence."
+  },
+  {
+   "t0": 587.98,
+   "t1": 590.85,
+   "scene": "myths",
+   "text": "Three myths this module has cleared up."
+  },
+  {
+   "t0": 591.35,
+   "t1": 599.91,
+   "scene": "myths",
+   "text": "Myth one: STAR is a script. It's a shape. Keep notes, one line for each letter plus the key numbers, and tell the story in your own words."
+  },
+  {
+   "t0": 600.41,
+   "t1": 608.51,
+   "scene": "myths",
+   "text": "Myth two: saying I sounds arrogant. Interviewers need to know what you did. Give the team credit, then make your own part clear."
+  },
+  {
+   "t0": 609.01,
+   "t1": 617.99,
+   "scene": "myths",
+   "text": "Myth three: situational questions have one right answer. They're listening for how you think: a clear, logical approach, said out loud."
+  },
+  {
+   "t0": 619.44,
+   "t1": 628.22,
+   "scene": "quiz",
+   "text": "Now, the module quiz. Six questions, one for each big tool. Pause whenever you need more time. The full quiz is in the workbook."
+  },
+  {
+   "t0": 628.72,
+   "t1": 635.87,
+   "scene": "quiz",
+   "text": "Question one. A two hundred word answer spends eighty words on the setting. What share is that, and what should change?"
+  },
+  {
+   "t0": 643.37,
+   "t1": 652.41,
+   "scene": "quiz",
+   "text": "Eighty divided by two hundred is forty percent. The guide is under a quarter, so cut the setting to under fifty words, and give that time to the action."
+  },
+  {
+   "t0": 652.91,
+   "t1": 659.03,
+   "scene": "quiz",
+   "text": "Question two. Late orders fell from twenty a week to five. What percentage fall is that?"
+  },
+  {
+   "t0": 665.53,
+   "t1": 671.96,
+   "scene": "quiz",
+   "text": "The change is fifteen. Fifteen divided by twenty is three quarters, so the answer is seventy five percent."
+  },
+  {
+   "t0": 672.46,
+   "t1": 679.39,
+   "scene": "quiz",
+   "text": "Question three. An answer ends: we fixed the problem together. Which marker might be missing, and what's the fix?"
+  },
+  {
+   "t0": 685.89,
+   "t1": 693.92,
+   "scene": "quiz",
+   "text": "Your own actions. Climb the contribution ladder: the team result, what you did, and what changed because of what you did."
+  },
+  {
+   "t0": 694.42,
+   "t1": 702.56,
+   "scene": "quiz",
+   "text": "Question four. What would you do if a colleague kept missing deadlines? Is that behavioural or situational, and which shape fits?"
+  },
+  {
+   "t0": 709.06,
+   "t1": 714.74,
+   "scene": "quiz",
+   "text": "Situational. It asks what you would do. Use the six steps, and start by clarifying."
+  },
+  {
+   "t0": 715.24,
+   "t1": 721.96,
+   "scene": "quiz",
+   "text": "Question five. Your bank has seven story cards for ten slots. At least how many more stories do you need?"
+  },
+  {
+   "t0": 728.46,
+   "t1": 734.3,
+   "scene": "quiz",
+   "text": "At least three. Each slot needs its own lead story, and a story can lead only one slot."
+  },
+  {
+   "t0": 734.8,
+   "t1": 742.35,
+   "scene": "quiz",
+   "text": "Question six. A failure story blames a busy shift and a broken system. What's wrong, and what should it show instead?"
+  },
+  {
+   "t0": 749.85,
+   "t1": 756.49,
+   "scene": "quiz",
+   "text": "It blames others. Choose a real, modest failure, own it, and show how you put it right, and what you learned."
+  },
+  {
+   "t0": 756.99,
+   "t1": 765.41,
+   "scene": "quiz",
+   "text": "How did you do? If you got five or six, you're ready for module five. If not, rewatch the lesson behind any question you missed."
+  },
+  {
+   "t0": 766.86,
+   "t1": 769.67,
+   "scene": "ahead",
+   "text": "Before module five, three small moves."
+  },
+  {
+   "t0": 770.17,
+   "t1": 775.22,
+   "scene": "ahead",
+   "text": "One: finish your ten story cards from the lab, and run the coverage check on your bank."
+  },
+  {
+   "t0": 775.72,
+   "t1": 783.16,
+   "scene": "ahead",
+   "text": "Two: record at least three stories out loud. Count the words, check the shares, and score each one with the rubric."
+  },
+  {
+   "t0": 783.66,
+   "t1": 791.7,
+   "scene": "ahead",
+   "text": "Three: take the full module quiz in the workbook. The quiz, and your marked set of ten stories, make up your module four assessment."
+  },
+  {
+   "t0": 793.15,
+   "t1": 794.83,
+   "scene": "summary",
+   "text": "Let's recap module four."
+  },
+  {
+   "t0": 795.33,
+   "t1": 800.87,
+   "scene": "summary",
+   "text": "Behavioural questions: one real time, told with STAR, with at least half on your own actions."
+  },
+  {
+   "t0": 801.37,
+   "t1": 807.01,
+   "scene": "summary",
+   "text": "Results: the before and after, the percentage, a way to check it, and your own part made clear."
+  },
+  {
+   "t0": 807.51,
+   "t1": 813.87,
+   "scene": "summary",
+   "text": "Situational questions: clarify, priorities, people, actions, outcome and evidence, with safety first."
+  },
+  {
+   "t0": 814.37,
+   "t1": 820.11,
+   "scene": "summary",
+   "text": "And a bank of ten stories, checked and practised, so you can choose five to eight for any interview."
+  },
+  {
+   "t0": 821.56,
+   "t1": 828.74,
+   "scene": "outro",
+   "text": "Congratulations. Module four is complete. You can now tell convincing stories about your own work, and check every one yourself."
+  },
+  {
+   "t0": 829.24,
+   "t1": 836.88,
+   "scene": "outro",
+   "text": "Next in Getting Hired: module five, difficult questions and how you come across, starting with weaknesses, mistakes and failures."
+  },
+  {
+   "t0": 837.38,
+   "t1": 842.11,
+   "scene": "outro",
+   "text": "Find the complete course, textbooks, workbooks and assessments through the link in the description."
+  },
+  {
+   "t0": 842.61,
+   "t1": 845.57,
+   "scene": "outro",
+   "text": "This is K-Neuron. Knowledge without limits."
+  }
+ ],
+ "chunks": [
+  {
+   "id": "video:intro",
+   "kind": "video",
+   "title": "Video, Intro (0:00)",
+   "t0": 0.0,
+   "text": "Welcome to K-Neuron. This is Getting Hired: Job Interviews, and today, the module four review."
+  },
+  {
+   "id": "video:hook",
+   "kind": "video",
+   "title": "Video, One interview, many stories (0:08)",
+   "t0": 8.763,
+   "text": "Next week, Daniel has an interview, for a job he really wants. He knows the hardest part: the questions that start, tell me about a time when. There may be a what would you do question too. And every answer needs a real story, told clearly, with a result. In this review, you'll watch him prepare with every tool from module four. And at every step, you can check his answers yourself."
+  },
+  {
+   "id": "video:objectives",
+   "kind": "video",
+   "title": "Video, Learning objectives (0:35)",
+   "t0": 35.37,
+   "text": "By the end of this review, you'll be able to: answer a behavioural question with STAR, inside the proportion guide; show a result with numbers you can explain, and make your own part clear; answer a situational question with the six step shape; and plan a bank of stories, and choose the right ones for an interview. Then you'll test yourself with the module quiz."
+  },
+  {
+   "id": "video:map",
+   "kind": "video",
+   "title": "Video, Module 4 in one picture (0:57)",
+   "t0": 57.58,
+   "text": "First, module four in one picture. Its big question: how do you prove what you can do, with stories from your own past? Lesson one taught the STAR method in depth: situation, task, action and result, with most of the time on the action. Lesson two showed how to measure a result, and how to make your own part clear. Lesson three answered the situational question: what would you do? Lesson four built worked answers for teamwork, conflict, leadership and failure. And lesson five was the lab, where you wrote your ten core stories. Today, we'll use all of it on a new case."
+  },
+  {
+   "id": "video:recall",
+   "kind": "video",
+   "title": "Video, STAR and the six steps (1:38)",
+   "t0": 98.071,
+   "text": "First, a quick recall. What do the four letters of STAR stand for? And which part should take at least half of the answer? Pause if you'd like to try. Situation, task, action, result. The action takes at least half. The setting, that's the situation and the task together, stays under a quarter. The result and the learning take the rest, roughly a quarter. One more. A situational answer has six steps. Can you name them? Pause and try. Clarify, priorities, people, actions, outcome, and evidence. Notice that the actions only come fourth."
+  },
+  {
+   "id": "video:case",
+   "kind": "video",
+   "title": "Video, A new case (2:25)",
+   "t0": 145.809,
+   "text": "Here's the new case. It's made up, but it works just like a real one. Our new candidate, Daniel, has been a cook for three years, at a busy hotel restaurant. On a Saturday night, his kitchen serves about two hundred meals. Now another hotel, the Linden, is hiring a kitchen supervisor. The job: plan the stock, lead the cooks on each shift, and keep the kitchen safe and calm on busy nights. The top two competencies on his map are planning and organising, and leading a team. And in the lab, he wrote his ten core story cards. You'll see them at work today."
+  },
+  {
+   "id": "video:star",
+   "kind": "video",
+   "title": "Video, A behavioural question, rebuilt with STAR (3:01)",
+   "t0": 181.303,
+   "text": "Question one: tell me about a time you improved the way your team worked. His first try: We kept running out of things on busy nights, so we started a stock list, and it got a lot better. What level is that on the course rubric, and what's missing? Pause and decide. Level two. There's an example, but it's we, not I. There's no single time, and no result anyone could check. It squeezes the whole story into one sentence. Now he rebuilds it with STAR, from the card in his bank. One letter at a time. His situation: Last winter, our kitchen kept running out of ingredients on Saturday nights, and we had to take dishes off the menu. His task: My head chef asked me to find out why, and fix it. His actions: First, I checked the order sheets for the last six Saturdays, and compared them with what we actually sold. I found that we were ordering for an average week, not a busy one. Next: I wrote a Saturday stock list, with amounts based on our five busiest nights. I agreed with the head chef that I would check it every Friday, before the order went in. And finally: I also showed our junior cooks how to use the list, so it still worked on my nights off. His result: In the next three months, the dishes we ran out of on Saturdays fell from about eight a month to two. It's all in the head chef's records. And his link: Planning for busy nights would be part of my job here every week."
+  },
+  {
+   "id": "video:shape",
+   "kind": "video",
+   "title": "Video, Shape and score (4:31)",
+   "t0": 271.28,
+   "text": "Now check the shape. The whole answer is one hundred and fifty eight words. At the drafting guide of about a hundred and thirty words a minute, that's a little over a minute out loud. The setting takes twenty one percent, under a quarter. The actions take fifty three percent, more than half. And the result and the link take the rest, twenty six percent. Inside the guide. Now score it with the rubric's five markers. It answers the question. It's one specific time. Every action starts with I. There's a clear result. And there's a link to this job. And the result can be checked, in the head chef's records. All five markers, and a checkable result. Level four, up from level two."
+  },
+  {
+   "id": "video:result",
+   "kind": "video",
+   "title": "Video, The result, checked (5:16)",
+   "t0": 316.152,
+   "text": "Next, look closer at the result, because interviewers often do. Eight dishes a month, down to two. How many percent fewer is that? Pause and work it out. The change is six. Divide by the starting value, eight, and you get three quarters. Seventy five percent fewer. And he can give both: the before and after, and the percentage. Now run the five point result check. What changed? The dishes taken off the menu. By how much, from what starting value? From about eight a month, to two. Over what time? The next three months. How do you know? The head chef's records. And what was my part? The stock list, and the Friday check. Five out of five. And notice the contribution ladder: the team result, what he did himself, and what changed because of his part. The cooks used the list together, and that's fine to say. The idea and the Friday check were his."
+  },
+  {
+   "id": "video:followup",
+   "kind": "video",
+   "title": "Video, A second question (6:17)",
+   "t0": 377.422,
+   "text": "A good story survives a second question. Imagine the interviewer asks: what would you do differently next time? His answer: I'd bring the other cooks in sooner. They knew which dishes ran out first, and I could have asked them on day one. Honest, short, and it shows he learned something. That's a STAR story working at full strength."
+  },
+  {
+   "id": "video:situational",
+   "kind": "video",
+   "title": "Video, A situational question (6:38)",
+   "t0": 398.965,
+   "text": "Question two is different. Imagine it's a busy Saturday. A server tells you that a dessert with nuts on top has gone to a customer with a nut allergy. The customer hasn't eaten it yet. And twelve orders are waiting. What would you do? His first try: I'd just tell the server to scrape the nuts off, and get back to the orders. That's one of the five weak patterns: jumping straight to one action. And it's a shortcut that puts the orders before a customer's safety. Only one of the six steps. Now he answers with the six steps, out loud. Clarify: First, I would check one thing with the server: has the customer eaten any of it? I'll assume not. Priorities: A customer's safety comes before everything else, including twelve waiting orders. People: The customer, the server, the cooks and the duty manager all need to know, or to help. Actions: I would take the dessert back straight away, and make a fresh one in a clean area, following the hotel's allergy procedure. I would tell the duty manager, and ask our most experienced cook to run the orders for five minutes. Outcome: The customer is safe, gets a fresh dessert and an apology, and the orders lose only a few minutes. Then I would find out how the allergy note was missed, so it can't happen again. Evidence: Something like this once happened at my restaurant, last spring, when a ticket came through without its allergy note. I stopped the plate, checked with the server, and made a fresh one safely."
+  },
+  {
+   "id": "video:sitcheck",
+   "kind": "video",
+   "title": "Video, Six steps, safety first (8:08)",
+   "t0": 488.367,
+   "text": "All six steps, in order. And the priority guide put safety first, before the waiting orders. The course priority guide: safety first, then rules and honesty, then the people relying on you now, and then deadlines and tasks. And your employer's own rules always come first. Notice the language, too. In a behavioural answer, I would is a mistake. In a situational answer, it's right, and then you add proof from your past. His whole answer is one hundred and fifty six words, so about seventy two seconds. Inside the course guide of one to two minutes."
+  },
+  {
+   "id": "video:bank",
+   "kind": "video",
+   "title": "Video, His bank of ten stories (8:45)",
+   "t0": 525.987,
+   "text": "Step back, and look at Daniel's whole bank. Ten story cards, and one lead story for every slot. His slots start with his map: planning and organising, leading a team, food safety, and working under pressure. Then the core ten fill the rest, skipping the ones already covered. He runs the coverage check. Every slot has a lead story. His top two have at least two stories each. There are ten different leads. And his stories come from work, and from the youth football team he helps to coach. All four rules pass. For this interview, he chooses seven of the ten: the leads for his four map slots, plus teamwork, conflict and failure. The other three stay in reserve. And one story can answer several questions. His stock list story leads planning. But it could also answer a question about solving a problem. He changes the stress, not the facts. In one interview, though, he spreads his stories out, so the interviewer keeps hearing new evidence."
+  },
+  {
+   "id": "video:myths",
+   "kind": "video",
+   "title": "Video, Three myths (9:47)",
+   "t0": 587.632,
+   "text": "Three myths this module has cleared up. Myth one: STAR is a script. It's a shape. Keep notes, one line for each letter plus the key numbers, and tell the story in your own words. Myth two: saying I sounds arrogant. Interviewers need to know what you did. Give the team credit, then make your own part clear. Myth three: situational questions have one right answer. They're listening for how you think: a clear, logical approach, said out loud."
+  },
+  {
+   "id": "video:quiz",
+   "kind": "video",
+   "title": "Video, Module 4 quiz (10:19)",
+   "t0": 619.087,
+   "text": "Now, the module quiz. Six questions, one for each big tool. Pause whenever you need more time. The full quiz is in the workbook. Question one. A two hundred word answer spends eighty words on the setting. What share is that, and what should change? Eighty divided by two hundred is forty percent. The guide is under a quarter, so cut the setting to under fifty words, and give that time to the action. Question two. Late orders fell from twenty a week to five. What percentage fall is that? The change is fifteen. Fifteen divided by twenty is three quarters, so the answer is seventy five percent. Question three. An answer ends: we fixed the problem together. Which marker might be missing, and what's the fix? Your own actions. Climb the contribution ladder: the team result, what you did, and what changed because of what you did. Question four. What would you do if a colleague kept missing deadlines? Is that behavioural or situational, and which shape fits? Situational. It asks what you would do. Use the six steps, and start by clarifying. Question five. Your bank has seven story cards for ten slots. At least how many more stories do you need? At least three. Each slot needs its own lead story, and a story can lead only one slot. Question six. A failure story blames a busy shift and a broken system. What's wrong, and what should it show instead? It blames others. Choose a real, modest failure, own it, and show how you put it right, and what you learned. How did you do? If you got five or six, you're ready for module five. If not, rewatch the lesson behind any question you missed."
+  },
+  {
+   "id": "video:ahead",
+   "kind": "video",
+   "title": "Video, Before Module 5 (12:46)",
+   "t0": 766.511,
+   "text": "Before module five, three small moves. One: finish your ten story cards from the lab, and run the coverage check on your bank. Two: record at least three stories out loud. Count the words, check the shares, and score each one with the rubric. Three: take the full module quiz in the workbook. The quiz, and your marked set of ten stories, make up your module four assessment."
+  },
+  {
+   "id": "video:summary",
+   "kind": "video",
+   "title": "Video, Summary (13:12)",
+   "t0": 792.801,
+   "text": "Let's recap module four. Behavioural questions: one real time, told with STAR, with at least half on your own actions. Results: the before and after, the percentage, a way to check it, and your own part made clear. Situational questions: clarify, priorities, people, actions, outcome and evidence, with safety first. And a bank of ten stories, checked and practised, so you can choose five to eight for any interview."
+  },
+  {
+   "id": "video:outro",
+   "kind": "video",
+   "title": "Video, Outro (13:41)",
+   "t0": 821.211,
+   "text": "Congratulations. Module four is complete. You can now tell convincing stories about your own work, and check every one yourself. Next in Getting Hired: module five, difficult questions and how you come across, starting with weaknesses, mistakes and failures. Find the complete course, textbooks, workbooks and assessments through the link in the description. This is K-Neuron. Knowledge without limits."
+  },
+  {
+   "id": "notes:0",
+   "kind": "notes",
+   "title": "Lecture notes, 1. Module 4 in one page",
+   "text": "Module 4 answered one question: how do you prove what you can do, with stories from your own past? Lesson 1 taught the STAR method in depth. Lesson 2 showed how to measure a result and make your own part clear. Lesson 3 answered situational ('what would you do?') questions. Lesson 4 built worked answers for teamwork, conflict, leadership and failure. Lesson 5 was the lab where you wrote your ten core stories. This review runs every tool again on a new, made-up case (Daniel, a cook applying to be kitchen supervisor at the Linden Hotel), so you practise using the tools rather than only remembering them, and ends with the Module 4 quiz. The course rubric scores the evidence; the proportion guide and the checks score the shape. A strong story needs both."
+  },
+  {
+   "id": "notes:1",
+   "kind": "notes",
+   "title": "Lecture notes, 2. Behavioural questions and STAR",
+   "text": "Behavioural questions ask what you actually did, in one real past situation: 'Tell me about a time when…', 'Give me an example of…', 'Describe a situation where…'. Answer with STAR: SITUATION (where and when; one specific time), TASK (your responsibility or goal; the challenge), ACTION (what YOU did, step by step, and why: the heart of the answer), RESULT (what happened, with numbers if you can, and what you learned). End with a link to this job when it fits. The course proportion guide: setting (situation and task together) under a quarter; action at least half; result and learning the rest, roughly a quarter. At the drafting guide of about 130 words a minute, two minutes is about 260 words. One core never changes: one specific time, your own actions, a result. Variants such as STARR (a second R for reflection) and CAR (challenge, action, result) keep the same core. Five common mistakes: 'we' instead of 'I'; no result; too long, or too much scene-setting; no single time ('I always…', 'I would…'); stretching the truth. 'We' is fine for real joint work as long as your own part is clear. Keep notes, not a script: one line for each letter plus the key numbers."
+  },
+  {
+   "id": "notes:2",
+   "kind": "notes",
+   "title": "Lecture notes, 3. Results and your own part",
+   "text": "A result has two halves: what happened, and how you specifically contributed. Four families of impact: time, money, quality, people. Percentage change = change ÷ starting value. Give both: the before and after, and the percentage. With small numbers, give the counts. Always add the time frame. Two traps. Percentage points are not percent: 40% to 50% is a rise of 10 points, which is a 25% rise. Rises and falls are not mirror images: 20 to 30 is 50% more, but 30 back to 20 is about 33% fewer. Time saved: minutes a day × days a week × working weeks; round modestly ('more than…'). This course's four honest-estimate rules: say about / around / roughly; give a range if you are unsure; know how you got the number; round modestly. Results without numbers: scale, frequency, time, feedback, something adopted, a first, a risk avoided. The contribution ladder: the team result → what I did → what changed because of what I did. Avoid the two opposite mistakes: hiding in 'we', and taking the team's credit. The five-point result check: (1) what changed?; (2) by how much, from what starting value?; (3) over what time?; (4) how do you know?; (5) what was my part?."
+  },
+  {
+   "id": "notes:3",
+   "kind": "notes",
+   "title": "Lecture notes, 4. Situational questions: the six steps",
+   "text": "Situational questions ask what you WOULD do in a future or imaginary situation: 'What would you do if…?', 'How would you handle…?', 'Imagine that…'. They test the same competencies as behavioural questions, and interviewers listen for your approach and how you reason, not one magic answer. This course's six steps: CLARIFY (understand it; ask one short question); PRIORITIES (what matters most, and first?); PEOPLE (who's affected, told, involved?); ACTIONS (what you would do, in order); OUTCOME (the aim, and how you'd check it); EVIDENCE (a real time you did something similar). Actions only come fourth. Clarify with one or two questions only if the answer changes what you would do, then state your assumption. The course priority guide (not a law; your employer's own rules always come first): safety (if anyone could get hurt, it comes before everything); then rules and honesty (never break a policy or hide the truth to solve it); then people relying on you now (a customer in front of you; a colleague who's stuck); then deadlines and tasks (still matter: plan how to protect them). Stakeholders: who's affected, who needs to know, who to involve. Ethics: never suggest covering anything up; follow policy and the law, and say you would check if you don't know it; stay fair. 'I would' is a mistake in a behavioural answer but right in a situational one; then add evidence from your past ('I did something similar when…'). Five weak patterns: passing the buck; jumping to one action; forgetting the people; an unethical shortcut; a generic answer. Course guide length: about one to two minutes."
+  },
+  {
+   "id": "notes:4",
+   "kind": "notes",
+   "title": "Lecture notes, 5. Worked examples and the six slips",
+   "text": "The six moves of a worked example: the question and what it is really testing; a first try and what's wrong; rebuild letter by letter (S, T, A, R and a link); check the shape with the proportion guide; score it with the rubric's five markers; prepare for a likely follow-up (a good story survives a second question). Teamwork: your own part in the team, not 'we did'. Conflict: a disagreement about work (method, priority, rota), handled calmly and constructively; never call the other person 'difficult'. Leadership: influence, not a title (organising people, setting a direction, persuading, helping others use their strengths). Failure: a real, modest failure, owned, put right and learned from; not a disguised strength and not a disaster. The six slips: teamwork told all in 'we'; conflict told as blame; leadership as a job title; failure as a disguised strength; no learning or recovery; the long answer."
+  },
+  {
+   "id": "notes:5",
+   "kind": "notes",
+   "title": "Lecture notes, 6. Your bank of ten stories",
+   "text": "The ten slots: every competency on your vacancy's map first (ranked, in the advert's words), then this course's core ten in order, skipping any already covered: teamwork, conflict or disagreement, leadership, a failure or mistake, solving a problem, working under pressure, customer focus, communicating or persuading, adapting to change, learning something new quickly. Mark your top two; they need at least two stories each. Tag your story cards against the slots; give each slot ONE lead story; a story leads only one slot. The story card (notes, not a script): situation (one line), task (one line), three or four actions with I, result, link, who could confirm. Three checks per card: the rubric (level 3 or better on paper), the five-point result check, honesty (true, yours, anonymous, nothing confidential). The coverage check, this course's four rules: (1) every slot has a lead story; (2) top two: at least two stories each; (3) ten different leads; (4) at least two of the four places. Before each interview choose 5 to 8 stories (one careers guide suggests five to eight examples you can adapt for one interview); ten is this course's lab target, a bank to choose from. One story can answer several questions: change the stress, not the facts. In one interview, spread your stories out."
+  },
+  {
+   "id": "notes:6",
+   "kind": "notes",
+   "title": "Lecture notes, 7. The case worked in full: Daniel and the Linden Hotel (illustrative)",
+   "text": "Daniel has been a cook for 3 years at a busy hotel restaurant (about 200 meals on a Saturday night). The Linden Hotel (made up) is hiring a kitchen supervisor: plan the stock, lead the cooks on each shift, keep the kitchen safe and calm on busy nights. Top of his map: planning and organising, then leading a team. Behavioural question: 'Tell me about a time you improved the way your team worked.' First try: 'We kept running out of things on busy nights, so we started a stock list, and it got a lot better.' = level 2 ('we', no single time, no checkable result). Rebuilt: [S] Last winter, our kitchen kept running out of ingredients on Saturday nights, and we had to take dishes off the menu. [T] My head chef asked me to find out why, and fix it. [A] First, I checked the order sheets for the last six Saturdays, and compared them with what we actually sold. I found that we were ordering for an average week, not a busy one. [A] I wrote a Saturday stock list, with amounts based on our five busiest nights. I agreed with the head chef that I would check it every Friday, before the order went in. [A] I also showed our junior cooks how to use the list, so it still worked on my nights off. [R] In the next three months, the dishes we ran out of on Saturdays fell from about eight a month to two. It's all in the head chef's records. [L] Planning for busy nights would be part of my job here every week. 158 words ≈ 73 seconds; setting 21%, action 53%, result and link 26%: inside the guide; level 4. The result: about 8 → 2 dishes a month over 3 months; change 6 ÷ 8 = 0.75 = 75% fewer; checkable in the head chef's records; his part: the list and the Friday check. Five-point result check 5/5. Follow-up 'What would you do differently next time?': 'I'd bring the other cooks in sooner. They knew which dishes ran out first, and I could have asked them on day one.' Situational question: 'Imagine it's a busy Saturday. A server tells you that a dessert with nuts on top has gone to a customer with a nut allergy. The customer hasn't eaten it yet. And twelve orders are waiting. What would you do?' First try: 'I'd just tell the server to scrape the nuts off, and get back to the orders.' (jumping to one action; orders before safety; 1 of 6 steps). Rebuilt: Clarify: First, I would check one thing with the server: has the customer eaten any of it? I'll assume not. Priorities: A customer's safety comes before everything else, including twelve waiting orders. People: The customer, the server, the cooks and the duty manager all need to know, or to help. Actions: I would take the dessert back straight away, and make a fresh one in a clean area, following the hotel's allergy procedure. I would tell the duty manager, and ask our most experienced cook to run the orders for five minutes. Outcome: The customer is safe, gets a fresh dessert and an apology, and the orders lose only a few minutes. Then I would find out how the allergy note was missed, so it can't happen again. Evidence: Something like this once happened at my restaurant, last spring, when a ticket came through without its allergy note. I stopped the plate, checked with the server, and made a fresh one safely. 156 words ≈ 72 seconds; all six steps; safety first. His bank: ten slots (planning, leading a team, food safety, pressure, teamwork, conflict, failure, problem solving, customer focus, persuading), ten cards D1-D10, each slot with its own lead; all four coverage rules pass (top two have 3 and 3 stories; work 8, community 2). For this interview he chooses 7: D1, D2, D3, D4, D5, D6, D7; reserve D8, D9, D10. The stock list story leads planning and could also answer a problem-solving question."
+  },
+  {
+   "id": "notes:7",
+   "kind": "notes",
+   "title": "Lecture notes, 8. Myths and common mistakes",
+   "text": "Myth: STAR is a script. It is a shape: keep notes and tell the story in your own words. Myth: saying 'I' sounds arrogant. Interviewers need to know what you did: credit the team, then make your own part clear. Myth: situational questions have one right answer. They listen for how you think: a clear, logical approach, said out loud. Common mistakes: a long setting; a result with no number, time frame or way to check it; percentages from the wrong starting value; 'I would' in a behavioural answer; acting before clarifying in a situational one; a shortcut on safety or honesty; one story leading every answer; never saying your stories out loud."
+  },
+  {
+   "id": "extra:0",
+   "kind": "notes",
+   "title": "Going deeper, The Module 4 quiz: how it works",
+   "text": "The quiz is in this workbook: 16 questions drawn from the question bank below (items listed here), four for each objective, one at each difficulty level. Difficulty 1 items are worth 1 mark, difficulty 2 items 2 marks, difficulty 3 items 3 marks and difficulty 4 items 4 marks: 40 marks in all. The pass mark for the course's module quizzes is 70% (28 marks). Retakes are allowed: before a retake, rewatch the lesson behind each item you missed. Quiz items: Q01 (1 mark), Q03 (2 marks), Q05 (3 marks), Q07 (4 marks), Q09 (1 mark), Q10 (2 marks), Q12 (3 marks), Q14 (4 marks), Q15 (1 mark), Q17 (2 marks), Q19 (3 marks), Q21 (4 marks), Q22 (1 mark), Q24 (2 marks), Q26 (3 marks), Q28 (4 marks). Total 40 marks; pass mark 70% = 28 marks."
+  },
+  {
+   "id": "extra:1",
+   "kind": "notes",
+   "title": "Going deeper, The Module 4 assessment",
+   "text": "Module 4 is assessed in two parts (see the assignment at the end of this workbook). Part A is the Module 4 quiz. Part B is the marked set of your ten core STAR stories from the Lesson 4.5 lab, marked with the same scheme as in that workbook. Both are required for the course's completion requirement to submit the lab deliverables."
+  },
+  {
+   "id": "extra:2",
+   "kind": "notes",
+   "title": "Going deeper, Glossary of Module 4",
+   "text": "Behavioural question: asks what you did in one real past situation. Situational question: asks what you would do. STAR: situation, task, action, result. Setting: situation and task together. Proportion guide: setting under a quarter, action at least half, result and learning the rest. Two halves of a result: what happened, and your part. Percentage change: change ÷ starting value. Percentage points: the difference between two percentages. Contribution ladder: the team result, what I did, what changed because of me. Five-point result check. Six steps: clarify, priorities, people, actions, outcome, evidence. Priority guide: safety; rules and honesty; people relying on you now; deadlines and tasks. Ten slots; lead story; story card; coverage check."
+  },
+  {
+   "id": "extra:3",
+   "kind": "notes",
+   "title": "Going deeper, Why the review uses a new case",
+   "text": "Remembering a tool is not the same as using it. By meeting a new person, a new employer and new questions, you practise transfer: noticing which tool applies and using it on something you have not seen. The quiz mixes recall and transfer items for the same reason."
+  },
+  {
+   "id": "extra:4",
+   "kind": "notes",
+   "title": "Going deeper, Safety and honesty in situational answers",
+   "text": "When a situational question involves safety (an allergy, a spill, a person at risk), say you would follow the employer's procedure and tell the person in charge; you are not expected to know every procedure, but you are expected to put safety first and to say you would check. In Daniel's case, that is why taking the dessert back and making a fresh one matters: a national food safety guide for caterers says not to just remove the ingredient that contains the allergen, but to start again with fresh ingredients, on cleaned surfaces and equipment. Never suggest hiding a mistake or changing a record. These are course guides for interview answers, not workplace or legal advice."
+  },
+  {
+   "id": "extra:5",
+   "kind": "notes",
+   "title": "Going deeper, Using AI tools to practise",
+   "text": "An AI tool can help as a coach: ask it to play the interviewer, to ask a follow-up after your story, or to count the words and shares in a transcript of your recording. It cannot be your evidence: every story and number must be true and yours, and you should not paste confidential information into a tool. Module 6 returns to AI in hiring."
+  },
+  {
+   "id": "worked:0",
+   "kind": "worked",
+   "title": "Worked example 1: Daniel's STAR answer, shape and score",
+   "text": "Problem: Daniel's rebuilt answer has 33 words of setting, 84 of action and 41 of result and link. Is it inside the proportion guide? How long is it at the drafting guide? What level does it score? Solution: Total 158 words. Shares: 33 ÷ 158 = 21% (under 25%); 84 ÷ 158 = 53% (at least 50%); 41 ÷ 158 = 26% (the rest). Inside the guide. Length: 158 ÷ 130 × 60 ≈ 73 seconds, a little over a minute. Markers: answers the question; one specific time; every action with I; a clear result; a link to this job; and the result can be checked (the head chef's records). Level 4, up from level 2 for the first try."
+  },
+  {
+   "id": "worked:1",
+   "kind": "worked",
+   "title": "Worked example 2: honest percentages",
+   "text": "Problem: Compute (a) Daniel's dishes run out of, 8 to 2 a month; (b) wrong orders, 30 to 12 a month; (c) an on-time rate from 40% to 50%; (d) a club from 20 to 30 members, and back again. Solution: (a) 6 ÷ 8 = 0.75: 75% fewer. (b) 18 ÷ 30 = 0.6: 60% fewer. (c) 10 percentage points, which is a 25% rise (10 ÷ 40). (d) up: 10 ÷ 20 = 50% more; down: 10 ÷ 30 ≈ 33% fewer. Always divide by the starting value."
+  },
+  {
+   "id": "worked:2",
+   "kind": "worked",
+   "title": "Worked example 3: a situational answer with the six steps",
+   "text": "Problem: Plan an answer to: 'Imagine it's a busy Saturday. A server tells you that a dessert with nuts on top has gone to a customer with a nut allergy. The customer hasn't eaten it yet. And twelve orders are waiting. What would you do?' Use the six steps and the priority guide. Solution: Clarify: First, I would check one thing with the server: has the customer eaten any of it? I'll assume not. Priorities: A customer's safety comes before everything else, including twelve waiting orders. (safety first). People: The customer, the server, the cooks and the duty manager all need to know, or to help. Actions: I would take the dessert back straight away, and make a fresh one in a clean area, following the hotel's allergy procedure. I would tell the duty manager, and ask our most experienced cook to run the orders for five minutes. Outcome: The customer is safe, gets a fresh dessert and an apology, and the orders lose only a few minutes. Then I would find out how the allergy note was missed, so it can't happen again. Evidence: Something like this once happened at my restaurant, last spring, when a ticket came through without its allergy note. I stopped the plate, checked with the server, and made a fresh one safely. Length: 156 words ≈ 72 seconds, inside one to two minutes."
+  },
+  {
+   "id": "worked:3",
+   "kind": "worked",
+   "title": "Worked example 4: rebalance a long answer",
+   "text": "Problem: A 240-word STAR answer has 90 words of setting, 100 of action and 50 of result. What is wrong, and how would you fix it? Solution: Shares: setting 38%, action 42%, result 21%: the setting is over a quarter and the action under half. Length: 240 ÷ 130 × 60 ≈ 111 seconds: inside two minutes, but badly balanced. Fix: cut the setting to under 60 words (one line each for situation and task), and give the time to your own actions, step by step, with why. Then check the result with the five-point check and add a link to this job."
+  },
+  {
+   "id": "worked:4",
+   "kind": "worked",
+   "title": "Worked example 5: Daniel's ten slots and coverage check",
+   "text": "Problem: Daniel's map: planning and organising, leading a team, food safety, working under pressure. Build his ten slots and run the four coverage rules on his ten cards. Solution: Map first: planning and organising, leading a team, food safety, working under pressure. Then the core ten in order, skipping covered ones (leadership is covered by leading a team; working under pressure is already on the map): teamwork, conflict or disagreement, a failure or mistake, solving a problem, customer focus, communicating or persuading. Rule 1: every slot has its own lead (D1 to D10). Rule 2: top two have 3 and 3 stories. Rule 3: ten different leads. Rule 4: work and community. All pass. For one interview: 7 stories (the four map leads plus teamwork, conflict and failure), 3 in reserve."
+  },
+  {
+   "id": "misc:37",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "STAR is a script"
+  },
+  {
+   "id": "misc:38",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "saying I sounds arrogant"
+  },
+  {
+   "id": "misc:39",
+   "kind": "misconception",
+   "title": "Common misconception",
+   "text": "situational questions have one right answer"
+  },
+  {
+   "id": "faq:0",
+   "kind": "faq",
+   "title": "How long should the setting be in a STAR answer?",
+   "text": "As a guide, this course keeps the setting, that is the situation and the task together, under a quarter of the answer. The action should take at least half, and the result and what you learned take the rest. In the review, Daniel's rebuilt answer is 158 words, about 73 seconds at the drafting guide of 130 words a minute, with shares of 21, 53 and 26 percent: setting under a quarter, action at least half. If your setting runs long, cut it to one line each for the situation and the task, and give the time to your own actions."
+  },
+  {
+   "id": "faq:1",
+   "kind": "faq",
+   "title": "Why was Daniel's first try only level 2?",
+   "text": "His first try was: 'We kept running out of things on busy nights, so we started a stock list, and it got a lot better.' There is an example, so it is above level 1, but it is 'we' rather than 'I', it describes busy nights in general rather than one specific time, and 'a lot better' is not a result anyone could check. That puts it at level 2 on the course rubric. Rebuilt with STAR from his story card, with his own actions and a checkable result, it reaches level 4."
+  },
+  {
+   "id": "faq:2",
+   "kind": "faq",
+   "title": "How do I work out the percentage in my result?",
+   "text": "Divide the change by the starting value. Daniel's dishes run out of on Saturdays fell from about 8 a month to 2: the change is 6, and 6 divided by 8 is 0.75, so 75 percent fewer. Always divide by the starting value, not the final one. Then give both: the before and after, and the percentage, plus the time frame and how you know. Interviewers often ask 'How did you measure that?', so keep the record that shows it, like the head chef's records in Daniel's story."
+  },
+  {
+   "id": "faq:3",
+   "kind": "faq",
+   "title": "What is the five-point result check?",
+   "text": "It is the course's check for any result in a story, from Lesson 2 of this module. Ask: What changed? By how much, from what starting value? Over what time? How do you know? What was my part? Daniel's answers: the dishes taken off the menu; from about 8 a month to 2; over the next three months; the head chef's records; the stock list and the Friday check. Five out of five. If a point is missing, add it before the interview, or the interviewer will ask."
+  },
+  {
+   "id": "faq:4",
+   "kind": "faq",
+   "title": "How do I talk about teamwork without sounding arrogant or hiding in 'we'?",
+   "text": "Use the contribution ladder: the team result, what I did, and what changed because of what I did. Say what the team achieved, give the team credit, then make your own part clear with 'I'. In Daniel's story, the cooks used the stock list together, and that's fine to say, but the idea and the Friday check were his. Interviewers need to know what you did, so saying 'I' is not arrogant. Taking the team's credit would be the opposite mistake."
+  },
+  {
+   "id": "faq:5",
+   "kind": "faq",
+   "title": "What are the six steps for a situational question?",
+   "text": "Clarify, priorities, people, actions, outcome and evidence. Actions only come fourth. In the review, Daniel faces a dessert with nuts sent to a customer with a nut allergy while 12 orders wait. He clarifies whether the customer has eaten any, puts safety first, names the people who need to know, takes the dish back and makes a fresh one following the allergy procedure, describes the outcome, and adds a real time from his past. His answer is 156 words, about 72 seconds, inside the course guide of one to two minutes."
+  },
+  {
+   "id": "faq:6",
+   "kind": "faq",
+   "title": "What is the priority guide, and is it a rule?",
+   "text": "It is a course guide, not a law. Safety comes first, then rules and honesty, then the people relying on you now, and then deadlines and tasks. Your employer's own rules and procedures always come first. That's why Daniel's first try, scraping the nuts off to get back to the orders, is weak: it puts the orders before a customer's safety, and jumps straight to one action. If you don't know the procedure, say you would follow it and check with the person in charge."
+  },
+  {
+   "id": "faq:7",
+   "kind": "faq",
+   "title": "Can I say 'I would' in my answers?",
+   "text": "It depends on the question. In a behavioural question, which asks what you did, 'I would' is a mistake: tell one real time, in the past. In a situational question, which asks what you would do, 'I would' is right, and then you add evidence from your past, like Daniel's ticket that came through without its allergy note. A quick test: 'Tell me about a time' is behavioural; 'What would you do if' is situational."
+  },
+  {
+   "id": "faq:8",
+   "kind": "faq",
+   "title": "How many stories should I take to one interview?",
+   "text": "The lab bank holds ten core stories, which is this course's target, but you choose five to eight for one interview, as a guide. Daniel chooses seven of his ten for the Linden Hotel: the lead stories for his four map slots, plus teamwork, conflict and failure. The other three stay in reserve. In the interview, spread your stories out so the interviewer keeps hearing new evidence, and keep your recordings for the mock interviews later in the course."
+  },
+  {
+   "id": "faq:9",
+   "kind": "faq",
+   "title": "Can one story answer several questions?",
+   "text": "Yes: change the stress, not the facts. Daniel's stock list story leads his planning slot, but told with the stress on finding the cause, it can answer a question about solving a problem. Every detail stays true; only what you emphasise changes. One limit: in your bank, each slot needs its own lead story, and a story can lead only one slot, so a bank of seven cards cannot fill ten slots. You need at least three more stories."
+  },
+  {
+   "id": "faq:10",
+   "kind": "faq",
+   "title": "How is Module 4 assessed?",
+   "text": "In two parts. Part A is the Module 4 quiz in the workbook: 16 questions, 40 marks, with a pass mark of 70 percent, which is 28 marks, and retakes are allowed. Part B is the marked set of your ten core STAR stories from the lab, also 40 marks. Before the quiz, rewatch any lesson behind a question you missed in the review. The in-video quiz has six questions: if you got five or six, you're ready for Module 5. All the timings and shares used are as a guide, not employer rules."
+  }
+ ],
+ "practice": [
+  {
+   "id": "Q01",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "recall",
+   "question": "What do the four letters of STAR stand for?",
+   "answer": "Situation, task, action, result.",
+   "steps": []
+  },
+  {
+   "id": "Q02",
+   "objective": "O1",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Which part of a STAR answer should take at least half of it? (a) situation (b) action (c) result",
+   "answer": "(b) the action.",
+   "steps": []
+  },
+  {
+   "id": "Q03",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "A STAR answer is 260 words. At the drafting guide of about 130 words a minute, how long is it, and is it inside about two minutes?",
+   "answer": "260 ÷ 130 = 2 minutes = 120 seconds: at the limit of the guide.",
+   "steps": [
+    "Division (1); judgement (1)."
+   ]
+  },
+  {
+   "id": "Q04",
+   "objective": "O1",
+   "difficulty": 2,
+   "type": "classification",
+   "question": "Which common mistake is each? (a) 'We sorted it out together.' (b) 'I always help customers.' (c) 'It went well, I think.'",
+   "answer": "(a) 'we' instead of 'I'; (b) no single time; (c) no result.",
+   "steps": [
+    "(a)+(b) one mark; (c) one mark."
+   ]
+  },
+  {
+   "id": "Q05",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Rewrite Daniel's first try as a STAR answer outline (one line per letter): 'We kept running out of things on busy nights, so we started a stock list, and it got a lot better.'",
+   "answer": "Model: S last winter, the kitchen kept running out on Saturday nights; T head chef asked him to find out why; A checked six Saturdays of order sheets against sales, wrote a Saturday stock list, checked it every Friday, showed the junior cooks; R dishes run out of about 8 → 2 a month in 3 months (head chef's records); link: planning for busy nights.",
+   "steps": [
+    "One specific time (1); actions with I (1); a checkable result (1)."
+   ]
+  },
+  {
+   "id": "Q06",
+   "objective": "O1",
+   "difficulty": 3,
+   "type": "scoring",
+   "question": "Score with the course rubric and explain: 'Last spring I reorganised our stockroom. I labelled every shelf and made a checklist, and finding items got much quicker.'",
+   "answer": "Level 2: there is one specific time and 'I', but 'much quicker' is not a clear result, and nothing can be checked. Add a measure (for example, minutes to find an item before and after, from a timed check) to reach level 3, then a way to check it and a link to this job to reach level 4.",
+   "steps": [
+    "Level with reason (1); missing checkable result (1); the move to level 4 (1)."
+   ]
+  },
+  {
+   "id": "Q07",
+   "objective": "O1",
+   "difficulty": 4,
+   "type": "task",
+   "question": "Write notes (not a script) for a STAR answer to 'Tell me about a time you improved the way your team worked', from your own experience. Count the words of a spoken version, compute the three shares and its length at the drafting guide, and score it with the rubric.",
+   "answer": "Model: one line each for situation and task; three or four actions with I; a result with a number or a non-numerical measure and a time frame; a link; shares inside the guide; level 3 or 4 with reasons.",
+   "steps": [
+    "STAR shape and one specific time (2); actions with I (2); shares and timing computed (2); rubric score justified (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q08",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "recall",
+   "question": "What are the two halves of a result?",
+   "answer": "What happened, and how you specifically contributed.",
+   "steps": []
+  },
+  {
+   "id": "Q09",
+   "objective": "O2",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "Percentage change is: (a) change ÷ final value (b) change ÷ starting value (c) final value ÷ starting value",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q10",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Wrong orders fell from 30 a month to 12. What percentage fall is that?",
+   "answer": "60% fewer.",
+   "steps": [
+    "18 ÷ 30 (1); 60% (1)."
+   ]
+  },
+  {
+   "id": "Q11",
+   "objective": "O2",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "An on-time rate rose from 40% to 50%. Give the rise in percentage points and in percent.",
+   "answer": "10 percentage points; a 25% rise.",
+   "steps": [
+    "Points (1); percent (1)."
+   ]
+  },
+  {
+   "id": "Q12",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "numerical",
+   "question": "A change saves 15 minutes a day, 5 days a week, for about 46 working weeks. How much time a year, and how would you say it honestly?",
+   "answer": "15 × 5 × 46 = 3450 minutes = 57.5 hours: 'more than fifty hours a year'.",
+   "steps": [
+    "Calculation (1); hours (1); modest rounding (1)."
+   ]
+  },
+  {
+   "id": "Q13",
+   "objective": "O2",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Use the contribution ladder to rewrite: 'We fixed the problem together, and it got a lot better.'",
+   "answer": "Model: 'The team wanted to stop X (the team result). I traced the cause, wrote the new list and checked it every week (what I did). Because of that, X fell from 8 to 2 a month, and my supervisor tracks it (what changed because of me).'",
+   "steps": [
+    "Team result (1); own actions with I (1); measured result of your part (1)."
+   ]
+  },
+  {
+   "id": "Q14",
+   "objective": "O2",
+   "difficulty": 4,
+   "type": "task",
+   "question": "Take one result from your own story bank. Run the five-point result check on it, compute any percentage from the right starting value, decide how you would say it honestly (before and after, the percentage, the time frame, how you know), and write the contribution-ladder version.",
+   "answer": "Model: what changed; before and after with the starting value; time frame; source or confirmer; own part; percentage correct; an honest estimate rule if needed; the ladder in three sentences.",
+   "steps": [
+    "Five-point check answered (2); percentage correct from the starting value (2); honest wording (2); ladder (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q15",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "recall",
+   "question": "Name the six steps of this course's shape for situational answers.",
+   "answer": "Clarify, priorities, people, actions, outcome, evidence.",
+   "steps": []
+  },
+  {
+   "id": "Q16",
+   "objective": "O3",
+   "difficulty": 1,
+   "type": "classification",
+   "question": "Behavioural or situational? (a) 'Tell me about a time you handled a complaint.' (b) 'How would you handle a customer who is shouting?'",
+   "answer": "(a) behavioural; (b) situational.",
+   "steps": []
+  },
+  {
+   "id": "Q17",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "ordering",
+   "question": "Put the course priority guide in order: deadlines and tasks; safety; people relying on you now; rules and honesty.",
+   "answer": "Safety; rules and honesty; people relying on you now; deadlines and tasks (and the employer's own rules always come first).",
+   "steps": [
+    "Safety first (1); rest in order (1)."
+   ]
+  },
+  {
+   "id": "Q18",
+   "objective": "O3",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name two of the five weak patterns in situational answers.",
+   "answer": "Passing the buck; jumping to one action; forgetting the people; an unethical shortcut; a generic answer.",
+   "steps": [
+    "One mark each."
+   ]
+  },
+  {
+   "id": "Q19",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Why is Daniel's first try weak? 'I'd just tell the server to scrape the nuts off, and get back to the orders.'",
+   "answer": "It jumps to one action, puts the waiting orders before a customer's safety, ignores the procedure and the people who need to know, and covers only one of the six steps.",
+   "steps": [
+    "Weak pattern named (1); safety first (1); missing steps (1)."
+   ]
+  },
+  {
+   "id": "Q20",
+   "objective": "O3",
+   "difficulty": 3,
+   "type": "rewrite",
+   "question": "Turn 'I would just do whatever my manager says' into the start of a six-step answer to 'What would you do if two customers needed you at once?'",
+   "answer": "Model: 'First, I'd check whether either needs urgent help (clarify). Anyone at risk comes first; otherwise the person who has waited longest (priorities). I'd tell the other customer I'll be with them in a moment, and ask a colleague to help if one is free (people)…'",
+   "steps": [
+    "Clarify (1); priorities with a reason (1); people (1)."
+   ]
+  },
+  {
+   "id": "Q21",
+   "objective": "O3",
+   "difficulty": 4,
+   "type": "task",
+   "question": "Write notes for a six-step answer to a situational question likely in your target job. Label each step, apply the priority guide, add one real piece of evidence from your past, and estimate the length at the drafting guide.",
+   "answer": "Model: all six steps labelled; a clarifying question and an assumption; priorities explained; people named; actions in order; outcome and how to check it; a real evidence story; about one to two minutes.",
+   "steps": [
+    "Six steps present and in order (2); priority guide applied (2); people and ethics (2); real evidence and timing (2). Total 8."
+   ]
+  },
+  {
+   "id": "Q22",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "recall",
+   "question": "How many stories does this course's lab bank hold, and how many should you choose for one interview?",
+   "answer": "Ten in the bank; five to eight for one interview.",
+   "steps": []
+  },
+  {
+   "id": "Q23",
+   "objective": "O4",
+   "difficulty": 1,
+   "type": "multiple choice",
+   "question": "In the ten slots, what comes first? (a) the core ten (b) your vacancy's competency map (c) your favourite stories",
+   "answer": "(b)",
+   "steps": []
+  },
+  {
+   "id": "Q24",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "numerical",
+   "question": "Your bank has seven story cards for ten slots. At least how many more stories do you need, and why?",
+   "answer": "At least three: each slot needs its own lead story, and a story can lead only one slot.",
+   "steps": [
+    "Number (1); reason (1)."
+   ]
+  },
+  {
+   "id": "Q25",
+   "objective": "O4",
+   "difficulty": 2,
+   "type": "short answer",
+   "question": "Name the three checks you run on every story card.",
+   "answer": "The rubric (level 3 or better on paper); the five-point result check; honesty (true, yours, anonymous, nothing confidential).",
+   "steps": [
+    "Two correct (1); all three (2)."
+   ]
+  },
+  {
+   "id": "Q26",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "application",
+   "question": "A vacancy map has: customer service, problem solving, teamwork. Which core competencies fill the remaining slots, in order?",
+   "answer": "Conflict or disagreement, leadership, a failure or mistake, working under pressure, communicating or persuading, adapting to change, learning something new quickly (customer focus, solving a problem and teamwork are already covered).",
+   "steps": [
+    "Skips covered ones (1); correct order (1); ten slots in all (1)."
+   ]
+  },
+  {
+   "id": "Q27",
+   "objective": "O4",
+   "difficulty": 3,
+   "type": "explanation",
+   "question": "Explain 'change the stress, not the facts' with an example from Daniel's bank.",
+   "answer": "One true story can answer several questions: the stock list story leads planning, but told with the stress on finding the cause it answers a problem-solving question. The facts stay the same; only what you emphasise changes.",
+   "steps": [
+    "Meaning (1); example (1); facts unchanged (1)."
+   ]
+  },
+  {
+   "id": "Q28",
+   "objective": "O4",
+   "difficulty": 4,
+   "type": "planning",
+   "question": "For your target vacancy, list your ten slots, mark your top two, give each slot a lead story, run the four coverage rules and choose five to eight stories for the interview, with a sentence on why.",
+   "answer": "Model: ten slots (map first, then core ten); top two with at least two stories each; ten different leads; stories from at least two places; five to eight chosen with reasons; reserves named.",
+   "steps": [
+    "Slots and top two (2); leads and rules (2); choice of five to eight explained (2); honesty and spread (2). Total 8."
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long should the setting be in a STAR answer?",
+   "a": "As a guide, this course keeps the setting, that is the situation and the task together, under a quarter of the answer. The action should take at least half, and the result and what you learned take the rest. In the review, Daniel's rebuilt answer is 158 words, about 73 seconds at the drafting guide of 130 words a minute, with shares of 21, 53 and 26 percent: setting under a quarter, action at least half. If your setting runs long, cut it to one line each for the situation and the task, and give the time to your own actions."
+  },
+  {
+   "q": "Why was Daniel's first try only level 2?",
+   "a": "His first try was: 'We kept running out of things on busy nights, so we started a stock list, and it got a lot better.' There is an example, so it is above level 1, but it is 'we' rather than 'I', it describes busy nights in general rather than one specific time, and 'a lot better' is not a result anyone could check. That puts it at level 2 on the course rubric. Rebuilt with STAR from his story card, with his own actions and a checkable result, it reaches level 4."
+  },
+  {
+   "q": "How do I work out the percentage in my result?",
+   "a": "Divide the change by the starting value. Daniel's dishes run out of on Saturdays fell from about 8 a month to 2: the change is 6, and 6 divided by 8 is 0.75, so 75 percent fewer. Always divide by the starting value, not the final one. Then give both: the before and after, and the percentage, plus the time frame and how you know. Interviewers often ask 'How did you measure that?', so keep the record that shows it, like the head chef's records in Daniel's story."
+  },
+  {
+   "q": "What is the five-point result check?",
+   "a": "It is the course's check for any result in a story, from Lesson 2 of this module. Ask: What changed? By how much, from what starting value? Over what time? How do you know? What was my part? Daniel's answers: the dishes taken off the menu; from about 8 a month to 2; over the next three months; the head chef's records; the stock list and the Friday check. Five out of five. If a point is missing, add it before the interview, or the interviewer will ask."
+  },
+  {
+   "q": "How do I talk about teamwork without sounding arrogant or hiding in 'we'?",
+   "a": "Use the contribution ladder: the team result, what I did, and what changed because of what I did. Say what the team achieved, give the team credit, then make your own part clear with 'I'. In Daniel's story, the cooks used the stock list together, and that's fine to say, but the idea and the Friday check were his. Interviewers need to know what you did, so saying 'I' is not arrogant. Taking the team's credit would be the opposite mistake."
+  },
+  {
+   "q": "What are the six steps for a situational question?",
+   "a": "Clarify, priorities, people, actions, outcome and evidence. Actions only come fourth. In the review, Daniel faces a dessert with nuts sent to a customer with a nut allergy while 12 orders wait. He clarifies whether the customer has eaten any, puts safety first, names the people who need to know, takes the dish back and makes a fresh one following the allergy procedure, describes the outcome, and adds a real time from his past. His answer is 156 words, about 72 seconds, inside the course guide of one to two minutes."
+  },
+  {
+   "q": "What is the priority guide, and is it a rule?",
+   "a": "It is a course guide, not a law. Safety comes first, then rules and honesty, then the people relying on you now, and then deadlines and tasks. Your employer's own rules and procedures always come first. That's why Daniel's first try, scraping the nuts off to get back to the orders, is weak: it puts the orders before a customer's safety, and jumps straight to one action. If you don't know the procedure, say you would follow it and check with the person in charge."
+  },
+  {
+   "q": "Can I say 'I would' in my answers?",
+   "a": "It depends on the question. In a behavioural question, which asks what you did, 'I would' is a mistake: tell one real time, in the past. In a situational question, which asks what you would do, 'I would' is right, and then you add evidence from your past, like Daniel's ticket that came through without its allergy note. A quick test: 'Tell me about a time' is behavioural; 'What would you do if' is situational."
+  },
+  {
+   "q": "How many stories should I take to one interview?",
+   "a": "The lab bank holds ten core stories, which is this course's target, but you choose five to eight for one interview, as a guide. Daniel chooses seven of his ten for the Linden Hotel: the lead stories for his four map slots, plus teamwork, conflict and failure. The other three stay in reserve. In the interview, spread your stories out so the interviewer keeps hearing new evidence, and keep your recordings for the mock interviews later in the course."
+  },
+  {
+   "q": "Can one story answer several questions?",
+   "a": "Yes: change the stress, not the facts. Daniel's stock list story leads his planning slot, but told with the stress on finding the cause, it can answer a question about solving a problem. Every detail stays true; only what you emphasise changes. One limit: in your bank, each slot needs its own lead story, and a story can lead only one slot, so a bank of seven cards cannot fill ten slots. You need at least three more stories."
+  },
+  {
+   "q": "How is Module 4 assessed?",
+   "a": "In two parts. Part A is the Module 4 quiz in the workbook: 16 questions, 40 marks, with a pass mark of 70 percent, which is 28 marks, and retakes are allowed. Part B is the marked set of your ten core STAR stories from the lab, also 40 marks. Before the quiz, rewatch any lesson behind a question you missed in the review. The in-video quiz has six questions: if you got five or six, you're ready for Module 5. All the timings and shares used are as a guide, not employer rules."
+  }
+ ],
+ "welcome": {
+  "text": "Hello, and welcome to our lesson on Module 4 Review: Telling Convincing Stories! I'm your AI tutor, and I'm here to help you throughout. Whenever something isn't clear, just ask me. No question is too simple. I can explain things a different way, go through an example or help you practise. Let's learn together!",
+  "audio": "welcome.mp3"
+ }
+}
